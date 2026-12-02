@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070C18">
+  <meta name="description" content="粘粘BOT军团的 AI 工作流、开源工具与可复制提示词资料库。">
+  <title>粘粘BOT军团 · AI 工作流与提示词资料库</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data/episodes.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <button id="menu" class="menu-button" type="button" aria-label="打开资料目录" aria-expanded="false" aria-controls="sidebar">☰</button>
+    <a class="brand" href="#" aria-label="粘粘BOT军团 · 资料库总览">
+      <span class="avatar"><span aria-hidden="true">粘</span><img src="assets/avatar.png" alt="粘粘BOT军团" width="40" height="40"></span>
+      <span class="wordmark">粘粘<span class="brand-bot">BOT</span>军团<span class="brand-bars" aria-hidden="true"></span></span>
+    </a>
+    <span class="header-label">AI 实战资料库</span>
+    <label class="search header-search">
+      <span class="lens" aria-hidden="true"></span>
+      <input id="header-query" type="search" aria-label="搜索资料库" placeholder="搜索资料库">
+      <kbd aria-hidden="true">/</kbd>
+    </label>
+  </header>
+
+  <button type="button" id="scrim" class="scrim" aria-label="关闭资料目录" hidden></button>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar" aria-label="资料目录">
+      <nav id="directory" aria-label="资料导航"></nav>
+    </aside>
+
+    <main id="main">
+      <section id="overview" aria-labelledby="home-title">
+        <div class="hero">
+          <h1 id="home-title"><span class="hero-brand">粘粘<span class="brand-bot">BOT</span>军团 ·</span> <span>AI 工作流与提示词资料库</span></h1>
+          <p>7年抖音直播电商操盘手 × Grok Bot 一人公司实战，所有跑通的工作流和提示词直接抄作业</p>
+          <div id="stats" class="stats"></div>
+          <label class="search hero-search">
+            <span class="lens" aria-hidden="true"></span>
+            <input id="home-query" type="search" aria-label="搜索期数、关键词、工具或提示词" placeholder="搜索期数、关键词、工具或提示词...">
+            <kbd aria-hidden="true">/</kbd>
+          </label>
+        </div>
+        <section class="collection" aria-labelledby="collection-title">
+          <div class="collection-heading"><h2 id="collection-title">实战工作流</h2><span id="result-count" role="status"></span></div>
+          <div id="filters" class="filters" aria-label="按分类筛选"></div>
+          <div id="cards" class="cards"><p>正在加载资料…</p></div>
+        </section>
+      </section>
+      <article id="detail" hidden></article>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
