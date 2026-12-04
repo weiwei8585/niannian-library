@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const categories = ["全部", "电商带货", "视频制作", "提示词模板", "开源工具"];
+  const categories = ["全部", "团队搭建", "方法论", "电商带货", "视频制作", "提示词模板", "开源工具"];
   const all = categories[0];
   const byId = (id) => document.getElementById(id);
   const directory = byId("directory");
@@ -47,7 +47,7 @@
   function safeUrl(value, image = false) {
     const path = text(value);
     if (image && /^(?:\.\/)?assets\/(?:[\w-]+\/)*[\w.-]+$/i.test(path)) return path;
-    if (!image && /^#ep\d+$/i.test(path) && episodes.some(({ id }) => "#" + id === path.toLowerCase())) return path.toLowerCase();
+    if (!image && /^#[a-z][\w-]*$/i.test(path) && episodes.some(({ id }) => "#" + id === path.toLowerCase())) return path.toLowerCase();
     try {
       const url = new URL(path);
       if (url.protocol === "https:" || url.protocol === "http:") return url.href;
@@ -67,7 +67,7 @@
     const art = el("div", "cover-art", number);
     art.setAttribute("aria-hidden", "true");
     const frame = el("div", "cover", art);
-    frame.dataset.tone = String((Number(episode.id.slice(2)) + 3) % 4);
+    frame.dataset.tone = String(/^ep\d+$/.test(episode.id) ? (Number(episode.id.slice(2)) + 3) % 4 : Array.from(episode.id).reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % 4);
     const source = safeUrl(episode.cover, true);
     if (source) {
       const image = el("img");
@@ -122,7 +122,7 @@
     home.append(el("span", "nav-count", episodes.length));
     home.addEventListener("click", reset);
     const quick = el("div", "nav-group", el("h2", "nav-heading", "按分类浏览"));
-    const tree = el("div", "nav-group", el("h2", "nav-heading", "实战期数目录"));
+    const tree = el("div", "nav-group", el("h2", "nav-heading", "资料目录"));
     const filters = byId("filters");
     for (const name of categories) {
       const navButton = button(name, "nav-item", () => setCategory(name));
@@ -167,20 +167,27 @@
     const steps = episodes.reduce((total, episode) => total + episode.steps.length, 0);
     const prompts = episodes.reduce((total, episode) => total + episode.prompts.length, 0);
     byId("stats").replaceChildren(
-      el("span", "stat", el("strong", "", episodes.length), "期数"),
+      el("span", "stat", el("strong", "", episodes.length), "篇资料"),
       el("span", "stat", el("strong", "", steps), "实操步骤"),
       el("span", "stat", el("strong", "", prompts), "可复制模板"));
   }
 
+  function badges(episode) {
+    const out = [];
+    if (episode.pinned) out.push(el("span", "badge pin-label", "📌 置顶"));
+    if (episode.status) out.push(el("span", "badge status-label", episode.status));
+    return out;
+  }
+
   function card(episode) {
-    const totals = episode.steps.length + " 步实操 · " + episode.prompts.length + " 份模板";
+    const totals = [episode.roles.length ? episode.roles.length + " 个岗位" : "", episode.steps.length + " 步实操", episode.prompts.length + " 份模板"].filter(Boolean).join(" · ");
     const footer = el("div", "card-footer", totals, el("span", "card-cta", "查看完整工作流 →"));
     const date = el("time", "date-label", episode.date);
     date.dateTime = text(episode.date);
-    const meta = el("div", "card-meta", el("span", "ep-label", episode.number), date);
+    const meta = el("div", "card-meta", el("span", "ep-label", episode.number), ...badges(episode), date);
     const body = el("div", "card-body", meta, el("h3", "", episode.title), el("p", "", episode.subtitle),
       chips(episode.tags), el("div", "card-footer-wrap", footer));
-    const entry = link("#" + episode.id, cover(episode, true), "card");
+    const entry = link("#" + episode.id, cover(episode, true), "card" + (episode.pinned ? " pinned" : ""));
     entry.append(body);
     return entry;
   }
@@ -190,7 +197,7 @@
     const matches = episodes.filter((episode) =>
       (category === all || episode.categories.includes(category)) &&
       terms.every((term) => episode.searchText.includes(term)));
-    byId("result-count").textContent = matches.length + " 期资料";
+    byId("result-count").textContent = matches.length + " 篇资料";
     if (matches.length) {
       byId("cards").replaceChildren(...matches.map(card));
     } else {
@@ -301,21 +308,51 @@
     return panel;
   }
 
+  function roleCard(role) {
+    const rows = [["负责", role.duty], ["从谁接活", role.from], ["交给谁", role.to], ["铁规矩", role.rule]]
+      .filter(([, value]) => value)
+      .map(([label, value]) => el("p", "", el("strong", "", label + "："), value));
+    return el("li", "role panel", el("h3", "", role.name), ...rows);
+  }
+
+  function figure(item) {
+    const source = safeUrl(item.src, true);
+    if (!source) return null;
+    const image = el("img");
+    image.src = source;
+    image.alt = text(item.alt || item.caption);
+    image.loading = "lazy";
+    image.decoding = "async";
+    if (item.width) image.width = item.width;
+    if (item.height) image.height = item.height;
+    image.addEventListener("click", () => window.open(source, "_blank", "noopener"));
+    return el("figure", "figure", image, item.caption ? el("figcaption", "", item.caption) : "");
+  }
+
+  function optional(title, items, build) {
+    return items.length ? section(title, build(items)) : null;
+  }
+
   function renderDetail(episode) {
     const breadcrumb = el("nav", "breadcrumb",
       link("#", "← 返回资料库总览"),
       el("span", "", [episode.number, episode.date, episode.duration].filter(Boolean).join(" / ")),
-      copyButton("复制本期链接", () => location.href, "已复制本期链接"));
+      copyButton("复制本篇链接", () => location.href, "已复制本篇链接"));
     breadcrumb.setAttribute("aria-label", "当前位置");
     const heading = el("h1", "", episode.title);
     heading.tabIndex = -1;
     const header = el("header", "article-head", heading, el("p", "", episode.subtitle),
       chips(episode.tags, episode.categories), cover(episode, false), el("div", "summary", episode.summary));
+    if (episode.status) header.insertBefore(el("p", "status-banner", "📣 " + episode.status + (episode.statusNote ? "：" + episode.statusNote : "")), header.querySelector(".summary"));
+    const diagram = episode.diagram ? figure(episode.diagram) : null;
+    if (diagram) diagram.classList.add("diagram");
     const highlights = el("ul", "highlights", ...episode.highlights.map((value) => {
       const check = el("span", "check", "✓");
       check.setAttribute("aria-hidden", "true");
       return el("li", "panel", check, el("span", "", value));
     }));
+    const roles = el("ul", "roles", ...episode.roles.map(roleCard));
+    const gallery = el("div", "gallery", ...episode.gallery.map(figure).filter(Boolean));
     const steps = el("ol", "steps", ...episode.steps.map((step, index) => el("li", "step panel",
       el("span", "step-label", step.step || "Step " + String(index + 1).padStart(2, "0")),
       el("h3", "", step.title), el("p", "", step.detail))));
@@ -328,13 +365,16 @@
     const next = episodes[index + 1];
     if (previous) pagination.append(link("#" + previous.id, "← 上一篇 · " + previous.number + " " + previous.title, "button"));
     if (next) pagination.append(link("#" + next.id, "下一篇 · " + next.number + " " + next.title + " →", "button"));
-    detail.replaceChildren(breadcrumb, header,
-      section("本期核心亮点", highlights),
-      section("完整实操步骤", steps),
-      section("涉及的开源工具与链接", tools),
-      section("完整提示词与命令（一键复制）", prompts),
-      section("诚实边界与备注", el("div", "notes", episode.notes)),
-      pagination);
+    detail.replaceChildren(...[breadcrumb, header,
+      diagram ? section(episode.diagram.title || "流程图", diagram) : null,
+      optional("岗位一览", episode.roles, () => roles),
+      optional("本篇核心亮点", episode.highlights, () => highlights),
+      optional(episode.stepsTitle || "完整实操步骤", episode.steps, () => steps),
+      optional("成品预览", episode.gallery, () => gallery),
+      optional("涉及的开源工具与链接", episode.tools, () => tools),
+      optional(episode.promptsTitle || "完整提示词与命令（一键复制）", episode.prompts, () => prompts),
+      episode.notes ? section("诚实边界与备注", el("div", "notes", episode.notes)) : null,
+      pagination].filter(Boolean));
   }
 
   function route(navigate = false) {
@@ -359,9 +399,14 @@
     }
   }
 
+  function rank(episode) {
+    const order = episode.order ?? (/^ep\d+$/.test(episode.id) ? Number(episode.id.slice(2)) : 0);
+    return (episode.pinned ? 1000 : 0) + Number(order);
+  }
+
   function indexEpisode(episode) {
     const indexed = { ...episode };
-    for (const key of ["categories", "tags", "highlights", "steps", "tools", "prompts"]) {
+    for (const key of ["categories", "tags", "highlights", "steps", "tools", "prompts", "roles", "gallery"]) {
       indexed[key] = list(episode[key]);
     }
     indexed.searchText = [
@@ -369,7 +414,9 @@
       ...indexed.categories, ...indexed.tags, ...indexed.highlights,
       ...indexed.steps.flatMap((step) => [step.step, step.title, step.detail]),
       ...indexed.tools.flatMap((tool) => [tool.name, tool.note, tool.url]),
-      ...indexed.prompts.flatMap((prompt) => [prompt.title, prompt.content])
+      ...indexed.prompts.flatMap((prompt) => [prompt.title, prompt.content]),
+      ...indexed.roles.flatMap((role) => [role.name, role.duty, role.rule]),
+      episode.status, episode.notes
     ].map(text).join("\n").toLowerCase();
     return indexed;
   }
@@ -407,9 +454,9 @@
   });
 
   loadEpisodes().then((data) => {
-    episodes = data.filter((episode) => episode && /^ep\d+$/.test(episode.id))
+    episodes = data.filter((episode) => episode && /^[a-z][\w-]*$/.test(episode.id))
       .map(indexEpisode)
-      .sort((a, b) => Number(b.id.slice(2)) - Number(a.id.slice(2)));
+      .sort((a, b) => rank(b) - rank(a));
     counts = new Map(categories.map((name) => [name,
       name === all ? episodes.length : episodes.filter((episode) => episode.categories.includes(name)).length]));
     renderNavigation();

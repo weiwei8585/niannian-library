@@ -19,3 +19,16 @@ python3 -m http.server 8000
 ## 部署到 GitHub Pages
 
 将 `index.html`、`styles.css`、`app.js`、`data/` 和已有素材 `assets/` 提交到仓库的 `main` 分支。在仓库 **Settings → Pages** 中选择 **Deploy from a branch**，设置分支为 `main`、目录为 `/ (root)`，然后保存。部署完成后从 Pages 设置页打开站点。单期链接可直接分享，例如在站点地址后加 `#ep6`。
+
+## 专栏与可选字段（2026-12 新增）
+
+除了 `EP01` 这样的期数，`id` 也可以是 `company`、`method-video` 这类英文标识，直达链接是站点地址加 `#id`，例如 `#company`。条目里这些字段都是可选的：
+
+- `pinned: true`：置顶，并在首页以整行大卡片显示。
+- `order`：排序权重（数字大的在前；期数默认取 `id` 里的数字）。
+- `status` / `statusNote`：状态角标，比如“即将上线”。
+- `roles`：岗位卡片数组，每项 `name / duty / from / to / rule`。
+- `diagram`：流程图，`{ src, title, alt, caption }`，图片放在 `assets/` 下。
+- `gallery`：成品预览图数组，`{ src, alt, caption }`。
+- `stepsTitle` / `promptsTitle`：自定义“步骤”和“提示词”区块的标题。
+- 分类新增 `团队搭建`、`方法论`（需要在 `app.js` 的 `categories` 里同步）。
