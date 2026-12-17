@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>四年级英语 · 12人极速追逐赛</title>
+<style>
+  :root {
+    --bg: #FBF8F1;
+    --panel: #FFFFFF;
+    --ink: #181A1F;
+    --muted: #64748B;
+    --yellow: #FFD83D;
+    --orange: #FF6B2C;
+    --lime: #B8F135;
+    --sky: #38BDF8;
+    --violet: #8B5CF6;
+    --rose: #FF4D6D;
+    --emerald: #10B981;
+    --border: #E2E8F0;
+    --shadow: 0 10px 28px rgba(24, 26, 31, 0.08);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    background: #181A1F;
+    color: #FBF8F1;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 900;
+    font-size: 17px;
+  }
+  .brand-badge {
+    background: var(--lime);
+    color: #181A1F;
+    font-size: 12px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-weight: 900;
+  }
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    border: none;
+    border-radius: 12px;
+    padding: 8px 14px;
+    font-weight: 800;
+    font-size: 13px;
+    cursor: pointer;
+    transition: transform 0.12s, box-shadow 0.12s, opacity 0.15s;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn:active { transform: scale(0.96); }
+  .btn-lime { background: var(--lime); color: #181A1F; box-shadow: 0 4px 12px rgba(184,241,53,0.35); }
+  .btn-yellow { background: var(--yellow); color: #181A1F; }
+  .btn-rose { background: #FFF0F3; color: var(--rose); border: 1.5px solid #FFCCD5; }
+  .btn-dark { background: #2A2E38; color: #FFFFFF; }
+  .btn-outline { background: #FFFFFF; color: var(--ink); border: 1.5px solid var(--border); }
+
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 14px 14px 28px;
+  }
+
+  /* LOBBY SCREEN */
+  .hero-card {
+    background: linear-gradient(135deg, #181A1F 0%, #262B38 100%);
+    color: #FFFFFF;
+    border-radius: 24px;
+    padding: 22px 24px;
+    box-shadow: 0 18px 42px rgba(24,26,31,0.16);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .hero-title { font-size: 24px; font-weight: 900; margin: 0 0 6px; }
+  .hero-sub { font-size: 14px; color: rgba(255,255,255,0.78); margin: 0; }
+  .stats-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .stat-pill {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.16);
+    padding: 8px 14px;
+    border-radius: 14px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .stat-pill b { color: var(--lime); font-size: 16px; }
+
+  .setup-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 820px) {
+    .setup-grid { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--panel);
+    border-radius: 22px;
+    padding: 18px 20px;
+    border: 1.5px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .card h3 {
+    margin: 0 0 12px;
+    font-size: 16px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* ROLE CARDS */
+  .role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+  .role-card {
+    border: 2.5px solid var(--border);
+    border-radius: 18px;
+    padding: 14px;
+    cursor: pointer;
+    transition: all 0.15s;
+    background: #FFFFFF;
+  }
+  .role-card.active.runner { border-color: var(--emerald); background: #ECFDF5; box-shadow: 0 8px 20px rgba(16,185,129,0.16); }
+  .role-card.active.hunter { border-color: var(--rose); background: #FFF1F2; box-shadow: 0 8px 20px rgba(255,77,109,0.16); }
+  .role-title { font-size: 16px; font-weight: 900; margin-bottom: 4px; }
+  .role-desc { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+
+  /* MODE CHIPS */
+  .chip-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .chip {
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    background: #FFFFFF;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .chip.active { background: #181A1F; color: var(--yellow); border-color: #181A1F; }
+
+  /* UNIT LIST */
+  .unit-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  @media (max-width: 520px) { .unit-grid { grid-template-columns: 1fr; } }
+  .unit-item {
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 12px 14px;
+    cursor: pointer;
+    background: #FFFFFF;
+    transition: all 0.15s;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .unit-item.active {
+    border-color: var(--orange);
+    background: #FFF7ED;
+    box-shadow: 0 6px 16px rgba(255,107,44,0.15);
+  }
+  .unit-name { font-weight: 900; font-size: 14.5px; display: flex; justify-content: space-between; align-items: center; }
+  .unit-meta { font-size: 12px; color: var(--muted); }
+  .start-big {
+    width: 100%;
+    padding: 16px;
+    border-radius: 18px;
+    font-size: 18px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #B8F135 0%, #8CE826 100%);
+    color: #181A1F;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 12px 28px rgba(184,241,53,0.42);
+    margin-top: 14px;
+  }
+  .start-big:active { transform: scale(0.98); }
+
+  /* MATCHMAKING OVERLAY */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(16, 19, 27, 0.84);
+    backdrop-filter: blur(6px);
+    z-index: 60;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .overlay.show { display: flex; }
+  .modal-box {
+    background: #FFFFFF;
+    border-radius: 26px;
+    max-width: 560px;
+    width: 100%;
+    padding: 24px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+  }
+  .lobby-roster {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 14px 0;
+  }
+  .roster-pill {
+    background: #F8FAFC;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 8px 6px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .roster-pill.me { background: #EEFCE0; border-color: #8CE826; }
+  .roster-pill.hunter-tag { background: #FFF1F2; border-color: #FDA4AF; }
+
+  /* GAME ARENA SCREEN */
+  #gameScreen { display: none; }
+  .game-layout {
+    display: grid;
+    grid-template-columns: 1fr 270px;
+    gap: 14px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .game-layout { grid-template-columns: 1fr; }
+  }
+  .arena-wrap {
+    position: relative;
+    background: #131823;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 3px solid #181A1F;
+    box-shadow: 0 14px 36px rgba(24,26,31,0.18);
+  }
+  canvas#arena {
+    display: block;
+    width: 100%;
+    height: 330px;
+    background: #141B29;
+  }
+  @media (max-width: 640px) {
+    canvas#arena { height: 240px; }
+  }
+  .hud-top {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .hud-pill {
+    background: rgba(15, 20, 30, 0.84);
+    color: #FFFFFF;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 900;
+    border: 1.5px solid rgba(255,255,255,0.15);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .hud-pill.boost { border-color: var(--lime); color: var(--lime); }
+  .hud-pill.shield { border-color: var(--yellow); color: var(--yellow); background: rgba(255, 216, 61, 0.18); }
+
+  .ticker-bar {
+    position: absolute;
+    bottom: 8px;
+    left: 10px;
+    right: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    pointer-events: none;
+  }
+  .tick-msg {
+    align-self: flex-start;
+    background: rgba(16, 22, 34, 0.82);
+    color: #F8FAFC;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    border-left: 3px solid var(--lime);
+    animation: fadeSlide 0.25s ease-out;
+  }
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* BATTLE QUESTION DECK */
+  .deck-card {
+    margin-top: 12px;
+    background: #FFFFFF;
+    border-radius: 22px;
+    padding: 16px 18px;
+    border: 2.5px solid #181A1F;
+    box-shadow: 0 12px 26px rgba(24,26,31,0.1);
+  }
+  .q-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .q-prompt {
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .syl-0 { color: #181A1F; }
+  .syl-1 { color: #FF6B2C; }
+  .syl-2 { color: #2563EB; }
+  .syl-dot { color: #CBD5E1; margin: 0 2px; }
+  .audio-btn {
+    background: var(--yellow);
+    color: #181A1F;
+    border: none;
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-weight: 900;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .opt-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .opt-btn {
+    padding: 14px 16px;
+    border-radius: 16px;
+    border: 2px solid var(--border);
+    background: #F8FAFC;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--ink);
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.12s;
+  }
+  .opt-btn:hover { border-color: #181A1F; background: #FFFDF7; }
+  .opt-btn.ok { background: #DCFCE7; border-color: var(--emerald); color: #065F46; }
+  .opt-btn.bad { background: #FFE4E6; border-color: var(--rose); color: #9F1239; }
+
+  /* SPELL MODE */
+  .spell-slots {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin: 10px 0 12px;
+    min-height: 44px;
+    align-items: center;
+  }
+  .slot {
+    min-width: 34px;
+    height: 42px;
+    border-radius: 10px;
+    border: 2px dashed #CBD5E1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 900;
+    padding: 0 8px;
+    background: #F8FAFC;
+  }
+  .slot.filled { border-style: solid; border-color: #181A1F; background: #FFFBEB; }
+  .tile-row { display: flex; gap: 7px; flex-wrap: wrap; }
+  .tile {
+    min-width: 40px;
+    height: 42px;
+    border-radius: 12px;
+    border: 2px solid #181A1F;
+    background: #FFFFFF;
+    font-size: 19px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #181A1F;
+  }
+  .tile:active { transform: translateY(2px); box-shadow: 0 1px 0 #181A1F; }
+  .tile.used { opacity: 0.28; pointer-events: none; }
+
+  /* SIDEBAR LEADERBOARD */
+  .side-panel {
+    background: #FFFFFF;
+    border-radius: 22px;
+    padding: 14px 16px;
+    border: 1.5px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .lb-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 10px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 5px;
+    background: #F8FAFC;
+  }
+  .lb-row.me { background: #EEFCE0; border: 1.5px solid #8CE826; }
+  .lb-row.hunter { background: #FFF1F2; }
+
+  .control-hint {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  textarea.import-area {
+    width: 100%;
+    height: 150px;
+    border-radius: 14px;
+    border: 2px solid var(--border);
+    padding: 12px;
+    font-size: 14px;
+    font-family: inherit;
+    resize: vertical;
+  }
+  .wrong-chip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: #FFF1F2;
+    border: 1.5px solid #FECDD3;
+    margin-bottom: 8px;
+    font-weight: 800;
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span>⚡ 四年级英语 · 12人极速追逐赛</span>
+      <span class="brand-badge">外研版四上真词库</span>
+    </div>
+    <div class="top-actions">
+      <button class="btn btn-rose" onclick="openWrongModal()">🔴 错词本 (<span id="wrongCount">0</span>)</button>
+      <button class="btn btn-yellow" onclick="openImportModal()">➕ 导入自家词表</button>
+      <button class="btn btn-dark" id="backLobbyBtn" style="display:none" onclick="exitToLobby()">返回大厅</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- LOBBY -->
+    <section id="lobbyScreen">
+      <div class="hero-card">
+        <div>
+          <h1 class="hero-title">12 人同场互抓 · 答对单词瞬间加速！</h1>
+          <p class="hero-sub">专为 10 岁四年级设计｜11 位 AI 同学实时同屏狂奔 + 魔法加速手环（Magic Band）连击护盾</p>
+        </div>
+        <div class="stats-row">
+          <div class="stat-pill">当前段位：<b id="rankLabel">青铜跑者</b></div>
+          <div class="stat-pill">累计星星：<b id="starTotal">0</b> ⭐</div>
+          <div class="stat-pill">玩家昵称：<input id="nickInput" value="星光跑者" style="width:86px;border:none;border-radius:8px;padding:3px 7px;font-weight:800;font-size:13px;" /></div>
+        </div>
+      </div>
+
+      <div class="setup-grid">
+        <div class="card">
+          <h3><span>1. 选择本局身份（互抓双模式）</span></h3>
+          <div class="role-grid">
+            <div class="role-card active runner" id="roleRunner" onclick="selectRole('runner')">
+              <div class="role-title">🏃‍♀️ 逃生模式（9 逃 vs 3 追）</div>
+              <div class="role-desc">和 8 位同学一起躲避红圈追捕者！答对单词爆出加速尾焰，3 连击触发 <b>Magic Band 魔法手环护盾</b>，路过还能解救被抓队友！</div>
+            </div>
+            <div class="role-card hunter" id="roleHunter" onclick="selectRole('hunter')">
+              <div class="role-title">🎯 追捕模式（抓全场 11 人）</div>
+              <div class="role-desc">化身极速追捕者！每拼对 1 个单词发动冲刺锁定追抓狂奔的同学，90 秒内抓得越多排名越高！</div>
+            </div>
+          </div>
+
+          <h3><span>2. 选择答题冲刺方式</span></h3>
+          <div class="chip-row">
+            <button class="chip active" data-qmode="mix" onclick="selectQMode('mix', this)">⚡ 混合实战（推荐）</button>
+            <button class="chip" data-qmode="listen" onclick="selectQMode('listen', this)">🔊 听音狙击选词</button>
+            <button class="chip" data-qmode="spell" onclick="selectQMode('spell', this)">✍️ 听写拼词冲刺</button>
+            <button class="chip" data-qmode="cn2en" onclick="selectQMode('cn2en', this)">📖 看中文选英文</button>
+          </div>
+
+          <button class="start-big" onclick="startMatchmaking()">🚀 匹配 12 人赛场 · 立刻开跑！</button>
+        </div>
+
+        <div class="card">
+          <h3>
+            <span>3. 选择四年级课本单元</span>
+            <span style="font-size:12px;color:var(--muted)" id="wordCountHint">已选 15 词</span>
+          </h3>
+          <div class="unit-grid" id="unitGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAME ARENA -->
+    <section id="gameScreen">
+      <div class="game-layout">
+        <div>
+          <div class="arena-wrap">
+            <canvas id="arena" width="840" height="360"></canvas>
+            <div class="hud-top">
+              <div class="hud-pill" id="hudRole">🏃‍♀️ 逃生者</div>
+              <div class="hud-pill">⏱ <span id="hudTime">90</span>s</div>
+              <div class="hud-pill boost">🔥 连击 ×<span id="hudCombo">0</span></div>
+              <div class="hud-pill" id="hudStatus">存活 9/9</div>
+              <div class="hud-pill shield" id="hudShield" style="display:none">✨ 魔法手环护盾</div>
+            </div>
+            <div class="ticker-bar" id="tickerBar"></div>
+          </div>
+
+          <!-- ENGLISH BATTLE DECK -->
+          <div class="deck-card">
+            <div class="q-head">
+              <div class="q-prompt" id="qPrompt">准备开跑…</div>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <button class="audio-btn" onclick="speakCurrent()">🔊 再读一遍</button>
+                <button class="btn btn-outline" id="hintBtn" style="display:none;padding:6px 10px;font-size:12px;" onclick="useSpellHint()">💡 提示字母</button>
+              </div>
+            </div>
+            <div id="qBody"></div>
+            <div class="control-hint">
+              <span>操作：<b>方向键 / WASD</b> 可手动走位，不按时自动开启 <b>智能领跑躲避/追踪</b></span>
+              <label style="cursor:pointer;font-weight:800;color:#181A1F;">
+                <input type="checkbox" id="autoSteerChk" checked /> 智能领跑辅助
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- LIVE LEADERBOARD -->
+        <aside class="side-panel">
+          <h3 style="margin:0 0 10px;font-size:15px;font-weight:900;">🏆 12人实时赛场榜</h3>
+          <div id="lbList"></div>
+          <div style="margin-top:12px;padding:10px;border-radius:14px;background:#FFFBEB;border:1.5px solid #FDE68A;font-size:12px;line-height:1.5;color:#78350F;">
+            <b>✨ 魔法手环规则：</b>连续答对 3 题自动激活 <b>Magic Band</b> 金色护盾 + 超长加速！答错自动记入错词本。
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- MATCHMAKING MODAL -->
+  <div class="overlay" id="matchOverlay">
+    <div class="modal-box" style="text-align:center;">
+      <h2 style="margin:0 0 6px;font-size:22px;font-weight:900;">⚡ 正在匹配四年级英语追逐赛场…</h2>
+      <p style="margin:0;color:var(--muted);font-size:14px;" id="matchSub">12 / 12 名同学已全部就位，准备起跑！</p>
+      <div class="lobby-roster" id="lobbyRoster"></div>
+      <div style="font-size:32px;font-weight:900;color:var(--orange);" id="matchCountdown">3</div>
+    </div>
+  </div>
+
+  <!-- RESULT MODAL -->
+  <div class="overlay" id="resultOverlay">
+    <div class="modal-box">
+      <h2 style="margin:0 0 6px;font-size:24px;font-weight:900;text-align:center;" id="resTitle">🏆 本局结算</h2>
+      <p style="margin:0 0 14px;text-align:center;color:var(--muted);font-weight:700;" id="resSub"></p>
+      <div id="resBoard" style="margin-bottom:14px;"></div>
+      <div id="resWrongBox" style="margin-bottom:14px;"></div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn btn-lime" style="padding:12px 22px;font-size:15px;" onclick="playAgain()">🔄 再跑一局</button>
+        <button class="btn btn-yellow" style="padding:12px 22px;font-size:15px;" onclick="switchAndPlay()">⚡ 互换身份再战</button>
+        <button class="btn btn-outline" style="padding:12px 18px;font-size:15px;" onclick="closeResultToLobby()">返回选单元</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- IMPORT CUSTOM WORDS MODAL -->
+  <div class="overlay" id="importOverlay">
+    <div class="modal-box">
+      <h3 style="margin:0 0 8px;font-size:19px;font-weight:900;">➕ 3 秒导入自家孩子词表</h3>
+      <p style="margin:0 0 10px;font-size:13px;color:var(--muted);">每行一个单词，英文和中文之间用空格隔开（自动配标准发音 + 12人追逐赛）：</p>
+      <input id="customUnitName" placeholder="给这个词表起个名字，如：下周听写冲刺" style="width:100%;padding:10px 12px;border-radius:12px;border:2px solid var(--border);margin-bottom:10px;font-weight:700;" />
+      <textarea class="import-area" id="importText" placeholder="classroom 教室&#10;computer 电脑&#10;vegetable 蔬菜&#10;blackboard 黑板"></textarea>
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:12px;">
+        <button class="btn btn-outline" onclick="closeModal('importOverlay')">取消</button>
+        <button class="btn btn-lime" onclick="saveCustomUnit()">⚡ 生成专属关卡</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WRONG WORDS MODAL -->
+  <div class="overlay" id="wrongOverlay">
+    <div class="modal-box">
+      <h3 style="margin:0 0 10px;font-size:19px;font-weight:900;">🔴 错词清零补给站</h3>
+      <div id="wrongList" style="max-height:300px;overflow-y:auto;"></div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px;">
+        <button class="btn btn-outline" onclick="clearWrongWords()">清空错词</button>
+        <button class="btn btn-rose" onclick="practiceWrongWords()">🔥 用错词开追逐赛</button>
+        <button class="btn btn-dark" onclick="closeModal('wrongOverlay')">关闭</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+// === 外研版 四年级上册 真实课本完整词库（1.jpg ~ 6.jpg 100% 实录）===
+const BUILTIN_UNITS = [
+  {
+    id: 'u1', name: 'Unit 1 · 运动与魔法手环', tag: '15词',
+    words: [
+      { w: 'star', cn: '明星，名角', syl: ['star'] },
+      { w: 'ping-pong', cn: '乒乓球运动', syl: ['ping', 'pong'] },
+      { w: 'kick', cn: '踢', syl: ['kick'] },
+      { w: 'band', cn: '圈，箍，带', syl: ['band'] },
+      { w: 'very', cn: '很，非常', syl: ['ve', 'ry'] },
+      { w: 'fast', cn: '快地，快速地', syl: ['fast'] },
+      { w: 'sure', cn: '肯定的，确信的', syl: ['sure'] },
+      { w: 'hurt', cn: '感到疼痛', syl: ['hurt'] },
+      { w: 'really', cn: '真的', syl: ['real', 'ly'] },
+      { w: 'wind', cn: '风', syl: ['wind'] },
+      { w: 'ride', cn: '骑，骑自行车', syl: ['ride'] },
+      { w: 'report', cn: '报告，汇报', syl: ['re', 'port'] },
+      { w: 'wheelchair', cn: '轮椅', syl: ['wheel', 'chair'] },
+      { w: 'far', cn: '远', syl: ['far'] },
+      { w: 'from', cn: '来自', syl: ['from'] }
+    ]
+  },
+  {
+    id: 'u2', name: 'Unit 2 · 城镇与问路导航', tag: '29词',
+    words: [
+      { w: 'town', cn: '镇，城镇', syl: ['town'] },
+      { w: 'train', cn: '火车，列车', syl: ['train'] },
+      { w: 'station', cn: '车站；所；局', syl: ['sta', 'tion'] },
+      { w: 'train station', cn: '火车站', syl: ['train', 'sta', 'tion'] },
+      { w: 'supermarket', cn: '超级市场，超市', syl: ['su', 'per', 'mar', 'ket'] },
+      { w: 'cinema', cn: '电影院', syl: ['ci', 'ne', 'ma'] },
+      { w: 'bus', cn: '公交车', syl: ['bus'] },
+      { w: 'bus stop', cn: '公交车站', syl: ['bus', 'stop'] },
+      { w: 'hospital', cn: '医院', syl: ['hos', 'pi', 'tal'] },
+      { w: 'police', cn: '警察', syl: ['po', 'lice'] },
+      { w: 'police station', cn: '派出所，警察局', syl: ['po', 'lice', 'sta', 'tion'] },
+      { w: 'shop', cn: '商店', syl: ['shop'] },
+      { w: 'first', cn: '先，首先', syl: ['first'] },
+      { w: 'left', cn: '向左，朝左', syl: ['left'] },
+      { w: 'then', cn: '接下来，然后', syl: ['then'] },
+      { w: 'straight', cn: '笔直地，成直线地', syl: ['straight'] },
+      { w: 'turn', cn: '转弯；改变方向', syl: ['turn'] },
+      { w: 'there', cn: '在那里', syl: ['there'] },
+      { w: 'surprise', cn: '意想不到的事', syl: ['sur', 'prise'] },
+      { w: 'restaurant', cn: '饭店，餐馆', syl: ['res', 'tau', 'rant'] },
+      { w: 'excuse me', cn: '劳驾', syl: ['ex', 'cuse', 'me'] },
+      { w: 'way', cn: '路，道路', syl: ['way'] },
+      { w: 'thanks', cn: '谢谢你，多谢', syl: ['thanks'] },
+      { w: 'buy', cn: '买，购买', syl: ['buy'] },
+      { w: 'writer', cn: '作家；作者', syl: ['wri', 'ter'] },
+      { w: 'often', cn: '经常，时常', syl: ['of', 'ten'] },
+      { w: 'between', cn: '在……之间', syl: ['be', 'tween'] },
+      { w: 'street', cn: '大街，街道', syl: ['street'] },
+      { w: 'place', cn: '地方，地点', syl: ['place'] },
+      { w: 'near', cn: '接近，靠近', syl: ['near'] },
+      { w: 'map', cn: '地图', syl: ['map'] }
+    ]
+  },
+  {
+    id: 'u3', name: 'Unit 3 · 梦想职业大冒险', tag: '31词',
+    words: [
+      { w: 'everyone', cn: '每个人，人人', syl: ['ev', 'ery', 'one'] },
+      { w: 'work', cn: '工作，干活', syl: ['work'] },
+      { w: 'hard', cn: '费劲地；费力地', syl: ['hard'] },
+      { w: 'teacher', cn: '教师', syl: ['tea', 'cher'] },
+      { w: 'driver', cn: '司机，驾驶员', syl: ['dri', 'ver'] },
+      { w: 'firefighter', cn: '消防队员', syl: ['fire', 'figh', 'ter'] },
+      { w: 'policeman', cn: '男警察', syl: ['po', 'lice', 'man'] },
+      { w: 'worker', cn: '工作人员', syl: ['wor', 'ker'] },
+      { w: 'doctor', cn: '医生，大夫', syl: ['doc', 'tor'] },
+      { w: 'nurse', cn: '护士', syl: ['nurse'] },
+      { w: 'teach', cn: '教授，讲授', syl: ['teach'] },
+      { w: 'sick', cn: '生病的，患病的', syl: ['sick'] },
+      { w: 'gardener', cn: '园丁，花匠', syl: ['gar', 'de', 'ner'] },
+      { w: 'garden', cn: '花园，园子', syl: ['gar', 'den'] },
+      { w: 'tall', cn: '高的，高大的', syl: ['tall'] },
+      { w: 'cleaner', cn: '清洁工人', syl: ['clea', 'ner'] },
+      { w: 'fire', cn: '火；失火', syl: ['fire'] },
+      { w: 'animal', cn: '动物', syl: ['a', 'ni', 'mal'] },
+      { w: 'grow', cn: '种植', syl: ['grow'] },
+      { w: 'taxi', cn: '出租车', syl: ['ta', 'xi'] },
+      { w: 'drive', cn: '驾车送（人）', syl: ['drive'] },
+      { w: 'around', cn: '到处，四处', syl: ['a', 'round'] },
+      { w: 'farmer', cn: '农民', syl: ['far', 'mer'] },
+      { w: 'science', cn: '科学', syl: ['sci', 'ence'] },
+      { w: 'ask', cn: '问，提问', syl: ['ask'] },
+      { w: 'question', cn: '问题；疑问', syl: ['ques', 'tion'] },
+      { w: 'scientist', cn: '科学家', syl: ['sci', 'en', 'tist'] },
+      { w: 'because', cn: '因为', syl: ['be', 'cause'] },
+      { w: 'panda', cn: '大熊猫', syl: ['pan', 'da'] },
+      { w: 'keeper', cn: '饲养员', syl: ['kee', 'per'] },
+      { w: 'house', cn: '房屋，房子', syl: ['house'] },
+      { w: 'dream job', cn: '梦想中的工作', syl: ['dream', 'job'] }
+    ]
+  },
+  {
+    id: 'u4', name: 'Unit 4 · 逛跳蚤市场与数字', tag: '34词',
+    words: [
+      { w: 'zookeeper', cn: '动物园饲养员', syl: ['zoo', 'kee', 'per'] },
+      { w: 'bee', cn: '蜜蜂', syl: ['bee'] },
+      { w: 'early', cn: '在早期，在初期', syl: ['ear', 'ly'] },
+      { w: 'go shopping', cn: '逛街，购物', syl: ['go', 'shop', 'ping'] },
+      { w: 'fifty', cn: '五十', syl: ['fif', 'ty'] },
+      { w: 'thirty-three', cn: '三十三', syl: ['thir', 'ty', 'three'] },
+      { w: 'forty-four', cn: '四十四', syl: ['for', 'ty', 'four'] },
+      { w: 'carrot', cn: '胡萝卜', syl: ['car', 'rot'] },
+      { w: 'thirteen', cn: '十三', syl: ['thir', 'teen'] },
+      { w: 'seventy', cn: '七十', syl: ['se', 'ven', 'ty'] },
+      { w: 'eleven', cn: '十一', syl: ['e', 'le', 'ven'] },
+      { w: 'thirty', cn: '三十', syl: ['thir', 'ty'] },
+      { w: 'eighteen', cn: '十八', syl: ['eigh', 'teen'] },
+      { w: 'eighty', cn: '八十', syl: ['eigh', 'ty'] },
+      { w: 'nineteen', cn: '十九', syl: ['nine', 'teen'] },
+      { w: 'sixteen', cn: '十六', syl: ['six', 'teen'] },
+      { w: 'twenty', cn: '二十', syl: ['twen', 'ty'] },
+      { w: 'twelve', cn: '十二', syl: ['twelve'] },
+      { w: 'hundred', cn: '一百', syl: ['hun', 'dred'] },
+      { w: 'market', cn: '集市；市场', syl: ['mar', 'ket'] },
+      { w: 'flea market', cn: '跳蚤市场', syl: ['flea', 'mar', 'ket'] },
+      { w: 'skateboard', cn: '滑板', syl: ['skate', 'board'] },
+      { w: 'noon', cn: '正午，中午', syl: ['noon'] },
+      { w: 'money', cn: '钱', syl: ['mo', 'ney'] },
+      { w: 'skateboarding', cn: '滑板运动', syl: ['skate', 'boar', 'ding'] },
+      { w: 'friend', cn: '朋友，友人', syl: ['friend'] },
+      { w: 'flower', cn: '花，花朵', syl: ['flo', 'wer'] },
+      { w: 'toy', cn: '玩具', syl: ['toy'] },
+      { w: 'pair', cn: '一双，一对', syl: ['pair'] },
+      { w: 'give', cn: '赠送，给予', syl: ['give'] },
+      { w: 'spend', cn: '花销，花费', syl: ['spend'] },
+      { w: 'save', cn: '储蓄，存（钱）', syl: ['save'] },
+      { w: 'holiday', cn: '假期，休假日', syl: ['ho', 'li', 'day'] },
+      { w: 'share', cn: '共享', syl: ['share'] },
+      { w: 'should', cn: '应当，应该', syl: ['should'] }
+    ]
+  },
+  {
+    id: 'u5', name: 'Unit 5 · 图形与美味世界', tag: '14词',
+    words: [
+      { w: 'shape', cn: '形，形状', syl: ['shape'] },
+      { w: 'chocolate', cn: '巧克力', syl: ['cho', 'co', 'late'] },
+      { w: 'triangle', cn: '三角形', syl: ['tri', 'an', 'gle'] },
+      { w: 'circle', cn: '圆（形）', syl: ['cir', 'cle'] },
+      { w: 'rectangle', cn: '长方形，矩形', syl: ['rec', 'tan', 'gle'] },
+      { w: 'square', cn: '正方形', syl: ['square'] },
+      { w: 'into', cn: '进入，到……里面', syl: ['in', 'to'] },
+      { w: 'tummy', cn: '肚子', syl: ['tum', 'my'] },
+      { w: 'yummy', cn: '美味的', syl: ['yum', 'my'] },
+      { w: 'wheel', cn: '车轮', syl: ['wheel'] },
+      { w: 'another', cn: '另一，又一', syl: ['a', 'no', 'ther'] },
+      { w: 'a lot', cn: '大量，许多', syl: ['a', 'lot'] },
+      { w: 'its', cn: '它的', syl: ['its'] },
+      { w: 'line', cn: '线，线条', syl: ['line'] }
+    ]
+  },
+  {
+    id: 'u6', name: 'Unit 6 + Plays · 动物园与戏剧', tag: '35词',
+    words: [
+      { w: 'zoo', cn: '动物园', syl: ['zoo'] },
+      { w: 'sky', cn: '天，天空', syl: ['sky'] },
+      { w: 'neck', cn: '颈，脖子', syl: ['neck'] },
+      { w: 'strong', cn: '强健的，健壮的', syl: ['strong'] },
+      { w: 'brave', cn: '勇敢的，无畏的', syl: ['brave'] },
+      { w: 'heavy', cn: '重的', syl: ['hea', 'vy'] },
+      { w: 'giraffe', cn: '长颈鹿', syl: ['gi', 'raffe'] },
+      { w: 'lion', cn: '狮子', syl: ['li', 'on'] },
+      { w: 'elephant', cn: '象', syl: ['e', 'le', 'phant'] },
+      { w: 'horse', cn: '马', syl: ['horse'] },
+      { w: 'sheep', cn: '羊，绵羊', syl: ['sheep'] },
+      { w: 'climb', cn: '攀登，爬', syl: ['climb'] },
+      { w: 'slow', cn: '慢的，缓慢的', syl: ['slow'] },
+      { w: 'perfect', cn: '完美的', syl: ['per', 'fect'] },
+      { w: 'pet', cn: '宠物', syl: ['pet'] },
+      { w: 'hamster', cn: '仓鼠', syl: ['ham', 'ster'] },
+      { w: 'cute', cn: '漂亮的，逗人喜爱的', syl: ['cute'] },
+      { w: 'parrot', cn: '鹦鹉', syl: ['par', 'rot'] },
+      { w: 'shelter', cn: '庇护所；避难所', syl: ['shel', 'ter'] },
+      { w: 'catch', cn: '接住；抓住', syl: ['catch'] },
+      { w: 'grass', cn: '草，青草', syl: ['grass'] },
+      { w: 'farm', cn: '农场', syl: ['farm'] },
+      { w: 'tail', cn: '尾巴', syl: ['tail'] },
+      { w: 'city', cn: '城市，都市', syl: ['ci', 'ty'] },
+      { w: 'party', cn: '聚会，宴会', syl: ['par', 'ty'] },
+      { w: 'gift', cn: '礼物', syl: ['gift'] },
+      { w: 'address', cn: '地址', syl: ['ad', 'dress'] },
+      { w: 'snow', cn: '雪', syl: ['snow'] },
+      { w: 'knock', cn: '敲门（窗）', syl: ['knock'] },
+      { w: 'hunter', cn: '猎人', syl: ['hun', 'ter'] },
+      { w: 'story', cn: '故事', syl: ['sto', 'ry'] },
+      { w: 'never', cn: '决不，永不', syl: ['ne', 'ver'] },
+      { w: 'trust', cn: '信任，信赖', syl: ['trust'] }
+    ]
+  }
+];
+
+const AI_CLASSMATES = [
+  { name: 'Mia', color: '#38BDF8', emoji: '🌟' },
+  { name: '糖果酱', color: '#F472B6', emoji: '🍬' },
+  { name: '小雨同学', color: '#A78BFA', emoji: '☂️' },
+  { name: 'Leo', color: '#FB923C', emoji: '⚡' },
+  { name: '桃子汽水', color: '#FB7185', emoji: '🍑' },
+  { name: '朵朵', color: '#34D399', emoji: '🌸' },
+  { name: 'Kevin', color: '#60A5FA', emoji: '🚀' },
+  { name: '草莓味', color: '#F87171', emoji: '🍓' },
+  { name: '林林', color: '#FBBF24', emoji: '🏅' },
+  { name: 'Coco', color: '#2DD4BF', emoji: '🎀' },
+  { name: '星河', color: '#818CF8', emoji: '✨' }
+];
+
+// === STATE ===
+let allUnits = [...BUILTIN_UNITS];
+let selectedUnitId = 'u1';
+let playerRole = 'runner'; // 'runner' | 'hunter'
+let qMode = 'mix';
+let wrongWords = JSON.parse(localStorage.getItem('ec_wrong_v1') || '[]');
+let starTotal = Number(localStorage.getItem('ec_stars_v1') || '0');
+let customUnits = JSON.parse(localStorage.getItem('ec_custom_units_v1') || '[]');
+allUnits = [...customUnits, ...BUILTIN_UNITS];
+
+// Web Audio SFX (0 external deps, crisp game sound!)
+let audioCtx = null;
+function playTone(freq, dur, type = 'sine', vol = 0.14, slideTo = null) {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, audioCtx.currentTime + dur);
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime + dur);
+  } catch (e) {}
+}
+function sfxCorrect(combo) {
+  playTone(520 + combo * 45, 0.12, 'triangle', 0.16, 880 + combo * 60);
+  setTimeout(() => playTone(780 + combo * 55, 0.16, 'sine', 0.14), 70);
+}
+function sfxWrong() { playTone(220, 0.22, 'sawtooth', 0.1, 140); }
+function sfxShield() {
+  [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.18, 'triangle', 0.15), i * 65));
+}
+function sfxCatch() { playTone(680, 0.15, 'square', 0.11, 320); }
+function sfxRescue() { playTone(600, 0.12, 'sine', 0.15, 1100); }
+
+function speakWord(text) {
+  try {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    u.rate = 0.92;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+function getRank(stars) {
+  if (stars >= 60) return '👑 钻石王者';
+  if (stars >= 30) return '🥇 黄金飞人';
+  if (stars >= 12) return '🥈 白银学霸';
+  return '🥉 青铜跑者';
+}
+
+function refreshLobby() {
+  document.getElementById('starTotal').textContent = starTotal;
+  document.getElementById('rankLabel').textContent = getRank(starTotal);
+  document.getElementById('wrongCount').textContent = wrongWords.length;
+
+  const grid = document.getElementById('unitGrid');
+  grid.innerHTML = '';
+  allUnits.forEach(u => {
+    const div = document.createElement('div');
+    div.className = 'unit-item' + (u.id === selectedUnitId ? ' active' : '');
+    div.onclick = () => { selectedUnitId = u.id; refreshLobby(); };
+    div.innerHTML = `
+      <div class="unit-name"><span>${u.name}</span><span style="color:var(--orange);font-size:12px;">${u.words.length}词</span></div>
+      <div class="unit-meta">${u.words.slice(0, 4).map(x => x.w).join(' · ')}…</div>
+    `;
+    grid.appendChild(div);
+  });
+  const cur = allUnits.find(u => u.id === selectedUnitId) || allUnits[0];
+  document.getElementById('wordCountHint').textContent = `当前：${cur.name}（${cur.words.length}词）`;
+}
+
+function selectRole(role) {
+  playerRole = role;
+  document.getElementById('roleRunner').classList.toggle('active', role === 'runner');
+  document.getElementById('roleHunter').classList.toggle('active', role === 'hunter');
+}
+
+function selectQMode(mode, btn) {
+  qMode = mode;
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// === CUSTOM IMPORT & WRONG WORDS ===
+function openImportModal() { document.getElementById('importOverlay').classList.add('show'); }
+function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+function saveCustomUnit() {
+  const name = (document.getElementById('customUnitName').value || '我的专属词表').trim();
+  const lines = document.getElementById('importText').value.split('\n').map(l => l.trim()).filter(Boolean);
+  const words = [];
+  for (const line of lines) {
+    const parts = line.split(/[\s,，:：-]+/);
+    if (parts.length >= 2) {
+      const w = parts[0].trim();
+      const cn = line.slice(w.length).trim().replace(/^[,，:：\s]+/, '');
+      if (w && cn) words.push({ w, cn, syl: [w] });
+    }
+  }
+  if (words.length < 4) { alert('请至少输入 4 个单词（每行格式：英文 空格 中文）'); return; }
+  const u = { id: 'custom_' + Date.now(), name: '⭐ ' + name, words };
+  customUnits.unshift(u);
+  localStorage.setItem('ec_custom_units_v1', JSON.stringify(customUnits));
+  allUnits = [...customUnits, ...BUILTIN_UNITS];
+  selectedUnitId = u.id;
+  closeModal('importOverlay');
+  refreshLobby();
+}
+
+function openWrongModal() {
+  const box = document.getElementById('wrongList');
+  if (!wrongWords.length) {
+    box.innerHTML = '<p style="text-align:center;color:var(--muted);padding:20px;">太棒了！目前错词本是空的 🎉</p>';
+  } else {
+    box.innerHTML = wrongWords.map(item => `
+      <div class="wrong-chip">
+        <span>${item.w} <small style="color:var(--muted);margin-left:8px;">${item.cn}</small></span>
+        <button class="audio-btn" style="padding:4px 10px;font-size:12px;" onclick="speakWord('${item.w.replace(/'/g, "\\'")}')">🔊</button>
+      </div>
+    `).join('');
+  }
+  document.getElementById('wrongOverlay').classList.add('show');
+}
+function clearWrongWords() {
+  wrongWords = [];
+  localStorage.setItem('ec_wrong_v1', '[]');
+  refreshLobby();
+  openWrongModal();
+}
+function practiceWrongWords() {
+  if (wrongWords.length < 4) { alert('错词满 4 个就能开启专攻追逐赛哦！'); return; }
+  closeModal('wrongOverlay');
+  startMatchmaking(wrongWords);
+}
+
+// === GAME ENGINE ===
+let activePool = [];
+let players = [];
+let particles = [];
+let gameRunning = false;
+let timeLeft = 90;
+let timerInt = null;
+let animId = null;
+let combo = 0;
+let myScore = 0;
+let myCorrect = 0;
+let myRescues = 0;
+let myCatches = 0;
+let sessionWrong = [];
+let currentQ = null;
+let spellTyped = [];
+let keys = {};
+let aiTickerTimer = 0;
+
+const canvas = document.getElementById('arena');
+const ctx = canvas.getContext('2d');
+const W = 840, H = 360;
+
+window.addEventListener('keydown', e => {
+  keys[e.key.toLowerCase()] = true;
+  if (gameRunning && currentQ && currentQ.type === 'spell') {
+    if (e.key === 'Backspace') { undoSpellLetter(); }
+    else if (/^[a-zA-Z\- ]$/.test(e.key) && e.key.length === 1) { typeSpellByChar(e.key.toLowerCase()); }
+  }
+});
+window.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
+
+function startMatchmaking(overridePool = null) {
+  const unit = allUnits.find(u => u.id === selectedUnitId) || allUnits[0];
+  activePool = overridePool ? [...overridePool] : [...unit.words];
+  const myNick = (document.getElementById('nickInput').value || '星光跑者').trim();
+
+  // Build 12 players (Me + 11 AI classmates)
+  players = [];
+  const hunterCount = playerRole === 'runner' ? 3 : 1;
+  players.push({
+    id: 0, isMe: true, name: myNick, emoji: playerRole === 'hunter' ? '🎯' : '👑',
+    color: playerRole === 'hunter' ? '#FF4D6D' : '#B8F135',
+    role: playerRole, x: W * 0.25, y: H * 0.5, vx: 0, vy: 0,
+    speed: playerRole === 'hunter' ? 2.4 : 2.1,
+    boostTimer: 0, shieldTimer: 0, frozen: false, score: 0, trail: []
+  });
+
+  AI_CLASSMATES.forEach((ai, idx) => {
+    const isHunter = playerRole === 'runner' && idx < hunterCount;
+    players.push({
+      id: idx + 1, isMe: false, name: ai.name, emoji: isHunter ? '🎯' : ai.emoji,
+      color: isHunter ? '#FF4D6D' : ai.color,
+      role: isHunter ? 'hunter' : 'runner',
+      x: isHunter ? W * (0.72 + Math.random() * 0.2) : W * (0.1 + Math.random() * 0.5),
+      y: 45 + Math.random() * (H - 90),
+      vx: (Math.random() - 0.5) * 2, vy: (Math.random() - 0.5) * 2,
+      speed: isHunter ? 2.15 : 1.95,
+      boostTimer: 0, shieldTimer: 0, frozen: false, score: Math.floor(Math.random() * 40), trail: []
+    });
+  });
+
+  // Show 2-second matchmaking lobby
+  const roster = document.getElementById('lobbyRoster');
+  roster.innerHTML = players.map(p => `
+    <div class="roster-pill ${p.isMe ? 'me' : ''} ${p.role === 'hunter' ? 'hunter-tag' : ''}">
+      <div>${p.emoji} ${p.name}</div>
+      <div style="font-size:10px;color:var(--muted);">${p.role === 'hunter' ? '追捕者' : '逃生者'}</div>
+    </div>
+  `).join('');
+  document.getElementById('matchOverlay').classList.add('show');
+  let c = 3;
+  document.getElementById('matchCountdown').textContent = c;
+  playTone(500, 0.1, 'sine', 0.1);
+  const cd = setInterval(() => {
+    c--;
+    if (c <= 0) {
+      clearInterval(cd);
+      document.getElementById('matchOverlay').classList.remove('show');
+      beginGame();
+    } else {
+      document.getElementById('matchCountdown').textContent = c;
+      playTone(500 + (3 - c) * 120, 0.1, 'sine', 0.1);
+    }
+  }, 550);
+}
+
+function beginGame() {
+  document.getElementById('lobbyScreen').style.display = 'none';
+  document.getElementById('gameScreen').style.display = 'block';
+  document.getElementById('backLobbyBtn').style.display = 'inline-flex';
+  document.getElementById('hudRole').textContent = playerRole === 'hunter' ? '🎯 追捕者（抓全场11人）' : '🏃‍♀️ 逃生者（躲避+救队友）';
+
+  timeLeft = 90; combo = 0; myScore = 0; myCorrect = 0; myRescues = 0; myCatches = 0;
+  sessionWrong = []; particles = []; gameRunning = true;
+  document.getElementById('tickerBar').innerHTML = '';
+  pushTicker(`🚀 12 人英语追逐赛正式开跑！答对单词立刻加速！`);
+  nextQuestion();
+  updateLeaderboard();
+
+  clearInterval(timerInt);
+  timerInt = setInterval(() => {
+    if (!gameRunning) return;
+    timeLeft--;
+    document.getElementById('hudTime').textContent = timeLeft;
+    if (timeLeft <= 0) endGame('时间到！精彩完赛！');
+  }, 1000);
+
+  cancelAnimationFrame(animId);
+  loop();
+}
+
+function exitToLobby() {
+  gameRunning = false;
+  clearInterval(timerInt);
+  cancelAnimationFrame(animId);
+  document.getElementById('gameScreen').style.display = 'none';
+  document.getElementById('lobbyScreen').style.display = 'block';
+  document.getElementById('backLobbyBtn').style.display = 'none';
+  refreshLobby();
+}
+
+function pushTicker(msg) {
+  const bar = document.getElementById('tickerBar');
+  const div = document.createElement('div');
+  div.className = 'tick-msg';
+  div.textContent = msg;
+  bar.appendChild(div);
+  while (bar.children.length > 3) bar.removeChild(bar.firstChild);
+}
+
+function spawnBurst(x, y, color, count = 14) {
+  for (let i = 0; i < count; i++) {
+    const a = (Math.PI * 2 * i) / count + Math.random() * 0.3;
+    const sp = 2 + Math.random() * 3.5;
+    particles.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 26, color, r: 3 + Math.random() * 3 });
+  }
+}
+
+function updateLeaderboard() {
+  const sorted = [...players].sort((a, b) => b.score - a.score);
+  document.getElementById('lbList').innerHTML = sorted.slice(0, 7).map((p, i) => `
+    <div class="lb-row ${p.isMe ? 'me' : ''} ${p.role === 'hunter' ? 'hunter' : ''}">
+      <span>${i + 1}. ${p.emoji} ${p.name} ${p.frozen ? '❄️' : ''}</span>
+      <span style="color:#181A1F;">${p.score}分</span>
+    </div>
+  `).join('');
+
+  const runners = players.filter(p => p.role === 'runner');
+  const alive = runners.filter(p => !p.frozen).length;
+  document.getElementById('hudStatus').textContent = playerRole === 'hunter'
+    ? `已抓获 ${runners.length - alive}/${runners.length}`
+    : `队友存活 ${alive}/${runners.length}`;
+}
+
+// === QUESTION ENGINE ===
+function nextQuestion() {
+  if (!gameRunning) return;
+  const wordObj = activePool[Math.floor(Math.random() * activePool.length)];
+  let type = qMode;
+  if (type === 'mix') {
+    const r = Math.random();
+    type = r < 0.42 ? 'listen' : (r < 0.72 ? 'cn2en' : 'spell');
+  }
+  currentQ = { wordObj, type };
+  renderQuestion();
+  if (type === 'listen' || type === 'spell') speakWord(wordObj.w);
+}
+
+function speakCurrent() {
+  if (currentQ) speakWord(currentQ.wordObj.w);
+}
+
+function renderSyllables(wordObj) {
+  const parts = wordObj.syl || [wordObj.w];
+  return parts.map((p, i) => `<span class="syl-${i % 3}">${p}</span>`).join('<span class="syl-dot">·</span>');
+}
+
+function renderQuestion() {
+  const { wordObj, type } = currentQ;
+  const promptEl = document.getElementById('qPrompt');
+  const bodyEl = document.getElementById('qBody');
+  const hintBtn = document.getElementById('hintBtn');
+  hintBtn.style.display = type === 'spell' ? 'inline-flex' : 'none';
+
+  // Pick 3 distractors
+  const others = activePool.filter(x => x.w !== wordObj.w).sort(() => Math.random() - 0.5).slice(0, 3);
+  const opts = [wordObj, ...others].sort(() => Math.random() - 0.5);
+
+  if (type === 'listen') {
+    promptEl.innerHTML = `<span style="font-size:15px;color:var(--muted);">🔊 听音选词</span> ${renderSyllables(wordObj)}`;
+    bodyEl.innerHTML = `<div class="opt-grid">${opts.map((o, idx) =>
+      `<button class="opt-btn" onclick="answerChoice(${o.w === wordObj.w}, this)">${['A','B','C','D'][idx]}. ${o.cn}</button>`
+    ).join('')}</div>`;
+  } else if (type === 'cn2en') {
+    promptEl.innerHTML = `<span style="font-size:15px;color:var(--muted);">📖 选英文</span> ${wordObj.cn}`;
+    bodyEl.innerHTML = `<div class="opt-grid">${opts.map((o, idx) =>
+      `<button class="opt-btn" onclick="answerChoice(${o.w === wordObj.w}, this)">${['A','B','C','D'][idx]}. ${o.w}</button>`
+    ).join('')}</div>`;
+  } else {
+    // SPELL MODE
+    const cleanTarget = wordObj.w.toLowerCase();
+    spellTyped = [];
+    promptEl.innerHTML = `<span style="font-size:15px;color:var(--muted);">✍️ 听写冲刺</span> ${wordObj.cn}`;
+    const letters = cleanTarget.split('').map((ch, idx) => ({ ch, idx })).sort(() => Math.random() - 0.5);
+    currentQ.target = cleanTarget;
+    currentQ.letters = letters;
+    renderSpellUI();
+  }
+}
+
+function renderSpellUI() {
+  const bodyEl = document.getElementById('qBody');
+  const target = currentQ.target;
+  const slotsHtml = target.split('').map((ch, i) => {
+    const filled = spellTyped[i];
+    return `<div class="slot ${filled ? 'filled' : ''}">${filled ? filled.ch : (ch === ' ' ? '␣' : '')}</div>`;
+  }).join('');
+  const usedIds = new Set(spellTyped.map(x => x.idx));
+  const tilesHtml = currentQ.letters.map(item => `
+    <button class="tile ${usedIds.has(item.idx) ? 'used' : ''}" onclick="tapSpellTile(${item.idx})">${item.ch === ' ' ? '空格' : item.ch}</button>
+  `).join('');
+  bodyEl.innerHTML = `
+    <div class="spell-slots">${slotsHtml}
+      <button class="btn btn-outline" style="padding:6px 10px;font-size:12px;margin-left:auto;" onclick="undoSpellLetter()">⌫ 退格</button>
+    </div>
+    <div class="tile-row">${tilesHtml}</div>
+  `;
+}
+
+function tapSpellTile(idx) {
+  const item = currentQ.letters.find(x => x.idx === idx);
+  if (!item || spellTyped.length >= currentQ.target.length) return;
+  spellTyped.push(item);
+  playTone(620, 0.05, 'sine', 0.08);
+  renderSpellUI();
+  if (spellTyped.length === currentQ.target.length) {
+    const built = spellTyped.map(x => x.ch).join('');
+    if (built === currentQ.target) {
+      handleCorrect();
+    } else {
+      handleWrong();
+      setTimeout(() => { spellTyped = []; if (gameRunning && currentQ && currentQ.type === 'spell') renderSpellUI(); }, 420);
+    }
+  }
+}
+
+function typeSpellByChar(ch) {
+  const usedIds = new Set(spellTyped.map(x => x.idx));
+  const avail = currentQ.letters.find(x => x.ch === ch && !usedIds.has(x.idx));
+  if (avail) tapSpellTile(avail.idx);
+}
+function undoSpellLetter() {
+  if (!spellTyped.length) return;
+  spellTyped.pop();
+  renderSpellUI();
+}
+function useSpellHint() {
+  if (!currentQ || currentQ.type !== 'spell') return;
+  const nextPos = spellTyped.length;
+  if (nextPos >= currentQ.target.length) return;
+  const needChar = currentQ.target[nextPos];
+  typeSpellByChar(needChar);
+}
+
+function answerChoice(isOk, btn) {
+  if (isOk) {
+    btn.classList.add('ok');
+    speakWord(currentQ.wordObj.w);
+    handleCorrect();
+  } else {
+    btn.classList.add('bad');
+    handleWrong();
+  }
+}
+
+function handleCorrect() {
+  combo++;
+  myCorrect++;
+  const me = players[0];
+  const pts = 20 + Math.min(combo * 5, 30);
+  me.score += pts;
+  myScore = me.score;
+  me.boostTimer = 150; // 2.5s turbo dash!
+  me.frozen = false;
+  spawnBurst(me.x, me.y, '#B8F135', 16);
+  sfxCorrect(combo);
+  document.getElementById('hudCombo').textContent = combo;
+
+  if (combo > 0 && combo % 3 === 0) {
+    me.shieldTimer = 300; // 5s Magic Band golden shield!
+    sfxShield();
+    pushTicker(`✨ 你激活了 Magic Band 魔法手环护盾！速度飙升！`);
+  }
+  updateLeaderboard();
+  setTimeout(nextQuestion, 260);
+}
+
+function handleWrong() {
+  combo = 0;
+  document.getElementById('hudCombo').textContent = 0;
+  sfxWrong();
+  const w = currentQ.wordObj;
+  if (!sessionWrong.find(x => x.w === w.w)) sessionWrong.push(w);
+  if (!wrongWords.find(x => x.w === w.w)) {
+    wrongWords.unshift(w);
+    localStorage.setItem('ec_wrong_v1', JSON.stringify(wrongWords.slice(0, 60)));
+  }
+}
+
+// === 60FPS ARENA PHYSICS & RENDER ===
+function loop() {
+  if (!gameRunning) return;
+  updatePhysics();
+  drawArena();
+  animId = requestAnimationFrame(loop);
+}
+
+function updatePhysics() {
+  const me = players[0];
+  const autoSteer = document.getElementById('autoSteerChk').checked;
+
+  // Periodic AI classmate energy & live broadcast (makes it feel crowded & alive!)
+  aiTickerTimer++;
+  if (aiTickerTimer % 150 === 0) {
+    const ai = players[1 + Math.floor(Math.random() * 11)];
+    if (ai && !ai.frozen) {
+      ai.boostTimer = 95;
+      ai.score += 15;
+      const sample = activePool[Math.floor(Math.random() * activePool.length)];
+      pushTicker(`⚡ ${ai.name} 答对 ${sample.w} 触发涡轮加速！`);
+      updateLeaderboard();
+    }
+  }
+
+  players.forEach(p => {
+    if (p.boostTimer > 0) p.boostTimer--;
+    if (p.shieldTimer > 0) p.shieldTimer--;
+    if (p.frozen) return;
+
+    const spd = p.speed * (p.boostTimer > 0 ? 1.85 : 1) * (p.shieldTimer > 0 ? 1.2 : 1);
+    let dx = 0, dy = 0;
+
+    if (p.isMe) {
+      if (keys['arrowup'] || keys['w']) dy -= 1;
+      if (keys['arrowdown'] || keys['s']) dy += 1;
+      if (keys['arrowleft'] || keys['a']) dx -= 1;
+      if (keys['arrowright'] || keys['d']) dx += 1;
+
+      if (dx === 0 && dy === 0 && autoSteer) {
+        if (p.role === 'runner') {
+          // Run away from nearest hunter, or dash toward frozen teammate if boosted
+          const frozenMate = players.find(o => o.role === 'runner' && o.frozen);
+          if (frozenMate && (p.boostTimer > 0 || p.shieldTimer > 0)) {
+            dx = frozenMate.x - p.x; dy = frozenMate.y - p.y;
+          } else {
+            const hunters = players.filter(o => o.role === 'hunter');
+            hunters.forEach(h => {
+              const d = Math.hypot(p.x - h.x, p.y - h.y) + 1;
+              dx += (p.x - h.x) / (d * d) * 800;
+              dy += (p.y - h.y) / (d * d) * 800;
+            });
+            // Keep away from edges
+            if (p.x < 80) dx += 1.5; if (p.x > W - 80) dx -= 1.5;
+            if (p.y < 60) dy += 1.5; if (p.y > H - 60) dy -= 1.5;
+          }
+        } else {
+          // Hunter mode: home in on nearest unfrozen runner
+          let best = null, bestD = 9999;
+          players.filter(o => o.role === 'runner' && !o.frozen).forEach(r => {
+            const d = Math.hypot(r.x - p.x, r.y - p.y);
+            if (d < bestD) { bestD = d; best = r; }
+          });
+          if (best) { dx = best.x - p.x; dy = best.y - p.y; }
+        }
+      }
+    } else {
+      // AI movement
+      if (p.role === 'hunter') {
+        let best = null, bestD = 9999;
+        players.filter(o => o.role === 'runner' && !o.frozen).forEach(r => {
+          const d = Math.hypot(r.x - p.x, r.y - p.y);
+          if (d < bestD) { bestD = d; best = r; }
+        });
+        if (best) { dx = best.x - p.x; dy = best.y - p.y; }
+      } else {
+        players.filter(o => o.role === 'hunter').forEach(h => {
+          const d = Math.hypot(p.x - h.x, p.y - h.y) + 1;
+          if (d < 200) {
+            dx += (p.x - h.x) / (d * d) * 900;
+            dy += (p.y - h.y) / (d * d) * 900;
+          }
+        });
+        dx += Math.cos(aiTickerTimer * 0.02 + p.id) * 0.8;
+        dy += Math.sin(aiTickerTimer * 0.025 + p.id) * 0.8;
+        if (p.x < 60) dx += 2; if (p.x > W - 60) dx -= 2;
+        if (p.y < 50) dy += 2; if (p.y > H - 50) dy -= 2;
+      }
+    }
+
+    const len = Math.hypot(dx, dy);
+    if (len > 0.01) {
+      p.vx = (dx / len) * spd;
+      p.vy = (dy / len) * spd;
+      p.x = Math.max(22, Math.min(W - 22, p.x + p.vx));
+      p.y = Math.max(22, Math.min(H - 22, p.y + p.vy));
+      p.trail.push({ x: p.x, y: p.y });
+      if (p.trail.length > (p.boostTimer > 0 ? 14 : 6)) p.trail.shift();
+    }
+  });
+
+  // Collisions: Catch & Rescue
+  const hunters = players.filter(p => p.role === 'hunter');
+  const runners = players.filter(p => p.role === 'runner');
+
+  hunters.forEach(h => {
+    runners.forEach(r => {
+      if (r.frozen || r.shieldTimer > 0) return;
+      if (Math.hypot(h.x - r.x, h.y - r.y) < 26) {
+        r.frozen = true;
+        h.score += 60;
+        spawnBurst(r.x, r.y, '#FF4D6D', 14);
+        if (h.isMe) {
+          myCatches++;
+          sfxCatch();
+          pushTicker(`🎯 你抓住了 ${r.name}！+60 分！`);
+        } else if (r.isMe) {
+          sfxWrong();
+          pushTicker(`❄️ 你被 ${h.name} 抓住了！快答对一题挣脱！`);
+        } else {
+          pushTicker(`❄️ ${r.name} 被抓住了，快去解救！`);
+        }
+        updateLeaderboard();
+      }
+    });
+  });
+
+  // Rescues (runner touching frozen runner)
+  runners.forEach(r1 => {
+    if (r1.frozen) return;
+    runners.forEach(r2 => {
+      if (!r2.frozen || r1 === r2) return;
+      if (Math.hypot(r1.x - r2.x, r1.y - r2.y) < 28) {
+        r2.frozen = false;
+        r2.shieldTimer = 120;
+        r1.score += 50;
+        spawnBurst(r2.x, r2.y, '#38BDF8', 16);
+        if (r1.isMe) { myRescues++; sfxRescue(); pushTicker(`🌟 你成功解救了 ${r2.name}！+50 分！`); }
+        else pushTicker(`💫 ${r1.name} 解救了 ${r2.name}！`);
+        updateLeaderboard();
+      }
+    });
+  });
+
+  // Check if all runners caught
+  if (runners.every(r => r.frozen)) {
+    endGame(playerRole === 'hunter' ? '🏆 全部抓获！完美清场！' : '全员被捕，下次继续冲刺！');
+  }
+
+  document.getElementById('hudShield').style.display = me.shieldTimer > 0 ? 'inline-flex' : 'none';
+
+  // Particles
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const pt = particles[i];
+    pt.x += pt.vx; pt.y += pt.vy; pt.life--;
+    if (pt.life <= 0) particles.splice(i, 1);
+  }
+}
+
+function drawArena() {
+  // Track background
+  ctx.fillStyle = '#141B29';
+  ctx.fillRect(0, 0, W, H);
+
+  // Subtle campus running track rings
+  ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+  ctx.lineWidth = 2;
+  for (let x = 60; x < W; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 60; y < H; y += 60) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+  ctx.strokeStyle = 'rgba(184, 241, 53, 0.16)';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(32, 28, W - 64, H - 56);
+
+  // Particles
+  particles.forEach(pt => {
+    ctx.globalAlpha = pt.life / 26;
+    ctx.fillStyle = pt.color;
+    ctx.beginPath();
+    ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+    ctx.fill();
+  });
+  ctx.globalAlpha = 1;
+
+  // Players
+  players.forEach(p => {
+    // Trail
+    if (p.trail.length > 1) {
+      ctx.beginPath();
+      p.trail.forEach((t, idx) => {
+        if (idx === 0) ctx.moveTo(t.x, t.y);
+        else ctx.lineTo(t.x, t.y);
+      });
+      ctx.strokeStyle = p.boostTimer > 0 ? '#B8F135' : p.color;
+      ctx.globalAlpha = p.boostTimer > 0 ? 0.65 : 0.25;
+      ctx.lineWidth = p.boostTimer > 0 ? 8 : 4;
+      ctx.lineCap = 'round';
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+
+    // Hunter radar aura
+    if (p.role === 'hunter') {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 26 + Math.sin(aiTickerTimer * 0.15) * 4, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255, 77, 109, 0.18)';
+      ctx.fill();
+    }
+
+    // Magic Band golden shield
+    if (p.shieldTimer > 0) {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 24, 0, Math.PI * 2);
+      ctx.strokeStyle = '#FFD83D';
+      ctx.lineWidth = 3.5;
+      ctx.stroke();
+    }
+
+    // Avatar circle
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.isMe ? 17 : 14, 0, Math.PI * 2);
+    ctx.fillStyle = p.frozen ? '#64748B' : p.color;
+    ctx.fill();
+    ctx.lineWidth = p.isMe ? 3 : 2;
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.stroke();
+
+    // Emoji
+    ctx.font = p.isMe ? '16px sans-serif' : '13px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(p.frozen ? '❄️' : p.emoji, p.x, p.y + 1);
+
+    // Name label
+    ctx.font = 'bold 11px "Microsoft YaHei", sans-serif';
+    ctx.fillStyle = p.isMe ? '#B8F135' : '#E2E8F0';
+    ctx.fillText(p.name, p.x, p.y - 22);
+  });
+}
+
+function endGame(title) {
+  gameRunning = false;
+  clearInterval(timerInt);
+  cancelAnimationFrame(animId);
+
+  const sorted = [...players].sort((a, b) => b.score - a.score);
+  const myRank = sorted.findIndex(p => p.isMe) + 1;
+  const earnedStars = myRank <= 3 ? 3 : (myCorrect >= 5 ? 2 : 1);
+  starTotal += earnedStars;
+  localStorage.setItem('ec_stars_v1', String(starTotal));
+
+  sfxShield();
+  document.getElementById('resTitle').textContent = `${title} · 第 ${myRank} 名！`;
+  document.getElementById('resSub').textContent = `本局答对 ${myCorrect} 词 · 得分 ${players[0].score} · 获得 ${earnedStars} 颗星星 ⭐`;
+
+  document.getElementById('resBoard').innerHTML = sorted.slice(0, 5).map((p, i) => `
+    <div class="lb-row ${p.isMe ? 'me' : ''}">
+      <span>${['🥇','🥈','🥉','4.','5.'][i]} ${p.emoji} ${p.name}</span>
+      <span>${p.score} 分</span>
+    </div>
+  `).join('');
+
+  const wb = document.getElementById('resWrongBox');
+  if (sessionWrong.length) {
+    wb.innerHTML = `<div style="font-size:13px;font-weight:900;margin-bottom:6px;color:var(--rose);">本局错词已自动收入错词本（点喇叭复习）：</div>` +
+      sessionWrong.slice(0, 5).map(w => `
+        <div class="wrong-chip" style="padding:7px 12px;font-size:13px;">
+          <span>${w.w} — ${w.cn}</span>
+          <button class="audio-btn" style="padding:3px 9px;font-size:11px;" onclick="speakWord('${w.w.replace(/'/g, "\\'")}')">🔊</button>
+        </div>
+      `).join('');
+  } else {
+    wb.innerHTML = '<div style="text-align:center;padding:10px;background:#ECFDF5;border-radius:12px;color:#065F46;font-weight:800;">🎉 本局零失误！全对学霸！</div>';
+  }
+  document.getElementById('resultOverlay').classList.add('show');
+}
+
+function playAgain() { closeModal('resultOverlay'); startMatchmaking(); }
+function switchAndPlay() {
+  closeModal('resultOverlay');
+  selectRole(playerRole === 'runner' ? 'hunter' : 'runner');
+  startMatchmaking();
+}
+function closeResultToLobby() { closeModal('resultOverlay'); exitToLobby(); }
+
+refreshLobby();
+</script>
+</body>
+</html>
