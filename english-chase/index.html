@@ -140,6 +140,38 @@
     justify-content: space-between;
   }
 
+  /* SKIN PICKER */
+  .skin-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+  @media (max-width: 560px) { .skin-grid { grid-template-columns: repeat(2, 1fr); } }
+  .skin-card {
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 10px 8px;
+    text-align: center;
+    cursor: pointer;
+    background: #FFFFFF;
+    transition: all 0.14s;
+  }
+  .skin-card.active {
+    border-color: #181A1F;
+    background: #FFFBEB;
+    box-shadow: 0 6px 16px rgba(24,26,31,0.14);
+    transform: translateY(-2px);
+  }
+  .skin-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    margin: 0 auto 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    border: 2.5px solid #181A1F;
+  }
+  .skin-name { font-size: 13px; font-weight: 900; color: var(--ink); }
+  .skin-fx { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
   /* ROLE CARDS */
   .role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
   .role-card {
@@ -506,7 +538,10 @@
 
       <div class="setup-grid">
         <div class="card">
-          <h3><span>1. 选择本局身份（互抓双模式）</span></h3>
+          <h3><span>1. 选择你的二次元角色皮肤（附专属冲刺尾焰）</span></h3>
+          <div class="skin-grid" id="skinGrid"></div>
+
+          <h3><span>2. 选择本局身份（互抓双模式）</span></h3>
           <div class="role-grid">
             <div class="role-card active runner" id="roleRunner" onclick="selectRole('runner')">
               <div class="role-title">🏃‍♀️ 逃生模式（9 逃 vs 3 追）</div>
@@ -518,7 +553,7 @@
             </div>
           </div>
 
-          <h3><span>2. 选择答题冲刺方式</span></h3>
+          <h3><span>3. 选择答题冲刺方式</span></h3>
           <div class="chip-row">
             <button class="chip active" data-qmode="mix" onclick="selectQMode('mix', this)">⚡ 混合实战（推荐）</button>
             <button class="chip" data-qmode="listen" onclick="selectQMode('listen', this)">🔊 听音狙击选词</button>
@@ -833,23 +868,31 @@ const BUILTIN_UNITS = [
   }
 ];
 
+const ANIME_SKINS = [
+  { id: 'blade', name: '日轮剑士', fx: '水火呼吸尾焰', icon: '🗡️', bg: 'linear-gradient(135deg,#10B981 50%,#181A1F 50%)', color: '#10B981', trail: '#FF6B2C', badge: '#34D399' },
+  { id: 'miku', name: '青葱双马尾', fx: '霓虹音符尾焰', icon: '🎵', bg: 'linear-gradient(135deg,#2DD4BF,#06B6D4)', color: '#2DD4BF', trail: '#2DD4BF', badge: '#5EEAD4' },
+  { id: 'tianyi', name: '天依歌姬', fx: '天蓝蝶影尾焰', icon: '🦋', bg: 'linear-gradient(135deg,#60A5FA,#CBD5E1)', color: '#60A5FA', trail: '#38BDF8', badge: '#93C5FD' },
+  { id: 'drill', name: '螺旋钻头王', fx: '黄金钻头冲刺', icon: '🌀', bg: 'linear-gradient(135deg,#F59E0B,#EF4444)', color: '#F59E0B', trail: '#FFD83D', badge: '#FBBF24' }
+];
+
 const AI_CLASSMATES = [
-  { name: 'Mia', color: '#38BDF8', emoji: '🌟' },
-  { name: '糖果酱', color: '#F472B6', emoji: '🍬' },
-  { name: '小雨同学', color: '#A78BFA', emoji: '☂️' },
-  { name: 'Leo', color: '#FB923C', emoji: '⚡' },
-  { name: '桃子汽水', color: '#FB7185', emoji: '🍑' },
-  { name: '朵朵', color: '#34D399', emoji: '🌸' },
-  { name: 'Kevin', color: '#60A5FA', emoji: '🚀' },
-  { name: '草莓味', color: '#F87171', emoji: '🍓' },
-  { name: '林林', color: '#FBBF24', emoji: '🏅' },
-  { name: 'Coco', color: '#2DD4BF', emoji: '🎀' },
-  { name: '星河', color: '#818CF8', emoji: '✨' }
+  { name: 'Mia·音符', color: '#2DD4BF', emoji: '🎵', skin: 'miku' },
+  { name: '炭火少年', color: '#10B981', emoji: '🗡️', skin: 'blade' },
+  { name: '天依蓝', color: '#60A5FA', emoji: '🦋', skin: 'tianyi' },
+  { name: '螺旋Leo', color: '#F59E0B', emoji: '🌀', skin: 'drill' },
+  { name: '桃子歌姬', color: '#FB7185', emoji: '🎀', skin: 'miku' },
+  { name: '星夜剑客', color: '#A78BFA', emoji: '⚔️', skin: 'blade' },
+  { name: '电音Kevin', color: '#38BDF8', emoji: '🎧', skin: 'miku' },
+  { name: '蝶舞小雨', color: '#818CF8', emoji: '🦋', skin: 'tianyi' },
+  { name: '钻头冲锋', color: '#FB923C', emoji: '⚡', skin: 'drill' },
+  { name: '糖果酱', color: '#F472B6', emoji: '✨', skin: 'tianyi' },
+  { name: '星河', color: '#34D399', emoji: '🌟', skin: 'blade' }
 ];
 
 // === STATE ===
 let allUnits = [...BUILTIN_UNITS];
 let selectedUnitId = 'u1';
+let selectedSkinId = 'miku';
 let playerRole = 'runner'; // 'runner' | 'hunter'
 let qMode = 'mix';
 let wrongWords = JSON.parse(localStorage.getItem('ec_wrong_v1') || '[]');
@@ -906,6 +949,22 @@ function refreshLobby() {
   document.getElementById('starTotal').textContent = starTotal;
   document.getElementById('rankLabel').textContent = getRank(starTotal);
   document.getElementById('wrongCount').textContent = wrongWords.length;
+
+  const skinGrid = document.getElementById('skinGrid');
+  if (skinGrid) {
+    skinGrid.innerHTML = '';
+    ANIME_SKINS.forEach(sk => {
+      const d = document.createElement('div');
+      d.className = 'skin-card' + (sk.id === selectedSkinId ? ' active' : '');
+      d.onclick = () => { selectedSkinId = sk.id; refreshLobby(); };
+      d.innerHTML = `
+        <div class="skin-avatar" style="background:${sk.bg};">${sk.icon}</div>
+        <div class="skin-name">${sk.name}</div>
+        <div class="skin-fx">${sk.fx}</div>
+      `;
+      skinGrid.appendChild(d);
+    });
+  }
 
   const grid = document.getElementById('unitGrid');
   grid.innerHTML = '';
@@ -1026,9 +1085,11 @@ function startMatchmaking(overridePool = null) {
   // Build 12 players (Me + 11 AI classmates)
   players = [];
   const hunterCount = playerRole === 'runner' ? 3 : 1;
+  const mySkin = ANIME_SKINS.find(s => s.id === selectedSkinId) || ANIME_SKINS[1];
   players.push({
-    id: 0, isMe: true, name: myNick, emoji: playerRole === 'hunter' ? '🎯' : '👑',
-    color: playerRole === 'hunter' ? '#FF4D6D' : '#B8F135',
+    id: 0, isMe: true, name: myNick, emoji: mySkin.icon, skin: mySkin.id,
+    color: playerRole === 'hunter' ? '#FF4D6D' : mySkin.color,
+    trailColor: mySkin.trail,
     role: playerRole, x: W * 0.25, y: H * 0.5, vx: 0, vy: 0,
     speed: playerRole === 'hunter' ? 2.4 : 2.1,
     boostTimer: 0, shieldTimer: 0, frozen: false, score: 0, trail: []
@@ -1271,7 +1332,7 @@ function handleCorrect() {
   myScore = me.score;
   me.boostTimer = 150; // 2.5s turbo dash!
   me.frozen = false;
-  spawnBurst(me.x, me.y, '#B8F135', 16);
+  spawnBurst(me.x, me.y, me.trailColor || '#B8F135', 18);
   sfxCorrect(combo);
   document.getElementById('hudCombo').textContent = combo;
 
@@ -1489,9 +1550,9 @@ function drawArena() {
         if (idx === 0) ctx.moveTo(t.x, t.y);
         else ctx.lineTo(t.x, t.y);
       });
-      ctx.strokeStyle = p.boostTimer > 0 ? '#B8F135' : p.color;
-      ctx.globalAlpha = p.boostTimer > 0 ? 0.65 : 0.25;
-      ctx.lineWidth = p.boostTimer > 0 ? 8 : 4;
+      ctx.strokeStyle = p.boostTimer > 0 ? (p.trailColor || '#B8F135') : p.color;
+      ctx.globalAlpha = p.boostTimer > 0 ? 0.78 : 0.25;
+      ctx.lineWidth = p.boostTimer > 0 ? 9 : 4;
       ctx.lineCap = 'round';
       ctx.stroke();
       ctx.globalAlpha = 1;
