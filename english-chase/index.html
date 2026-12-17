@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>四年级英语 · 12人2.5D极速追逐赛</title>
+<title>二次元英语追逐岛 · 四年级大世界</title>
 <style>
   :root {
     --bg: #FBF8F1;
@@ -40,6 +40,10 @@
     background: rgba(255, 216, 61, 0.18); border: 1.5px solid var(--yellow);
     color: var(--yellow); padding: 5px 12px; border-radius: 999px; font-weight: 900; font-size: 14px;
   }
+  .lv-pill {
+    background: rgba(56, 189, 248, 0.2); border: 1.5px solid var(--sky);
+    color: #BAE6FD; padding: 5px 12px; border-radius: 999px; font-weight: 900; font-size: 13px;
+  }
   .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .btn {
     border: none; border-radius: 12px; padding: 8px 14px; font-weight: 800; font-size: 13px;
@@ -54,41 +58,39 @@
   .btn-dark { background: #2A2E38; color: #FFFFFF; }
   .btn-outline { background: #FFFFFF; color: var(--ink); border: 1.5px solid var(--border); }
 
-  .wrap { max-width: 1160px; margin: 0 auto; padding: 16px 14px 36px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 16px 14px 36px; }
 
-  /* HERO BANNER WITH REAL MAP PREVIEW */
+  /* HERO BANNER */
   .hero-banner {
     position: relative; border-radius: 26px; overflow: hidden;
-    background: #181A1F; color: #FFFFFF; margin-bottom: 18px;
+    background: #181A1F; color: #FFFFFF; margin-bottom: 16px;
     border: 3px solid #181A1F; box-shadow: 0 18px 44px rgba(24,26,31,0.18);
   }
   .hero-bg {
     position: absolute; inset: 0; background: url('assets/map_sakura.jpg') center/cover no-repeat;
-    opacity: 0.38; filter: blur(1px);
+    opacity: 0.42; filter: blur(1px);
   }
   .hero-inner {
-    position: relative; z-index: 2; padding: 22px 26px;
-    display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+    position: relative; z-index: 2; padding: 20px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
   }
-  .hero-title { margin: 0 0 6px; font-size: 26px; font-weight: 900; text-shadow: 0 2px 10px rgba(0,0,0,0.45); }
-  .hero-sub { margin: 0; font-size: 14px; color: rgba(255,255,255,0.9); font-weight: 600; }
+  .hero-title { margin: 0 0 6px; font-size: 25px; font-weight: 900; text-shadow: 0 2px 10px rgba(0,0,0,0.45); }
+  .hero-sub { margin: 0; font-size: 13.5px; color: rgba(255,255,255,0.92); font-weight: 600; line-height: 1.5; }
 
-  /* WORLD MAP PROGRESSION STRIP */
-  .worlds-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
-  @media (max-width: 820px) { .worlds-grid { grid-template-columns: repeat(2, 1fr); } }
-  .world-card {
+  /* 4 ZONES PREVIEW STRIP */
+  .zones-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+  @media (max-width: 820px) { .zones-strip { grid-template-columns: repeat(2, 1fr); } }
+  .zone-card {
     background: #FFFFFF; border: 2px solid var(--border); border-radius: 18px; padding: 12px 14px;
-    position: relative; transition: all 0.15s; cursor: pointer;
+    position: relative; box-shadow: 0 6px 16px rgba(24,26,31,0.05);
   }
-  .world-card.active { border-color: var(--orange); background: #FFF7ED; box-shadow: 0 8px 20px rgba(255,107,44,0.16); }
-  .world-card.locked { opacity: 0.68; background: #F8FAFC; }
-  .world-tag { font-size: 11px; font-weight: 900; padding: 2px 8px; border-radius: 999px; display: inline-block; margin-bottom: 6px; }
-  .tag-open { background: #DCFCE7; color: #065F46; }
-  .tag-lock { background: #E2E8F0; color: #475569; }
-  .world-name { font-size: 15px; font-weight: 900; }
-  .world-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
-  .prog-bar { height: 7px; border-radius: 999px; background: #E2E8F0; margin-top: 8px; overflow: hidden; }
-  .prog-fill { height: 100%; background: linear-gradient(90deg, #FFD83D, #B8F135); border-radius: 999px; }
+  .zone-badge { font-size: 11px; font-weight: 900; padding: 2px 8px; border-radius: 999px; display: inline-block; margin-bottom: 5px; }
+  .zb-1 { background: #FCE7F3; color: #BE185D; }
+  .zb-2 { background: #FEF3C7; color: #B45309; }
+  .zb-3 { background: #E0F2FE; color: #0369A1; }
+  .zb-4 { background: #DCFCE7; color: #15803D; }
+  .zone-title { font-size: 15px; font-weight: 900; }
+  .zone-desc { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
 
   .setup-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; }
   @media (max-width: 860px) { .setup-grid { grid-template-columns: 1fr; } }
@@ -98,7 +100,6 @@
   }
   .card h3 { margin: 0 0 12px; font-size: 16px; font-weight: 900; display: flex; justify-content: space-between; align-items: center; }
 
-  /* CHARACTER SKIN PICKER */
   .skin-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
   @media (max-width: 560px) { .skin-grid { grid-template-columns: repeat(2, 1fr); } }
   .skin-card {
@@ -109,12 +110,12 @@
     border-color: #181A1F; background: #FFFBEB;
     box-shadow: 0 8px 20px rgba(24,26,31,0.14); transform: translateY(-2px);
   }
-  .skin-img { width: 72px; height: 72px; object-fit: contain; display: block; margin: 0 auto 4px; }
-  .skin-name { font-size: 13.5px; font-weight: 900; }
+  .skin-img { width: 68px; height: 68px; object-fit: contain; display: block; margin: 0 auto 4px; }
+  .skin-name { font-size: 13px; font-weight: 900; }
   .skin-fx { font-size: 11px; color: var(--muted); }
 
   .role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-  .role-card { border: 2.5px solid var(--border); border-radius: 16px; padding: 12px 14px; cursor: pointer; background: #FFFFFF; }
+  .role-card { border: 2.5px solid var(--border); border-radius: 16px; padding: 11px 13px; cursor: pointer; background: #FFFFFF; }
   .role-card.active.runner { border-color: var(--emerald); background: #ECFDF5; }
   .role-card.active.hunter { border-color: var(--rose); background: #FFF1F2; }
 
@@ -127,122 +128,180 @@
   .unit-item.active { border-color: var(--orange); background: #FFF7ED; }
 
   .start-big {
-    width: 100%; padding: 16px; border-radius: 18px; font-size: 19px; font-weight: 900;
+    width: 100%; padding: 15px; border-radius: 18px; font-size: 19px; font-weight: 900;
     background: linear-gradient(135deg, #B8F135 0%, #84E824 100%); color: #181A1F;
     border: 2.5px solid #181A1F; cursor: pointer;
-    box-shadow: 0 8px 0 #181A1F; margin-top: 12px; transition: transform 0.1s;
+    box-shadow: 0 7px 0 #181A1F; margin-top: 12px; transition: transform 0.1s;
   }
-  .start-big:active { transform: translateY(4px); box-shadow: 0 4px 0 #181A1F; }
+  .start-big:active { transform: translateY(4px); box-shadow: 0 3px 0 #181A1F; }
 
-  /* === FULL-SCREEN 2.5D GAME ARENA === */
+  /* === FULL-SCREEN 2.5D OPEN WORLD === */
   #gameScreen {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 50;
-    background: #141B29;
-    overflow: hidden;
+    display: none; position: fixed; inset: 0; z-index: 50; background: #1B3B5A; overflow: hidden;
   }
-  canvas#arena {
-    display: block;
-    width: 100vw;
-    height: 100vh;
-    touch-action: none;
+  canvas#worldCanvas {
+    display: block; width: 100vw; height: 100vh; touch-action: none;
   }
 
-  /* MINIMAL FLOATING GAME HUD (Brawl Stars / Anime Mobile Style) */
+  /* HUD TOP-LEFT */
   .hud-tl {
-    position: fixed; top: 14px; left: 16px; z-index: 60;
-    display: flex; flex-direction: column; gap: 8px; pointer-events: none;
+    position: fixed; top: 12px; left: 14px; z-index: 60;
+    display: flex; flex-direction: column; gap: 7px; pointer-events: none;
   }
-  .hud-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .hud-row { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; pointer-events: auto; }
   .pill-glass {
-    background: rgba(255, 255, 255, 0.92); color: #181A1F;
+    background: rgba(255, 255, 255, 0.94); color: #181A1F;
     border: 2px solid #181A1F; border-radius: 999px;
-    padding: 6px 14px; font-weight: 900; font-size: 14px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.22); display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 12px; font-weight: 900; font-size: 13px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.22); display: inline-flex; align-items: center; gap: 5px;
   }
   .pill-yellow { background: var(--yellow); }
   .pill-lime { background: var(--lime); }
   .pill-rose { background: var(--rose); color: #FFFFFF; }
+  .pill-sky { background: #E0F2FE; color: #0369A1; }
 
-  /* TOP-CENTER AUDIO WORD BANNER (THE ONLY ENGLISH HUD ELEMENT!) */
+  /* TOP-CENTER ACTIVE WORD BANNER */
   .hud-word {
-    position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 65;
+    position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 65;
     background: rgba(255, 255, 255, 0.96); color: #181A1F;
     border: 3px solid #181A1F; border-radius: 999px;
-    padding: 9px 24px; font-size: 24px; font-weight: 900;
+    padding: 7px 20px; font-size: 21px; font-weight: 900;
     box-shadow: 0 8px 24px rgba(0,0,0,0.28); cursor: pointer;
-    display: flex; align-items: center; gap: 10px; white-space: nowrap;
+    display: flex; align-items: center; gap: 8px; white-space: nowrap;
   }
   .hud-word:active { transform: translateX(-50%) scale(0.96); }
   .syl-0 { color: #181A1F; }
   .syl-1 { color: #FF6B2C; }
   .syl-2 { color: #2563EB; }
 
-  /* TOP-RIGHT CONTROLS + MINIMAP */
+  /* HUD TOP-RIGHT: MINIMAP + TELEPORT + EXIT */
   .hud-tr {
-    position: fixed; top: 14px; right: 16px; z-index: 60;
-    display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+    position: fixed; top: 12px; right: 14px; z-index: 60;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 7px;
   }
   canvas#minimap {
-    width: 148px; height: 84px; border-radius: 14px;
-    border: 2.5px solid #FFFFFF; background: rgba(16, 22, 34, 0.78);
-    box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+    width: 168px; height: 112px; border-radius: 14px;
+    border: 2.5px solid #FFFFFF; background: rgba(16, 22, 34, 0.85);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.38); cursor: pointer;
+  }
+  .tp-strip { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; max-width: 240px; }
+  .tp-btn {
+    background: rgba(24, 26, 31, 0.84); color: #FFFFFF; border: 1.5px solid rgba(255,255,255,0.45);
+    border-radius: 999px; padding: 4px 9px; font-size: 11px; font-weight: 800; cursor: pointer;
+  }
+  .tp-btn:hover { background: var(--orange); border-color: #FFFFFF; }
+
+  /* CONTEXT INTERACT PROMPT (BOTTOM CENTER) */
+  .interact-banner {
+    position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%); z-index: 68;
+    background: linear-gradient(135deg, #FFD83D, #FFB800); color: #181A1F;
+    border: 3px solid #181A1F; border-radius: 999px;
+    padding: 11px 24px; font-size: 16px; font-weight: 900;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.35); cursor: pointer;
+    display: none; align-items: center; gap: 8px; animation: popPulse 0.9s infinite alternate;
+  }
+  @keyframes popPulse {
+    from { transform: translateX(-50%) scale(1); }
+    to { transform: translateX(-50%) scale(1.05); }
   }
 
   /* LIVE TICKER */
   .hud-ticker {
-    position: fixed; top: 76px; left: 50%; transform: translateX(-50%); z-index: 60;
+    position: fixed; top: 68px; left: 50%; transform: translateX(-50%); z-index: 60;
     display: flex; flex-direction: column; align-items: center; gap: 4px; pointer-events: none;
   }
   .tick-item {
     background: rgba(18, 22, 32, 0.84); color: #FFFFFF;
-    padding: 4px 14px; border-radius: 999px; font-size: 13px; font-weight: 800;
+    padding: 4px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
     border: 1.5px solid rgba(184, 241, 53, 0.65);
   }
 
-  /* ON-SCREEN JOYSTICK & DASH BUTTONS */
+  /* ON-SCREEN JOYSTICK & ACTIONS */
   .joy-zone {
-    position: fixed; bottom: 26px; left: 26px; width: 130px; height: 130px; z-index: 65;
+    position: fixed; bottom: 22px; left: 22px; width: 124px; height: 124px; z-index: 65;
     border-radius: 50%; background: rgba(255,255,255,0.22);
-    border: 3px solid rgba(255,255,255,0.65); backdrop-filter: blur(4px);
-    touch-action: none;
+    border: 3px solid rgba(255,255,255,0.65); backdrop-filter: blur(4px); touch-action: none;
   }
   .joy-knob {
-    position: absolute; left: 50%; top: 50%; width: 54px; height: 54px;
-    margin: -27px 0 0 -27px; border-radius: 50%;
+    position: absolute; left: 50%; top: 50%; width: 52px; height: 52px;
+    margin: -26px 0 0 -26px; border-radius: 50%;
     background: rgba(255,255,255,0.92); border: 3px solid #181A1F;
     box-shadow: 0 4px 12px rgba(0,0,0,0.3); pointer-events: none;
   }
   .action-zone {
-    position: fixed; bottom: 28px; right: 26px; z-index: 65;
-    display: flex; gap: 12px; align-items: flex-end;
+    position: fixed; bottom: 24px; right: 22px; z-index: 65;
+    display: flex; gap: 10px; align-items: flex-end;
   }
   .act-btn {
-    width: 78px; height: 78px; border-radius: 50%;
-    border: 3px solid #181A1F; background: rgba(255, 216, 61, 0.94);
-    font-size: 15px; font-weight: 900; color: #181A1F; cursor: pointer;
+    width: 74px; height: 74px; border-radius: 50%;
+    border: 3px solid #181A1F; background: rgba(255, 216, 61, 0.95);
+    font-size: 14px; font-weight: 900; color: #181A1F; cursor: pointer;
     box-shadow: 0 6px 18px rgba(0,0,0,0.3); display: flex; flex-direction: column;
     align-items: center; justify-content: center; line-height: 1.15;
   }
   .act-btn:active { transform: scale(0.92); }
-  .act-btn.small { width: 62px; height: 62px; background: rgba(255,255,255,0.9); font-size: 13px; }
+  .act-btn.small { width: 58px; height: 58px; background: rgba(255,255,255,0.92); font-size: 12px; }
 
-  /* MODALS */
+  /* MODALS & MINI-GAME POPUPS */
   .overlay {
-    position: fixed; inset: 0; background: rgba(14, 18, 28, 0.82); backdrop-filter: blur(6px);
-    z-index: 100; display: none; align-items: center; justify-content: center; padding: 16px;
+    position: fixed; inset: 0; background: rgba(14, 18, 28, 0.78); backdrop-filter: blur(6px);
+    z-index: 100; display: none; align-items: center; justify-content: center; padding: 14px;
   }
   .overlay.show { display: flex; }
   .modal-box {
-    background: #FFFFFF; border-radius: 26px; max-width: 580px; width: 100%;
-    padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.45); max-height: 90vh; overflow-y: auto;
+    background: #FFFDF7; border-radius: 26px; max-width: 580px; width: 100%;
+    padding: 22px 24px; border: 3px solid #181A1F;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.45); max-height: 92vh; overflow-y: auto;
   }
+  .choice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+  @media (max-width: 480px) { .choice-grid { grid-template-columns: 1fr; } }
+  .choice-btn {
+    padding: 15px 10px; border-radius: 16px; border: 2.5px solid #181A1F;
+    background: #FFFFFF; font-size: 17px; font-weight: 900; cursor: pointer;
+    box-shadow: 0 4px 0 #181A1F; transition: transform 0.08s;
+  }
+  .choice-btn:hover { background: #FFFBEB; }
+  .choice-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #181A1F; }
+  .choice-btn.ok { background: var(--lime); }
+  .choice-btn.bad { background: #FFE4E6; border-color: var(--rose); }
+
+  /* FISHING MINI-GAME POND */
+  .fish-pond {
+    position: relative; height: 220px; border-radius: 20px; overflow: hidden;
+    background: linear-gradient(180deg, #38BDF8 0%, #0284C7 100%);
+    border: 3px solid #181A1F; margin: 12px 0;
+  }
+  .fish-item {
+    position: absolute; padding: 10px 16px; border-radius: 999px;
+    background: rgba(255,255,255,0.95); border: 2.5px solid #181A1F;
+    font-weight: 900; font-size: 16px; cursor: pointer;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.25); display: flex; align-items: center; gap: 6px;
+    transition: transform 0.12s;
+  }
+  .fish-item:hover { transform: scale(1.08); background: var(--yellow); }
+
+  /* RHYTHM WHACK-A-WORD 3x3 BOARD */
+  .mole-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0;
+    background: #1E293B; padding: 14px; border-radius: 20px; border: 3px solid #181A1F;
+  }
+  .mole-hole {
+    height: 76px; border-radius: 16px; background: #0F172A; border: 2px solid #334155;
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+    font-weight: 900; font-size: 15px; color: #FFFFFF; transition: all 0.1s;
+    text-align: center; padding: 6px;
+  }
+  .mole-hole.up {
+    background: linear-gradient(135deg, #2DD4BF, #38BDF8); color: #181A1F;
+    border-color: #FFFFFF; transform: translateY(-3px); box-shadow: 0 6px 16px rgba(45,212,191,0.45);
+  }
+  .mole-hole.hit { background: var(--lime); color: #181A1F; }
+  .mole-hole.miss { background: var(--rose); color: #FFFFFF; }
+
   .shop-row {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    padding: 12px 14px; border-radius: 16px; border: 2px solid var(--border);
-    margin-bottom: 10px; background: #FFFDF7;
+    padding: 11px 14px; border-radius: 16px; border: 2px solid var(--border);
+    margin-bottom: 9px; background: #FFFFFF;
   }
   .wrong-chip {
     display: flex; align-items: center; justify-content: space-between;
@@ -250,7 +309,7 @@
     border: 1.5px solid #FECDD3; margin-bottom: 8px; font-weight: 800;
   }
   textarea.import-area {
-    width: 100%; height: 140px; border-radius: 14px; border: 2px solid var(--border);
+    width: 100%; height: 130px; border-radius: 14px; border: 2px solid var(--border);
     padding: 12px; font-size: 14px; font-family: inherit;
   }
 </style>
@@ -258,14 +317,15 @@
 <body>
   <header class="topbar" id="lobbyTopbar">
     <div class="brand">
-      <span>🌸 四年级英语 · 12人2.5D极速追逐赛</span>
-      <span class="badge-lime">外研版四上真词库</span>
+      <span>🏝️ 二次元英语追逐岛</span>
+      <span class="badge-lime">4大分区 · 12人同图</span>
     </div>
     <div class="top-actions">
-      <span class="coin-pill">🪙 <span id="coinBalance">0</span> 积分</span>
-      <button class="btn btn-orange" onclick="openShopModal()">🎁 积分换奖品</button>
-      <button class="btn btn-rose" onclick="openWrongModal()">🔴 错词本 (<span id="wrongCount">0</span>)</button>
-      <button class="btn btn-yellow" onclick="openImportModal()">➕ 导入自家词表</button>
+      <div class="lv-pill" id="lobbyLvPill">Lv.1 · 0/100 XP</div>
+      <div class="coin-pill">🪙 <span id="coinBalance">0</span> 金币</div>
+      <button class="btn btn-yellow" onclick="openShopModal()">🎁 积分换奖品</button>
+      <button class="btn btn-outline" onclick="openImportModal()">➕ 导入词表/拍课本</button>
+      <button class="btn btn-rose" onclick="openWrongModal()">📖 错题站 (<span id="wrongCount">0</span>)</button>
     </div>
   </header>
 
@@ -274,170 +334,237 @@
       <div class="hero-bg"></div>
       <div class="hero-inner">
         <div>
-          <h1 class="hero-title">全屏 2.5D 樱花校园追逐赛 · 撞穿彩虹单词门开大招！</h1>
-          <p class="hero-sub">12 位二次元同学同屏狂奔互抓｜撞对单词门爆尾焰加速 + 魔法手环护盾｜攒积分直接向爸妈兑换奖品！</p>
+          <h1 class="hero-title">🌸 四年级二次元大世界 · 边逛岛边追逐学英语！</h1>
+          <p class="hero-sub">
+            2400×1600 可自由漫游大地图：樱花操场12人互抓 + 广场开宝箱 + 初音节奏敲音符 + 沙滩踩脚印钓鱼 + 鬼灭森林打BOSS + Lv.10解锁跨海木桥去五年级！
+          </p>
         </div>
-        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-          <div style="background:rgba(0,0,0,0.55);padding:8px 14px;border-radius:14px;font-size:13px;font-weight:800;">
-            段位：<span style="color:var(--lime);" id="rankLabel">🥉 青铜跑者</span>
-          </div>
-          <div style="background:rgba(0,0,0,0.55);padding:6px 12px;border-radius:14px;font-size:13px;font-weight:800;">
-            昵称：<input id="nickInput" value="星光跑者" style="width:88px;border:none;border-radius:8px;padding:4px 8px;font-weight:800;font-size:13px;" />
-          </div>
-        </div>
+        <button class="btn btn-lime" style="padding:14px 24px;font-size:17px;border:2.5px solid #181A1F;" onclick="startGame()">
+          🚀 立刻登岛开玩
+        </button>
       </div>
     </div>
 
-    <!-- MULTI-MAP GRADE PROGRESSION -->
-    <div style="font-size:15px;font-weight:900;margin-bottom:8px;">🗺️ 闯关世界地图（记熟当前年级词库 → 解锁下一年级新地图）</div>
-    <div class="worlds-grid" id="worldsGrid"></div>
+    <!-- 4 ZONES ON THE ISLAND -->
+    <div class="zones-strip">
+      <div class="zone-card">
+        <span class="zone-badge zb-1">分区 1 · 左上</span>
+        <div class="zone-title">🌸 樱花操场追逐赛</div>
+        <div class="zone-desc">12人同图逃生/互抓，撞碎彩虹单词门、钻草丛隐身、踩加速带甩开猎人！</div>
+      </div>
+      <div class="zone-card">
+        <span class="zone-badge zb-2">分区 2 · 右上</span>
+        <div class="zone-title">🏰 图书馆宝箱 & 音符台</div>
+        <div class="zone-desc">全岛刷新黄金单词宝箱，还能登上初音霓虹舞台玩 20 秒节奏敲音符！</div>
+      </div>
+      <div class="zone-card">
+        <span class="zone-badge zb-3">分区 3 · 左下</span>
+        <div class="zone-title">🏖️ 阳光沙滩 & 码头钓鱼</div>
+        <div class="zone-desc">踩沙滩留两排小脚印，走上木栈道甩竿钓单词鱼，看五年级出海大帆船！</div>
+      </div>
+      <div class="zone-card">
+        <span class="zone-badge zb-4">分区 4 · 右下</span>
+        <div class="zone-title">🌲 鬼灭森林 & 跨海锁桥</div>
+        <div class="zone-desc">挑战鸟居词王 BOSS 赢 80 金币，升到 Lv.10 亲手解锁木桥去五年级新岛！</div>
+      </div>
+    </div>
 
     <div class="setup-grid">
       <div class="card">
-        <h3><span>1. 选择二次元主角皮肤（含专属尾焰特效）</span></h3>
+        <h3>1. 选你的二次元角色 & 初始玩法模式</h3>
         <div class="skin-grid" id="skinGrid"></div>
 
-        <h3><span>2. 选择本局身份（互抓双模式）</span></h3>
         <div class="role-grid">
-          <div class="role-card active runner" id="roleRunner" onclick="selectRole('runner')">
-            <div style="font-weight:900;font-size:15px;">🏃‍♀️ 逃生模式（9 逃 vs 3 追）</div>
-            <div style="font-size:12px;color:var(--muted);margin-top:4px;">跑穿正确彩虹单词门爆出加速尾焰甩开追捕者，撞碎冰泡解救队友！</div>
+          <div class="role-card active runner" id="roleRunner" onclick="setRole('runner')">
+            <div style="font-size:15px;font-weight:900;">🏃 自由探索 + 逃生追逐</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:3px;">逛遍4大分区开宝箱/钓鱼/打BOSS，躲避2名猎人追捕！</div>
           </div>
-          <div class="role-card hunter" id="roleHunter" onclick="selectRole('hunter')">
-            <div style="font-weight:900;font-size:15px;">🎯 追捕模式（抓全场 11 人）</div>
-            <div style="font-size:12px;color:var(--muted);margin-top:4px;">化身红焰追捕者，撞对单词门开涡轮冲刺，90 秒内抓光逃生同学！</div>
+          <div class="role-card hunter" id="roleHunter" onclick="setRole('hunter')">
+            <div style="font-size:15px;font-weight:900;">⚡ 变身抓捕者（互抓模式）</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:3px;">全岛极速追捕其他11名二次元玩家，抓人答题拿连击！</div>
           </div>
         </div>
 
-        <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap;">
-          <span style="font-size:13px;font-weight:800;">彩虹门方向：</span>
-          <button class="btn btn-dark" id="dirEn2Cn" onclick="setGateDir('en2cn')">🔊 听英文 → 撞中文门</button>
-          <button class="btn btn-outline" id="dirCn2En" onclick="setGateDir('cn2en')">📖 看中文 → 撞英文门</button>
-        </div>
-
-        <button class="start-big" onclick="startGame()">🚀 进入全屏 2.5D 樱花赛场（12/12人）</button>
+        <button class="start-big" onclick="startGame()">🎮 进入 2400×1600 二次元英语大世界</button>
       </div>
 
       <div class="card">
-        <h3>
-          <span>3. 选择本局练习单元（外研版四上）</span>
-          <span style="font-size:12px;color:var(--muted)" id="unitWordHint">15词</span>
-        </h3>
+        <h3>2. 选四年级上册单元词库 <span style="font-size:12px;color:var(--orange);" id="unitWordHint">162 词全内置</span></h3>
         <div class="unit-grid" id="unitGrid"></div>
       </div>
     </div>
   </main>
 
-  <!-- FULL-SCREEN 2.5D GAMEPLAY -->
+  <!-- === FULL-SCREEN 2.5D OPEN-WORLD GAME === -->
   <section id="gameScreen">
-    <canvas id="arena"></canvas>
+    <canvas id="worldCanvas"></canvas>
 
     <div class="hud-tl">
       <div class="hud-row">
-        <span class="pill-glass" id="hudRole">🏃‍♀️ 逃生者</span>
-        <span class="pill-glass pill-yellow">⏱ <span id="hudTime">90</span>s</span>
-        <span class="pill-glass pill-lime">🔥 Combo ×<span id="hudCombo">0</span></span>
+        <div class="pill-glass pill-lime" id="hudZone">🌸 樱花操场</div>
+        <div class="pill-glass pill-sky" id="hudLevel">Lv.1 · 0/100</div>
+        <div class="pill-glass pill-yellow">🪙 <span id="hudCoins">0</span></div>
+        <div class="pill-glass" id="hudCombo">🔥 0连击</div>
       </div>
       <div class="hud-row">
-        <span class="pill-glass">🪙 +<span id="hudCoins">0</span> 积分</span>
-        <span class="pill-glass" id="hudAlive">存活 9/9</span>
-        <span class="pill-glass pill-yellow" id="hudShield" style="display:none;">✨ 魔法手环无敌护盾</span>
+        <button class="pill-glass" style="cursor:pointer;" id="hudModeBtn" onclick="toggleModeInGame()">🏃 逃生探索（点我切换抓捕）</button>
+        <button class="pill-glass" style="cursor:pointer;" onclick="openShopModal()">🎁 小卖部</button>
       </div>
     </div>
 
-    <!-- TOP-CENTER WORD AUDIO PILL -->
-    <div class="hud-word" id="hudWordPill" onclick="speakCurrent()" title="点击重听发音">
+    <div class="hud-word" id="hudWordBtn" onclick="speakActiveWord()" title="点击重听发音">
       <span>🔊</span>
-      <span id="hudWordText">supermarket</span>
+      <span id="hudWordText">star</span>
+      <span style="font-size:12px;background:#F1F5F9;padding:2px 8px;border-radius:999px;color:#475569;">撞彩虹门</span>
     </div>
 
     <div class="hud-ticker" id="hudTicker"></div>
 
     <div class="hud-tr">
-      <div style="display:flex;gap:6px;">
-        <button class="btn btn-dark" style="padding:6px 12px;font-size:12px;border:2px solid #fff;" onclick="toggleAutoSteer()" id="autoBtn">🤖 智能辅助: 关</button>
-        <button class="btn btn-rose" style="padding:6px 12px;font-size:12px;border:2px solid #181A1F;" onclick="exitGame()">退出</button>
+      <canvas id="minimap" width="168" height="112" title="点击小地图快速传送"></canvas>
+      <div class="tp-strip">
+        <button class="tp-btn" onclick="teleportTo(560,420,'🌸 樱花操场')">🌸操场</button>
+        <button class="tp-btn" onclick="teleportTo(1760,420,'🏰 魔法广场')">🏰广场</button>
+        <button class="tp-btn" onclick="teleportTo(580,1220,'🏖️ 海滨码头')">🎣码头</button>
+        <button class="tp-btn" onclick="teleportTo(1820,1200,'🌲 鬼灭森林')">⛩️森林</button>
+        <button class="tp-btn" style="background:#FF4D6D;" onclick="exitGame()">🚪大厅</button>
       </div>
-      <canvas id="minimap" width="148" height="84"></canvas>
     </div>
 
-    <!-- TOUCH / MOUSE VIRTUAL JOYSTICK -->
-    <div class="joy-zone" id="joyZone">
-      <div class="joy-knob" id="joyKnob"></div>
-    </div>
+    <button class="interact-banner" id="interactBtn" onclick="triggerNearestInteract()">
+      ✨ 按空格 / 点我互动
+    </button>
 
-    <!-- DASH / SOUND BUTTONS -->
+    <div class="joy-zone" id="joyZone"><div class="joy-knob" id="joyKnob"></div></div>
     <div class="action-zone">
-      <button class="act-btn small" onclick="speakCurrent()">🔊<br>重听</button>
-      <button class="act-btn" onclick="triggerManualHop()">⚡<br>冲刺跳</button>
+      <button class="act-btn small" onclick="speakActiveWord()">🔊<br/>重听</button>
+      <button class="act-btn" onclick="triggerDashOrInteract()">⚡<br/>冲刺</button>
     </div>
   </section>
 
-  <!-- REWARD SHOP MODAL (家长自定义积分换奖品) -->
-  <div class="overlay" id="shopOverlay">
-    <div class="modal-box">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <h3 style="margin:0;font-size:20px;font-weight:900;">🎁 积分兑换小卖部</h3>
-        <span class="coin-pill" style="background:#FFFBEB;color:#B45309;">当前可用：🪙 <span id="shopCoins">0</span> 积分</span>
+  <!-- === MINI-GAME 1: TREASURE CHEST / CAPTURE QUIZ MODAL === -->
+  <div class="overlay" id="chestOverlay">
+    <div class="modal-box" style="text-align:center;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span style="font-weight:900;font-size:15px;color:var(--orange);" id="chestBadge">🎁 黄金单词宝箱</span>
+        <button class="btn btn-outline" onclick="closeMiniGame('chestOverlay')">✕</button>
       </div>
-      <p style="margin:0 0 12px;font-size:13px;color:var(--muted);">答对单词撞门、救队友、抓同学都能赚积分！爸妈可随时自定义现实奖励：</p>
-      <div id="shopList"></div>
+      <div style="font-size:13px;color:var(--muted);font-weight:700;" id="chestHint">听发音选出正确中文，打开宝箱拿金币！</div>
+      <div style="margin:14px 0;padding:18px;border-radius:20px;background:#FFFBEB;border:2.5px solid #181A1F;cursor:pointer;" onclick="speakWord(miniState.word.w)">
+        <div style="font-size:34px;font-weight:900;" id="chestWord">star</div>
+        <div style="font-size:13px;color:var(--orange);font-weight:800;margin-top:4px;">🔊 点击再听一遍发音</div>
+      </div>
+      <div class="choice-grid" id="chestChoices"></div>
+      <div id="chestFeedback" style="margin-top:12px;font-weight:900;font-size:16px;min-height:24px;"></div>
+    </div>
+  </div>
 
-      <div style="margin-top:14px;padding:12px;border-radius:16px;background:#F8FAFC;border:1.5px dashed #CBD5E1;">
-        <div style="font-size:13px;font-weight:900;margin-bottom:8px;">👨‍👧 家长添加新奖品：</div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <input id="newRewardName" placeholder="奖品名（如：选一款鬼灭贴纸）" style="flex:1;min-width:160px;padding:8px 10px;border-radius:10px;border:1.5px solid var(--border);font-weight:700;" />
-          <input id="newRewardCost" type="number" placeholder="积分" value="300" style="width:86px;padding:8px 10px;border-radius:10px;border:1.5px solid var(--border);font-weight:700;" />
-          <button class="btn btn-lime" onclick="addCustomReward()">添加</button>
+  <!-- === MINI-GAME 2: PIER WORD FISHING === -->
+  <div class="overlay" id="fishOverlay">
+    <div class="modal-box" style="text-align:center;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <span style="font-weight:900;font-size:16px;color:#0369A1;">🎣 海滨码头 · 单词垂钓台</span>
+        <button class="btn btn-outline" onclick="closeMiniGame('fishOverlay')">收竿离开</button>
+      </div>
+      <div style="display:flex;justify-content:center;align-items:center;gap:10px;background:#E0F2FE;padding:10px 14px;border-radius:16px;border:2px solid #0284C7;">
+        <span style="font-size:14px;font-weight:800;color:#0369A1;">请钓起对应的鱼：</span>
+        <span style="font-size:22px;font-weight:900;color:#181A1F;" id="fishPrompt">明星</span>
+        <button class="btn btn-yellow" style="padding:5px 10px;" onclick="speakWord(fishState.target.w)">🔊 听提示</button>
+      </div>
+      <div class="fish-pond" id="fishPond"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:14px;">
+        <span id="fishScore">🐟 已钓起：0 条</span>
+        <span id="fishFeedback" style="color:var(--emerald);">点击游动的单词鱼收竿！</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- === MINI-GAME 3: MIKU RHYTHM WHACK-A-WORD === -->
+  <div class="overlay" id="rhythmOverlay">
+    <div class="modal-box" style="text-align:center;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <span style="font-weight:900;font-size:16px;color:#0D9488;">🎵 初音舞台 · 20秒节奏敲音符</span>
+        <button class="btn btn-outline" onclick="closeMiniGame('rhythmOverlay')">退出舞台</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;background:#F0FDFA;padding:10px 14px;border-radius:16px;border:2px solid #14B8A6;">
+        <span style="font-weight:900;font-size:15px;">目标：<strong style="font-size:20px;color:#0F766E;" id="rhythmPrompt">乒乓球</strong></span>
+        <span style="font-weight:900;color:var(--orange);" id="rhythmTimer">⏱ 20s</span>
+        <span style="font-weight:900;color:#0369A1;" id="rhythmScore">⭐ 0 分</span>
+      </div>
+      <div class="mole-grid" id="moleGrid"></div>
+      <div id="rhythmFeedback" style="font-weight:900;font-size:14px;color:var(--muted);">看到匹配的英文音符亮起，立刻敲它！</div>
+    </div>
+  </div>
+
+  <!-- === MINI-GAME 4: DEMON SLAYER BOSS 5-COMBO DUEL === -->
+  <div class="overlay" id="bossOverlay">
+    <div class="modal-box" style="text-align:center;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <span style="font-weight:900;font-size:16px;color:var(--rose);">⛩️ 鬼灭试炼 · 词王 BOSS 五连斩</span>
+        <button class="btn btn-outline" onclick="closeMiniGame('bossOverlay')">撤退</button>
+      </div>
+      <div style="background:#181A1F;color:#FFFFFF;border-radius:18px;padding:14px;margin-bottom:12px;">
+        <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:900;margin-bottom:6px;">
+          <span>👹 暗影词王血量</span>
+          <span id="bossHpText">5 / 5</span>
+        </div>
+        <div style="height:12px;background:#334155;border-radius:999px;overflow:hidden;">
+          <div id="bossHpBar" style="height:100%;width:100%;background:linear-gradient(90deg,#FF4D6D,#FF6B2C);transition:width 0.2s;"></div>
         </div>
       </div>
-
-      <div id="redeemHistory" style="margin-top:12px;font-size:12px;color:var(--muted);"></div>
-      <div style="text-align:right;margin-top:14px;">
-        <button class="btn btn-dark" onclick="closeModal('shopOverlay')">关闭</button>
-      </div>
+      <div style="font-size:28px;font-weight:900;margin:10px 0;cursor:pointer;" id="bossWord" onclick="speakWord(bossState.word.w)">firefighter 🔊</div>
+      <div class="choice-grid" id="bossChoices"></div>
+      <div id="bossFeedback" style="margin-top:10px;font-weight:900;font-size:15px;min-height:22px;">答对 5 题斩杀 BOSS，爆 +80 金币 & +60 XP！</div>
     </div>
   </div>
 
-  <!-- IMPORT CUSTOM WORDS MODAL -->
+  <!-- === REWARD SHOP MODAL === -->
+  <div class="overlay" id="shopOverlay">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h2 style="margin:0;font-size:20px;font-weight:900;">🎁 积分换奖品小卖部</h2>
+        <button class="btn btn-outline" onclick="closeModal('shopOverlay')">关闭</button>
+      </div>
+      <p style="margin:0 0 12px;font-size:13px;color:var(--muted);">
+        当前余额：<strong style="color:var(--orange);font-size:16px;" id="shopCoins">0</strong> 金币 · 家长可随时添加现实奖励！
+      </p>
+      <div id="shopList"></div>
+      <div style="margin-top:12px;padding-top:12px;border-top:1.5px dashed var(--border);">
+        <div style="font-weight:900;font-size:13.5px;margin-bottom:8px;">➕ 家长自定义新奖品</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input id="newRewardName" placeholder="如：周末买一个盲盒 / 看动漫20分钟" style="flex:1;min-width:170px;padding:9px 12px;border-radius:12px;border:1.5px solid var(--border);" />
+          <input id="newRewardCost" type="number" value="300" style="width:90px;padding:9px 12px;border-radius:12px;border:1.5px solid var(--border);" />
+          <button class="btn btn-orange" onclick="addCustomReward()">添加</button>
+        </div>
+      </div>
+      <div id="redeemLogBox" style="margin-top:12px;font-size:12px;color:var(--muted);"></div>
+    </div>
+  </div>
+
+  <!-- === PARENT IMPORT MODAL === -->
   <div class="overlay" id="importOverlay">
     <div class="modal-box">
-      <h3 style="margin:0 0 8px;font-size:19px;font-weight:900;">➕ 3 秒导入自家孩子词表（顺便解锁新地图！）</h3>
-      <p style="margin:0 0 10px;font-size:13px;color:var(--muted);">每行一个单词，英文和中文用空格隔开：</p>
-      <input id="customUnitName" placeholder="如：五年级上册 Unit 1 / 下周听写词表" style="width:100%;padding:10px 12px;border-radius:12px;border:2px solid var(--border);margin-bottom:10px;font-weight:700;" />
-      <textarea class="import-area" id="importText" placeholder="classroom 教室&#10;computer 电脑&#10;vegetable 蔬菜&#10;blackboard 黑板"></textarea>
-      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:12px;">
-        <button class="btn btn-outline" onclick="closeModal('importOverlay')">取消</button>
-        <button class="btn btn-lime" onclick="saveCustomUnit()">⚡ 立刻生成专属关卡</button>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h2 style="margin:0;font-size:19px;font-weight:900;">📋 3秒导入自家课本/五年级词表</h2>
+        <button class="btn btn-outline" onclick="closeModal('importOverlay')">关闭</button>
+      </div>
+      <p style="margin:0 0 8px;font-size:13px;color:var(--muted);">每行一个词，格式：<code>单词 中文</code>。导入后立刻生成新单元，还能提前解锁跨海木桥！</p>
+      <input id="importTitle" value="五年级新单元 · 自家词表" style="width:100%;padding:9px 12px;border-radius:12px;border:1.5px solid var(--border);margin-bottom:8px;font-weight:800;" />
+      <textarea class="import-area" id="importText" placeholder="astronaut 宇航员&#10;rocket 火箭&#10;galaxy 银河&#10;adventure 冒险"></textarea>
+      <div style="display:flex;gap:8px;margin-top:10px;justify-content:flex-end;">
+        <button class="btn btn-lime" onclick="saveImportedUnit()">✓ 立刻生成单元</button>
       </div>
     </div>
   </div>
 
-  <!-- WRONG WORDS MODAL -->
+  <!-- === WRONG WORDS MODAL === -->
   <div class="overlay" id="wrongOverlay">
     <div class="modal-box">
-      <h3 style="margin:0 0 10px;font-size:19px;font-weight:900;">🔴 错词补给站</h3>
-      <div id="wrongList" style="max-height:280px;overflow-y:auto;"></div>
-      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px;">
-        <button class="btn btn-outline" onclick="clearWrongWords()">清空</button>
-        <button class="btn btn-rose" onclick="practiceWrongWords()">🔥 专攻错词开跑</button>
-        <button class="btn btn-dark" onclick="closeModal('wrongOverlay')">关闭</button>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2 style="margin:0;font-size:19px;font-weight:900;">📖 错题加油站</h2>
+        <button class="btn btn-outline" onclick="closeModal('wrongOverlay')">关闭</button>
       </div>
-    </div>
-  </div>
-
-  <!-- RESULT MODAL -->
-  <div class="overlay" id="resultOverlay">
-    <div class="modal-box" style="text-align:center;">
-      <h2 style="margin:0 0 6px;font-size:24px;font-weight:900;" id="resTitle">🏆 追逐赛结算</h2>
-      <p style="margin:0 0 14px;color:var(--muted);font-weight:800;" id="resSub"></p>
-      <div id="resStats" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;"></div>
-      <div id="resWrongBox" style="text-align:left;margin-bottom:14px;"></div>
-      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-        <button class="btn btn-lime" style="padding:12px 20px;font-size:15px;" onclick="closeModal('resultOverlay');startGame();">🔄 再跑一局</button>
-        <button class="btn btn-orange" style="padding:12px 20px;font-size:15px;" onclick="closeModal('resultOverlay');openShopModal();">🎁 去换奖品</button>
-        <button class="btn btn-outline" style="padding:12px 18px;font-size:15px;" onclick="closeModal('resultOverlay');exitGame();">返回大厅</button>
-      </div>
+      <div id="wrongList"></div>
     </div>
   </div>
 
@@ -550,28 +677,26 @@ const BUILTIN_UNITS = [
   }
 ];
 
-// === EXTENSIBLE MULTI-GRADE WORLD MAPS ===
-const WORLD_MAPS = [
-  { id: 'w1', name: '🌸 樱花校园赛场', grade: '四年级上册 · 162词', unlocked: true, reqMastered: 0, bg: 'assets/map_sakura.jpg' },
-  { id: 'w2', name: '🌊 海滨落日赛道', grade: '四年级下册 · 进阶图', unlocked: false, reqMastered: 60, bg: 'assets/map_sakura.jpg' },
-  { id: 'w3', name: '🌃 星光未来都市', grade: '五年级上册 · 进阶图', unlocked: false, reqMastered: 120, bg: 'assets/map_sakura.jpg' },
-  { id: 'w4', name: '🏯 天空云端学院', grade: '六年级冲刺 · 终极图', unlocked: false, reqMastered: 162, bg: 'assets/map_sakura.jpg' }
-];
-
 const SKINS = [
-  { id: 'miku', name: '青葱双马尾', fx: '霓虹音符尾焰', img: 'assets/sprite_miku.svg', color: '#2DD4BF', particle: '🎵' },
   { id: 'blade', name: '日轮火焰剑士', fx: '水火呼吸尾焰', img: 'assets/sprite_blade.png', color: '#FF6B2C', particle: '🔥' },
+  { id: 'miku', name: '青葱双马尾', fx: '霓虹音符尾焰', img: 'assets/sprite_miku.svg', color: '#2DD4BF', particle: '🎵' },
   { id: 'tianyi', name: '天依歌姬', fx: '天蓝蝶影尾焰', img: 'assets/sprite_tianyi.svg', color: '#38BDF8', particle: '🦋' },
   { id: 'drill', name: '螺旋钻头王', fx: '黄金钻头冲刺', img: 'assets/sprite_drill.svg', color: '#FFD83D', particle: '🌀' }
 ];
 
 const AI_ROSTER = [
-  { name: 'Mia·音符', skin: 'miku' }, { name: '炭火少年', skin: 'blade' },
-  { name: '天依蓝', skin: 'tianyi' }, { name: '螺旋Leo', skin: 'drill' },
-  { name: '桃子歌姬', skin: 'miku' }, { name: '星夜剑客', skin: 'blade' },
-  { name: '蝶舞小雨', skin: 'tianyi' }, { name: '钻头冲锋', skin: 'drill' },
-  { name: '电音Kevin', skin: 'miku' }, { name: '糖果酱', skin: 'tianyi' },
-  { name: '星河', skin: 'blade' }
+  { name: 'Mia·音符', skin: 'miku', zone: 0 }, { name: '炭火少年', skin: 'blade', zone: 0 },
+  { name: '天依蓝', skin: 'tianyi', zone: 1 }, { name: '螺旋Leo', skin: 'drill', zone: 1 },
+  { name: '桃子歌姬', skin: 'miku', zone: 2 }, { name: '星夜剑客', skin: 'blade', zone: 3 },
+  { name: '蝶舞小雨', skin: 'tianyi', zone: 2 }, { name: '钻头冲锋', skin: 'drill', zone: 0 },
+  { name: '电音Kevin', skin: 'miku', zone: 1 }, { name: '糖果酱', skin: 'tianyi', zone: 3 },
+  { name: '星河队长', skin: 'blade', zone: 0 }
+];
+
+const AI_CHATTER = [
+  '快去码头钓单词鱼！', '广场刷出黄金宝箱啦！', '猎人来了快躲草丛！',
+  '初音舞台敲音符超爽！', '我马上 Lv.10 过木桥了！', '鬼灭森林 BOSS 爆80币！',
+  '沙滩踩脚印好好玩～', '撞彩虹门给无敌盾！'
 ];
 
 const DEFAULT_REWARDS = [
@@ -582,18 +707,53 @@ const DEFAULT_REWARDS = [
 ];
 
 // === PERSISTENT STATE ===
-let coins = Number(localStorage.getItem('ec2_coins') || '0');
-let masteredSet = new Set(JSON.parse(localStorage.getItem('ec2_mastered') || '[]'));
-let wrongWords = JSON.parse(localStorage.getItem('ec2_wrong') || '[]');
-let customUnits = JSON.parse(localStorage.getItem('ec2_custom_units') || '[]');
-let rewards = JSON.parse(localStorage.getItem('ec2_rewards') || 'null') || DEFAULT_REWARDS;
-let redeemLogs = JSON.parse(localStorage.getItem('ec2_redeem_logs') || '[]');
+let coins = Number(localStorage.getItem('ec3_coins') || '120');
+let xp = Number(localStorage.getItem('ec3_xp') || '0');
+let masteredSet = new Set(JSON.parse(localStorage.getItem('ec3_mastered') || '[]'));
+let wrongWords = JSON.parse(localStorage.getItem('ec3_wrong') || '[]');
+let customUnits = JSON.parse(localStorage.getItem('ec3_custom_units') || '[]');
+let rewards = JSON.parse(localStorage.getItem('ec3_rewards') || 'null') || DEFAULT_REWARDS;
+let redeemLogs = JSON.parse(localStorage.getItem('ec3_redeem_logs') || '[]');
 
 let allUnits = [...customUnits, ...BUILTIN_UNITS];
 let selectedUnitId = 'u1';
-let selectedSkinId = 'miku';
+let selectedSkinId = 'blade';
 let playerRole = 'runner';
-let gateDir = 'en2cn';
+
+function getLevel() { return Math.floor(xp / 100) + 1; }
+function getLevelProg() { return xp % 100; }
+function isBridgeUnlocked() { return getLevel() >= 10 || customUnits.length > 0; }
+
+function saveProgress() {
+  localStorage.setItem('ec3_coins', String(coins));
+  localStorage.setItem('ec3_xp', String(xp));
+  localStorage.setItem('ec3_mastered', JSON.stringify([...masteredSet]));
+  localStorage.setItem('ec3_wrong', JSON.stringify(wrongWords));
+  localStorage.setItem('ec3_rewards', JSON.stringify(rewards));
+  localStorage.setItem('ec3_redeem_logs', JSON.stringify(redeemLogs));
+}
+
+function addReward(c, x, wordObj = null) {
+  const oldLv = getLevel();
+  coins += c;
+  xp += x;
+  if (wordObj) masteredSet.add(wordObj.w);
+  saveProgress();
+  const newLv = getLevel();
+  if (newLv > oldLv) {
+    pushTicker(`🎉 升级啦！达到 Lv.${newLv}${newLv >= 10 ? ' · 跨海木桥已解锁！' : ''}`);
+    sfxLevelUp();
+  }
+  updateHudStats();
+}
+
+function recordWrong(wordObj) {
+  if (!wrongWords.some(x => x.w === wordObj.w)) {
+    wrongWords.unshift({ w: wordObj.w, cn: wordObj.cn });
+    if (wrongWords.length > 40) wrongWords.pop();
+    saveProgress();
+  }
+}
 
 // === PRELOAD IMAGES ===
 const IMAGES = {};
@@ -611,7 +771,7 @@ loadImg('hunter', 'assets/sprite_hunter.svg');
 
 // === SOUND & SPEECH ===
 let actx = null;
-function playTone(f, d, t = 'triangle', v = 0.14, f2 = null) {
+function playTone(f, d, t = 'triangle', v = 0.13, f2 = null) {
   try {
     if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
     const o = actx.createOscillator(), g = actx.createGain();
@@ -622,13 +782,13 @@ function playTone(f, d, t = 'triangle', v = 0.14, f2 = null) {
     o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + d);
   } catch (e) {}
 }
-function sfxSmash(combo) {
-  playTone(540 + combo * 45, 0.14, 'triangle', 0.16, 980 + combo * 60);
-  setTimeout(() => playTone(880 + combo * 50, 0.18, 'sine', 0.14), 70);
+function sfxOk(combo = 1) {
+  playTone(540 + combo * 35, 0.13, 'triangle', 0.15, 960 + combo * 45);
+  setTimeout(() => playTone(880 + combo * 40, 0.16, 'sine', 0.13), 65);
 }
-function sfxBounce() { playTone(200, 0.2, 'sawtooth', 0.12, 110); }
-function sfxShield() { [523,659,784,1046].forEach((f,i)=>setTimeout(()=>playTone(f,0.16,'triangle',0.15), i*60)); }
-function sfxPad() { playTone(380, 0.18, 'sine', 0.14, 1100); }
+function sfxBad() { playTone(210, 0.2, 'sawtooth', 0.12, 110); }
+function sfxLevelUp() { [523,659,784,1046].forEach((f,i)=>setTimeout(()=>playTone(f,0.18,'triangle',0.15), i*75)); }
+function sfxPad() { playTone(380, 0.16, 'sine', 0.13, 1080); }
 function speakWord(w) {
   try {
     if (!('speechSynthesis' in window)) return;
@@ -639,35 +799,17 @@ function speakWord(w) {
   } catch (e) {}
 }
 
-function getRank(c) {
-  if (c >= 1500) return '👑 钻石王者';
-  if (c >= 700) return '🥇 黄金飞人';
-  if (c >= 250) return '🥈 白银学霸';
-  return '🥉 青铜跑者';
+// === LOBBY UI ===
+function setRole(r) {
+  playerRole = r;
+  document.getElementById('roleRunner').classList.toggle('active', r === 'runner');
+  document.getElementById('roleHunter').classList.toggle('active', r === 'hunter');
 }
-
 function refreshLobby() {
   document.getElementById('coinBalance').textContent = coins;
-  document.getElementById('rankLabel').textContent = getRank(coins);
+  document.getElementById('lobbyLvPill').textContent = `Lv.${getLevel()} · ${getLevelProg()}/100 XP`;
   document.getElementById('wrongCount').textContent = wrongWords.length;
 
-  // Worlds
-  const wg = document.getElementById('worldsGrid');
-  const mCount = masteredSet.size;
-  wg.innerHTML = WORLD_MAPS.map((m, idx) => {
-    const isOpen = m.unlocked || mCount >= m.reqMastered || (idx === 1 && customUnits.length > 0);
-    const pct = idx === 0 ? Math.min(100, Math.round((mCount / 162) * 100)) : (isOpen ? 100 : Math.min(99, Math.round((mCount / m.reqMastered) * 100)));
-    return `
-      <div class="world-card ${idx === 0 ? 'active' : ''} ${isOpen ? '' : 'locked'}" onclick="clickWorld(${idx}, ${isOpen})">
-        <span class="world-tag ${isOpen ? 'tag-open' : 'tag-lock'}">${isOpen ? '✓ 已解锁' : `🔒 掌握 ${m.reqMastered} 词解锁`}</span>
-        <div class="world-name">${m.name}</div>
-        <div class="world-sub">${m.grade}</div>
-        <div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div>
-      </div>
-    `;
-  }).join('');
-
-  // Skins
   document.getElementById('skinGrid').innerHTML = SKINS.map(s => `
     <div class="skin-card ${s.id === selectedSkinId ? 'active' : ''}" onclick="selectedSkinId='${s.id}';refreshLobby();">
       <img class="skin-img" src="${s.img}" alt="${s.name}" />
@@ -676,745 +818,1161 @@ function refreshLobby() {
     </div>
   `).join('');
 
-  // Units
   document.getElementById('unitGrid').innerHTML = allUnits.map(u => `
     <div class="unit-item ${u.id === selectedUnitId ? 'active' : ''}" onclick="selectedUnitId='${u.id}';refreshLobby();">
-      <div style="font-weight:900;font-size:14px;display:flex;justify-content:space-between;">
+      <div style="font-weight:900;font-size:13.5px;display:flex;justify-content:space-between;">
         <span>${u.name}</span><span style="color:var(--orange);">${u.words.length}词</span>
       </div>
       <div style="font-size:11.5px;color:var(--muted);">${u.words.slice(0,4).map(x=>x.w).join(' · ')}…</div>
     </div>
   `).join('');
   const cur = allUnits.find(u => u.id === selectedUnitId) || allUnits[0];
-  document.getElementById('unitWordHint').textContent = `${cur.words.length} 个词`;
+  document.getElementById('unitWordHint').textContent = `当前 ${cur.words.length} 词 · 已掌握 ${masteredSet.size} 词`;
 }
 
-function clickWorld(idx, isOpen) {
-  if (!isOpen) {
-    alert(`继续在「樱花校园赛场」撞对单词积累掌握度，或者点右上角「➕ 导入自家词表」就能提前解锁更高年级地图！`);
-  }
-}
-function selectRole(r) {
-  playerRole = r;
-  document.getElementById('roleRunner').classList.toggle('active', r === 'runner');
-  document.getElementById('roleHunter').classList.toggle('active', r === 'hunter');
-}
-function setGateDir(dir) {
-  gateDir = dir;
-  document.getElementById('dirEn2Cn').className = dir === 'en2cn' ? 'btn btn-dark' : 'btn btn-outline';
-  document.getElementById('dirCn2En').className = dir === 'cn2en' ? 'btn btn-dark' : 'btn btn-outline';
-}
+// === WORLD CONSTANTS (2400 x 1600 OPEN ISLAND) ===
+const WORLD_W = 2400;
+const WORLD_H = 1600;
 
-// === REWARD SHOP ===
-function openShopModal() {
-  document.getElementById('shopCoins').textContent = coins;
-  document.getElementById('shopList').innerHTML = rewards.map(r => `
-    <div class="shop-row">
-      <div>
-        <div style="font-weight:900;font-size:15px;">${r.name}</div>
-        <div style="font-size:12px;color:#B45309;font-weight:800;">需要 🪙 ${r.cost} 积分</div>
-      </div>
-      <div style="display:flex;gap:6px;">
-        <button class="btn ${coins >= r.cost ? 'btn-lime' : 'btn-outline'}" onclick="redeemReward('${r.id}')">${coins >= r.cost ? '立刻兑换' : '积分不足'}</button>
-        <button class="btn btn-rose" style="padding:6px 10px;" onclick="deleteReward('${r.id}')">删</button>
-      </div>
-    </div>
-  `).join('');
-  document.getElementById('redeemHistory').innerHTML = redeemLogs.length
-    ? '<b>最近兑换凭证（可给爸妈核销）：</b><br>' + redeemLogs.slice(0, 4).map(l => `✓ ${l.time} 兑换了【${l.name}】(-${l.cost}分)`).join('<br>')
-    : '还没有兑换记录，快去跑图攒积分吧！';
-  document.getElementById('shopOverlay').classList.add('show');
-}
-function redeemReward(id) {
-  const r = rewards.find(x => x.id === id);
-  if (!r) return;
-  if (coins < r.cost) { alert(`还需要 ${r.cost - coins} 积分就能兑换【${r.name}】啦！再去跑两局！`); return; }
-  coins -= r.cost;
-  localStorage.setItem('ec2_coins', String(coins));
-  const now = new Date();
-  const ts = `${now.getMonth()+1}/${now.getDate()} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
-  redeemLogs.unshift({ name: r.name, cost: r.cost, time: ts });
-  localStorage.setItem('ec2_redeem_logs', JSON.stringify(redeemLogs.slice(0, 20)));
-  sfxShield();
-  alert(`🎉 兑换成功！【${r.name}】已记入凭证，拿给爸爸/妈妈兑现吧！`);
-  refreshLobby();
-  openShopModal();
-}
-function addCustomReward() {
-  const name = document.getElementById('newRewardName').value.trim();
-  const cost = Math.max(50, Number(document.getElementById('newRewardCost').value) || 300);
-  if (!name) return;
-  rewards.push({ id: 'r_' + Date.now(), name: '🎁 ' + name, cost });
-  localStorage.setItem('ec2_rewards', JSON.stringify(rewards));
-  document.getElementById('newRewardName').value = '';
-  openShopModal();
-}
-function deleteReward(id) {
-  rewards = rewards.filter(x => x.id !== id);
-  localStorage.setItem('ec2_rewards', JSON.stringify(rewards));
-  openShopModal();
-}
+// Interactive Landmarks
+const LANDMARKS = [
+  { id: 'rhythm_stage', x: 1860, y: 390, r: 95, label: '🎵 登上初音舞台 · 节奏敲音符', short: '🎵音符台', color: '#2DD4BF' },
+  { id: 'fishing_pier', x: 460, y: 1320, r: 95, label: '🎣 甩竿垂钓 · 码头单词钓鱼', short: '🎣钓鱼', color: '#38BDF8' },
+  { id: 'grade5_boat', x: 960, y: 1410, r: 90, label: '⛵ 五年级出海帆船（查看解锁）', short: '⛵五年级船', color: '#F59E0B' },
+  { id: 'boss_torii', x: 1760, y: 1180, r: 95, label: '⚔️ 挑战鬼灭词王 BOSS（+80币）', short: '⛩️BOSS', color: '#FF4D6D' },
+  { id: 'locked_bridge', x: 2210, y: 1210, r: 95, label: '🌉 跨海木桥（Lv.10 解锁去五年级）', short: '🌉木桥', color: '#FFD83D' }
+];
 
-// === IMPORT & WRONG WORDS ===
-function openImportModal() { document.getElementById('importOverlay').classList.add('show'); }
-function closeModal(id) { document.getElementById(id).classList.remove('show'); }
-function saveCustomUnit() {
-  const name = (document.getElementById('customUnitName').value || '我的专属词表').trim();
-  const lines = document.getElementById('importText').value.split('\n').map(l => l.trim()).filter(Boolean);
-  const words = [];
-  for (const line of lines) {
-    const parts = line.split(/[\s,，:：]+/);
-    if (parts.length >= 2) {
-      const w = parts[0].trim();
-      const cn = line.slice(w.length).trim().replace(/^[,，:：\s]+/, '');
-      if (w && cn) words.push({ w, cn, syl: [w] });
-    }
-  }
-  if (words.length < 3) { alert('请至少输入 3 个单词（每行格式：英文 空格 中文）'); return; }
-  const u = { id: 'c_' + Date.now(), name: '⭐ ' + name, words };
-  customUnits.unshift(u);
-  localStorage.setItem('ec2_custom_units', JSON.stringify(customUnits));
-  allUnits = [...customUnits, ...BUILTIN_UNITS];
-  selectedUnitId = u.id;
-  closeModal('importOverlay');
-  refreshLobby();
-}
-function openWrongModal() {
-  const box = document.getElementById('wrongList');
-  box.innerHTML = wrongWords.length
-    ? wrongWords.map(w => `<div class="wrong-chip"><span>${w.w} <small style="color:var(--muted);margin-left:8px;">${w.cn}</small></span><button class="btn btn-yellow" style="padding:4px 10px;font-size:12px;" onclick="speakWord('${w.w.replace(/'/g,"\\'")}')">🔊</button></div>`).join('')
-    : '<p style="text-align:center;color:var(--muted);padding:20px;">目前没有错词，棒极了！</p>';
-  document.getElementById('wrongOverlay').classList.add('show');
-}
-function clearWrongWords() { wrongWords = []; localStorage.setItem('ec2_wrong', '[]'); refreshLobby(); openWrongModal(); }
-function practiceWrongWords() {
-  if (wrongWords.length < 3) { alert('错词满 3 个就能专攻开跑！'); return; }
-  closeModal('wrongOverlay');
-  startGame(wrongWords);
-}
+const BUSHES = [
+  { x: 240, y: 240, r: 44 }, { x: 920, y: 250, r: 44 },
+  { x: 260, y: 620, r: 44 }, { x: 960, y: 630, r: 44 },
+  { x: 1480, y: 1080, r: 46 }, { x: 2020, y: 1030, r: 46 }
+];
 
-// === FULL-SCREEN 2.5D ARENA ENGINE ===
-const WORLD_W = 1920, WORLD_H = 1080;
 const BOOST_PADS = [
-  { x: 355, y: 810, r: 58 },   // matches bottom-left cyan pad on map_sakura.jpg
-  { x: 1470, y: 245, r: 58 }   // matches top-right cyan pad on map_sakura.jpg
-];
-const GATE_SPOTS = [
-  { x: 960, y: 225 },
-  { x: 960, y: 540 },
-  { x: 960, y: 855 },
-  { x: 460, y: 540 },
-  { x: 1460, y: 540 }
+  { x: 580, y: 220, r: 34 }, { x: 580, y: 640, r: 34 },
+  { x: 1190, y: 420, r: 34 }, { x: 1190, y: 1180, r: 34 }
 ];
 
-const canvas = document.getElementById('arena');
-const ctx = canvas.getContext('2d');
-const mmCanvas = document.getElementById('minimap');
-const mmCtx = mmCanvas.getContext('2d');
+// === PRE-RENDERED RICH 2.5D WORLD MAP CANVAS ===
+let worldBgCanvas = null;
+function buildWorldBg() {
+  worldBgCanvas = document.createElement('canvas');
+  worldBgCanvas.width = WORLD_W;
+  worldBgCanvas.height = WORLD_H;
+  const g = worldBgCanvas.getContext('2d');
 
-let gameRunning = false;
-let autoSteer = false;
+  // 1. Base lush sunlit meadow
+  const meadow = g.createLinearGradient(0, 0, WORLD_W, WORLD_H);
+  meadow.addColorStop(0, '#8BE26B');
+  meadow.addColorStop(0.5, '#76D45A');
+  meadow.addColorStop(1, '#58B84E');
+  g.fillStyle = meadow;
+  g.fillRect(0, 0, WORLD_W, WORLD_H);
+
+  // Subtle grass tufts
+  for (let i = 0; i < 260; i++) {
+    const gx = (i * 197) % WORLD_W;
+    const gy = (i * 313) % WORLD_H;
+    g.fillStyle = 'rgba(255,255,255,0.14)';
+    g.beginPath(); g.ellipse(gx, gy, 18, 8, 0, 0, Math.PI * 2); g.fill();
+  }
+
+  // 2. ZONE 1 (Top-Left: 0..1180, 0..780) — Sakura Campus Track
+  if (IMAGES.map_sakura && IMAGES.map_sakura.complete && IMAGES.map_sakura.naturalWidth > 0) {
+    g.save();
+    g.beginPath();
+    g.roundRect(24, 24, 1140, 740, 48);
+    g.clip();
+    g.drawImage(IMAGES.map_sakura, 24, 24, 1140, 740);
+    g.restore();
+    g.strokeStyle = 'rgba(255,255,255,0.55)';
+    g.lineWidth = 6;
+    g.beginPath(); g.roundRect(24, 24, 1140, 740, 48); g.stroke();
+  } else {
+    g.fillStyle = '#F7B5C8';
+    g.beginPath(); g.roundRect(40, 40, 1100, 700, 44); g.fill();
+    g.strokeStyle = '#E86A4A'; g.lineWidth = 68;
+    g.beginPath(); g.ellipse(590, 390, 410, 230, 0, 0, Math.PI * 2); g.stroke();
+  }
+
+  // 3. ZONE 2 (Top-Right: 1220..2360, 0..780) — Magic Library Plaza & Miku Neon Stage
+  g.fillStyle = '#F7EFE1';
+  g.beginPath(); g.roundRect(1240, 40, 1100, 720, 48); g.fill();
+  g.strokeStyle = '#E2D4BC'; g.lineWidth = 8; g.stroke();
+  // Plaza cobblestone rings
+  g.strokeStyle = 'rgba(210,190,160,0.45)'; g.lineWidth = 3;
+  for (let r = 80; r <= 340; r += 65) {
+    g.beginPath(); g.arc(1540, 390, r, 0, Math.PI * 2); g.stroke();
+  }
+  // Fountain in Plaza
+  g.fillStyle = '#7DD3FC';
+  g.beginPath(); g.arc(1540, 390, 56, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = '#FFFFFF'; g.lineWidth = 6; g.stroke();
+  g.fillStyle = '#BAE6FD';
+  g.beginPath(); g.arc(1540, 390, 26, 0, Math.PI * 2); g.fill();
+  // Miku Neon Rhythm Stage
+  const stageGrad = g.createRadialGradient(1860, 390, 10, 1860, 390, 120);
+  stageGrad.addColorStop(0, '#5EEAD4');
+  stageGrad.addColorStop(0.7, '#0F766E');
+  stageGrad.addColorStop(1, '#181A1F');
+  g.fillStyle = stageGrad;
+  g.beginPath(); g.arc(1860, 390, 112, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = '#2DD4BF'; g.lineWidth = 6; g.stroke();
+
+  // 4. ZONE 3 (Bottom-Left: 0..1180, 820..1600) — Sunny Beach, Wooden Pier & Grade 5 Sailboat
+  // Golden sand
+  g.fillStyle = '#FDE68A';
+  g.beginPath(); g.roundRect(24, 820, 1140, 450, 44); g.fill();
+  // Turquoise Ocean
+  const seaGrad = g.createLinearGradient(0, 1210, 0, 1600);
+  seaGrad.addColorStop(0, '#38BDF8');
+  seaGrad.addColorStop(0.5, '#0EA5E9');
+  seaGrad.addColorStop(1, '#0284C7');
+  g.fillStyle = seaGrad;
+  g.fillRect(0, 1220, 1220, 380);
+  // Shore foam curve
+  g.strokeStyle = 'rgba(255,255,255,0.75)'; g.lineWidth = 14;
+  g.beginPath(); g.moveTo(0, 1225);
+  for (let x = 0; x <= 1220; x += 60) g.lineTo(x, 1225 + Math.sin(x * 0.03) * 10);
+  g.stroke();
+  // Wooden Fishing Pier
+  g.fillStyle = '#B45309';
+  g.beginPath(); g.roundRect(390, 1180, 140, 210, 14); g.fill();
+  g.strokeStyle = '#78350F'; g.lineWidth = 5; g.stroke();
+  for (let py = 1200; py < 1380; py += 22) {
+    g.strokeStyle = '#92400E'; g.lineWidth = 3;
+    g.beginPath(); g.moveTo(395, py); g.lineTo(525, py); g.stroke();
+  }
+  // Starfish & seashells on beach
+  const beachProps = [[160,960,'⭐'],[310,1090,'🐚'],[720,980,'⭐'],[880,1110,'🦀'],[1040,940,'🌴'],[120,890,'🌴']];
+  g.font = '32px sans-serif'; g.textAlign = 'center';
+  beachProps.forEach(([bx,by,em]) => g.fillText(em, bx, by));
+
+  // 5. ZONE 4 (Bottom-Right: 1220..2400, 820..1600) — Demon Slayer Forest, Torii Boss & Locked Bridge
+  g.fillStyle = '#2F855A';
+  g.beginPath(); g.roundRect(1240, 820, 920, 740, 48); g.fill();
+  g.strokeStyle = '#22543D'; g.lineWidth = 8; g.stroke();
+  // Eastern River/Strait for the Locked Bridge
+  g.fillStyle = '#0EA5E9';
+  g.fillRect(2120, 820, 280, 780);
+  // Locked Wooden Bridge over the Strait
+  g.fillStyle = '#C27803';
+  g.fillRect(2090, 1150, 310, 120);
+  g.strokeStyle = '#78350F'; g.lineWidth = 6; g.strokeRect(2090, 1150, 310, 120);
+  for (let bx = 2110; bx < 2390; bx += 26) {
+    g.beginPath(); g.moveTo(bx, 1150); g.lineTo(bx, 1270); g.stroke();
+  }
+  // Boss Torii Arena Circle
+  g.fillStyle = '#4A1D24';
+  g.beginPath(); g.arc(1760, 1180, 124, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = '#FF4D6D'; g.lineWidth = 7; g.stroke();
+  // Forest pine trees around perimeter
+  g.font = '44px sans-serif';
+  [[1330,920],[1460,890],[1620,900],[1960,910],[1350,1440],[1560,1480],[1920,1470]].forEach(([tx,ty])=>{
+    g.fillText('🌲', tx, ty);
+  });
+
+  // 6. Connecting Stone Roads between all 4 zones
+  g.fillStyle = '#E7DEC8';
+  g.fillRect(1140, 375, 140, 90); // Z1 <-> Z2
+  g.fillRect(540, 740, 90, 120);  // Z1 <-> Z3
+  g.fillRect(1720, 740, 90, 120); // Z2 <-> Z4
+  g.fillRect(1140, 1120, 140, 90);// Z3 <-> Z4
+
+  // Zone Title Watermarks on Ground
+  g.font = '900 26px "Microsoft YaHei", sans-serif';
+  g.fillStyle = 'rgba(255,255,255,0.88)';
+  g.textAlign = 'center';
+  g.fillText('🌸 樱花校园操场 · 彩虹门追逐赛', 590, 95);
+  g.fillText('🏰 魔法图书馆广场 · 宝箱 & 节奏舞台', 1760, 95);
+  g.fillText('🏖️ 阳光海滨沙滩 · 踩脚印 & 码头钓鱼', 590, 875);
+  g.fillText('🌲 鬼灭试炼森林 · 词王 BOSS & 跨海锁桥', 1680, 875);
+}
+
+// === LIVE GAME STATE ===
+let running = false;
+let pausedForMiniGame = false;
+let rafId = null;
+let lastTs = 0;
 let activePool = [];
-let players = [];
-let gates = [];
-let particles = [];
-let floatTexts = [];
-let currentTarget = null;
-let timeLeft = 90;
-let timerInt = null;
-let animId = null;
-let frameCount = 0;
+let activeWord = null;
 let combo = 0;
-let sessionCoins = 0;
-let sessionCorrect = 0;
-let sessionRescues = 0;
-let sessionCatches = 0;
-let sessionWrong = [];
-let cam = { x: 960, y: 540, zoom: 1.05, shake: 0 };
+let player = null;
+let aiPlayers = [];
+let hunters = [];
+let gates = [];
+let chests = [];
+let particles = [];
+let footprints = [];
+let sakuraPetals = [];
+let floatingTexts = [];
+let camera = { x: 0, y: 0 };
 let keys = {};
-let joyVec = { x: 0, y: 0, active: false };
+let joy = { active: false, dx: 0, dy: 0 };
+let nearestInteract = null;
+
+const canvas = document.getElementById('worldCanvas');
+const ctx = canvas.getContext('2d');
+const miniCanvas = document.getElementById('minimap');
+const mctx = miniCanvas.getContext('2d');
 
 function resizeCanvas() {
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
 }
 window.addEventListener('resize', resizeCanvas);
-window.addEventListener('keydown', e => {
-  keys[e.key.toLowerCase()] = true;
-  if (e.code === 'Space' && gameRunning) { e.preventDefault(); triggerManualHop(); }
-});
-window.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
 
-// Virtual Joystick (Touch + Mouse!)
-const joyZone = document.getElementById('joyZone');
-const joyKnob = document.getElementById('joyKnob');
-function updateJoy(clientX, clientY) {
-  const rect = joyZone.getBoundingClientRect();
-  const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
-  let dx = clientX - cx, dy = clientY - cy;
-  const dist = Math.hypot(dx, dy);
-  const maxR = 46;
-  if (dist > maxR) { dx = (dx / dist) * maxR; dy = (dy / dist) * maxR; }
-  joyKnob.style.transform = `translate(${dx}px, ${dy}px)`;
-  joyVec.x = dx / maxR; joyVec.y = dy / maxR;
-}
-function resetJoy() {
-  joyVec.active = false; joyVec.x = 0; joyVec.y = 0;
-  joyKnob.style.transform = 'translate(0px, 0px)';
-}
-joyZone.addEventListener('pointerdown', e => { joyZone.setPointerCapture(e.pointerId); joyVec.active = true; updateJoy(e.clientX, e.clientY); });
-joyZone.addEventListener('pointermove', e => { if (joyVec.active) updateJoy(e.clientX, e.clientY); });
-joyZone.addEventListener('pointerup', resetJoy);
-joyZone.addEventListener('pointercancel', resetJoy);
-
-function toggleAutoSteer() {
-  autoSteer = !autoSteer;
-  document.getElementById('autoBtn').textContent = autoSteer ? '🤖 智能辅助: 开' : '🤖 智能辅助: 关';
+function pickRandomWord() {
+  if (!activePool.length) return BUILTIN_UNITS[0].words[0];
+  return activePool[Math.floor(Math.random() * activePool.length)];
 }
 
-function triggerManualHop() {
-  const me = players[0];
-  if (!me || me.frozen || me.hopCooldown > 0) return;
-  me.hopZ = 22; me.hopVz = 6.5; me.hopCooldown = 45;
-  me.boostTimer = Math.max(me.boostTimer, 22);
-  playTone(460, 0.1, 'sine', 0.1, 740);
+function getDistractors(targetWord, count = 2) {
+  const others = activePool.filter(x => x.w !== targetWord.w);
+  const shuffled = [...others].sort(() => Math.random() - 0.5);
+  return shuffled.slice(0, count);
 }
 
-function startGame(overridePool = null) {
-  resizeCanvas();
+function setActiveWord(w) {
+  activeWord = w;
+  const el = document.getElementById('hudWordText');
+  const syls = w.syl || [w.w];
+  el.innerHTML = syls.map((s, i) => `<span class="syl-${i % 3}">${s}</span>`).join('');
+  spawnRainbowGates();
+}
+
+function speakActiveWord() {
+  if (activeWord) speakWord(activeWord.w);
+}
+
+function spawnRainbowGates() {
+  const distractors = getDistractors(activeWord, 2);
+  const opts = [
+    { label: activeWord.cn, correct: true, color: '#FFD83D' },
+    { label: distractors[0]?.cn || '跑步', correct: false, color: '#38BDF8' },
+    { label: distractors[1]?.cn || '学校', correct: false, color: '#F472B6' }
+  ].sort(() => Math.random() - 0.5);
+
+  const spots = [
+    { x: 350, y: 390 }, { x: 590, y: 270 }, { x: 830, y: 420 }
+  ];
+  gates = opts.map((o, i) => ({
+    x: spots[i].x, y: spots[i].y, r: 52,
+    label: o.label, correct: o.correct, color: o.color,
+    cooldown: 0
+  }));
+}
+
+function spawnChests() {
+  const spots = [
+    { x: 1380, y: 230 }, { x: 1680, y: 220 }, { x: 2140, y: 260 },
+    { x: 1410, y: 580 }, { x: 2120, y: 610 },
+    { x: 260, y: 1020 }, { x: 790, y: 1030 },
+    { x: 1420, y: 1290 }, { x: 1980, y: 1360 }
+  ];
+  chests = spots.map((s, idx) => ({
+    id: 'ch_' + idx, x: s.x, y: s.y, r: 34, opened: false, respawn: 0
+  }));
+}
+
+function pushTicker(msg) {
+  const box = document.getElementById('hudTicker');
+  const div = document.createElement('div');
+  div.className = 'tick-item';
+  div.textContent = msg;
+  box.prepend(div);
+  while (box.children.length > 2) box.lastChild.remove();
+  setTimeout(() => div.remove(), 3800);
+}
+
+function addFloatText(x, y, text, color = '#FFD83D') {
+  floatingTexts.push({ x, y, text, color, life: 1.1 });
+}
+
+function burstParticles(x, y, emoji, count = 10) {
+  for (let i = 0; i < count; i++) {
+    const a = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+    const sp = 90 + Math.random() * 140;
+    particles.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, emoji, life: 0.75 });
+  }
+}
+
+function getZoneName(x, y) {
+  if (x < 1200 && y < 800) return '🌸 樱花操场';
+  if (x >= 1200 && y < 800) return '🏰 魔法广场';
+  if (x < 1200 && y >= 800) return '🏖️ 海滨沙滩';
+  return '🌲 鬼灭森林';
+}
+
+function updateHudStats() {
+  document.getElementById('hudCoins').textContent = coins;
+  document.getElementById('hudLevel').textContent = `Lv.${getLevel()} · ${getLevelProg()}/100`;
+  document.getElementById('hudCombo').textContent = `🔥 ${combo}连击`;
+  document.getElementById('hudModeBtn').textContent = playerRole === 'runner'
+    ? '🏃 逃生探索（点我切换抓捕）'
+    : '⚡ 抓捕模式（点我切回逃生）';
+}
+
+function toggleModeInGame() {
+  playerRole = playerRole === 'runner' ? 'hunter' : 'runner';
+  updateHudStats();
+  pushTicker(playerRole === 'hunter' ? '⚡ 你变身抓捕者！快去全岛抓同学答题！' : '🏃 切回逃生探索模式！注意躲避猎人！');
+  sfxPad();
+}
+
+function teleportTo(tx, ty, label) {
+  if (!player) return;
+  player.x = tx; player.y = ty;
+  burstParticles(tx, ty, '✨', 12);
+  pushTicker(`🚀 瞬移到 ${label}`);
+  sfxPad();
+}
+
+function startGame() {
   const unit = allUnits.find(u => u.id === selectedUnitId) || allUnits[0];
-  activePool = overridePool ? [...overridePool] : [...unit.words];
-  const myNick = (document.getElementById('nickInput').value || '星光跑者').trim();
-  const mySkin = SKINS.find(s => s.id === selectedSkinId) || SKINS[0];
+  activePool = unit.words;
+  combo = 0;
+  pausedForMiniGame = false;
+  resizeCanvas();
+  buildWorldBg();
 
-  players = [];
-  const aiHunterCount = playerRole === 'runner' ? 3 : 0;
+  player = {
+    x: 590, y: 450, vx: 0, vy: 0, speed: 300,
+    skin: selectedSkinId, shield: 0, dashCd: 0, dashTimer: 0,
+    invuln: 2.0, stepAcc: 0, stepSide: 1, hidden: false
+  };
 
-  players.push({
-    id: 0, isMe: true, name: myNick, skin: playerRole === 'hunter' ? 'hunter' : mySkin.id,
-    color: playerRole === 'hunter' ? '#FF4D6D' : mySkin.color,
-    particle: playerRole === 'hunter' ? '🔥' : mySkin.particle,
-    role: playerRole, x: 420, y: 540, vx: 0, vy: 0, facing: 1,
-    baseSpeed: playerRole === 'hunter' ? 4.9 : 4.6,
-    boostTimer: 0, shieldTimer: 0, stunTimer: 0, frozen: false,
-    hopZ: 0, hopVz: 0, hopCooldown: 0, score: 0, stride: 0
+  aiPlayers = AI_ROSTER.map((r, i) => {
+    const zx = (r.zone % 2) * 1200 + 250 + Math.random() * 700;
+    const zy = Math.floor(r.zone / 2) * 800 + 180 + Math.random() * 440;
+    return {
+      name: r.name, skin: r.skin, x: zx, y: zy,
+      tx: zx, ty: zy, speed: 150 + Math.random() * 45,
+      bubble: '', bubbleT: 2 + Math.random() * 6, frozen: 0
+    };
   });
 
-  AI_ROSTER.forEach((ai, idx) => {
-    const isH = idx < aiHunterCount;
-    const skObj = SKINS.find(s => s.id === ai.skin) || SKINS[0];
-    players.push({
-      id: idx + 1, isMe: false, name: isH ? `追捕者·${ai.name}` : ai.name,
-      skin: isH ? 'hunter' : ai.skin,
-      color: isH ? '#FF4D6D' : skObj.color,
-      particle: isH ? '🔥' : skObj.particle,
-      role: isH ? 'hunter' : 'runner',
-      x: isH ? 1450 + (Math.random() - 0.5) * 260 : 350 + Math.random() * 1100,
-      y: 220 + Math.random() * 640,
-      vx: 0, vy: 0, facing: 1,
-      baseSpeed: isH ? 3.85 : 3.65,
-      boostTimer: 0, shieldTimer: 0, stunTimer: 0, frozen: false,
-      hopZ: 0, hopVz: 0, hopCooldown: 0, score: 0, stride: Math.random() * 10
-    });
-  });
+  hunters = [
+    { name: '猎人·暗影1号', x: 180, y: 180, speed: 182, stun: 0, homeX: 590, homeY: 390 },
+    { name: '猎人·森林守卫', x: 1450, y: 1120, speed: 175, stun: 0, homeX: 1680, homeY: 1150 }
+  ];
 
-  timeLeft = 90; combo = 0; sessionCoins = 0; sessionCorrect = 0; sessionRescues = 0; sessionCatches = 0;
-  sessionWrong = []; particles = []; floatTexts = []; frameCount = 0; gameRunning = true;
-  cam = { x: players[0].x, y: players[0].y, zoom: 1.05, shake: 0 };
+  sakuraPetals = Array.from({ length: 32 }, () => ({
+    x: Math.random() * 1200, y: Math.random() * 800,
+    vx: 18 + Math.random() * 20, vy: 22 + Math.random() * 24,
+    rot: Math.random() * Math.PI * 2
+  }));
+
+  footprints = [];
+  particles = [];
+  floatingTexts = [];
+  spawnChests();
+  setActiveWord(pickRandomWord());
+  speakActiveWord();
 
   document.getElementById('lobbyTopbar').style.display = 'none';
   document.getElementById('lobbyScreen').style.display = 'none';
   document.getElementById('gameScreen').style.display = 'block';
-  document.getElementById('hudRole').textContent = playerRole === 'hunter' ? '🎯 追捕者' : '🏃‍♀️ 逃生者';
-  document.getElementById('hudTime').textContent = 90;
-  document.getElementById('hudCombo').textContent = 0;
-  document.getElementById('hudCoins').textContent = 0;
-  document.getElementById('hudTicker').innerHTML = '';
+  updateHudStats();
+  pushTicker('🏝️ 欢迎登岛！去撞彩虹门、开宝箱、码头钓鱼或挑战森林BOSS！');
 
-  spawnWordGates();
-  pushTicker('🌸 12 人 2.5D 追逐赛开跑！冲撞穿过正确的彩虹单词门加速！');
-
-  clearInterval(timerInt);
-  timerInt = setInterval(() => {
-    if (!gameRunning) return;
-    timeLeft--;
-    document.getElementById('hudTime').textContent = timeLeft;
-    if (timeLeft <= 0) endGame('⏱ 时间到 · 精彩完赛！');
-  }, 1000);
-
-  cancelAnimationFrame(animId);
-  loop();
+  running = true;
+  lastTs = performance.now();
+  if (rafId) cancelAnimationFrame(rafId);
+  rafId = requestAnimationFrame(loop);
 }
 
 function exitGame() {
-  gameRunning = false;
-  clearInterval(timerInt);
-  cancelAnimationFrame(animId);
+  running = false;
+  if (rafId) cancelAnimationFrame(rafId);
   document.getElementById('gameScreen').style.display = 'none';
   document.getElementById('lobbyTopbar').style.display = 'flex';
   document.getElementById('lobbyScreen').style.display = 'block';
   refreshLobby();
 }
 
-function pushTicker(msg) {
-  const box = document.getElementById('hudTicker');
-  const d = document.createElement('div');
-  d.className = 'tick-item';
-  d.textContent = msg;
-  box.appendChild(d);
-  while (box.children.length > 2) box.removeChild(box.firstChild);
-  setTimeout(() => { if (d.parentNode) d.parentNode.removeChild(d); }, 3600);
-}
+// === INPUTS ===
+window.addEventListener('keydown', e => {
+  keys[e.code] = true;
+  if (e.code === 'Space' && running && !pausedForMiniGame) {
+    e.preventDefault();
+    triggerDashOrInteract();
+  }
+});
+window.addEventListener('keyup', e => { keys[e.code] = false; });
 
-function addFloatText(x, y, text, color = '#B8F135') {
-  floatTexts.push({ x, y, text, color, life: 52 });
+const joyZone = document.getElementById('joyZone');
+const joyKnob = document.getElementById('joyKnob');
+function handleJoy(cx, cy) {
+  const rect = joyZone.getBoundingClientRect();
+  const ox = rect.left + rect.width / 2, oy = rect.top + rect.height / 2;
+  let dx = cx - ox, dy = cy - oy;
+  const dist = Math.hypot(dx, dy), maxR = 44;
+  if (dist > maxR) { dx = (dx / dist) * maxR; dy = (dy / dist) * maxR; }
+  joyKnob.style.transform = `translate(${dx}px, ${dy}px)`;
+  joy.dx = dx / maxR; joy.dy = dy / maxR;
 }
+joyZone.addEventListener('pointerdown', e => { joy.active = true; joyZone.setPointerCapture(e.pointerId); handleJoy(e.clientX, e.clientY); });
+joyZone.addEventListener('pointermove', e => { if (joy.active) handleJoy(e.clientX, e.clientY); });
+joyZone.addEventListener('pointerup', () => { joy.active = false; joy.dx = 0; joy.dy = 0; joyKnob.style.transform = ''; });
 
-function spawnParticles(x, y, color, count = 18, emoji = null) {
-  for (let i = 0; i < count; i++) {
-    const a = (Math.PI * 2 * i) / count + Math.random() * 0.4;
-    const sp = 2.2 + Math.random() * 5.2;
-    particles.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 30 + Math.random() * 14, color, r: 4 + Math.random() * 4, emoji: i % 3 === 0 ? emoji : null });
+miniCanvas.addEventListener('click', e => {
+  if (!player) return;
+  const r = miniCanvas.getBoundingClientRect();
+  const wx = ((e.clientX - r.left) / r.width) * WORLD_W;
+  const wy = ((e.clientY - r.top) / r.height) * WORLD_H;
+  teleportTo(Math.max(80, Math.min(WORLD_W - 80, wx)), Math.max(80, Math.min(WORLD_H - 80, wy)), getZoneName(wx, wy));
+});
+
+function triggerDashOrInteract() {
+  if (nearestInteract) {
+    triggerNearestInteract();
+    return;
+  }
+  if (player && player.dashCd <= 0) {
+    player.dashTimer = 0.28;
+    player.dashCd = 1.6;
+    const sk = SKINS.find(s => s.id === player.skin) || SKINS[0];
+    burstParticles(player.x, player.y, sk.particle, 8);
+    sfxPad();
   }
 }
 
-function speakCurrent() {
-  if (currentTarget) speakWord(currentTarget.w);
-}
+// === INTERACTIONS & MINI-GAMES ===
+let miniState = { word: null, chest: null, captureTarget: null };
+let fishState = { target: null, score: 0, timer: null };
+let rhythmState = { target: null, score: 0, timeLeft: 20, loop: null };
+let bossState = { hp: 5, word: null };
 
-function spawnWordGates() {
-  const target = activePool[Math.floor(Math.random() * activePool.length)];
-  currentTarget = target;
-  const others = activePool.filter(x => x.w !== target.w).sort(() => Math.random() - 0.5).slice(0, 2);
-  const choices = [target, ...others].sort(() => Math.random() - 0.5);
-
-  // Pick 3 well-spaced spots not directly on top of player
-  const me = players[0];
-  const spots = [...GATE_SPOTS].sort((a, b) => Math.hypot(b.x - me.x, b.y - me.y) - Math.hypot(a.x - me.x, a.y - me.y)).slice(0, 3);
-  // Shuffle spots
-  spots.sort(() => Math.random() - 0.5);
-
-  gates = choices.map((wordObj, i) => ({
-    x: spots[i].x + (Math.random() - 0.5) * 100,
-    y: spots[i].y + (Math.random() - 0.5) * 60,
-    w: 165, h: 72,
-    wordObj,
-    isCorrect: wordObj.w === target.w,
-    label: gateDir === 'en2cn' ? wordObj.cn : wordObj.w,
-    cooldown: 0
-  }));
-
-  // Update top-center word pill
-  const pillText = document.getElementById('hudWordText');
-  if (gateDir === 'en2cn') {
-    const parts = target.syl || [target.w];
-    pillText.innerHTML = parts.map((p, i) => `<span class="syl-${i % 3}">${p}</span>`).join('<span style="color:#CBD5E1;margin:0 2px;">·</span>');
-    speakWord(target.w);
-  } else {
-    pillText.textContent = target.cn;
-  }
-}
-
-// === MAIN 60FPS LOOP ===
-function loop() {
-  if (!gameRunning) return;
-  frameCount++;
-  updatePhysics();
-  renderScene();
-  renderMinimap();
-  animId = requestAnimationFrame(loop);
-}
-
-function updatePhysics() {
-  const me = players[0];
-
-  // Lively AI broadcasts every 4s
-  if (frameCount % 240 === 0) {
-    const ai = players[1 + Math.floor(Math.random() * 11)];
-    if (ai && !ai.frozen) {
-      ai.boostTimer = 90;
-      const w = activePool[Math.floor(Math.random() * activePool.length)];
-      pushTicker(`⚡ ${ai.name} 撞穿「${w.w}」彩虹门加速冲刺！`);
-    }
-  }
-
-  players.forEach(p => {
-    if (p.boostTimer > 0) p.boostTimer--;
-    if (p.shieldTimer > 0) p.shieldTimer--;
-    if (p.stunTimer > 0) p.stunTimer--;
-    if (p.hopCooldown > 0) p.hopCooldown--;
-    if (p.hopZ > 0 || p.hopVz !== 0) {
-      p.hopZ += p.hopVz;
-      p.hopVz -= 0.45;
-      if (p.hopZ <= 0) { p.hopZ = 0; p.hopVz = 0; }
-    }
-    if (p.frozen) return;
-
-    const spd = p.baseSpeed * (p.stunTimer > 0 ? 0.45 : 1) * (p.boostTimer > 0 ? 1.65 : 1) * (p.shieldTimer > 0 ? 1.15 : 1);
-    let dx = 0, dy = 0;
-
-    if (p.isMe) {
-      if (keys['arrowup'] || keys['w']) dy -= 1;
-      if (keys['arrowdown'] || keys['s']) dy += 1;
-      if (keys['arrowleft'] || keys['a']) dx -= 1;
-      if (keys['arrowright'] || keys['d']) dx += 1;
-      if (joyVec.active) { dx = joyVec.x; dy = joyVec.y; }
-
-      if (dx === 0 && dy === 0 && autoSteer) {
-        const correctGate = gates.find(g => g.isCorrect);
-        if (correctGate) { dx = correctGate.x - p.x; dy = correctGate.y - p.y; }
-      }
-    } else {
-      // AI classmates run lively paths
-      if (p.role === 'hunter') {
-        let best = null, bd = 9999;
-        players.filter(o => o.role === 'runner' && !o.frozen).forEach(r => {
-          const d = Math.hypot(r.x - p.x, r.y - p.y);
-          if (d < bd) { bd = d; best = r; }
-        });
-        if (best) { dx = best.x - p.x; dy = best.y - p.y; }
+function triggerNearestInteract() {
+  if (!nearestInteract || pausedForMiniGame) return;
+  const it = nearestInteract;
+  if (it.type === 'chest') openChestQuiz(it.ref);
+  else if (it.type === 'landmark') {
+    if (it.ref.id === 'fishing_pier') openFishingGame();
+    else if (it.ref.id === 'rhythm_stage') openRhythmGame();
+    else if (it.ref.id === 'boss_torii') openBossGame();
+    else if (it.ref.id === 'locked_bridge' || it.ref.id === 'grade5_boat') {
+      if (isBridgeUnlocked()) {
+        pushTicker('⛵ 恭喜！跨海木桥与五年级帆船已解锁，快去导词表开启五年级冒险！');
+        sfxLevelUp();
+        openImportModal();
       } else {
-        players.filter(o => o.role === 'hunter').forEach(h => {
-          const d = Math.hypot(p.x - h.x, p.y - h.y) + 1;
-          if (d < 280) { dx += (p.x - h.x) / (d * d) * 1800; dy += (p.y - h.y) / (d * d) * 1800; }
-        });
-        // Orbit track smoothly
-        const ang = Math.atan2(p.y - WORLD_H / 2, p.x - WORLD_W / 2) + 0.04;
-        dx += Math.cos(ang + Math.PI / 2) * 1.4;
-        dy += Math.sin(ang + Math.PI / 2) * 1.4;
+        const need = 10 - getLevel();
+        pushTicker(`🔒 还差 ${need} 级解锁【五年级海滨都市】！多开宝箱/钓鱼/打BOSS升级！`);
+        sfxBad();
       }
     }
+  }
+}
 
-    const len = Math.hypot(dx, dy);
-    if (len > 0.04) {
-      p.vx = (dx / len) * spd;
-      p.vy = (dy / len) * spd;
-      p.x = Math.max(120, Math.min(WORLD_W - 120, p.x + p.vx));
-      p.y = Math.max(120, Math.min(WORLD_H - 120, p.y + p.vy));
-      if (Math.abs(p.vx) > 0.3) p.facing = p.vx >= 0 ? 1 : -1;
-      p.stride += spd * 0.08;
+function closeMiniGame(id) {
+  document.getElementById(id).classList.remove('show');
+  pausedForMiniGame = false;
+  if (rhythmState.loop) { clearInterval(rhythmState.loop); rhythmState.loop = null; }
+  if (fishState.timer) { clearInterval(fishState.timer); fishState.timer = null; }
+}
 
-      // Elemental boost trail particles!
-      if (p.boostTimer > 0 && frameCount % 3 === 0) {
-        particles.push({
-          x: p.x - p.facing * 18, y: p.y + 8,
-          vx: -p.vx * 0.25 + (Math.random() - 0.5), vy: -p.vy * 0.25 - 0.5,
-          life: 22, color: p.color, r: 5, emoji: frameCount % 9 === 0 ? p.particle : null
-        });
-      }
+// 1. TREASURE CHEST / CAPTURE QUIZ
+function openChestQuiz(chestObj, captureAi = null) {
+  pausedForMiniGame = true;
+  const w = pickRandomWord();
+  miniState = { word: w, chest: chestObj, captureTarget: captureAi };
+  document.getElementById('chestBadge').textContent = captureAi ? `⚡ 抓捕成功：${captureAi.name}！` : '🎁 黄金单词宝箱';
+  document.getElementById('chestHint').textContent = captureAi ? '答对单词即可冻结对手并拿 +35 金币！' : '选出正确中文，打开宝箱爆金币与经验！';
+  document.getElementById('chestWord').textContent = w.w;
+  document.getElementById('chestFeedback').textContent = '';
+
+  const opts = [w, ...getDistractors(w, 2)].sort(() => Math.random() - 0.5);
+  document.getElementById('chestChoices').innerHTML = opts.map(o => `
+    <button class="choice-btn" onclick="answerChest(this, ${o.w === w.w})">${o.cn}</button>
+  `).join('');
+  document.getElementById('chestOverlay').classList.add('show');
+  speakWord(w.w);
+}
+
+function answerChest(btn, isOk) {
+  const fb = document.getElementById('chestFeedback');
+  if (isOk) {
+    btn.classList.add('ok');
+    combo++;
+    const rewardCoins = miniState.captureTarget ? 35 : 30;
+    addReward(rewardCoins, 25, miniState.word);
+    sfxOk(combo);
+    fb.style.color = '#15803D';
+    fb.textContent = `🎉 答对了！+${rewardCoins} 金币 · +25 XP！`;
+    if (miniState.chest) { miniState.chest.opened = true; miniState.chest.respawn = 18; }
+    if (miniState.captureTarget) miniState.captureTarget.frozen = 6;
+    burstParticles(player.x, player.y, '🪙', 14);
+    setTimeout(() => closeMiniGame('chestOverlay'), 750);
+  } else {
+    btn.classList.add('bad');
+    combo = 0;
+    recordWrong(miniState.word);
+    sfxBad();
+    fb.style.color = '#E11D48';
+    fb.textContent = `再听一遍！正确答案是「${miniState.word.cn}」`;
+    speakWord(miniState.word.w);
+  }
+}
+
+// 2. PIER WORD FISHING MINI-GAME
+function openFishingGame() {
+  pausedForMiniGame = true;
+  fishState.score = 0;
+  document.getElementById('fishScore').textContent = '🐟 已钓起：0 条';
+  document.getElementById('fishFeedback').textContent = '点击游动的单词鱼收竿！';
+  document.getElementById('fishOverlay').classList.add('show');
+  nextFishRound();
+}
+
+function nextFishRound() {
+  const w = pickRandomWord();
+  fishState.target = w;
+  document.getElementById('fishPrompt').textContent = w.cn;
+  speakWord(w.w);
+
+  const pond = document.getElementById('fishPond');
+  const opts = [w, ...getDistractors(w, 2)].sort(() => Math.random() - 0.5);
+  const icons = ['🐠', '🐟', '🐡'];
+  pond.innerHTML = opts.map((o, i) => {
+    const top = 26 + i * 62;
+    const left = 12 + Math.random() * 52;
+    return `<div class="fish-item" style="top:${top}px;left:${left}%;" onclick="catchFish(${o.w === w.w}, '${o.w}')">${icons[i]} ${o.w}</div>`;
+  }).join('');
+}
+
+function catchFish(isOk, chosen) {
+  const fb = document.getElementById('fishFeedback');
+  if (isOk) {
+    fishState.score++;
+    combo++;
+    addReward(25, 22, fishState.target);
+    sfxOk(combo);
+    document.getElementById('fishScore').textContent = `🐟 已钓起：${fishState.score} 条`;
+    fb.style.color = '#15803D';
+    fb.textContent = `🎣 上钩啦！${chosen} (+25币 +22XP)`;
+    setTimeout(() => { if (pausedForMiniGame) nextFishRound(); }, 550);
+  } else {
+    combo = 0;
+    recordWrong(fishState.target);
+    sfxBad();
+    fb.style.color = '#E11D48';
+    fb.textContent = `🐟 跑掉啦！提示：听发音再钓「${fishState.target.cn}」`;
+    speakWord(fishState.target.w);
+  }
+}
+
+// 3. MIKU RHYTHM WHACK-A-WORD (9-PAD)
+function openRhythmGame() {
+  pausedForMiniGame = true;
+  rhythmState.score = 0;
+  rhythmState.timeLeft = 20;
+  document.getElementById('rhythmScore').textContent = '⭐ 0 分';
+  document.getElementById('rhythmTimer').textContent = '⏱ 20s';
+  document.getElementById('rhythmOverlay').classList.add('show');
+  setupRhythmWave();
+
+  if (rhythmState.loop) clearInterval(rhythmState.loop);
+  rhythmState.loop = setInterval(() => {
+    rhythmState.timeLeft--;
+    document.getElementById('rhythmTimer').textContent = `⏱ ${rhythmState.timeLeft}s`;
+    if (rhythmState.timeLeft <= 0) {
+      clearInterval(rhythmState.loop); rhythmState.loop = null;
+      const bonus = rhythmState.score * 15;
+      addReward(bonus, rhythmState.score * 12);
+      pushTicker(`🎵 初音舞台结算：敲中 ${rhythmState.score} 次，赢 +${bonus} 金币！`);
+      closeMiniGame('rhythmOverlay');
     }
+  }, 1000);
+}
 
-    // Track Cyan Boost Pads!
-    BOOST_PADS.forEach(pad => {
-      if (Math.hypot(p.x - pad.x, p.y - pad.y) < pad.r && p.boostTimer < 50) {
-        p.boostTimer = 95;
-        if (p.isMe) { sfxPad(); addFloatText(p.x, p.y - 50, '⚡ 加速踏板！', '#38BDF8'); }
-      }
-    });
+function setupRhythmWave() {
+  const w = pickRandomWord();
+  rhythmState.target = w;
+  document.getElementById('rhythmPrompt').textContent = w.cn;
+  speakWord(w.w);
+
+  const opts = [w, ...getDistractors(w, 2)];
+  const slots = Array(9).fill(null);
+  const picks = [0,1,2,3,4,5,6,7,8].sort(() => Math.random() - 0.5).slice(0, 3);
+  picks.forEach((idx, i) => { slots[idx] = opts[i]; });
+
+  document.getElementById('moleGrid').innerHTML = slots.map((item, i) => {
+    if (!item) return `<div class="mole-hole">·</div>`;
+    return `<div class="mole-hole up" onclick="hitMole(this, ${item.w === w.w})">🎵<br/>${item.w}</div>`;
+  }).join('');
+}
+
+function hitMole(el, isOk) {
+  const fb = document.getElementById('rhythmFeedback');
+  if (isOk) {
+    el.classList.add('hit');
+    rhythmState.score++;
+    combo++;
+    masteredSet.add(rhythmState.target.w);
+    sfxOk(combo);
+    document.getElementById('rhythmScore').textContent = `⭐ ${rhythmState.score} 分`;
+    fb.style.color = '#15803D';
+    fb.textContent = `✨ Perfect! ${rhythmState.target.w} = ${rhythmState.target.cn}`;
+    setTimeout(() => { if (rhythmState.loop) setupRhythmWave(); }, 320);
+  } else {
+    el.classList.add('miss');
+    recordWrong(rhythmState.target);
+    sfxBad();
+    fb.style.color = '#E11D48';
+    fb.textContent = `敲错啦！要找「${rhythmState.target.cn}」`;
+  }
+}
+
+// 4. DEMON SLAYER BOSS 5-COMBO DUEL
+function openBossGame() {
+  pausedForMiniGame = true;
+  bossState.hp = 5;
+  document.getElementById('bossOverlay').classList.add('show');
+  nextBossTurn();
+}
+
+function nextBossTurn() {
+  const w = pickRandomWord();
+  bossState.word = w;
+  document.getElementById('bossHpText').textContent = `${bossState.hp} / 5`;
+  document.getElementById('bossHpBar').style.width = `${(bossState.hp / 5) * 100}%`;
+  document.getElementById('bossWord').textContent = `${w.w} 🔊`;
+  speakWord(w.w);
+
+  const opts = [w, ...getDistractors(w, 2)].sort(() => Math.random() - 0.5);
+  document.getElementById('bossChoices').innerHTML = opts.map(o => `
+    <button class="choice-btn" onclick="hitBoss(this, ${o.w === w.w})">${o.cn}</button>
+  `).join('');
+}
+
+function hitBoss(btn, isOk) {
+  const fb = document.getElementById('bossFeedback');
+  if (isOk) {
+    btn.classList.add('ok');
+    bossState.hp--;
+    combo++;
+    masteredSet.add(bossState.word.w);
+    sfxOk(combo);
+    if (bossState.hp <= 0) {
+      document.getElementById('bossHpBar').style.width = '0%';
+      addReward(80, 60, bossState.word);
+      sfxLevelUp();
+      fb.style.color = '#15803D';
+      fb.textContent = '⚔️ 斩杀暗影词王！爆出 +80 金币 & +60 XP！';
+      burstParticles(player.x, player.y, '🔥', 18);
+      setTimeout(() => closeMiniGame('bossOverlay'), 900);
+    } else {
+      fb.style.color = '#15803D';
+      fb.textContent = `⚔️ 暴击命中！BOSS 还剩 ${bossState.hp} 格血！`;
+      setTimeout(nextBossTurn, 420);
+    }
+  } else {
+    btn.classList.add('bad');
+    combo = 0;
+    recordWrong(bossState.word);
+    sfxBad();
+    fb.style.color = '#E11D48';
+    fb.textContent = `格挡失败！正确含义是「${bossState.word.cn}」`;
+  }
+}
+
+// === MAIN GAME LOOP ===
+function loop(ts) {
+  if (!running) return;
+  const dt = Math.min(0.05, (ts - lastTs) / 1000);
+  lastTs = ts;
+  if (!pausedForMiniGame) update(dt);
+  draw();
+  rafId = requestAnimationFrame(loop);
+}
+
+function update(dt) {
+  // 1. Player Movement
+  let mx = 0, my = 0;
+  if (keys['KeyW'] || keys['ArrowUp']) my -= 1;
+  if (keys['KeyS'] || keys['ArrowDown']) my += 1;
+  if (keys['KeyA'] || keys['ArrowLeft']) mx -= 1;
+  if (keys['KeyD'] || keys['ArrowRight']) mx += 1;
+  if (joy.active) { mx = joy.dx; my = joy.dy; }
+  const len = Math.hypot(mx, my);
+  if (len > 1) { mx /= len; my /= len; }
+
+  if (player.dashCd > 0) player.dashCd -= dt;
+  if (player.dashTimer > 0) player.dashTimer -= dt;
+  if (player.invuln > 0) player.invuln -= dt;
+  if (player.shield > 0) player.shield -= dt;
+
+  const sp = player.speed * (player.dashTimer > 0 ? 1.85 : 1) * (playerRole === 'hunter' ? 1.12 : 1);
+  player.vx = mx * sp;
+  player.vy = my * sp;
+  player.x = Math.max(48, Math.min(WORLD_W - 48, player.x + player.vx * dt));
+  player.y = Math.max(48, Math.min(WORLD_H - 48, player.y + player.vy * dt));
+
+  // Keep player out of deep ocean except on pier
+  if (player.x < 1180 && player.y > 1235) {
+    const onPier = player.x > 395 && player.x < 525 && player.y < 1385;
+    if (!onPier) player.y = 1235;
+  }
+  // Keep player from crossing locked bridge before Lv.10
+  if (!isBridgeUnlocked() && player.x > 2110 && player.y > 820) {
+    player.x = 2110;
+  }
+
+  // Beach Footprints! (Inspired by 教学游戏(3))
+  const onBeach = player.x < 1160 && player.y > 830 && player.y < 1230;
+  if (onBeach && Math.hypot(player.vx, player.vy) > 30) {
+    player.stepAcc += Math.hypot(player.vx, player.vy) * dt;
+    if (player.stepAcc > 22) {
+      player.stepAcc = 0;
+      player.stepSide *= -1;
+      const ang = Math.atan2(player.vy, player.vx);
+      const px = player.x + Math.cos(ang + Math.PI / 2) * 8 * player.stepSide;
+      const py = player.y + 18 + Math.sin(ang + Math.PI / 2) * 8 * player.stepSide;
+      footprints.push({ x: px, y: py, ang, life: 5.0 });
+      if (footprints.length > 80) footprints.shift();
+    }
+  }
+
+  // Bush Hiding Check
+  player.hidden = BUSHES.some(b => Math.hypot(player.x - b.x, player.y - b.y) < b.r);
+
+  // Boost Pads
+  BOOST_PADS.forEach(p => {
+    if (Math.hypot(player.x - p.x, player.y - p.y) < p.r + 18 && player.dashTimer <= 0) {
+      player.dashTimer = 0.7;
+      sfxPad();
+      addFloatText(player.x, player.y - 30, '⚡ 极速加速！', '#B8F135');
+    }
   });
 
-  // PLAYER GATE SMASH COLLISION!
-  for (const g of gates) {
-    if (g.cooldown > 0) { g.cooldown--; continue; }
-    if (!me.frozen && Math.abs(me.x - g.x) < 76 && Math.abs(me.y - g.y) < 48) {
-      if (g.isCorrect) {
+  // Update Zone HUD
+  document.getElementById('hudZone').textContent = getZoneName(player.x, player.y) + (player.hidden ? ' (🌿隐身)' : '');
+
+  // 2. Rainbow Word Gates (Zone 1)
+  gates.forEach(g => {
+    if (g.cooldown > 0) g.cooldown -= dt;
+    if (g.cooldown <= 0 && Math.hypot(player.x - g.x, player.y - g.y) < g.r + 14) {
+      if (g.correct) {
         combo++;
-        sessionCorrect++;
-        const gain = 20 + Math.min(combo * 5, 30);
-        sessionCoins += gain;
-        coins += gain;
-        masteredSet.add(g.wordObj.w);
-        localStorage.setItem('ec2_coins', String(coins));
-        localStorage.setItem('ec2_mastered', JSON.stringify([...masteredSet]));
-
-        me.boostTimer = 210; // 3.5s super dash!
-        cam.shake = 10;
-        sfxSmash(combo);
-        speakWord(g.wordObj.w);
-        spawnParticles(g.x, g.y, '#B8F135', 32, me.particle);
-        addFloatText(g.x, g.y - 40, `✓ ${g.wordObj.w}！+${gain}积分`, '#B8F135');
-
+        addReward(15 + combo * 3, 15, activeWord);
+        sfxOk(combo);
+        burstParticles(g.x, g.y, '✨', 14);
+        addFloatText(g.x, g.y - 30, `✓ ${activeWord.w} +${15 + combo * 3}币`, '#B8F135');
         if (combo % 3 === 0) {
-          me.shieldTimer = 300;
-          sfxShield();
-          pushTicker(`✨ 你触发了 Magic Band 魔法手环 5 秒无敌护盾！`);
+          player.shield = 6.0;
+          pushTicker('🛡️ 3连击触发【魔法手环护盾】！6秒震飞猎人！');
         }
-        document.getElementById('hudCombo').textContent = combo;
-        document.getElementById('hudCoins').textContent = sessionCoins;
-        spawnWordGates();
-        break;
+        setActiveWord(pickRandomWord());
+        speakActiveWord();
       } else {
-        // Wrong gate -> gentle bounce + log wrong word!
-        g.cooldown = 45;
+        g.cooldown = 1.2;
         combo = 0;
-        me.stunTimer = 55;
-        me.x -= me.vx * 10; me.y -= me.vy * 10;
-        cam.shake = 7;
-        sfxBounce();
-        spawnParticles(g.x, g.y, '#FF4D6D', 14);
-        addFloatText(g.x, g.y - 40, `✕ 正确答案：${currentTarget.cn}`, '#FF4D6D');
-        if (!sessionWrong.find(x => x.w === currentTarget.w)) sessionWrong.push(currentTarget);
-        if (!wrongWords.find(x => x.w === currentTarget.w)) {
-          wrongWords.unshift(currentTarget);
-          localStorage.setItem('ec2_wrong', JSON.stringify(wrongWords.slice(0, 60)));
-        }
-        document.getElementById('hudCombo').textContent = 0;
+        recordWrong(activeWord);
+        sfxBad();
+        addFloatText(g.x, g.y - 30, '✕ 撞错门啦！', '#FF4D6D');
+        updateHudStats();
       }
     }
+  });
+
+  // 3. Chests respawn & nearest interact detection
+  nearestInteract = null;
+  let bestD = 9999;
+  chests.forEach(c => {
+    if (c.opened) {
+      c.respawn -= dt;
+      if (c.respawn <= 0) c.opened = false;
+      return;
+    }
+    const d = Math.hypot(player.x - c.x, player.y - c.y);
+    if (d < 74 && d < bestD) { bestD = d; nearestInteract = { type: 'chest', ref: c, label: '🎁 按空格 / 点我打开单词宝箱' }; }
+  });
+  LANDMARKS.forEach(lm => {
+    const d = Math.hypot(player.x - lm.x, player.y - lm.y);
+    if (d < lm.r && d < bestD) { bestD = d; nearestInteract = { type: 'landmark', ref: lm, label: lm.label }; }
+  });
+
+  const ib = document.getElementById('interactBtn');
+  if (nearestInteract) {
+    ib.style.display = 'flex';
+    ib.textContent = nearestInteract.label;
+  } else {
+    ib.style.display = 'none';
   }
 
-  // CATCH & RESCUE COLLISIONS
-  const hunters = players.filter(p => p.role === 'hunter');
-  const runners = players.filter(p => p.role === 'runner');
+  // 4. AI Classmates (11 lively players across all 4 zones)
+  aiPlayers.forEach(ai => {
+    if (ai.frozen > 0) { ai.frozen -= dt; return; }
+    const dist = Math.hypot(ai.tx - ai.x, ai.ty - ai.y);
+    if (dist < 24) {
+      ai.tx = 120 + Math.random() * 1950;
+      ai.ty = 120 + Math.random() * 1050;
+    } else {
+      ai.x += ((ai.tx - ai.x) / dist) * ai.speed * dt;
+      ai.y += ((ai.ty - ai.y) / dist) * ai.speed * dt;
+    }
+    ai.bubbleT -= dt;
+    if (ai.bubbleT <= 0) {
+      ai.bubble = AI_CHATTER[Math.floor(Math.random() * AI_CHATTER.length)];
+      ai.bubbleT = 5 + Math.random() * 7;
+    }
+    // If player is Hunter, tagging an AI opens capture quiz!
+    if (playerRole === 'hunter' && Math.hypot(player.x - ai.x, player.y - ai.y) < 42) {
+      openChestQuiz(null, ai);
+    }
+  });
 
+  // 5. Hunters (Active in Runner Mode)
   hunters.forEach(h => {
-    runners.forEach(r => {
-      if (r.frozen || r.shieldTimer > 0) return;
-      if (Math.hypot(h.x - r.x, h.y - r.y) < 44) {
-        r.frozen = true;
-        spawnParticles(r.x, r.y, '#FF4D6D', 20);
-        if (h.isMe) {
-          sessionCatches++;
-          sessionCoins += 60; coins += 60;
-          localStorage.setItem('ec2_coins', String(coins));
-          document.getElementById('hudCoins').textContent = sessionCoins;
-          cam.shake = 9;
-          sfxSmash(3);
-          addFloatText(r.x, r.y - 45, `🎯 抓获 +60积分!`, '#FFD83D');
-          pushTicker(`🎯 你抓住了 ${r.name}！+60 积分！`);
-        } else if (r.isMe) {
-          sfxBounce();
-          pushTicker(`❄️ 你被抓住了！2 秒后自动挣脱或等队友解救！`);
-          setTimeout(() => { if (gameRunning && r.frozen) { r.frozen = false; r.shieldTimer = 150; } }, 2200);
-        }
+    if (h.stun > 0) { h.stun -= dt; return; }
+    const distToP = Math.hypot(player.x - h.x, player.y - h.y);
+    const chase = playerRole === 'runner' && !player.hidden && distToP < 480;
+    const tx = chase ? player.x : h.homeX + Math.sin(performance.now() * 0.0008) * 220;
+    const ty = chase ? player.y : h.homeY + Math.cos(performance.now() * 0.0007) * 160;
+    const d = Math.hypot(tx - h.x, ty - h.y);
+    if (d > 8) {
+      h.x += ((tx - h.x) / d) * h.speed * dt;
+      h.y += ((ty - h.y) / d) * h.speed * dt;
+    }
+    if (playerRole === 'runner' && player.invuln <= 0 && !player.hidden && distToP < 38) {
+      if (player.shield > 0) {
+        h.stun = 3.5;
+        burstParticles(h.x, h.y, '💥', 12);
+        addFloatText(h.x, h.y - 30, '🛡️ 护盾震飞猎人！', '#38BDF8');
+        sfxPad();
+      } else {
+        player.invuln = 2.5;
+        h.stun = 2.0;
+        combo = 0;
+        sfxBad();
+        addFloatText(player.x, player.y - 35, '😱 被猎人拍到了！快逃！', '#FF4D6D');
+        updateHudStats();
       }
-    });
+    }
   });
 
-  runners.forEach(r1 => {
-    if (r1.frozen) return;
-    runners.forEach(r2 => {
-      if (!r2.frozen || r1 === r2) return;
-      if (Math.hypot(r1.x - r2.x, r1.y - r2.y) < 52) {
-        r2.frozen = false; r2.shieldTimer = 150;
-        spawnParticles(r2.x, r2.y, '#38BDF8', 22, '✨');
-        if (r1.isMe) {
-          sessionRescues++;
-          sessionCoins += 50; coins += 50;
-          localStorage.setItem('ec2_coins', String(coins));
-          document.getElementById('hudCoins').textContent = sessionCoins;
-          sfxShield();
-          addFloatText(r2.x, r2.y - 45, `🌟 解救队友 +50积分!`, '#38BDF8');
-          pushTicker(`🌟 你撞碎冰泡解救了 ${r2.name}！+50 积分！`);
-        }
-      }
-    });
+  // 6. Ambient Particles, Footprints, Sakura Petals
+  footprints.forEach(f => f.life -= dt);
+  footprints = footprints.filter(f => f.life > 0);
+  particles.forEach(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt; });
+  particles = particles.filter(p => p.life > 0);
+  floatingTexts.forEach(t => { t.y -= 42 * dt; t.life -= dt; });
+  floatingTexts = floatingTexts.filter(t => t.life > 0);
+  sakuraPetals.forEach(s => {
+    s.x += s.vx * dt; s.y += s.vy * dt; s.rot += dt * 2;
+    if (s.x > 1200) s.x = 0;
+    if (s.y > 800) s.y = 0;
   });
 
-  const aliveCount = runners.filter(r => !r.frozen).length;
-  document.getElementById('hudAlive').textContent = playerRole === 'hunter'
-    ? `已抓 ${runners.length - aliveCount}/${runners.length}`
-    : `队友存活 ${aliveCount}/${runners.length}`;
-  document.getElementById('hudShield').style.display = me.shieldTimer > 0 ? 'inline-flex' : 'none';
-
-  if (playerRole === 'hunter' && aliveCount === 0) endGame('🏆 完美清场！抓获全部 11 人！');
-
-  // Smooth Camera Follow + Dash Zoom
-  const targetZoom = me.boostTimer > 0 ? 1.0 : 1.08;
-  cam.zoom += (targetZoom - cam.zoom) * 0.06;
-  cam.x += (me.x - cam.x) * 0.1;
-  cam.y += (me.y - cam.y) * 0.1;
-  if (cam.shake > 0) cam.shake *= 0.84;
-
-  // Particles & Float texts
-  for (let i = particles.length - 1; i >= 0; i--) {
-    const pt = particles[i]; pt.x += pt.vx; pt.y += pt.vy; pt.life--;
-    if (pt.life <= 0) particles.splice(i, 1);
-  }
-  for (let i = floatTexts.length - 1; i >= 0; i--) {
-    floatTexts[i].y -= 1.2; floatTexts[i].life--;
-    if (floatTexts[i].life <= 0) floatTexts.splice(i, 1);
-  }
+  // 7. Smooth Follow Camera
+  const targetCx = Math.max(0, Math.min(WORLD_W - canvas.width, player.x - canvas.width / 2));
+  const targetCy = Math.max(0, Math.min(WORLD_H - canvas.height, player.y - canvas.height / 2));
+  camera.x += (targetCx - camera.x) * Math.min(1, dt * 8);
+  camera.y += (targetCy - camera.y) * Math.min(1, dt * 8);
 }
 
-function renderScene() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
+function drawSprite(x, y, skinId, name, isHunter = false, extra = '') {
+  const img = IMAGES[isHunter ? 'hunter' : skinId];
   ctx.save();
+  // Ground shadow
+  ctx.fillStyle = 'rgba(0,0,0,0.24)';
+  ctx.beginPath(); ctx.ellipse(x, y + 26, 22, 9, 0, 0, Math.PI * 2); ctx.fill();
 
-  const sx = cam.shake > 0.3 ? (Math.random() - 0.5) * cam.shake * 2 : 0;
-  const sy = cam.shake > 0.3 ? (Math.random() - 0.5) * cam.shake * 2 : 0;
-  ctx.translate(canvas.width / 2 + sx, canvas.height / 2 + sy);
-  ctx.scale(cam.zoom, cam.zoom);
-
-  // Clamp camera inside map edges
-  const halfW = (canvas.width / 2) / cam.zoom;
-  const halfH = (canvas.height / 2) / cam.zoom;
-  const cx = Math.max(halfW, Math.min(WORLD_W - halfW, cam.x));
-  const cy = Math.max(halfH, Math.min(WORLD_H - halfH, cam.y));
-  ctx.translate(-cx, -cy);
-
-  // 1. Draw High-Res Illustrated 2.5D Sakura Campus Map!
-  if (IMAGES.map_sakura && IMAGES.map_sakura.complete) {
-    ctx.drawImage(IMAGES.map_sakura, 0, 0, WORLD_W, WORLD_H);
+  const bob = Math.sin(performance.now() * 0.01 + x * 0.02) * 3;
+  if (img && img.complete && img.naturalWidth > 0) {
+    ctx.drawImage(img, x - 34, y - 42 + bob, 68, 68);
   } else {
-    ctx.fillStyle = '#86EFAC'; ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+    ctx.fillStyle = isHunter ? '#FF4D6D' : '#38BDF8';
+    ctx.beginPath(); ctx.arc(x, y, 22, 0, Math.PI * 2); ctx.fill();
   }
-
-  // 2. Draw Glowing Rainbow Holographic Word Archway Gates!
-  gates.forEach((g, idx) => {
-    const pulse = 0.85 + 0.15 * Math.sin(frameCount * 0.12 + idx);
-    ctx.save();
-    ctx.translate(g.x, g.y);
-
-    // Ground glow shadow
-    ctx.fillStyle = 'rgba(139, 92, 246, 0.24)';
-    ctx.beginPath(); ctx.ellipse(0, 26, 86, 22, 0, 0, Math.PI * 2); ctx.fill();
-
-    // Left & Right Neon Pillars
-    ctx.fillStyle = '#E0F2FE'; ctx.strokeStyle = '#38BDF8'; ctx.lineWidth = 3;
-    ctx.fillRect(-78, -32, 16, 58); ctx.strokeRect(-78, -32, 16, 58);
-    ctx.fillRect(62, -32, 16, 58); ctx.strokeRect(62, -32, 16, 58);
-
-    // Glowing Rainbow Arch
-    const grad = ctx.createLinearGradient(-80, -68, 80, -10);
-    grad.addColorStop(0, '#38BDF8');
-    grad.addColorStop(0.5, '#C084FC');
-    grad.addColorStop(1, '#F472B6');
-    ctx.strokeStyle = grad;
-    ctx.lineWidth = 14 * pulse;
-    ctx.beginPath(); ctx.arc(0, -14, 72, Math.PI, 0); ctx.stroke();
-
-    // Crisp White Word Plaque centered on Arch
-    ctx.fillStyle = 'rgba(24, 26, 31, 0.9)';
-    ctx.strokeStyle = '#FFD83D'; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.roundRect(-84, -74, 168, 42, 14); ctx.fill(); ctx.stroke();
-
-    ctx.fillStyle = '#FFFFFF';
-    ctx.font = '900 22px "Microsoft YaHei", sans-serif';
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(g.label, 0, -53);
-    ctx.restore();
-  });
-
-  // 3. Draw Depth-Sorted 12 Illustrated Anime Characters!
-  const sorted = [...players].sort((a, b) => a.y - b.y);
-  sorted.forEach(p => {
-    const bob = p.frozen ? 0 : Math.abs(Math.sin(p.stride)) * 8;
-    const drawY = p.y - bob - p.hopZ;
-
-    // Ground shadow
-    ctx.fillStyle = 'rgba(15, 23, 42, 0.3)';
-    ctx.beginPath(); ctx.ellipse(p.x, p.y + 28, 26, 10, 0, 0, Math.PI * 2); ctx.fill();
-
-    // Red hunter aura or Golden Magic Band shield
-    if (p.role === 'hunter') {
-      ctx.fillStyle = 'rgba(255, 77, 109, 0.24)';
-      ctx.beginPath(); ctx.ellipse(p.x, p.y + 22, 42, 18, 0, 0, Math.PI * 2); ctx.fill();
-    }
-    if (p.shieldTimer > 0) {
-      ctx.strokeStyle = '#FFD83D'; ctx.lineWidth = 4;
-      ctx.beginPath(); ctx.arc(p.x, drawY, 44, 0, Math.PI * 2); ctx.stroke();
-    }
-
-    // Draw real illustrated sprite!
-    const sp = IMAGES[p.skin] || IMAGES.miku;
-    const size = p.isMe ? 88 : 78;
-    ctx.save();
-    ctx.translate(p.x, drawY);
-    if (p.facing < 0) ctx.scale(-1, 1);
-    if (sp && sp.complete && sp.naturalWidth > 0) {
-      ctx.drawImage(sp, -size / 2, -size / 2 - 4, size, size);
-    }
-    ctx.restore();
-
-    // Frozen ice bubble
-    if (p.frozen) {
-      ctx.fillStyle = 'rgba(56, 189, 248, 0.42)';
-      ctx.strokeStyle = '#E0F2FE'; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.arc(p.x, drawY, 42, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.font = '24px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText('❄️', p.x, drawY - 40);
-    }
-
-    // Floating Nameplate + Mini Bar
-    ctx.font = '900 13px "Microsoft YaHei", sans-serif';
-    ctx.textAlign = 'center';
-    const tw = ctx.measureText(p.name).width + 14;
-    ctx.fillStyle = p.isMe ? 'rgba(24,26,31,0.9)' : 'rgba(24,26,31,0.72)';
-    ctx.beginPath(); ctx.roundRect(p.x - tw / 2, drawY - 62, tw, 20, 8); ctx.fill();
-    ctx.fillStyle = p.isMe ? '#B8F135' : (p.role === 'hunter' ? '#FDA4AF' : '#FFFFFF');
-    ctx.fillText(p.name, p.x, drawY - 48);
-  });
-
-  // 4. Particles & Floating Score Popups
-  particles.forEach(pt => {
-    ctx.globalAlpha = Math.max(0, pt.life / 32);
-    if (pt.emoji) {
-      ctx.font = '18px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(pt.emoji, pt.x, pt.y);
-    } else {
-      ctx.fillStyle = pt.color;
-      ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2); ctx.fill();
-    }
-  });
-  ctx.globalAlpha = 1;
-
-  floatTexts.forEach(ft => {
-    ctx.globalAlpha = Math.max(0, ft.life / 52);
-    ctx.font = '900 22px "Microsoft YaHei", sans-serif';
-    ctx.textAlign = 'center';
-    ctx.strokeStyle = '#181A1F'; ctx.lineWidth = 5;
-    ctx.strokeText(ft.text, ft.x, ft.y);
-    ctx.fillStyle = ft.color;
-    ctx.fillText(ft.text, ft.x, ft.y);
-  });
-  ctx.globalAlpha = 1;
-
+  // Name pill
+  ctx.font = '800 12px "Microsoft YaHei", sans-serif';
+  const tw = ctx.measureText(name).width + 14;
+  ctx.fillStyle = isHunter ? 'rgba(255,77,109,0.92)' : 'rgba(24,26,31,0.8)';
+  ctx.beginPath(); ctx.roundRect(x - tw / 2, y - 62 + bob, tw, 20, 10); ctx.fill();
+  ctx.fillStyle = '#FFFFFF';
+  ctx.textAlign = 'center';
+  ctx.fillText(name, x, y - 48 + bob);
+  if (extra) {
+    ctx.font = '700 11.5px "Microsoft YaHei", sans-serif';
+    const bw = ctx.measureText(extra).width + 14;
+    ctx.fillStyle = 'rgba(255,255,255,0.94)';
+    ctx.beginPath(); ctx.roundRect(x - bw / 2, y - 86 + bob, bw, 20, 10); ctx.fill();
+    ctx.fillStyle = '#181A1F';
+    ctx.fillText(extra, x, y - 72 + bob);
+  }
   ctx.restore();
 }
 
-function renderMinimap() {
-  mmCtx.clearRect(0, 0, 148, 84);
-  if (IMAGES.map_sakura && IMAGES.map_sakura.complete) {
-    mmCtx.globalAlpha = 0.55;
-    mmCtx.drawImage(IMAGES.map_sakura, 0, 0, 148, 84);
-    mmCtx.globalAlpha = 1;
-  }
-  const sx = 148 / WORLD_W, sy = 84 / WORLD_H;
-  // Gates (yellow diamonds)
+function draw() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.save();
+  ctx.translate(-camera.x, -camera.y);
+
+  // 1. Pre-rendered 2.5D Island Map
+  if (worldBgCanvas) ctx.drawImage(worldBgCanvas, 0, 0);
+
+  // 2. Beach Footprints
+  footprints.forEach(f => {
+    ctx.save();
+    ctx.globalAlpha = Math.min(0.65, f.life / 5);
+    ctx.translate(f.x, f.y);
+    ctx.rotate(f.ang);
+    ctx.fillStyle = '#B45309';
+    ctx.beginPath(); ctx.ellipse(0, 0, 6, 3.5, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  });
+
+  // 3. Boost Pads
+  BOOST_PADS.forEach(p => {
+    ctx.save();
+    ctx.fillStyle = 'rgba(184, 241, 53, 0.85)';
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#181A1F'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.font = '900 22px sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#181A1F';
+    ctx.fillText('⚡', p.x, p.y + 8);
+    ctx.restore();
+  });
+
+  // 4. Rainbow Word Gates (Zone 1)
   gates.forEach(g => {
-    mmCtx.fillStyle = '#FFD83D';
-    mmCtx.fillRect(g.x * sx - 3, g.y * sy - 3, 6, 6);
+    ctx.save();
+    const pulse = Math.sin(performance.now() * 0.006) * 4;
+    ctx.fillStyle = g.color;
+    ctx.globalAlpha = 0.25;
+    ctx.beginPath(); ctx.arc(g.x, g.y, g.r + 12 + pulse, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = '#FFFFFF';
+    ctx.strokeStyle = g.color; ctx.lineWidth = 7;
+    ctx.beginPath(); ctx.roundRect(g.x - 56, g.y - 34, 112, 68, 22); ctx.fill(); ctx.stroke();
+    ctx.font = '900 18px "Microsoft YaHei", sans-serif';
+    ctx.fillStyle = '#181A1F'; ctx.textAlign = 'center';
+    ctx.fillText(g.label, g.x, g.y + 7);
+    ctx.restore();
   });
-  // Players
-  players.forEach(p => {
-    mmCtx.fillStyle = p.isMe ? '#B8F135' : (p.role === 'hunter' ? '#FF4D6D' : '#38BDF8');
-    mmCtx.beginPath(); mmCtx.arc(p.x * sx, p.y * sy, p.isMe ? 4.5 : 2.8, 0, Math.PI * 2); mmCtx.fill();
+
+  // 5. Landmarks (Stage, Pier, Sailboat, Boss Torii, Locked Bridge)
+  // Sailboat in harbor
+  ctx.font = '64px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('⛵', 960, 1420 + Math.sin(performance.now() * 0.003) * 6);
+  // Boss Torii Gate
+  ctx.font = '68px sans-serif';
+  ctx.fillText('⛩️', 1760, 1170);
+  // Miku Stage icon
+  ctx.font = '52px sans-serif';
+  ctx.fillText('🎤', 1860, 405);
+  // Fishing sign
+  ctx.font = '46px sans-serif';
+  ctx.fillText('🎣', 460, 1330);
+  // Bridge Padlock if locked
+  if (!isBridgeUnlocked()) {
+    ctx.font = '54px sans-serif';
+    ctx.fillText('🔒', 2210, 1225);
+  } else {
+    ctx.font = '48px sans-serif';
+    ctx.fillText('🎉', 2210, 1225);
+  }
+
+  // Landmark Floating Signs
+  LANDMARKS.forEach(lm => {
+    ctx.save();
+    const txt = (lm.id === 'locked_bridge' && isBridgeUnlocked()) ? '🌉 已解锁！去五年级新岛' : lm.short;
+    ctx.font = '900 13px "Microsoft YaHei", sans-serif';
+    const w = ctx.measureText(txt).width + 18;
+    ctx.fillStyle = 'rgba(24,26,31,0.88)';
+    ctx.beginPath(); ctx.roundRect(lm.x - w / 2, lm.y - 68, w, 24, 12); ctx.fill();
+    ctx.strokeStyle = lm.color; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center';
+    ctx.fillText(txt, lm.x, lm.y - 51);
+    ctx.restore();
   });
+
+  // 6. Gold Word Chests
+  chests.forEach(c => {
+    if (c.opened) return;
+    const bob = Math.sin(performance.now() * 0.006 + c.x) * 4;
+    ctx.save();
+    ctx.fillStyle = 'rgba(255, 216, 61, 0.35)';
+    ctx.beginPath(); ctx.arc(c.x, c.y, 34, 0, Math.PI * 2); ctx.fill();
+    ctx.font = '38px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('🎁', c.x, c.y + 12 + bob);
+    ctx.restore();
+  });
+
+  // 7. Hiding Bushes
+  BUSHES.forEach(b => {
+    ctx.save();
+    ctx.fillStyle = '#15803D';
+    ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#22C55E';
+    ctx.beginPath(); ctx.arc(b.x - 10, b.y - 8, b.r * 0.65, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(b.x + 12, b.y - 4, b.r * 0.58, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  });
+
+  // 8. Draw All Entities Y-Sorted for True 2.5D Depth!
+  const entities = [
+    ...aiPlayers.map(a => ({ y: a.y, draw: () => drawSprite(a.x, a.y, a.skin, a.name, false, a.frozen > 0 ? '❄️已冻结' : a.bubble) })),
+    ...hunters.map(h => ({ y: h.y, draw: () => drawSprite(h.x, h.y, 'hunter', h.name, true, h.stun > 0 ? '💫眩晕' : '') })),
+    {
+      y: player.y,
+      draw: () => {
+        if (player.shield > 0) {
+          ctx.save();
+          ctx.strokeStyle = '#38BDF8'; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.arc(player.x, player.y - 6, 46, 0, Math.PI * 2); ctx.stroke();
+          ctx.restore();
+        }
+        ctx.save();
+        if (player.hidden) ctx.globalAlpha = 0.52;
+        drawSprite(player.x, player.y, player.skin, playerRole === 'hunter' ? '⚡ 我(抓捕者)' : '⭐ 我', playerRole === 'hunter');
+        ctx.restore();
+      }
+    }
+  ];
+  entities.sort((a, b) => a.y - b.y).forEach(e => e.draw());
+
+  // 9. Falling Sakura Petals & Particles & Floating Text
+  sakuraPetals.forEach(s => {
+    ctx.save();
+    ctx.translate(s.x, s.y); ctx.rotate(s.rot);
+    ctx.fillStyle = '#F9A8D4';
+    ctx.beginPath(); ctx.ellipse(0, 0, 6, 3.5, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  });
+  particles.forEach(p => {
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, p.life);
+    ctx.font = '22px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(p.emoji, p.x, p.y);
+    ctx.restore();
+  });
+  floatingTexts.forEach(t => {
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, t.life);
+    ctx.font = '900 18px "Microsoft YaHei", sans-serif'; ctx.textAlign = 'center';
+    ctx.strokeStyle = '#181A1F'; ctx.lineWidth = 4; ctx.strokeText(t.text, t.x, t.y);
+    ctx.fillStyle = t.color; ctx.fillText(t.text, t.x, t.y);
+    ctx.restore();
+  });
+
+  ctx.restore();
+  drawMinimap();
 }
 
-function endGame(title) {
-  gameRunning = false;
-  clearInterval(timerInt);
-  cancelAnimationFrame(animId);
-  const bonus = sessionCorrect >= 5 ? 80 : 30;
-  sessionCoins += bonus; coins += bonus;
-  localStorage.setItem('ec2_coins', String(coins));
-  sfxShield();
+function drawMinimap() {
+  const mw = miniCanvas.width, mh = miniCanvas.height;
+  mctx.clearRect(0, 0, mw, mh);
+  // 4 colored zone quadrants
+  mctx.fillStyle = 'rgba(244,114,182,0.45)'; mctx.fillRect(0, 0, mw / 2, mh / 2);
+  mctx.fillStyle = 'rgba(251,191,36,0.45)'; mctx.fillRect(mw / 2, 0, mw / 2, mh / 2);
+  mctx.fillStyle = 'rgba(56,189,248,0.45)'; mctx.fillRect(0, mh / 2, mw / 2, mh / 2);
+  mctx.fillStyle = 'rgba(34,197,94,0.45)'; mctx.fillRect(mw / 2, mh / 2, mw / 2, mh / 2);
 
-  document.getElementById('resTitle').textContent = title;
-  document.getElementById('resSub').textContent = `完赛奖励 +${bonus} 积分｜当前总可用积分：🪙 ${coins}（可去小卖部换奖品！）`;
-  document.getElementById('resStats').innerHTML = `
-    <div style="background:#EEFCE0;padding:12px;border-radius:14px;"><div style="font-size:22px;font-weight:900;">${sessionCorrect}</div><div style="font-size:12px;color:var(--muted);">撞对单词门</div></div>
-    <div style="background:#FFFBEB;padding:12px;border-radius:14px;"><div style="font-size:22px;font-weight:900;color:#B45309;">+${sessionCoins}</div><div style="font-size:12px;color:var(--muted);">本局赚取积分</div></div>
-    <div style="background:#E0F2FE;padding:12px;border-radius:14px;"><div style="font-size:22px;font-weight:900;color:#0369A1;">${playerRole==='hunter'?sessionCatches:sessionRescues}</div><div style="font-size:12px;color:var(--muted);">${playerRole==='hunter'?'抓获同学':'解救队友'}</div></div>
-  `;
-  const wb = document.getElementById('resWrongBox');
-  wb.innerHTML = sessionWrong.length
-    ? `<div style="font-size:13px;font-weight:900;margin-bottom:6px;color:var(--rose);">本局撞错的单词（已记入错词本）：</div>` +
-      sessionWrong.slice(0, 5).map(w => `<div class="wrong-chip"><span>${w.w} — ${w.cn}</span><button class="btn btn-yellow" style="padding:3px 9px;font-size:12px;" onclick="speakWord('${w.w.replace(/'/g,"\\'")}')">🔊</button></div>`).join('')
-    : '<div style="text-align:center;padding:10px;background:#ECFDF5;border-radius:12px;color:#065F46;font-weight:900;">🎉 本局零失误！太强了！</div>';
-  document.getElementById('resultOverlay').classList.add('show');
+  const sx = mw / WORLD_W, sy = mh / WORLD_H;
+  // Chests (gold)
+  mctx.fillStyle = '#FFD83D';
+  chests.forEach(c => { if (!c.opened) mctx.fillRect(c.x * sx - 2, c.y * sy - 2, 4, 4); });
+  // AI (white)
+  mctx.fillStyle = 'rgba(255,255,255,0.75)';
+  aiPlayers.forEach(a => { mctx.beginPath(); mctx.arc(a.x * sx, a.y * sy, 2.2, 0, Math.PI * 2); mctx.fill(); });
+  // Hunters (red)
+  mctx.fillStyle = '#FF4D6D';
+  hunters.forEach(h => { mctx.beginPath(); mctx.arc(h.x * sx, h.y * sy, 3.5, 0, Math.PI * 2); mctx.fill(); });
+  // Player (lime)
+  mctx.fillStyle = '#B8F135';
+  mctx.beginPath(); mctx.arc(player.x * sx, player.y * sy, 4.5, 0, Math.PI * 2); mctx.fill();
+  mctx.strokeStyle = '#181A1F'; mctx.lineWidth = 1.5; mctx.stroke();
+}
+
+// === SHOP, IMPORT & WRONG-WORD MODALS ===
+function closeModal(id) {
+  document.getElementById(id).classList.remove('show');
+  if (running) pausedForMiniGame = false;
+}
+function openShopModal() {
+  if (running) pausedForMiniGame = true;
+  document.getElementById('shopCoins').textContent = coins;
+  document.getElementById('shopList').innerHTML = rewards.map(r => `
+    <div class="shop-row">
+      <div>
+        <div style="font-weight:900;font-size:14.5px;">${r.name}</div>
+        <div style="font-size:12px;color:var(--orange);font-weight:800;">🪙 ${r.cost} 金币</div>
+      </div>
+      <button class="btn ${coins >= r.cost ? 'btn-lime' : 'btn-outline'}" onclick="redeemReward('${r.id}')">
+        ${coins >= r.cost ? '立刻兑换' : '金币不足'}
+      </button>
+    </div>
+  `).join('');
+  document.getElementById('redeemLogBox').innerHTML = redeemLogs.length
+    ? '<strong>已兑换记录：</strong>' + redeemLogs.slice(0, 4).join(' · ')
+    : '还没有兑换记录，快去岛上赚金币换奖品吧！';
+  document.getElementById('shopOverlay').classList.add('show');
+}
+function redeemReward(id) {
+  const r = rewards.find(x => x.id === id);
+  if (!r) return;
+  if (coins < r.cost) { alert(`还差 ${r.cost - coins} 金币，去岛上开宝箱/钓鱼/打BOSS就能攒够！`); return; }
+  coins -= r.cost;
+  redeemLogs.unshift(`${r.name} (${new Date().toLocaleDateString()})`);
+  saveProgress();
+  sfxLevelUp();
+  openShopModal();
+  refreshLobby();
+  if (running) updateHudStats();
+}
+function addCustomReward() {
+  const name = document.getElementById('newRewardName').value.trim();
+  const cost = Math.max(50, Number(document.getElementById('newRewardCost').value) || 300);
+  if (!name) return;
+  rewards.push({ id: 'r_' + Date.now(), name, cost });
+  saveProgress();
+  document.getElementById('newRewardName').value = '';
+  openShopModal();
+}
+
+function openImportModal() {
+  if (running) pausedForMiniGame = true;
+  document.getElementById('importOverlay').classList.add('show');
+}
+function saveImportedUnit() {
+  const title = document.getElementById('importTitle').value.trim() || '自家导入词表';
+  const lines = document.getElementById('importText').value.trim().split(/\r?\n/);
+  const words = [];
+  lines.forEach(line => {
+    const parts = line.trim().split(/[\s,，:：-]+/);
+    if (parts.length >= 2) words.push({ w: parts[0], cn: parts.slice(1).join(' '), syl: [parts[0]] });
+  });
+  if (words.length < 3) { alert('请至少输入 3 个单词（每行格式：单词 中文）'); return; }
+  const nu = { id: 'custom_' + Date.now(), name: `⭐ ${title}`, words };
+  customUnits.unshift(nu);
+  localStorage.setItem('ec3_custom_units', JSON.stringify(customUnits));
+  allUnits = [...customUnits, ...BUILTIN_UNITS];
+  selectedUnitId = nu.id;
+  if (running) activePool = nu.words;
+  closeModal('importOverlay');
+  refreshLobby();
+  alert(`导入成功！已生成「${nu.name}」（${words.length}词），跨海木桥已提前解锁！`);
+}
+
+function openWrongModal() {
+  if (running) pausedForMiniGame = true;
+  const box = document.getElementById('wrongList');
+  box.innerHTML = wrongWords.length
+    ? wrongWords.map((w, i) => `
+      <div class="wrong-chip">
+        <span>${w.w} — ${w.cn}</span>
+        <div>
+          <button class="btn btn-outline" style="padding:4px 10px;" onclick="speakWord('${w.w}')">🔊</button>
+          <button class="btn btn-lime" style="padding:4px 10px;" onclick="wrongWords.splice(${i},1);saveProgress();openWrongModal();refreshLobby();">✓ 会了</button>
+        </div>
+      </div>
+    `).join('')
+    : '<p style="text-align:center;color:var(--muted);padding:18px 0;">太棒了！目前没有错题～</p>';
+  document.getElementById('wrongOverlay').classList.add('show');
 }
 
 refreshLobby();
