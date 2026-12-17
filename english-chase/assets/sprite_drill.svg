@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220">
+  <!-- Red cape fluttering -->
+  <path d="M90 100 C56 106, 30 124, 18 148 L78 144 Z" fill="#EF4444" stroke="#181A1F" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Running legs -->
+  <path d="M96 150 L74 192 L58 194 L66 180 L84 148 Z" fill="#1E293B" stroke="#181A1F" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M118 150 L144 184 L160 182 L154 196 L134 194 L108 154 Z" fill="#1E293B" stroke="#181A1F" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M66 184 L54 198 L78 200 L82 186 Z" fill="#F59E0B" stroke="#181A1F" stroke-width="4"/>
+  <path d="M140 184 L164 182 L160 198 L138 196 Z" fill="#F59E0B" stroke="#181A1F" stroke-width="4"/>
+  <!-- Red & gold armor jacket -->
+  <path d="M84 98 L130 98 L134 152 L80 152 Z" fill="#DC2626" stroke="#181A1F" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M107 98 L107 152" stroke="#FFD83D" stroke-width="6"/>
+  <!-- GIANT GOLDEN SPIRAL DRILL GAUNTLET -->
+  <polygon points="128,104 206,120 128,142" fill="#FFD83D" stroke="#181A1F" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M142 108 L138 138 M158 112 L154 134 M174 115 L171 130 M188 118 L186 126" stroke="#B45309" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Head -->
+  <circle cx="110" cy="66" r="33" fill="#FFE0C4" stroke="#181A1F" stroke-width="5"/>
+  <!-- Spiky fiery hair -->
+  <path d="M74 64 L64 42 L84 44 L82 22 L104 34 L120 16 L130 34 L150 28 L142 50 L154 62 L138 56 L124 62 L110 50 L96 62 Z" fill="#EA580C" stroke="#181A1F" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Golden aviator goggles -->
+  <rect x="86" y="42" width="52" height="16" rx="8" fill="#181A1F" stroke="#FFD83D" stroke-width="4"/>
+  <circle cx="101" cy="50" r="6" fill="#38BDF8"/>
+  <circle cx="123" cy="50" r="6" fill="#38BDF8"/>
+  <!-- Fierce cheerful eyes -->
+  <ellipse cx="116" cy="70" rx="5.5" ry="7" fill="#181A1F"/>
+  <circle cx="118" cy="67" r="2.2" fill="#FFFFFF"/>
+  <ellipse cx="134" cy="70" rx="5" ry="6.5" fill="#181A1F"/>
+  <circle cx="136" cy="67" r="2" fill="#FFFFFF"/>
+  <path d="M118 82 Q126 90 134 82" stroke="#181A1F" stroke-width="4" fill="none" stroke-linecap="round"/>
+</svg>
