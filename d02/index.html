@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>二次元英语·狼人杀｜配套步骤与一键复刻提示词</title>
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --card: #ffffff;
+      --ink: #181a1f;
+      --muted: #5b6472;
+      --border: #e5e7eb;
+      --yellow: #ffd83d;
+      --lime: #b8f135;
+      --orange: #ff6b2c;
+      --blue: #2563eb;
+      --code-bg: #f3f5f8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      padding: 20px 14px 64px;
+    }
+    .doc {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.06);
+      padding: 36px 32px 44px;
+    }
+    @media (max-width: 600px) {
+      body { padding: 10px 8px 48px; }
+      .doc { padding: 24px 18px 32px; border-radius: 16px; }
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .badge {
+      font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+      background: #eef2ff; color: #3730a3;
+    }
+    .badge.green { background: #ecfdf5; color: #047857; }
+    .badge.amber { background: #fffbeb; color: #b45309; }
+    h1 { font-size: 28px; font-weight: 900; line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 10px; }
+    @media (max-width: 600px) { h1 { font-size: 22px; } }
+    .meta {
+      font-size: 13.5px; color: var(--muted); padding-bottom: 18px;
+      border-bottom: 1px solid var(--border); margin-bottom: 22px;
+    }
+    .callout {
+      background: #fffdf5;
+      border: 1.5px solid #fde68a;
+      border-left: 5px solid var(--orange);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 14.5px;
+      color: #334155;
+      margin-bottom: 22px;
+    }
+    .hero-cta {
+      background: linear-gradient(135deg, #181a1f 0%, #262c3a 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .hero-cta .info h2 {
+      font-size: 18px; font-weight: 900; margin: 0 0 4px; border: none; padding: 0; color: #fff;
+    }
+    .hero-cta .info p { font-size: 13.5px; color: #cbd5e1; margin: 0; }
+    .play-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      background: var(--lime); color: var(--ink); font-weight: 900; font-size: 15px;
+      padding: 12px 22px; border-radius: 12px; text-decoration: none;
+      box-shadow: 0 4px 0 #7ca61c; transition: transform 0.12s;
+      white-space: nowrap;
+    }
+    .play-btn:active { transform: translateY(2px); }
+    h2 {
+      font-size: 19px; font-weight: 900; margin: 28px 0 12px;
+      padding-left: 11px; border-left: 4px solid var(--ink);
+    }
+    h3 { font-size: 15.5px; font-weight: 800; margin: 18px 0 8px; color: #1e293b; }
+    p { font-size: 14.5px; color: #334155; margin-bottom: 10px; }
+    table {
+      width: 100%; border-collapse: collapse; margin: 12px 0 20px;
+      font-size: 14px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+    }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #f8fafc; font-weight: 800; color: var(--ink); width: 30%; }
+    tr:last-child td { border-bottom: none; }
+    .steps { display: grid; gap: 10px; margin: 12px 0 22px; }
+    .step {
+      display: flex; gap: 12px; align-items: flex-start;
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
+    }
+    .step-num {
+      flex-shrink: 0; width: 26px; height: 26px; border-radius: 8px;
+      background: var(--ink); color: var(--yellow); font-weight: 900; font-size: 14px;
+      display: flex; align-items: center; justify-content: center; margin-top: 2px;
+    }
+    .step-body { font-size: 14px; color: #334155; }
+    .step-body strong { color: var(--ink); }
+    .prompt-card {
+      border: 1.5px solid var(--border); border-radius: 14px; overflow: hidden;
+      margin: 14px 0 20px; background: #fff;
+    }
+    .prompt-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: #f8fafc; padding: 10px 14px; border-bottom: 1px solid var(--border);
+    }
+    .prompt-title { font-size: 14px; font-weight: 900; color: var(--ink); }
+    .copy-btn {
+      border: 1.5px solid var(--ink); background: var(--yellow); color: var(--ink);
+      font-size: 12.5px; font-weight: 900; padding: 5px 12px; border-radius: 8px;
+      cursor: pointer; white-space: nowrap; transition: background 0.15s;
+    }
+    .copy-btn.copied { background: var(--lime); }
+    .prompt-body {
+      background: var(--code-bg); padding: 14px 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px; line-height: 1.65; color: #1e293b;
+      white-space: pre-wrap; word-break: break-word;
+    }
+    .faq { background: #f8fafc; border-radius: 12px; padding: 14px 16px; border: 1px solid var(--border); }
+    .faq p { margin-bottom: 8px; font-size: 13.8px; }
+    .faq p:last-child { margin-bottom: 0; }
+    .footer {
+      margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 10px; font-size: 13px; color: var(--muted);
+    }
+    .footer a { color: var(--blue); text-decoration: none; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <main class="doc">
+    <div class="badges">
+      <span class="badge">第 002 期配套文档</span>
+      <span class="badge green">手机 / 电脑免费即玩</span>
+      <span class="badge amber">支持 3 秒导入自家课本词表</span>
+    </div>
+
+    <h1>二次元英语 · 狼人杀｜配套步骤与一键复刻提示词</h1>
+    <div class="meta">作者：魏威 · AI 实作室 / 粘粘 BOT 军团 ｜ 对应抖音视频《用 AI 把四年级英语课本做成二次元狼人杀》</div>
+
+    <div class="callout">
+      这篇文档把视频里用到的 <strong>免费试玩入口、3 步替换自家孩子词表的方法、以及 3 套完整提示词</strong> 全部整理好了。普通家长零代码照着复制粘贴就能直接用。
+    </div>
+
+    <section class="hero-cta">
+      <div class="info">
+        <h2>🎮 立即免费试玩《二次元英语 · 狼人杀》</h2>
+        <p>内置四年级上册 162 个真实词 · 8 大手绘房间 · 真人美式发音 · 家长奖励小卖部</p>
+      </div>
+      <a class="play-btn" href="https://weiwei8585.github.io/niannian-library/english-chase/" target="_blank" rel="noopener">
+        点此打开游戏 →
+      </a>
+    </section>
+
+    <h2>一、准备清单</h2>
+    <table>
+      <thead>
+        <tr><th>需要准备</th><th>说明</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>免费试玩网页</strong></td>
+          <td>直接点上方绿色按钮即可玩，支持手机竖屏 / 横屏、iPad、电脑浏览器，免下载免注册。</td>
+        </tr>
+        <tr>
+          <td><strong>孩子英语课本</strong></td>
+          <td>手机拍下任意年级（小学 / 初中均可）的单词表页，用于替换成自家孩子的单词。</td>
+        </tr>
+        <tr>
+          <td><strong>任意 AI 助手</strong></td>
+          <td>豆包 / DeepSeek / Kimi / ChatGPT 均可，用来把课本照片 10 秒转成可导入的词表。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>二、普通家长 3 步换成自家孩子课本（约 3 分钟）</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body"><strong>拍照提取词表：</strong>把孩子英语课本单词页拍清晰，连同下方「提示词 1」发给豆包或 DeepSeek，自动输出整理好的单词列表。</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body"><strong>3 秒导入游戏：</strong>打开《二次元英语 · 狼人杀》首页，点击顶部黄色按钮 <strong>「➕ 导入词表」</strong>，粘贴进去点保存，所有房间机关和真人美式发音立即切换为你家孩子的单词。</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body"><strong>自定义现实奖品：</strong>点击大厅 <strong>「🎁 积分换奖品」→「家长编辑模式」</strong>（内置乘法验证锁 <code>16 × 7 = 112</code> 防娃乱改），把冰淇淋、动漫电影、盲盒改成你家孩子最想要的现实奖励与金币门槛。</div>
+      </div>
+    </div>
+
+    <h2>三、三套一键复刻提示词（点击右上角直接复制）</h2>
+
+    <div class="prompt-card">
+      <div class="prompt-head">
+        <span class="prompt-title">提示词 1｜课本拍照一键提取词表（直接导入游戏）</span>
+        <button class="copy-btn" onclick="copyPrompt('p1', this)">📋 一键复制</button>
+      </div>
+      <div class="prompt-body" id="p1">请识别我上传的英语课本单词表照片，帮我提取所有英文单词和对应中文释义。
+输出格式要求严格按每行一条：
+英文单词 | 中文释义
+
+例如：
+supermarket | 超市
+hospital | 医院
+cinema | 电影院
+
+要求：
+1. 去掉音标、页码、单元标题和多余序号；
+2. 短语保留完整（如 train station | 火车站）；
+3. 核对拼写，确保 100% 准确无漏词。</div>
+    </div>
+
+    <div class="prompt-card">
+      <div class="prompt-head">
+        <span class="prompt-title">提示词 2｜从 0 复刻同款「8 房间二次元英语狼人杀」核心结构</span>
+        <button class="copy-btn" onclick="copyPrompt('p2', this)">📋 一键复制</button>
+      </div>
+      <div class="prompt-body" id="p2">请帮我做一个单文件 HTML 网页小游戏《二次元英语·狼人杀》，面向 9-12 岁小学生，拒绝低幼点读卡风格。
+
+核心玩法要求：
+1. 地图与角色：8 个英文地点房间（Hospital 医院、Supermarket 超市、Cinema 电影院、Power 电力室、Police 警局、Station 车站、Library 图书馆、Restaurant 餐馆）+ 10 人同图追逐推理（玩家可随机盲抽或自选「好蛋侦探 / 隐藏狼人」）。
+2. 6 种房间专属英语小机关：
+   - Hospital：3v3 乱序英文-中文配药消消乐；
+   - Supermarket / Station：传送带商品移动扫码答题；
+   - Cinema：9 宫格节奏听音敲词；
+   - Power：音节拆分拼词开灯；
+   - Police：实时 CCTV 监控日志 + 安保验证词；
+   - Restaurant / Library：限时双连击答题。
+3. 紧张感与推理：狼人会主动靠近追逐并触发红屏心跳预警；可切断电源拉黑灯（好蛋视角全图漆黑仅留手电筒光圈，必须冲去 Power 室拼词开灯）；被追上时触发 3 秒极速答词格挡反杀；紧急会议里队友给的线索全是英文房间名。
+4. 真人美式语音：每次出题自动调用有道美式真人发音（dict.youdao.com/dictvoice?audio=单词&type=2）大声连读 2 遍，答错复读 3 遍并自动压低背景音乐。</div>
+    </div>
+
+    <div class="prompt-card">
+      <div class="prompt-head">
+        <span class="prompt-title">提示词 3｜防踩坑升级（手机全端适配 + 家长奖励小卖部 + 养成体系）</span>
+        <button class="copy-btn" onclick="copyPrompt('p3', this)">📋 一键复制</button>
+      </div>
+      <div class="prompt-body" id="p3">请给上面的《二次元英语·狼人杀》加上以下商用级体验与防踩坑优化：
+1. 手机与 iPad 全端适配：支持竖屏与横屏自适应（100dvh + safe-area），禁用双击自动放大和长按选中文字，虚拟摇杆与右侧技能按钮支持多点触控（pointerdown），玩家靠近房间机关自动触发答题无需费力点小按钮。
+2. 养成与防刷分：0 金币起步，设置 5 个侦探段位（青铜→王者）与 3 条每日悬赏任务，升段位免费解锁人气二次元剑士角色并获得永久金币倍率加成。
+3. 现实奖品小卖部：内置冰淇淋、动漫电影、盲盒等现实奖品兑换，加入「家长编辑模式」（需通过乘法题 16×7=112 验证锁），允许家长自由修改奖品名称与金币兑换门槛。
+4. 一键导入自定义词表：支持家长粘贴「英文 | 中文」格式文本，3 秒替换全图题库并本地持久化保存。</div>
+    </div>
+
+    <h2>四、常见问题（家长必看）</h2>
+    <div class="faq">
+      <p><strong>Q1：微信里直接打开没有背景音乐或读音怎么办？</strong><br />手机浏览器默认需要点击一次屏幕才解锁音频；进入游戏后点一下任意按钮，或点击右上角「···」选择在 Safari / 手机默认浏览器打开即可获得最佳音画体验。</p>
+      <p><strong>Q2：孩子不是四年级，可以用吗？</strong><br />完全可以！用上方「提示词 1」把你家孩子的三年级、五年级、六年级甚至初中英语词表拍出来，粘贴进游戏大厅的「➕ 导入词表」，3 秒就能变成你家专属版本。</p>
+      <p><strong>Q3：支持手机横屏玩吗？</strong><br />支持，手机竖屏、横屏、iPad、电脑键盘（WASD / 方向键 + Shift 冲刺）全自动适配。</p>
+    </div>
+
+    <div class="footer">
+      <span>AI 实作室 · 魏威（粘粘 BOT 军团）</span>
+      <a href="https://weiwei8585.github.io/niannian-library/">← 返回全部期数资料库</a>
+    </div>
+  </main>
+
+  <script>
+    function copyPrompt(id, btn) {
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.innerText;
+        btn.innerText = '✓ 已复制';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.innerText = orig; btn.classList.remove('copied'); }, 1800);
+      }).catch(() => {
+        const ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta);
+        btn.innerText = '✓ 已复制'; btn.classList.add('copied');
+        setTimeout(() => { btn.innerText = '📋 一键复制'; btn.classList.remove('copied'); }, 1800);
+      });
+    }
+  </script>
+</body>
+</html>
