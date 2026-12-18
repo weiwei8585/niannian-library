@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="mobile-web-app-capable" content="yes" />
-<title>二次元英语 · 揪出捣蛋鬼 v5（悬疑追逐 · 6大机关 · 鬼灭柱养成）</title>
+<title>二次元英语 · 狼人杀</title>
 <style>
   :root {
     --bg: #FBF8F1;
@@ -303,8 +303,8 @@
 <body>
   <header class="topbar" id="lobbyTopbar">
     <div class="brand">
-      <span>二次元英语 · 揪出捣蛋鬼 v5</span>
-      <span class="badge-lime">3600px大地图 · 8主角 · 6大机关</span>
+      <span>二次元英语 · 狼人杀</span>
+      <span class="badge-lime">10人推理 · 8主角 · 6大机关</span>
     </div>
     <div class="top-actions">
       <div class="rank-pill" id="lobbyRankPill" onclick="openRankModal()" title="点击查看段位特权与柱角色解锁">🥉 青铜侦探 · Lv.1（点看特权）</div>
@@ -321,10 +321,10 @@
       <div class="hero-grad"></div>
       <div class="hero-inner">
         <div>
-          <h1 class="hero-title">悬疑追逐 + 6大房间机关 + 升段解锁鬼灭三柱！</h1>
+          <h1 class="hero-title">10人校园英语狼人杀 + 6大房间机关 + 升段解锁人气剑士！</h1>
           <p class="hero-sub">
             真墙壁逃生 · 心跳红屏预警 · 危机格挡反杀 · 警局实时CCTV · 英语大声自动连读 2–3 遍！<br/>
-            升段位解锁「恋柱蜜璃 / 虫柱蝴蝶忍 / 霞柱无一郎」+ 永久金币加成，攒真本事换现实奖品！
+            升段位解锁「樱粉蜜璃 / 紫蝶忍 / 青霞无一郎」+ 永久金币加成，攒真本事换现实奖品！
           </p>
         </div>
         <div class="hero-cta-group">
@@ -359,7 +359,7 @@
             <div style="font-size:11px;color:var(--muted);margin-top:3px;">听心跳冲刺逃生、看警局CCTV、破6种机关！</div>
           </div>
           <div class="role-card imp" id="roleImp" onclick="setRole('imp')">
-            <div style="font-size:14px;font-weight:900;color:#BE123C;">暗影捣蛋鬼（潜行）</div>
+            <div style="font-size:14px;font-weight:900;color:#BE123C;">隐藏狼人（潜行）</div>
             <div style="font-size:11px;color:var(--muted);margin-top:3px;">拉黑灯、钻管道瞬移、答词击倒并甩锅！</div>
           </div>
         </div>
@@ -412,7 +412,7 @@
     <div class="hud-tr">
       <canvas id="minimap" width="192" height="108"></canvas>
       <div class="tr-btns">
-        <button class="mini-btn" onclick="openGuideModal()">📖 玩法</button>
+        <button class="mini-btn" onclick="toggleFullScreen()">⛶ 全屏</button><button class="mini-btn" onclick="openGuideModal()">📖 玩法</button>
         <button class="mini-btn" onclick="openShopModal()">🎁 小卖部</button>
         <button class="mini-btn" style="background:#BE123C;" onclick="exitGame()">退出</button>
       </div>
@@ -434,7 +434,7 @@
   <div class="overlay" id="guideOverlay">
     <div class="modal-box">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <h2 style="margin:0;font-size:20px;font-weight:900;">📖 30 秒看懂怎么玩《揪出捣蛋鬼》</h2>
+        <h2 style="margin:0;font-size:20px;font-weight:900;">📖 30 秒看懂怎么玩《二次元英语·狼人杀》</h2>
         <button class="btn btn-outline" onclick="closeModal('guideOverlay')">知道了</button>
       </div>
       <div style="display:grid;gap:10px;font-size:13.5px;line-height:1.6;">
@@ -445,7 +445,7 @@
           • 遇到停电黑灯，冲去 <b>Power 电力室</b> 答词开灯；发现倒地按 <b>[R] 报告</b>，在 10 人会议里看英文房间线索投票把 2 名坏蛋全放逐即可获胜！
         </div>
         <div style="background:#FFF1F2;border:2px solid #FF4D6D;border-radius:14px;padding:11px 14px;">
-          <strong style="color:#BE123C;">2. 选「暗影捣蛋鬼」怎么玩？</strong><br/>
+          <strong style="color:#BE123C;">2. 选「隐藏狼人」怎么玩？</strong><br/>
           • 点右侧 <b>💡 关灯破坏</b> 让全图变黑，利用角落 <b>🕳️ 钻管道</b> 跨房间瞬移，靠近孤立的好蛋按 <b>[空格]</b> 答对单词瞬间击倒，在会议里甩锅！
         </div>
         <div style="background:#FFFBEB;border:2px solid #FFD83D;border-radius:14px;padding:11px 14px;">
@@ -461,7 +461,7 @@
   <div class="overlay" id="rankOverlay">
     <div class="modal-box">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <h2 style="margin:0;font-size:19px;font-weight:900;">🏆 侦探段位特权与鬼灭柱解锁</h2>
+        <h2 style="margin:0;font-size:19px;font-weight:900;">🏆 侦探段位特权与人气角色解锁</h2>
         <button class="btn btn-outline" onclick="closeModal('rankOverlay')">关闭</button>
       </div>
       <div id="rankPerksList"></div>
@@ -687,28 +687,28 @@ const BUILTIN_UNITS = [
 const SKINS = [
   { id: 'miku', name: '初音双马尾', img: 'assets/v4/v4_miku.png', cost: 0, reqLv: 1 },
   { id: 'detective', name: '粉发小侦探', img: 'assets/v4/v4_detective.png', cost: 0, reqLv: 1 },
-  { id: 'mitsuri', name: '恋柱·蜜璃', img: 'assets/v4/v4_mitsuri.png', cost: 0, reqLv: 3, rankLabel: '白银Lv.3免费送' },
-  { id: 'shinobu', name: '虫柱·蝴蝶忍', img: 'assets/v4/v4_shinobu.png', cost: 0, reqLv: 5, rankLabel: '黄金Lv.5免费送' },
-  { id: 'muichiro', name: '霞柱·无一郎', img: 'assets/v4/v4_muichiro.png', cost: 0, reqLv: 8, rankLabel: '钻石Lv.8免费送' },
-  { id: 'blade', name: '鬼灭火焰剑士', img: 'assets/v4/v4_blade.png', cost: 180, reqLv: 1 },
+  { id: 'mitsuri', name: '樱粉剑姬·蜜璃', img: 'assets/v4/v4_mitsuri.png', cost: 0, reqLv: 3, rankLabel: '白银Lv.3免费送' },
+  { id: 'shinobu', name: '紫蝶剑姬·忍', img: 'assets/v4/v4_shinobu.png', cost: 0, reqLv: 5, rankLabel: '黄金Lv.5免费送' },
+  { id: 'muichiro', name: '青霞剑客·无一郎', img: 'assets/v4/v4_muichiro.png', cost: 0, reqLv: 8, rankLabel: '钻石Lv.8免费送' },
+  { id: 'blade', name: '日轮火焰剑士', img: 'assets/v4/v4_blade.png', cost: 180, reqLv: 1 },
   { id: 'tianyi', name: '洛天依歌姬', img: 'assets/v4/v4_tianyi.png', cost: 320, reqLv: 1 },
   { id: 'drill', name: '螺旋钻头王', img: 'assets/v4/v4_drill.png', cost: 500, reqLv: 1 }
 ];
 
 const RANK_TIERS = [
   { lv: 1, title: '🥉 青铜侦探', coinMult: 1.0, staminaRegen: 18, radarDist: 420, blockMs: 3500, perk: '初始开放初音 + 粉发侦探' },
-  { lv: 3, title: '🥈 白银神探', coinMult: 1.1, staminaRegen: 22, radarDist: 450, blockMs: 3700, perk: '免费解锁【恋柱·蜜璃】 + 体力恢复+20% + 金币+10%' },
-  { lv: 5, title: '🥇 黄金王牌', coinMult: 1.2, staminaRegen: 24, radarDist: 510, blockMs: 3900, perk: '免费解锁【虫柱·蝴蝶忍】 + 心跳预警雷达扩大 + 金币+20%' },
-  { lv: 8, title: '💎 钻石大师', coinMult: 1.35, staminaRegen: 26, radarDist: 540, blockMs: 4500, perk: '免费解锁【霞柱·无一郎】 + 危机格挡延长至4.5秒 + 金币+35%' },
+  { lv: 3, title: '🥈 白银神探', coinMult: 1.1, staminaRegen: 22, radarDist: 450, blockMs: 3700, perk: '免费解锁【樱粉剑姬·蜜璃】 + 体力恢复+20% + 金币+10%' },
+  { lv: 5, title: '🥇 黄金王牌', coinMult: 1.2, staminaRegen: 24, radarDist: 510, blockMs: 3900, perk: '免费解锁【紫蝶剑姬·忍】 + 心跳预警雷达扩大 + 金币+20%' },
+  { lv: 8, title: '💎 钻石大师', coinMult: 1.35, staminaRegen: 26, radarDist: 540, blockMs: 4500, perk: '免费解锁【青霞剑客·无一郎】 + 危机格挡延长至4.5秒 + 金币+35%' },
   { lv: 12, title: '👑 王者名侦探', coinMult: 1.5, staminaRegen: 30, radarDist: 580, blockMs: 4800, perk: '王者金色光环 + 五年级星夜图 + 金币永久+50%' }
 ];
 
 const NPC_TEMPLATES = [
-  { name: '炭火少年', skin: 'blade' }, { name: '恋柱蜜璃', skin: 'mitsuri' },
-  { name: '虫柱蝴蝶忍', skin: 'shinobu' }, { name: '霞柱无一郎', skin: 'muichiro' },
+  { name: '炭火少年', skin: 'blade' }, { name: '樱粉蜜璃', skin: 'mitsuri' },
+  { name: '紫蝶忍', skin: 'shinobu' }, { name: '青霞无一郎', skin: 'muichiro' },
   { name: '初音应援', skin: 'miku' }, { name: '天依蓝', skin: 'tianyi' },
   { name: '螺旋Leo', skin: 'drill' }, { name: '粉发小侦探', skin: 'detective' },
-  { name: '暗影幽灵', skin: 'impostor' }
+  { name: '神秘狼人', skin: 'impostor' }
 ];
 
 const DEFAULT_REWARDS = [
@@ -909,6 +909,16 @@ function toggleMapTheme() {
   }
   nightTheme = !nightTheme; refreshLobby();
 }
+function toggleFullScreen() {
+  const el = document.documentElement;
+  if (!document.fullscreenElement && el.requestFullscreen) {
+    el.requestFullscreen().catch(() => alert('提示：苹果手机请点击浏览器底部「分享 → 添加到主屏幕」，从桌面打开就是 100% 无上下白边的真全屏！'));
+  } else if (document.fullscreenElement && document.exitFullscreen) {
+    document.exitFullscreen();
+  } else {
+    alert('提示：微信自带上下白栏无法网页隐藏；点右上角「... → 在Safari打开 → 添加到主屏幕」，从桌面点开就是 100% 真全屏！');
+  }
+}
 function openGuideModal() { if (running) paused = true; document.getElementById('guideOverlay').classList.add('show'); }
 function openRankModal() {
   if (running) paused = true;
@@ -1084,7 +1094,7 @@ function startGame() {
   document.getElementById('hudCoins').textContent = coins;
   updateTaskHud();
 
-  showDramaBanner(playerFaction === 'imp' ? '暗影捣蛋鬼 · 隐蔽追杀所有好蛋！' : '警戒！2名坏蛋混在人群中，听心跳小心被偷袭！', playerFaction === 'imp' ? 'red' : 'blue');
+  showDramaBanner(playerFaction === 'imp' ? '隐藏狼人 · 隐蔽淘汰所有好蛋！' : '警戒！2名坏蛋混在人群中，听心跳小心被发现！', playerFaction === 'imp' ? 'red' : 'blue');
   sfxOk();
 
   running = true; lastTs = performance.now();
@@ -1202,7 +1212,7 @@ function openMiniGame(ctxObj) {
 
   if (ctxObj.isKill) {
     const w = pickWord(); ctxObj.word = w;
-    titleEl.textContent = `⚡ 暗影偷袭 · 击倒 ${ctxObj.victim.num}号`;
+    titleEl.textContent = `⚡ 极速淘汰 · 击倒 ${ctxObj.victim.num}号`;
     hintEl.textContent = '答对单词立刻击倒目标！';
     const opts = [w, ...getDistractors(w, 2)].sort(() => Math.random() - 0.5);
     bodyEl.innerHTML = `
@@ -1216,7 +1226,7 @@ function openMiniGame(ctxObj) {
   if (ctxObj.isCctvOnly || ctxObj.task?.game === 'cctv') {
     const w = pickWord(); ctxObj.word = w;
     titleEl.textContent = '📹 Police 警局 · 实时 CCTV 监控室';
-    hintEl.textContent = '实时查看各房间谁在鬼鬼祟祟！答对安保词完成任务！';
+    hintEl.textContent = '实时查看各房间谁在行踪可疑！答对安保词完成任务！';
     const camLogs = ['hospital', 'power', 'cinema', 'restaurant'].map(rid => {
       const r = ROOMS.find(x => x.id === rid);
       const inside = actors.filter(a => a.alive && !a.isPlayer && getRoomAt(a.x, a.y)?.id === rid);
@@ -1315,7 +1325,7 @@ function answerPanicBlock(ok) {
     const p = actors[0], a = currentTaskCtx.attacker, ang = Math.atan2(a.y - p.y, a.x - p.x);
     a.x += Math.cos(ang) * 260; a.y += Math.sin(ang) * 260;
     sfxWin(); const got = addReward(10, 15);
-    showDramaBanner(`🛡️ 极限格挡成功！反手震飞偷袭者！(+${got}币)`, 'blue');
+    showDramaBanner(`🛡️ 极限格挡成功！反手震飞隐藏狼人！(+${got}币)`, 'blue');
   } else {
     actors[0].alive = false; sfxBad();
     showDramaBanner(`💥 你被 ${currentTaskCtx.attacker.num}号(${currentTaskCtx.attacker.name}) 击倒了！`, 'red');
@@ -1430,8 +1440,8 @@ function submitVote(targetNum) {
 }
 function checkWinCondition() {
   const aliveImps = actors.filter(a => a.alive && a.isImp).length, aliveCrew = actors.filter(a => a.alive && !a.isImp).length, allDone = myTasks.every(t => t.done);
-  if (aliveImps === 0 || (playerFaction === 'crew' && allDone)) endMatch(playerFaction === 'crew', allDone ? '你完成了全部 4 间专属机关，好蛋大获全胜！' : '所有暗影捣蛋鬼已被放逐！');
-  else if (aliveImps >= aliveCrew || !actors[0].alive) endMatch(playerFaction === 'imp', !actors[0].alive ? '你在追逐中被坏蛋偷袭淘汰了，下次记得冲刺逃命+危机格挡！' : '暗影捣蛋鬼掌控了全镇！');
+  if (aliveImps === 0 || (playerFaction === 'crew' && allDone)) endMatch(playerFaction === 'crew', allDone ? '你完成了全部 4 间专属机关，好蛋大获全胜！' : '所有隐藏狼人已被放逐！');
+  else if (aliveImps >= aliveCrew || !actors[0].alive) endMatch(playerFaction === 'imp', !actors[0].alive ? '你在追逐中被坏蛋追捕淘汰了，下次记得冲刺逃命+危机格挡！' : '隐藏狼人掌控了全镇！');
 }
 function endMatch(won, sub) {
   running = false; clearMiniTimers(); stopSpeech(); if (rafId) cancelAnimationFrame(rafId);
@@ -1439,7 +1449,7 @@ function endMatch(won, sub) {
   if (won) { sfxWin(); unitStars[selectedUnitId] = Math.min(3, (unitStars[selectedUnitId] || 0) + 1); saveProgress(); } else sfxBad();
   document.getElementById('resTitle').textContent = won ? `🏆 胜利！获得 +${got} 金币 & 段位经验！` : `💥 惜败！获得鼓励奖 +${got} 金币`;
   document.getElementById('resSub').textContent = sub;
-  document.getElementById('resImpostors').textContent = `本局暗影捣蛋鬼：${actors.filter(a => a.isImp).map(a => `${a.num}号(${a.name})`).join('、')}`;
+  document.getElementById('resImpostors').textContent = `本局隐藏狼人：${actors.filter(a => a.isImp).map(a => `${a.num}号(${a.name})`).join('、')}`;
   document.getElementById('resultOverlay').classList.add('show');
 }
 
