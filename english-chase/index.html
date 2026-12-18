@@ -107,10 +107,12 @@
   .skin-lock-tag { font-size: 10.5px; font-weight: 900; color: var(--orange); margin-top: 2px; }
   .skin-lock-tag.rank-tag { color: #2563EB; }
 
-  .role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-  .role-card { border: 2.5px solid var(--border); border-radius: 15px; padding: 11px 13px; cursor: pointer; background: #FFFFFF; }
+  .role-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+  @media (max-width: 560px) { .role-grid { grid-template-columns: 1fr; } }
+  .role-card { border: 2.5px solid var(--border); border-radius: 15px; padding: 10px 11px; cursor: pointer; background: #FFFFFF; }
   .role-card.active.crew { border-color: var(--emerald); background: #ECFDF5; }
   .role-card.active.imp { border-color: var(--rose); background: #FFF1F2; }
+  .role-card.active.rand { border-color: var(--orange); background: #FFF7ED; }
 
   .unit-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
   @media (max-width: 520px) { .unit-grid { grid-template-columns: 1fr; } }
@@ -292,13 +294,17 @@
         <div class="skin-grid" id="skinGrid"></div>
 
         <div class="role-grid">
-          <div class="role-card active crew" id="roleCrew" onclick="setRole('crew')">
-            <div style="font-size:14.5px;font-weight:900;color:#047857;">好蛋侦探（高紧张逃生推理）</div>
-            <div style="font-size:11.5px;color:var(--muted);margin-top:3px;">坏蛋会真的盯上追杀你！听心跳按 Shift 冲刺、看警局 CCTV、破 6 种机关！</div>
+          <div class="role-card active rand" id="roleRand" onclick="setRole('random')">
+            <div style="font-size:14px;font-weight:900;color:#EA580C;">🎲 随机盲抽（推荐）</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:3px;">像真蛋仔一样开局随机抽身份，每局都是惊喜！</div>
+          </div>
+          <div class="role-card crew" id="roleCrew" onclick="setRole('crew')">
+            <div style="font-size:14px;font-weight:900;color:#047857;">好蛋侦探（逃生推理）</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:3px;">听心跳冲刺逃生、看警局CCTV、破6种机关！</div>
           </div>
           <div class="role-card imp" id="roleImp" onclick="setRole('imp')">
-            <div style="font-size:14.5px;font-weight:900;color:#BE123C;">暗影捣蛋鬼（潜行猎杀）</div>
-            <div style="font-size:11.5px;color:var(--muted);margin-top:3px;">拉黑灯破坏电力、钻管道跨房瞬移、答词触发极速击倒并在会议里甩锅！</div>
+            <div style="font-size:14px;font-weight:900;color:#BE123C;">暗影捣蛋鬼（潜行）</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:3px;">拉黑灯、钻管道瞬移、答词击倒并甩锅！</div>
           </div>
         </div>
 
@@ -310,7 +316,7 @@
           <button class="btn btn-outline" onclick="toggleMapTheme()">切换地图</button>
         </div>
 
-        <button class="start-big" onclick="startGame()">🎮 进入 3600px 大地图 · 开始推理追逐</button>
+        <button class="start-big" onclick="startGame()">🎮 进入 8 房间二次元小镇 · 开始推理追逐</button>
       </div>
 
       <div class="card">
@@ -657,32 +663,35 @@ const DEFAULT_REWARDS = [
 ];
 
 // === 3600 x 2025 LARGE MAP ===
-const WORLD_W = 3600;
-const WORLD_H = 2025;
+// === CRISP 2240 x 1260 WIDE-FOV MAP (SHARP, ZERO DIZZINESS, EXACT VISUAL DOORWAYS) ===
+const WORLD_W = 2240;
+const WORLD_H = 1260;
+const CORRIDOR_Y = 625;
 const ROOMS = [
-  { id: 'hospital', en: 'Hospital', cn: '医院', game: 'pair', gameName: '💉 配药消消乐', x1: 240, y1: 275, x2: 885, y2: 815, tx: 560, ty: 525, doorX: 645, doorY: 850, color: '#34D399' },
-  { id: 'library', en: 'Library', cn: '图书馆', game: 'combo', gameName: '📚 图书双连斩', x1: 975, y1: 235, x2: 1635, y2: 815, tx: 1295, ty: 510, doorX: 1230, doorY: 850, color: '#FBBF24' },
-  { id: 'cinema', en: 'Cinema', cn: '电影院', game: 'rhythm', gameName: '🎬 9宫格敲音符', x1: 1950, y1: 235, x2: 2625, y2: 815, tx: 2290, ty: 540, doorX: 2265, doorY: 850, color: '#F87171' },
-  { id: 'power', en: 'Power', cn: '电力室', game: 'spell', gameName: '⚡ 音节接电线', x1: 2670, y1: 275, x2: 3360, y2: 815, tx: 3030, ty: 560, doorX: 2940, doorY: 850, color: '#38BDF8' },
-  { id: 'supermarket', en: 'Supermarket', cn: '超市', game: 'belt', gameName: '🛒 传送带扫码', x1: 195, y1: 1165, x2: 870, y2: 1755, tx: 530, ty: 1470, doorX: 570, doorY: 1125, color: '#FB923C' },
-  { id: 'police', en: 'Police', cn: '警局', game: 'cctv', gameName: '📹 实时CCTV监控', x1: 930, y1: 1165, x2: 1612, y2: 1785, tx: 1270, ty: 1490, doorX: 1245, doorY: 1125, color: '#60A5FA' },
-  { id: 'station', en: 'Station', cn: '车站', game: 'belt', gameName: '🚆 检票传送带', x1: 1995, y1: 1165, x2: 2625, y2: 1785, tx: 2280, ty: 1440, doorX: 2280, doorY: 1125, color: '#A78BFA' },
-  { id: 'restaurant', en: 'Restaurant', cn: '餐馆', game: 'combo', gameName: '🍰 限时点单双连', x1: 2680, y1: 1165, x2: 3390, y2: 1755, tx: 3020, ty: 1470, doorX: 2970, doorY: 1125, color: '#F472B6' }
+  { id: 'hospital', en: 'Hospital', cn: '医院', game: 'pair', gameName: '💉 配药消消乐', x1: 140, y1: 170, x2: 550, y2: 505, tx: 350, ty: 330, doorX: 390, doorY: 530, top: true, color: '#34D399' },
+  { id: 'library', en: 'Library', cn: '图书馆', game: 'combo', gameName: '📚 图书双连斩', x1: 605, y1: 145, x2: 1020, y2: 505, tx: 805, ty: 325, doorX: 775, doorY: 530, top: true, color: '#FBBF24' },
+  { id: 'cinema', en: 'Cinema', cn: '电影院', game: 'rhythm', gameName: '🎬 9宫格敲音符', x1: 1215, y1: 145, x2: 1630, y2: 505, tx: 1425, ty: 335, doorX: 1405, doorY: 530, top: true, color: '#F87171' },
+  { id: 'power', en: 'Power', cn: '电力室', game: 'spell', gameName: '⚡ 音节接电线', x1: 1665, y1: 170, x2: 2095, y2: 505, tx: 1885, ty: 350, doorX: 1830, doorY: 530, top: true, color: '#38BDF8' },
+  { id: 'supermarket', en: 'Supermarket', cn: '超市', game: 'belt', gameName: '🛒 传送带扫码', x1: 120, y1: 725, x2: 540, y2: 1095, tx: 330, ty: 915, doorX: 355, doorY: 700, top: false, color: '#FB923C' },
+  { id: 'police', en: 'Police', cn: '警局', game: 'cctv', gameName: '📹 实时CCTV监控', x1: 580, y1: 725, x2: 1005, y2: 1110, tx: 790, ty: 930, doorX: 775, doorY: 700, top: false, color: '#60A5FA' },
+  { id: 'station', en: 'Station', cn: '车站', game: 'belt', gameName: '🚆 检票传送带', x1: 1240, y1: 725, x2: 1635, y2: 1110, tx: 1420, ty: 900, doorX: 1420, doorY: 700, top: false, color: '#A78BFA' },
+  { id: 'restaurant', en: 'Restaurant', cn: '餐馆', game: 'combo', gameName: '🍰 限时点单双连', x1: 1670, y1: 725, x2: 2110, y2: 1095, tx: 1880, ty: 915, doorX: 1850, doorY: 700, top: false, color: '#F472B6' }
 ];
-const MEETING_TABLE = { x: 1800, y: 990, r: 140 };
+const MEETING_TABLE = { x: 1120, y: 615, r: 95 };
 const VENTS = [
-  { x: 360, y: 370, room: 'Hospital' }, { x: 3210, y: 390, room: 'Power' },
-  { x: 345, y: 1630, room: 'Supermarket' }, { x: 3225, y: 1630, room: 'Restaurant' }
+  { x: 225, y: 230, room: 'Hospital' }, { x: 1995, y: 245, room: 'Power' },
+  { x: 215, y: 1015, room: 'Supermarket' }, { x: 2005, y: 1015, room: 'Restaurant' }
 ];
+// Thin wall segments aligned to painted map walls with wide 150px clear doorways (visible glowing markers drawn in draw()!)
 const WALLS = [
-  { x: 200, y: 810, w: 350, h: 36 }, { x: 740, y: 810, w: 395, h: 36 },
-  { x: 1325, y: 810, w: 330, h: 36 }, { x: 1945, y: 810, w: 225, h: 36 },
-  { x: 2360, y: 810, w: 485, h: 36 }, { x: 3035, y: 810, w: 350, h: 36 },
-  { x: 180, y: 1142, w: 295, h: 36 }, { x: 665, y: 1142, w: 485, h: 36 },
-  { x: 1340, y: 1142, w: 315, h: 36 }, { x: 1955, y: 1142, w: 230, h: 36 },
-  { x: 2375, y: 1142, w: 500, h: 36 }, { x: 3065, y: 1142, w: 340, h: 36 },
-  { x: 910, y: 240, w: 36, h: 580 }, { x: 2635, y: 240, w: 36, h: 580 },
-  { x: 890, y: 1165, w: 36, h: 610 }, { x: 2640, y: 1165, w: 36, h: 610 }
+  { x: 120, y: 512, w: 190, h: 18 }, { x: 465, y: 512, w: 230, h: 18 },
+  { x: 850, y: 512, w: 190, h: 18 }, { x: 1205, y: 512, w: 125, h: 18 },
+  { x: 1480, y: 512, w: 275, h: 18 }, { x: 1905, y: 512, w: 215, h: 18 },
+  { x: 110, y: 712, w: 170, h: 18 }, { x: 430, y: 712, w: 270, h: 18 },
+  { x: 850, y: 712, w: 180, h: 18 }, { x: 1210, y: 712, w: 135, h: 18 },
+  { x: 1495, y: 712, w: 280, h: 18 }, { x: 1925, y: 712, w: 205, h: 18 },
+  { x: 568, y: 155, w: 18, h: 360 }, { x: 1640, y: 155, w: 18, h: 360 },
+  { x: 554, y: 725, w: 18, h: 375 }, { x: 1644, y: 725, w: 18, h: 375 }
 ];
 
 // === PERSISTENT STATE (0 START COINS!) ===
@@ -700,6 +709,7 @@ let redeemLogs = JSON.parse(localStorage.getItem('ec5_redeem_logs') || '[]');
 let allUnits = [...customUnits, ...BUILTIN_UNITS];
 let selectedUnitId = 'u2';
 let selectedSkinId = 'miku';
+let selectedRoleChoice = 'random';
 let playerFaction = 'crew';
 let nightTheme = false;
 let parentEditMode = false;
@@ -799,7 +809,8 @@ function speakWord(w, repeatCount = 2, rate = 0.85) {
 
 // === LOBBY UI ===
 function setRole(r) {
-  playerFaction = r;
+  selectedRoleChoice = r;
+  document.getElementById('roleRand').classList.toggle('active', r === 'random');
   document.getElementById('roleCrew').classList.toggle('active', r === 'crew');
   document.getElementById('roleImp').classList.toggle('active', r === 'imp');
 }
@@ -930,11 +941,26 @@ const mctx = mini.getContext('2d');
 function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
 window.addEventListener('resize', resizeCanvas);
 function getRoomAt(x, y) { for (const r of ROOMS) { if (x >= r.x1 && x <= r.x2 && y >= r.y1 && y <= r.y2) return r; } return null; }
-function hitsWall(x, y, rad = 22) {
-  if (x < 185 || x > WORLD_W - 185 || y < 235 || y > WORLD_H - 235) return true;
+function hitsWall(x, y, rad = 16) {
+  if (x < 115 || x > WORLD_W - 115 || y < 145 || y > WORLD_H - 145) return true;
   for (const w of WALLS) { if (x + rad > w.x && x - rad < w.x + w.w && y + rad > w.y && y - rad < w.y + w.h) return true; }
   return false;
 }
+function buildRoomPath(fromX, fromY, targetRoom) {
+  const pts = [];
+  const curR = getRoomAt(fromX, fromY);
+  if (curR && curR.id !== targetRoom.id) {
+    pts.push({ x: curR.doorX, y: curR.doorY });
+    pts.push({ x: curR.doorX, y: CORRIDOR_Y });
+  } else if (!curR && Math.abs(fromY - CORRIDOR_Y) > 65) {
+    pts.push({ x: fromX, y: CORRIDOR_Y });
+  }
+  pts.push({ x: targetRoom.doorX, y: CORRIDOR_Y });
+  pts.push({ x: targetRoom.doorX, y: targetRoom.doorY });
+  pts.push({ x: targetRoom.tx + (Math.random() - 0.5) * 90, y: targetRoom.ty + (Math.random() - 0.5) * 70 });
+  return pts;
+}
+let dustPuffs = [];
 function showDramaBanner(text, type = 'blue') {
   const b = document.getElementById('dramaBanner');
   b.className = `drama-banner ${type === 'red' ? 'drama-red' : 'drama-blue'} show`;
@@ -951,6 +977,7 @@ function pickWord() { return activePool[Math.floor(Math.random() * activePool.le
 function getDistractors(w, n = 2) { return activePool.filter(x => x.w !== w.w).sort(() => Math.random() - 0.5).slice(0, n); }
 
 function startGame() {
+  playerFaction = selectedRoleChoice === 'random' ? (Math.random() < 0.35 ? 'imp' : 'crew') : selectedRoleChoice;
   const unit = allUnits.find(u => u.id === selectedUnitId) || allUnits[0];
   activePool = unit.words;
   resizeCanvas();
@@ -958,19 +985,22 @@ function startGame() {
   document.getElementById('dangerVignette').style.opacity = '0';
 
   actors = [];
+  dustPuffs = [];
   const impSlots = playerFaction === 'imp' ? [0, 5] : [3, 8];
   const meSkin = playerFaction === 'imp' ? 'impostor' : selectedSkinId;
   actors.push({
     num: 1, name: '我', skin: meSkin, isPlayer: true, isImp: impSlots.includes(0), alive: true, reported: false,
-    x: 1800, y: 1090, tx: 1800, ty: 1090, speed: 300, lastRoom: 'Central Hall (大厅)', aiWait: 0, killTimer: 14
+    x: 1120, y: 695, speed: 250, lastRoom: 'Central Hall (大厅)', aiWait: 0, killTimer: 14,
+    facing: 1, runPhase: 0, isMoving: false, path: [], dustAcc: 0
   });
   for (let i = 0; i < 9; i++) {
     const tpl = NPC_TEMPLATES[i], ang = (Math.PI * 2 * i) / 9, isImp = impSlots.includes(i + 1), r0 = ROOMS[i % ROOMS.length];
+    const sx = 1120 + Math.cos(ang) * 135, sy = 615 + Math.sin(ang) * 95;
     actors.push({
       num: i + 2, name: tpl.name, skin: tpl.skin, isPlayer: false, isImp, alive: true, reported: false,
-      x: 1800 + Math.cos(ang) * 190, y: 990 + Math.sin(ang) * 145,
-      tx: r0.tx, ty: r0.ty, speed: isImp ? 205 : 175,
-      lastRoom: 'Central Hall (大厅)', aiWait: 0.8 + Math.random() * 1.5, killTimer: 12 + Math.random() * 8
+      x: sx, y: sy, speed: isImp ? 168 : 148,
+      lastRoom: 'Central Hall (大厅)', aiWait: 0.4 + Math.random() * 1.2, killTimer: 12 + Math.random() * 8,
+      facing: 1, runPhase: Math.random() * 6, isMoving: false, path: buildRoomPath(sx, sy, r0), dustAcc: 0
     });
   }
 
@@ -1155,7 +1185,11 @@ function openMiniGame(ctxObj) {
     ctxObj.pairs = picks; ctxObj.selEn = null; ctxObj.matched = 0;
     titleEl.textContent = '💉 Hospital 医院 · 3对3配药消消乐';
     hintEl.textContent = '先点左边英文药瓶（自动读2遍），再点右边对应中文！';
-    const rightShuf = [...picks].sort(() => Math.random() - 0.5);
+    let rightShuf = [...picks];
+    let tries = 0;
+    do { rightShuf = [...picks].sort(() => Math.random() - 0.5); tries++; }
+    while (tries < 20 && rightShuf.some((p, i) => p.w === picks[i].w));
+    if (rightShuf.some((p, i) => p.w === picks[i].w)) rightShuf = [picks[1], picks[2], picks[0]];
     bodyEl.innerHTML = `
       <div class="pair-grid">
         <div style="display:flex;flex-direction:column;gap:8px;">${picks.map(p => `<button class="pair-btn" id="pe_${p.w}" onclick="clickPairEn('${p.w}')">${p.w} 🔊</button>`).join('')}</div>
@@ -1289,7 +1323,7 @@ function completeTaskSuccess() {
 // === EMERGENCY MEETING ===
 function startEmergencyMeeting(headline, bodyActor) {
   paused = true; selectedVoteId = null; sfxAlarm(); showDramaBanner(headline, 'blue');
-  actors.forEach((a, idx) => { if (!a.alive) return; const ang = (Math.PI * 2 * idx) / 10; a.x = 1800 + Math.cos(ang) * 190; a.y = 990 + Math.sin(ang) * 145; });
+  actors.forEach((a, idx) => { if (!a.alive) return; const ang = (Math.PI * 2 * idx) / 10; a.x = 1120 + Math.cos(ang) * 135; a.y = 615 + Math.sin(ang) * 95; a.path = []; });
   setTimeout(() => { document.getElementById('meetingTitle').textContent = headline; renderMeetingSuspects(); generateMeetingClues(bodyActor); document.getElementById('meetingOverlay').classList.add('show'); }, 850);
 }
 function renderMeetingSuspects() {
@@ -1355,8 +1389,17 @@ function update(dt) {
   document.getElementById('hudStaminaFill').style.width = `${stamina}%`;
 
   const sp = p.speed * (isSprinting ? 1.52 : 1);
+  const oldPx = p.x, oldPy = p.y;
   const nx = p.x + mx * sp * dt, ny = p.y + my * sp * dt;
   if (!hitsWall(nx, p.y)) p.x = nx; if (!hitsWall(p.x, ny)) p.y = ny;
+  const movedP = Math.hypot(p.x - oldPx, p.y - oldPy);
+  p.isMoving = movedP > 0.6;
+  if (Math.abs(mx) > 0.08) p.facing = mx < 0 ? -1 : 1;
+  if (p.isMoving) {
+    p.runPhase += dt * (isSprinting ? 21 : 15);
+    p.dustAcc += dt * (isSprinting ? 12 : 6);
+    if (p.dustAcc >= 1) { p.dustAcc = 0; dustPuffs.push({ x: p.x - p.facing * 12, y: p.y + 24, r: isSprinting ? 9 : 6, life: 0.4 }); }
+  }
 
   const curR = getRoomAt(p.x, p.y);
   p.lastRoom = curR ? `${curR.en} (${curR.cn})` : 'Central Hall (大厅)';
@@ -1374,30 +1417,50 @@ function update(dt) {
     const distToP = Math.hypot(p.x - a.x, p.y - a.y);
     if (playerFaction === 'crew' && a.isImp && distToP < minImpDist) minImpDist = distToP;
 
-    const chasingPlayer = playerFaction === 'crew' && a.isImp && p.alive && panicProtect <= 0 && a.killTimer <= 0 && distToP < (lightsOut ? 560 : 420);
-    let tx = a.tx, ty = a.ty, spd = a.speed;
+    const sameZone = getRoomAt(p.x, p.y)?.id === getRoomAt(a.x, a.y)?.id;
+    const chasingPlayer = playerFaction === 'crew' && a.isImp && p.alive && panicProtect <= 0 && a.killTimer <= 0 && distToP < (lightsOut ? 390 : 310) && (sameZone || distToP < 180);
+    let tx = a.x, ty = a.y, spd = a.speed;
     if (chasingPlayer) {
-      tx = p.x; ty = p.y; spd = 258;
-      if (distToP < 64) { openMiniGame({ isPanicBlock: true, attacker: a }); return; }
+      tx = p.x; ty = p.y; spd = 210;
+      if (distToP < 52) { openMiniGame({ isPanicBlock: true, attacker: a }); return; }
     } else {
-      if (a.aiWait > 0) { a.aiWait -= dt; return; }
-      if (Math.hypot(tx - a.x, ty - a.y) < 36) {
-        a.aiWait = 1.2 + Math.random() * 2.0;
+      if (a.aiWait > 0) { a.aiWait -= dt; a.isMoving = false; return; }
+      if (!a.path || a.path.length === 0) {
         const nr = ROOMS[Math.floor(Math.random() * ROOMS.length)];
-        a.tx = nr.tx + (Math.random() - 0.5) * 180; a.ty = nr.ty + (Math.random() - 0.5) * 140;
+        a.path = buildRoomPath(a.x, a.y, nr);
+      }
+      const wp = a.path[0];
+      tx = wp.x; ty = wp.y;
+      if (Math.hypot(tx - a.x, ty - a.y) < 22) {
+        a.path.shift();
+        if (a.path.length === 0) a.aiWait = 1.1 + Math.random() * 1.8;
       }
     }
     const dx = tx - a.x, dy = ty - a.y, d = Math.hypot(dx, dy);
-    if (d > 6) {
-      const anx = a.x + (dx / d) * spd * dt, any = a.y + (dy / d) * spd * dt;
-      if (!hitsWall(anx, a.y, 18)) a.x = anx; if (!hitsWall(a.x, any, 18)) a.y = any;
+    a.isMoving = false;
+    if (d > 5) {
+      const oldAx = a.x, oldAy = a.y;
+      const vx = (dx / d) * spd * dt, vy = (dy / d) * spd * dt;
+      if (!hitsWall(a.x + vx, a.y, 14)) a.x += vx;
+      if (!hitsWall(a.x, a.y + vy, 14)) a.y += vy;
+      if (Math.hypot(a.x - oldAx, a.y - oldAy) > 0.5) {
+        a.isMoving = true;
+        if (Math.abs(dx) > 4) a.facing = dx < 0 ? -1 : 1;
+        a.runPhase += dt * (chasingPlayer ? 18 : 13);
+      } else {
+        // Never stay stuck: immediately reroute via doorway!
+        a.path = buildRoomPath(a.x, a.y, ROOMS[Math.floor(Math.random() * ROOMS.length)]);
+      }
     }
     const ar = getRoomAt(a.x, a.y); if (ar) a.lastRoom = `${ar.en} (${ar.cn})`;
     if (a.isImp && a.killTimer <= 0) {
-      const vic = actors.find(v => !v.isPlayer && v.alive && !v.isImp && Math.hypot(v.x - a.x, v.y - a.y) < 105);
+      const vic = actors.find(v => !v.isPlayer && v.alive && !v.isImp && Math.hypot(v.x - a.x, v.y - a.y) < 82);
       if (vic) { vic.alive = false; a.killTimer = 22; pushTicker(`⚠ 远处传来异响！似乎有人在 ${vic.lastRoom} 倒地了！`); updateTaskHud(); }
     }
   });
+
+  dustPuffs.forEach(d => { d.life -= dt; d.r += 10 * dt; });
+  dustPuffs = dustPuffs.filter(d => d.life > 0);
 
   const vig = document.getElementById('dangerVignette');
   if (playerFaction === 'crew' && minImpDist < rk.radarDist && p.alive) {
@@ -1459,26 +1522,57 @@ function draw() {
       ctx.fillStyle = '#38BDF8'; ctx.font = '900 12px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('VENT', v.x, v.y + 5); ctx.restore();
     });
   }
+  // Visible Glowing Doorway Floor Arrows (so every entrance is 100% clear!)
+  ROOMS.forEach(r => {
+    ctx.save();
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+    ctx.strokeStyle = r.color; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.roundRect(r.doorX - 24, r.doorY - 10, 48, 20, 10); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#181A1F'; ctx.font = '900 11px "Microsoft YaHei", sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(r.top ? '▲ 门' : '▼ 门', r.doorX, r.doorY + 4);
+    ctx.restore();
+  });
+
+  // Running dust puffs behind sprinting characters
+  dustPuffs.forEach(d => {
+    ctx.save(); ctx.globalAlpha = Math.max(0, d.life * 1.4);
+    ctx.fillStyle = '#F8FAFC'; ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  });
+
   [...actors].sort((a, b) => a.y - b.y).forEach(a => {
     const img = IMGS[a.skin] || IMGS.miku; ctx.save();
     if (!a.alive) {
       if (a.reported) { ctx.restore(); return; }
       ctx.translate(a.x, a.y); ctx.rotate(Math.PI / 2); ctx.globalAlpha = 0.85;
-      if (img && img.complete) ctx.drawImage(img, -40, -40, 80, 80); ctx.restore();
-      ctx.save(); ctx.fillStyle = '#FF4D6D'; ctx.font = '900 14px "Microsoft YaHei", sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(`⚠ ${a.num}号倒地（按R报告）`, a.x, a.y - 46); ctx.restore(); return;
+      if (img && img.complete) ctx.drawImage(img, -36, -36, 72, 72); ctx.restore();
+      ctx.save(); ctx.fillStyle = '#FF4D6D'; ctx.font = '900 13px "Microsoft YaHei", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(`⚠ ${a.num}号倒地（按R报告）`, a.x, a.y - 42); ctx.restore(); return;
     }
+    // Dynamic anime run cycle: stride hop + playful waddle tilt + squash-and-stretch + left/right facing flip!
+    const jumpY = a.isMoving ? -Math.abs(Math.sin(a.runPhase)) * 11 : 0;
+    const tilt = a.isMoving ? Math.sin(a.runPhase) * 0.13 : 0;
+    const sx = a.isMoving ? (1 + Math.cos(a.runPhase * 2) * 0.06) : 1;
+    const sy = a.isMoving ? (1 - Math.cos(a.runPhase * 2) * 0.06) : (1 + Math.sin(performance.now() * 0.004 + a.num) * 0.025);
+
     if (a.isPlayer && getLevel() >= 12) {
-      ctx.strokeStyle = '#FFD83D'; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(a.x, a.y + 30, 38, 16, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = '#FFD83D'; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.ellipse(a.x, a.y + 26, 32, 13, 0, 0, Math.PI * 2); ctx.stroke();
     }
-    ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.ellipse(a.x, a.y + 34, 28, 10, 0, 0, Math.PI * 2); ctx.fill();
-    const bob = Math.sin(performance.now() * 0.012 + a.num) * 3.5;
-    if (img && img.complete) ctx.drawImage(img, a.x - 46, a.y - 56 + bob, 92, 92);
-    const tag = `${a.num}号·${a.name}`; ctx.font = '900 13px "Microsoft YaHei", sans-serif';
-    const tw = ctx.measureText(tag).width + 16;
+    const shadScale = 1 + jumpY * 0.025;
+    ctx.fillStyle = 'rgba(0,0,0,0.28)'; ctx.beginPath(); ctx.ellipse(a.x, a.y + 28, 22 * shadScale, 8 * shadScale, 0, 0, Math.PI * 2); ctx.fill();
+
+    ctx.save();
+    ctx.translate(a.x, a.y + 24 + jumpY);
+    ctx.rotate(tilt);
+    ctx.scale((a.facing || 1) * sx, sy);
+    if (img && img.complete) ctx.drawImage(img, -38, -72, 76, 76);
+    ctx.restore();
+
+    const tag = `${a.num}号·${a.name}`; ctx.font = '900 12px "Microsoft YaHei", sans-serif';
+    const tw = ctx.measureText(tag).width + 14;
     ctx.fillStyle = a.isPlayer ? '#B8F135' : ((playerFaction === 'imp' && a.isImp) ? '#FF4D6D' : 'rgba(18,23,35,0.85)');
-    ctx.beginPath(); ctx.roundRect(a.x - tw / 2, a.y - 78 + bob, tw, 22, 11); ctx.fill();
-    ctx.fillStyle = a.isPlayer ? '#181A1F' : '#FFFFFF'; ctx.textAlign = 'center'; ctx.fillText(tag, a.x, a.y - 62 + bob); ctx.restore();
+    ctx.beginPath(); ctx.roundRect(a.x - tw / 2, a.y - 64 + jumpY * 0.5, tw, 20, 10); ctx.fill();
+    ctx.fillStyle = a.isPlayer ? '#181A1F' : '#FFFFFF'; ctx.textAlign = 'center'; ctx.fillText(tag, a.x, a.y - 50 + jumpY * 0.5); ctx.restore();
   });
   const p = actors[0], navT = lightsOut ? ROOMS.find(r => r.id === 'power') : ROOMS.find(r => r.id === myTasks.find(t => !t.done)?.roomId);
   if (navT && p.alive && Math.hypot(navT.tx - p.x, navT.ty - p.y) > 160) {
