@@ -2,7 +2,10 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="mobile-web-app-capable" content="yes" />
 <title>二次元英语 · 揪出捣蛋鬼 v5（悬疑追逐 · 6大机关 · 鬼灭柱养成）</title>
 <style>
   :root {
@@ -127,8 +130,8 @@
   .start-big:active { transform: translateY(3px); box-shadow: 0 3px 0 #181A1F; }
 
   /* === FULL-SCREEN GAMEPLAY === */
-  #gameScreen { display: none; position: fixed; inset: 0; z-index: 50; background: #0C101A; overflow: hidden; }
-  canvas#gameCanvas { display: block; width: 100vw; height: 100vh; touch-action: none; }
+  #gameScreen { display: none; position: fixed; inset: 0; width: 100vw; height: 100dvh; z-index: 50; background: #EAE2D0; overflow: hidden; }
+  canvas#gameCanvas { display: block; width: 100%; height: 100%; touch-action: none; }
   #dangerVignette {
     position: fixed; inset: 0; pointer-events: none; z-index: 55; opacity: 0;
     background: radial-gradient(circle at center, rgba(255,0,40,0) 45%, rgba(225,29,72,0.58) 100%);
@@ -802,9 +805,17 @@ function recordWrong(wObj) {
   }
 }
 
-// === PRELOAD ALL 9 UNIFIED HAND-PAINTED ASSETS ===
+// === PRELOAD ALL 10 HAND-PAINTED ASSETS WITH AUTO-RETRY (NEVER BLACK SCREEN!) ===
 const IMGS = {};
-function loadImg(k, s) { const i = new Image(); i.src = s; IMGS[k] = i; }
+function loadImg(k, s) {
+  const i = new Image();
+  let tries = 0;
+  i.onerror = () => {
+    if (tries < 3) { tries++; setTimeout(() => { i.src = s + '?r=' + Date.now(); }, 600 * tries); }
+  };
+  i.src = s;
+  IMGS[k] = i;
+}
 loadImg('map_town', 'assets/v4/v4_map_town.jpg');
 loadImg('blade', 'assets/v4/v4_blade.png');
 loadImg('miku', 'assets/v4/v4_miku.png');
@@ -991,8 +1002,15 @@ const ctx = canvas.getContext('2d');
 const mini = document.getElementById('minimap');
 const mctx = mini.getContext('2d');
 
-function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+function resizeCanvas() {
+  const gs = document.getElementById('gameScreen');
+  const w = (gs && gs.clientWidth) ? gs.clientWidth : window.innerWidth;
+  const h = (gs && gs.clientHeight) ? gs.clientHeight : window.innerHeight;
+  canvas.width = w;
+  canvas.height = h;
+}
 window.addEventListener('resize', resizeCanvas);
+window.addEventListener('orientationchange', () => { setTimeout(resizeCanvas, 150); setTimeout(resizeCanvas, 450); });
 function getRoomAt(x, y) { for (const r of ROOMS) { if (x >= r.x1 && x <= r.x2 && y >= r.y1 && y <= r.y2) return r; } return null; }
 function hitsWall(x, y, rad = 16) {
   if (x < 115 || x > WORLD_W - 115 || y < 145 || y > WORLD_H - 145) return true;
@@ -1559,9 +1577,15 @@ function update(dt) {
 
 function draw() {
   ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.save(); ctx.translate(-camera.x, -camera.y);
-  if (IMGS.map_town && IMGS.map_town.complete) {
+  // Warm sunlit fallback floor (so slow 4G mobile NEVER shows a black void!)
+  ctx.fillStyle = '#EFE6D5'; ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+  ROOMS.forEach(r => { ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.fillRect(r.x1, r.y1, r.x2 - r.x1, r.y2 - r.y1); });
+  if (IMGS.map_town && IMGS.map_town.complete && IMGS.map_town.naturalWidth > 0) {
     ctx.drawImage(IMGS.map_town, 0, 0, WORLD_W, WORLD_H);
     if (nightTheme) { ctx.fillStyle = 'rgba(15,23,62,0.38)'; ctx.fillRect(0, 0, WORLD_W, WORLD_H); }
+  } else {
+    ctx.save(); ctx.fillStyle = 'rgba(24,26,31,0.75)'; ctx.font = '900 22px "Microsoft YaHei", sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('🎨 正在加载高清手绘地图…（可先自由走动）', actors[0]?.x || 1120, (actors[0]?.y || 620) - 90); ctx.restore();
   }
   const pulse = Math.sin(performance.now() * 0.007) * 6;
   ROOMS.forEach(r => {
@@ -1628,7 +1652,8 @@ function draw() {
     ctx.translate(a.x, a.y + 24 + jumpY);
     ctx.rotate(tilt);
     ctx.scale((a.facing || 1) * sx, sy);
-    if (img && img.complete) ctx.drawImage(img, -38, -72, 76, 76);
+    if (img && img.complete && img.naturalWidth > 0) ctx.drawImage(img, -38, -72, 76, 76);
+    else { ctx.fillStyle = a.isPlayer ? '#B8F135' : '#38BDF8'; ctx.beginPath(); ctx.arc(0, -34, 24, 0, Math.PI * 2); ctx.fill(); }
     ctx.restore();
 
     const tag = `${a.num}号·${a.name}`; ctx.font = '900 12px "Microsoft YaHei", sans-serif';
@@ -1654,7 +1679,7 @@ function draw() {
 }
 function drawMinimap() {
   const mw = mini.width, mh = mini.height; mctx.clearRect(0, 0, mw, mh);
-  if (IMGS.map_town && IMGS.map_town.complete) { mctx.globalAlpha = 0.72; mctx.drawImage(IMGS.map_town, 0, 0, mw, mh); mctx.globalAlpha = 1; }
+  if (IMGS.map_town && IMGS.map_town.complete && IMGS.map_town.naturalWidth > 0) { mctx.globalAlpha = 0.72; mctx.drawImage(IMGS.map_town, 0, 0, mw, mh); mctx.globalAlpha = 1; }
   const sx = mw / WORLD_W, sy = mh / WORLD_H;
   myTasks.forEach(t => { if (t.done) return; const r = ROOMS.find(x => x.id === t.roomId); if (!r) return; mctx.fillStyle = '#FFD83D'; mctx.beginPath(); mctx.arc(r.tx * sx, r.ty * sy, 4, 0, Math.PI * 2); mctx.fill(); });
   if (lightsOut) { const pr = ROOMS.find(x => x.id === 'power'); mctx.fillStyle = '#FF4D6D'; mctx.beginPath(); mctx.arc(pr.tx * sx, pr.ty * sy, 5.5, 0, Math.PI * 2); mctx.fill(); }
