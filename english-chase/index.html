@@ -203,44 +203,57 @@
   }
   .joy-knob { position: absolute; left: 50%; top: 50%; width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; background: rgba(255,255,255,0.92); border: 3px solid #181A1F; pointer-events: none; }
 
-  /* === MOBILE PORTRAIT / WECHAT CLEAN LAYOUT (ZERO OVERLAP!) === */
-  @media (max-width: 768px) {
+  /* === UNIVERSAL RESPONSIVE LAYOUT: PHONE PORTRAIT + PHONE LANDSCAPE + IPAD === */
+  @media (max-width: 960px), (max-height: 540px) {
     .hud-tasks {
-      top: 8px; left: 8px; width: calc(100vw - 142px); max-width: 230px;
-      padding: 7px 9px; border-radius: 14px;
+      top: 8px; left: max(8px, env(safe-area-inset-left));
+      width: clamp(160px, 42vw, 225px); padding: 6px 9px; border-radius: 13px;
     }
     .role-badge { font-size: 10px; padding: 2px 7px; }
     #hudAliveInfo { font-size: 10px !important; }
     #hudGoalText { display: none; }
-    .task-prog-bg { height: 6px; margin-bottom: 5px; }
-    .task-line { font-size: 10.5px; margin: 2px 0; }
-    .stamina-row { margin-top: 5px; padding-top: 4px; font-size: 10px; gap: 5px; }
+    .task-prog-bg { height: 6px; margin-bottom: 4px; }
+    .task-line { font-size: 10px; margin: 2px 0; }
+    .stamina-row { margin-top: 4px; padding-top: 4px; font-size: 10px; gap: 5px; }
     .stamina-row span:last-child { display: none; }
 
     .hud-center {
-      top: auto; bottom: 134px; left: 10px; transform: none;
+      top: 8px; left: 50%; transform: translateX(-50%);
       flex-direction: row; gap: 5px;
     }
     .room-pill { font-size: 11px; padding: 4px 10px; border-width: 1.5px; }
-    .coin-hud { font-size: 11px; padding: 4px 9px; border-width: 1.5px; }
+    .coin-hud { font-size: 11px; padding: 4px 8px; border-width: 1.5px; }
 
-    .hud-tr { top: 8px; right: 8px; gap: 5px; }
-    canvas#minimap { width: 116px; height: 66px; border-radius: 10px; border-width: 2px; }
+    .hud-tr { top: 8px; right: max(8px, env(safe-area-inset-right)); gap: 4px; }
+    canvas#minimap { width: clamp(104px, 18vw, 146px); height: clamp(58px, 10vw, 82px); border-radius: 10px; border-width: 2px; }
     .tr-btns { gap: 4px; }
-    .mini-btn { padding: 4px 7px; font-size: 10.5px; }
+    .mini-btn { padding: 3px 7px; font-size: 10px; }
 
-    .hud-ticker { top: 142px; width: 92vw; }
-    .tick-item { font-size: 11px; padding: 3px 10px; }
+    .hud-ticker { top: 44px; width: 70vw; }
+    .tick-item { font-size: 10.5px; padding: 3px 9px; }
 
-    .joy-zone { bottom: 18px; left: 14px; width: 102px; height: 102px; }
-    .joy-knob { width: 42px; height: 42px; margin: -21px 0 0 -21px; }
+    .joy-zone {
+      bottom: max(14px, env(safe-area-inset-bottom)); left: max(14px, env(safe-area-inset-left));
+      width: clamp(86px, 22vmin, 108px); height: clamp(86px, 22vmin, 108px);
+    }
+    .joy-knob { width: 42%; height: 42%; margin: -21% 0 0 -21%; }
 
     .action-cluster {
-      top: auto; bottom: 18px; right: 12px; gap: 7px;
+      top: auto; bottom: max(14px, env(safe-area-inset-bottom)); right: max(12px, env(safe-area-inset-right));
+      display: grid; grid-template-columns: repeat(2, auto); gap: 7px; align-items: end;
     }
     .skill-btn {
-      min-width: 96px; padding: 8px 10px; font-size: 11.5px; border-radius: 14px; border-width: 2px;
+      min-width: 82px; padding: 9px 10px; font-size: 11.5px; border-radius: 14px; border-width: 2px;
+      touch-action: manipulation;
     }
+  }
+  @media (max-width: 600px) and (orientation: portrait) {
+    .hud-center { top: auto; bottom: 132px; left: 12px; transform: none; }
+    .hud-ticker { top: 145px; width: 92vw; }
+  }
+  @media (max-height: 460px) and (orientation: landscape) {
+    .hud-tasks { width: 175px; }
+    .hud-tasks .task-line:nth-child(n+3) { display: none; }
   }
 
   /* MODALS */
@@ -402,12 +415,12 @@
       </div>
     </div>
 
-    <!-- LIFTED RIGHT UPPER-MIDDLE ACTION BAR (CLEAR OF WINDOWS TASKBAR!) -->
+    <!-- MULTI-TOUCH SAFE ACTION BAR (PC + PHONE + IPAD) -->
     <div class="action-cluster">
-      <button class="skill-btn disabled" id="btnPrimary" onclick="triggerPrimaryAction()">🔧 做机关 [空格]</button>
-      <button class="skill-btn disabled" id="btnReport" onclick="triggerReportOrMeeting()">📢 报告/会议 [R]</button>
-      <button class="skill-btn disabled" id="btnSecondary" onclick="triggerSecondarySkill()">🕳️ 钻管道</button>
-      <button class="skill-btn sprint-btn" onpointerdown="sprintHeld=true" onpointerup="sprintHeld=false" onpointerleave="sprintHeld=false">💨 冲刺 [Shift]</button>
+      <button class="skill-btn disabled" id="btnPrimary" onpointerdown="event.preventDefault();triggerPrimaryAction();">🔧 做机关</button>
+      <button class="skill-btn disabled" id="btnReport" onpointerdown="event.preventDefault();triggerReportOrMeeting();">📢 报告/会议</button>
+      <button class="skill-btn disabled" id="btnSecondary" onpointerdown="event.preventDefault();triggerSecondarySkill();">🕳️ 钻管道</button>
+      <button class="skill-btn sprint-btn" id="btnSprint" onpointerdown="event.preventDefault();sprintHeld=true;" onpointerup="sprintHeld=false;" onpointercancel="sprintHeld=false;" onpointerleave="sprintHeld=false;">💨 冲刺</button>
     </div>
 
     <div class="drama-banner drama-blue" id="dramaBanner">紧急讨论！</div>
@@ -1509,16 +1522,26 @@ function update(dt) {
     hbAcc -= dt; if (hbAcc <= 0) { sfxHeartbeat(); hbAcc = Math.max(0.38, 1.05 - intensity * 0.65); }
   } else vig.style.opacity = '0';
 
+  const isTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+  const kSp = isTouch ? '' : ' [空格]';
+  const kR = isTouch ? '' : ' [R]';
+  document.getElementById('btnSprint').textContent = isTouch ? '💨 按住冲刺' : '💨 冲刺 [Shift]';
   const btnP = document.getElementById('btnPrimary'), btnS = document.getElementById('btnSecondary'), btnR = document.getElementById('btnReport');
   const body = getNearbyBody(), nearTable = Math.hypot(p.x - MEETING_TABLE.x, p.y - MEETING_TABLE.y) < MEETING_TABLE.r + 65 && meetingCd <= 0;
-  if (body) { btnR.className = 'skill-btn danger-glow'; btnR.textContent = '📢 报告现场 [R]'; }
-  else if (nearTable) { btnR.className = 'skill-btn active-glow'; btnR.textContent = '🚨 紧急会议 [R]'; }
-  else { btnR.className = 'skill-btn disabled'; btnR.textContent = '📢 报告/会议 [R]'; }
+  if (body) { btnR.className = 'skill-btn danger-glow'; btnR.textContent = '📢 报告现场' + kR; }
+  else if (nearTable) { btnR.className = 'skill-btn active-glow'; btnR.textContent = '🚨 紧急会议' + kR; }
+  else { btnR.className = 'skill-btn disabled'; btnR.textContent = '📢 报告/会议' + kR; }
 
   if (playerFaction === 'imp') {
     const vic = getNearbyVictimForImp();
-    btnP.className = vic ? 'skill-btn danger-glow' : 'skill-btn disabled';
-    btnP.textContent = vic ? '⚡ 击倒目标 [空格]' : `⚡ ${impKillCd > 0 ? Math.ceil(impKillCd) + 's冷却' : '靠近击倒'}`;
+    const nt = getNearbyTask();
+    if (vic) {
+      btnP.className = 'skill-btn danger-glow'; btnP.textContent = '⚡ 击倒目标' + kSp;
+    } else if (nt && !nt.isCctvOnly) {
+      btnP.className = 'skill-btn active-glow'; btnP.textContent = '🎭 伪装机关' + kSp;
+    } else {
+      btnP.className = 'skill-btn disabled'; btnP.textContent = `⚡ ${impKillCd > 0 ? Math.ceil(impKillCd) + 's冷却' : '靠近击倒'}`;
+    }
     const vi = getNearbyVent();
     btnS.style.display = 'flex';
     btnS.className = (vi >= 0 || !lightsOut) ? 'skill-btn active-glow' : 'skill-btn disabled';
@@ -1526,7 +1549,7 @@ function update(dt) {
   } else {
     const nt = getNearbyTask();
     btnP.className = nt ? 'skill-btn active-glow' : 'skill-btn disabled';
-    btnP.textContent = nt ? (nt.isLights ? '💡 开灯 [空格]' : (nt.isCctvOnly ? '📹 看监控 [空格]' : '🔧 做机关 [空格]')) : '🔧 做机关 [空格]';
+    btnP.textContent = nt ? (nt.isLights ? '💡 开灯' + kSp : (nt.isCctvOnly ? '📹 看监控' + kSp : '🔧 做机关' + kSp)) : '🔧 做机关' + kSp;
     btnS.style.display = 'none';
   }
 
