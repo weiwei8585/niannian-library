@@ -225,7 +225,7 @@
       background: rgba(10, 8, 22, 0.78); backdrop-filter: blur(6px);
       padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
     }
-    .minigame-overlay.show { display: flex; animation: popScale 0.2s ease; }
+    .minigame-overlay.show { display: flex; }
 
     .mg-header {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -717,10 +717,10 @@
         bg: 'assets/bg_rain_street.jpg', ambient: 'rain',
         desc: '接住「乌云密布」「倾盆大雨」→ 符阵连线比喻 → 斩击雷墨妖龙 → 自动爆出 400 字满分叙事文！',
         catchGood: ['⚡乌云密布', '🌧️倾盆大雨', '🌅雨过天晴'],
-        catchBad: ['☁️很黑很黑', '💧很多雨水', '🪨呆呆站着'],
+        catchBad: ['☁️很黑很黑', '💧很多雨水', '❌呆呆站着'],
         linkPairs: [['乌云', '墨汁巨幕'], ['雨点', '断线珍珠'], ['花雨伞', '暖色莲花']],
         bossGood: ['⚡顶包冲锋', '💖温柔递伞', '🙇回头鞠躬'],
-        bossBad: ['🐌慢慢走路', '🪨木头不动', '😴回家睡觉'],
+        bossBad: ['🐌慢慢走路', '❌木头不动', '😴回家睡觉'],
         shield: { q: '形容雨下得极大，像用盆往下倒一样：', ans: '倾盆大雨', opts: ['倾盆大雨', '春风化雨', '和风细雨', '滴水不漏'] },
         essay: [
           '刚走出校门，原本晴朗的天空突然<mark>乌云密布、电闪雷鸣</mark>，厚重的云层<mark>像一块浸透了墨汁的巨幕压了下来</mark>，紧接着，我下意识缩了缩脖子，抓紧书包带，心里暗叫不好。',
@@ -734,7 +734,7 @@
         bg: 'assets/bg_sports_day.jpg', ambient: 'sun',
         desc: '接住「人声鼎沸」「风驰电掣」→ 符阵连线赛场比喻 → 斩击妖龙冲线 → 自动合成燃爆运动会范文！',
         catchGood: ['🚩人声鼎沸', '🌪️风驰电掣', '🔥摩拳擦掌'],
-        catchBad: ['😴打着哈欠', '🪨冷冷清清', '🐌慢悠悠走'],
+        catchBad: ['😴打着哈欠', '❌冷冷清清', '🐌慢悠悠走'],
         linkPairs: [['彩旗', '彩色蝴蝶'], ['心跳', '乱撞小兔'], ['双腿', '沉重灌铅']],
         bossGood: ['🏃俯身起跑', '⚡咬牙摆臂', '🏆骄傲擦汗'],
         bossBad: ['💬转头聊天', '🛑停下歇会', '📄随便塞包'],
@@ -751,7 +751,7 @@
         bg: 'assets/bg_nature_park.jpg', ambient: 'petals',
         desc: '接住「毛茸茸」「繁花似锦」→ 符阵连线萌宠比喻 → 斩击妖龙扑蝶 → 写出活灵活现的橘猫范文！',
         catchGood: ['✨毛茸茸', '🌸繁花似锦', '🌙悄无声息'],
-        catchBad: ['🪨硬邦邦', '❄️冰天雪地', '📢大喊大叫'],
+        catchBad: ['❌硬邦邦', '❄️冰天雪地', '📢大喊大叫'],
         linkPairs: [['猫眼', '琥珀宝石'], ['呼噜声', '小马达'], ['扑蝴蝶', '小猎豹']],
         bossGood: ['🐾优雅猫步', '🐱歪头蹭腿', '🌺满身花瓣'],
         bossBad: ['🦘像袋鼠蹦', '🛋️躲沙发下', '😤生气咬草'],
@@ -768,7 +768,7 @@
         bg: 'assets/bg_rain_street.jpg', ambient: 'rain',
         desc: '接住「风风火火」「寒风呼啸」→ 符阵连线暖心比喻 → 斩击暗夜妖龙 → 写出催泪满分写人范文！',
         catchGood: ['🔥风风火火', '🌧️寒风呼啸', '🌅温柔晨曦'],
-        catchBad: ['📺整天看剧', '☀️深夜大晴', '🪨冰冷刺眼'],
+        catchBad: ['📺整天看剧', '☀️深夜大晴', '❌冰冷刺眼'],
         linkPairs: [['做饭的手', '魔术师'], ['高烧身体', '小火炉'], ['瘦弱肩膀', '避风港']],
         bossGood: ['🍳轻手煎蛋', '⚡箭步摸额', '🛏️悄悄盖被'],
         bossBad: ['📢大声喊叫', '🚶慢慢看一眼', '📱玩起手机'],
@@ -802,7 +802,7 @@
         bg: 'assets/bg_nature_park.jpg', ambient: 'petals',
         desc: '接住「万紫千红」「层林尽染」→ 符阵连线四季比喻 → 斩击冰霜妖龙 → 画出绝美四季校园画卷！',
         catchGood: ['🌸万紫千红', '🍁层林尽染', '❄️银装素裹'],
-        catchBad: ['🪨光秃秃的', '📄一堆破纸', '⚫黑乎乎雪'],
+        catchBad: ['❌光秃秃的', '📄一堆破纸', '⚫黑乎乎雪'],
         linkPairs: [['粉嫩樱花', '粉色云霞'], ['大榕树冠', '翡翠巨伞'], ['金黄银杏', '精致金扇']],
         bossGood: ['🌬️伸手接花', '📖收藏秋叶', '🙌拥抱初雪'],
         bossBad: ['✂️摘光鲜花', '👟随便踢开', '🥶逃跑烤火'],
@@ -819,7 +819,7 @@
         bg: 'assets/bg_rain_street.jpg', ambient: 'rain',
         desc: '接住「追悔莫及」「晴天霹雳」→ 符阵连线心理比喻 → 斩击心结妖龙 → 写出直击人心的小升初成长文！',
         catchGood: ['💔追悔莫及', '⚡晴天霹雳', '🌇金色余晖'],
-        catchBad: ['😆哈哈大笑', '🪨毫不在意', '🌧️下大冰雹'],
+        catchBad: ['😆哈哈大笑', '❌毫不在意', '🌧️下大冰雹'],
         linkPairs: [['冲动怒火', '火山喷发'], ['复杂愧疚', '五味瓶'], ['成长教训', '明亮镜子']],
         bossGood: ['💢拍桌质问', '🏃追门道歉', '🤝紧握双手'],
         bossBad: ['🙈躲着不见', '😶装没发生', '🏃自己跑了'],
@@ -1354,14 +1354,15 @@
     function startCatchMiniGame() {
       document.getElementById('mgCatch').classList.add('show');
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const r = catchCanvas.getBoundingClientRect();
-      catchCanvas.width = Math.floor(r.width * dpr);
-      catchCanvas.height = Math.floor(r.height * dpr);
+      const cw = catchCanvas.offsetWidth || window.innerWidth;
+      const ch = catchCanvas.offsetHeight || (window.innerHeight - 60);
+      catchCanvas.width = Math.floor(cw * dpr);
+      catchCanvas.height = Math.floor(ch * dpr);
       cCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       catchActive = true;
       catchCaught = 0;
-      catchPlayerX = r.width / 2;
+      catchPlayerX = cw / 2;
       catchOrbs = [];
       document.getElementById('catchProgress').textContent = '✨ 0 / 3';
       requestAnimationFrame(catchLoop);
@@ -1505,27 +1506,32 @@
     // =========================================================================
     const bossCanvas = document.getElementById('bossCanvas');
     const bCtx = bossCanvas.getContext('2d');
-    let bossActive = false, bossHp = 3, bossTick = 0, bossBubbles = [], bossSparks = [];
+    let bossActive = false, bossHp = 3, bossTick = 0, bossBubbles = [], bossSparks = [], bossSlashes = [];
+    let bossW = 800, bossH = 500, bossHitFlash = 0, bossHeroLunge = 0;
+
+    function resizeBossCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      bossW = bossCanvas.offsetWidth || window.innerWidth;
+      bossH = bossCanvas.offsetHeight || (window.innerHeight - 60);
+      bossCanvas.width = Math.floor(bossW * dpr);
+      bossCanvas.height = Math.floor(bossH * dpr);
+      bCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
 
     function startBossMiniGame() {
       document.getElementById('bossArena').style.backgroundImage = `url('${currentTopic.bg}')`;
       document.getElementById('bossCutinImg').src = getActiveSkin().img;
       document.getElementById('mgBoss').classList.add('show');
 
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const r = bossCanvas.getBoundingClientRect();
-      bossCanvas.width = Math.floor(r.width * dpr);
-      bossCanvas.height = Math.floor(r.height * dpr);
-      bCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      bossActive = true; bossHp = 3; bossTick = 0; bossSparks = [];
+      resizeBossCanvas();
+      bossActive = true; bossHp = 3; bossTick = 0; bossSparks = []; bossSlashes = [];
+      bossHitFlash = 0; bossHeroLunge = 0;
       document.getElementById('bossMgHp').textContent = '🐉 Boss HP: 3/3';
       spawnBossWave();
       requestAnimationFrame(bossLoop);
     }
 
     function spawnBossWave() {
-      const w = bossCanvas.clientWidth, h = bossCanvas.clientHeight;
       const goodWord = currentTopic.bossGood[3 - bossHp] || currentTopic.bossGood[0];
       const bads = shuffle(currentTopic.bossBad).slice(0, 2);
       const items = shuffle([
@@ -1533,9 +1539,12 @@
         { text: bads[0], good: false },
         { text: bads[1], good: false }
       ]);
+      const cols = [0.26, 0.50, 0.74];
       bossBubbles = items.map((it, i) => ({
-        x: w * (0.22 + i * 0.28), y: h * 0.68,
-        vx: (Math.random() - 0.5) * 3.4, vy: (Math.random() - 0.5) * 2.6,
+        x: bossW * cols[i],
+        y: bossH * (0.64 + (i % 2) * 0.1),
+        vx: (i === 1 ? 1.8 : -1.8) * (Math.random() > 0.5 ? 1 : -1),
+        vy: (Math.random() > 0.5 ? 1.2 : -1.2),
         text: it.text, good: it.good
       }));
     }
@@ -1543,33 +1552,38 @@
     bossCanvas.addEventListener('pointerdown', e => {
       if (!bossActive) return;
       const r = bossCanvas.getBoundingClientRect();
-      const px = e.clientX - r.left, py = e.clientY - r.top;
+      const px = (e.clientX - r.left) * (bossW / (r.width || 1));
+      const py = (e.clientY - r.top) * (bossH / (r.height || 1));
       for (let i = 0; i < bossBubbles.length; i++) {
         const b = bossBubbles[i];
-        if (Math.abs(px - b.x) < 70 && Math.abs(py - b.y) < 34) {
+        if (Math.abs(px - b.x) < 88 && Math.abs(py - b.y) < 42) {
           if (b.good) {
             bossHp -= 1;
+            bossHitFlash = 1;
+            bossHeroLunge = 1;
             coins += 20; sessionCoins += 20; saveState(); playSfx('hit');
             document.getElementById('bossMgHp').textContent = `🐉 Boss HP: ${bossHp}/3`;
             const cut = document.getElementById('bossCutin');
             document.getElementById('bossCutinText').textContent = `⚡ 神笔居合斩 · ${b.text}！`;
             cut.classList.remove('show'); void cut.offsetWidth; cut.classList.add('show');
-            for (let k = 0; k < 28; k++) {
-              const a = Math.random() * Math.PI * 2, s = 3 + Math.random() * 7;
-              bossSparks.push({ x: bossCanvas.clientWidth / 2, y: bossCanvas.clientHeight * 0.34, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, c: '#fde047' });
+            const bx = bossW / 2, by = bossH * 0.30;
+            bossSlashes.push({ x: bx, y: by, ang: -0.6, life: 1 }, { x: bx, y: by, ang: 0.5, life: 1 });
+            for (let k = 0; k < 34; k++) {
+              const a = Math.random() * Math.PI * 2, s = 3 + Math.random() * 8;
+              bossSparks.push({ x: bx, y: by, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, c: k % 2 ? '#fde047' : '#38bdf8' });
             }
             if (bossHp <= 0) {
               bossActive = false;
               setTimeout(() => {
                 document.getElementById('mgBoss').classList.remove('show');
                 completeAltar(currentTopic.bossGood[0].replace(/^[^\u4e00-\u9fa5]+/, ''));
-              }, 750);
+              }, 780);
             } else {
               spawnBossWave();
             }
           } else {
             player.hp = Math.max(10, player.hp - 15); updateWorldHud(); playSfx('hurt');
-            for (let k = 0; k < 16; k++) {
+            for (let k = 0; k < 18; k++) {
               const a = Math.random() * Math.PI * 2, s = 2 + Math.random() * 5;
               bossSparks.push({ x: b.x, y: b.y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, c: '#fb7185' });
             }
@@ -1581,38 +1595,68 @@
 
     function bossLoop() {
       if (!bossActive) return;
-      bossTick += 0.04;
-      const w = bossCanvas.clientWidth, h = bossCanvas.clientHeight;
+      bossTick += 0.035;
+      const w = bossW, h = bossH;
       bCtx.clearRect(0, 0, w, h);
 
-      // Dark tint
-      bCtx.fillStyle = 'rgba(12, 8, 28, 0.42)';
+      bCtx.fillStyle = 'rgba(10, 8, 24, 0.36)';
       bCtx.fillRect(0, 0, w, h);
 
-      // Swooping Dragon Boss in upper-center!
-      const bx = w / 2 + Math.sin(bossTick) * Math.min(110, w * 0.22);
-      const by = h * 0.32 + Math.cos(bossTick * 1.6) * 18;
+      // Swooping Dragon Boss in upper-center with soft radial aura (NO ugly flat circle!)
+      const bx = w / 2 + Math.sin(bossTick) * Math.min(95, w * 0.16);
+      const by = h * 0.29 + Math.cos(bossTick * 1.5) * 14;
+      const auraGrad = bCtx.createRadialGradient(bx, by, 12, bx, by, 128);
+      auraGrad.addColorStop(0, bossHitFlash > 0.1 ? 'rgba(254,240,138,0.65)' : 'rgba(168,85,247,0.42)');
+      auraGrad.addColorStop(0.55, 'rgba(124,58,237,0.14)');
+      auraGrad.addColorStop(1, 'rgba(124,58,237,0)');
+      bCtx.fillStyle = auraGrad;
+      bCtx.beginPath(); bCtx.arc(bx, by, 128, 0, Math.PI * 2); bCtx.fill();
+
       const dImg = getImg('assets/v4/boss_dragon.png');
       bCtx.save();
-      bCtx.fillStyle = 'rgba(168,85,247,0.3)';
-      bCtx.beginPath(); bCtx.arc(bx, by, 105, 0, Math.PI * 2); bCtx.fill();
-      if (dImg.complete && dImg.naturalWidth) bCtx.drawImage(dImg, bx - 110, by - 110, 220, 220);
+      if (bossHitFlash > 0.02) {
+        bCtx.filter = `brightness(${1 + bossHitFlash * 1.8})`;
+        bossHitFlash *= 0.85;
+      }
+      if (dImg.complete && dImg.naturalWidth) bCtx.drawImage(dImg, bx - 115, by - 115, 230, 230);
       bCtx.restore();
 
-      // Bouncing Action Word Orbs
+      // Draw Player Hero at bottom-left lunging when slicing!
+      const hImg = getImg(getActiveSkin().img);
+      const hx = Math.max(66, w * 0.12) + bossHeroLunge * 90;
+      const hy = h - 78 - bossHeroLunge * 40;
+      if (bossHeroLunge > 0.02) bossHeroLunge *= 0.86;
+      if (hImg.complete && hImg.naturalWidth) bCtx.drawImage(hImg, hx - 54, hy - 54, 108, 108);
+
+      // Bouncing Action Word Orbs strictly clamped inside safe center zone!
+      const padX = 92, minY = h * 0.52, maxY = h - 54;
       for (const b of bossBubbles) {
         b.x += b.vx; b.y += b.vy;
-        if (b.x < 75 || b.x > w - 75) b.vx *= -1;
-        if (b.y < h * 0.5 || b.y > h - 46) b.vy *= -1;
+        if (b.x < padX) { b.x = padX; b.vx = Math.abs(b.vx); }
+        if (b.x > w - padX) { b.x = w - padX; b.vx = -Math.abs(b.vx); }
+        if (b.y < minY) { b.y = minY; b.vy = Math.abs(b.vy); }
+        if (b.y > maxY) { b.y = maxY; b.vy = -Math.abs(b.vy); }
 
         bCtx.save();
-        bCtx.fillStyle = b.good ? 'rgba(245,158,11,0.95)' : 'rgba(51,65,85,0.92)';
+        bCtx.fillStyle = b.good ? 'rgba(245,158,11,0.96)' : 'rgba(42,52,72,0.92)';
         bCtx.strokeStyle = b.good ? '#fef08a' : '#94a3b8';
         bCtx.lineWidth = 3.5;
-        if (b.good) { bCtx.shadowColor = '#facc15'; bCtx.shadowBlur = 22; }
-        bCtx.beginPath(); bCtx.roundRect(b.x - 66, b.y - 24, 132, 48, 24); bCtx.fill(); bCtx.stroke();
-        bCtx.fillStyle = '#fff'; bCtx.font = '900 17px "PingFang SC",sans-serif'; bCtx.textAlign = 'center';
-        bCtx.fillText(b.text, b.x, b.y + 6);
+        if (b.good) { bCtx.shadowColor = '#facc15'; bCtx.shadowBlur = 24; }
+        bCtx.beginPath(); bCtx.roundRect(b.x - 74, b.y - 26, 148, 52, 26); bCtx.fill(); bCtx.stroke();
+        bCtx.fillStyle = '#fff'; bCtx.font = '900 18px "PingFang SC","Microsoft YaHei",sans-serif'; bCtx.textAlign = 'center';
+        bCtx.fillText(b.text, b.x, b.y + 7);
+        bCtx.restore();
+      }
+
+      // Diagonal Slash VFX
+      for (let i = bossSlashes.length - 1; i >= 0; i--) {
+        const sl = bossSlashes[i];
+        sl.life -= 0.07;
+        if (sl.life <= 0) { bossSlashes.splice(i, 1); continue; }
+        bCtx.save(); bCtx.translate(sl.x, sl.y); bCtx.rotate(sl.ang);
+        bCtx.globalAlpha = sl.life; bCtx.fillStyle = '#fef08a';
+        bCtx.shadowColor = '#f59e0b'; bCtx.shadowBlur = 20;
+        bCtx.beginPath(); bCtx.moveTo(-150, 0); bCtx.quadraticCurveTo(0, -16 * sl.life, 150, 0); bCtx.quadraticCurveTo(0, 16 * sl.life, -150, 0); bCtx.fill();
         bCtx.restore();
       }
 
@@ -1622,7 +1666,7 @@
         s.x += s.vx; s.y += s.vy; s.life -= 0.04;
         if (s.life <= 0) { bossSparks.splice(i, 1); continue; }
         bCtx.save(); bCtx.globalAlpha = s.life; bCtx.fillStyle = s.c;
-        bCtx.beginPath(); bCtx.arc(s.x, s.y, 5, 0, Math.PI * 2); bCtx.fill(); bCtx.restore();
+        bCtx.beginPath(); bCtx.arc(s.x, s.y, 5.5, 0, Math.PI * 2); bCtx.fill(); bCtx.restore();
       }
       requestAnimationFrame(bossLoop);
     }
