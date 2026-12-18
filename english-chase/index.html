@@ -22,6 +22,12 @@
     --border: #E2E8F0;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+  html, body {
+    margin: 0;
+    touch-action: manipulation;
+    overscroll-behavior: none;
+    -webkit-text-size-adjust: 100%;
+  }
   body {
     margin: 0;
     font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
@@ -412,7 +418,9 @@
     <div class="hud-tr">
       <canvas id="minimap" width="192" height="108"></canvas>
       <div class="tr-btns">
-        <button class="mini-btn" onclick="toggleFullScreen()">⛶ 全屏</button><button class="mini-btn" onclick="openGuideModal()">📖 玩法</button>
+        <button class="mini-btn" id="bgmBtn" onclick="toggleBgm()">🎵 音乐</button>
+        <button class="mini-btn" onclick="toggleFullScreen()">⛶ 全屏</button>
+        <button class="mini-btn" onclick="openGuideModal()">📖 玩法</button>
         <button class="mini-btn" onclick="openShopModal()">🎁 小卖部</button>
         <button class="mini-btn" style="background:#BE123C;" onclick="exitGame()">退出</button>
       </div>
@@ -827,12 +835,21 @@ loadImg('mitsuri', 'assets/v4/v4_mitsuri.png');
 loadImg('shinobu', 'assets/v4/v4_shinobu.png');
 loadImg('muichiro', 'assets/v4/v4_muichiro.png');
 
-// === LOUDER ENGLISH VOICE WITH AUTO 2x-3x REPEAT + SOFTER SFX ===
+// === LOUDER ENGLISH VOICE + UPBEAT ANIME BGM WITH AUTO-DUCKING ===
 let actx = null;
 let speakTimers = [];
+let bgmOn = true;
+let bgmTimer = null;
+let bgmStep = 0;
+let speechDuckUntil = 0;
+
+function ensureAudio() {
+  if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+  if (actx.state === 'suspended') actx.resume().catch(() => {});
+}
 function playTone(f, d, t = 'triangle', v = 0.065, f2 = null) {
   try {
-    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    ensureAudio();
     const o = actx.createOscillator(), g = actx.createGain();
     o.type = t; o.frequency.setValueAtTime(f, actx.currentTime);
     if (f2) o.frequency.exponentialRampToValueAtTime(f2, actx.currentTime + d);
@@ -841,6 +858,47 @@ function playTone(f, d, t = 'triangle', v = 0.065, f2 = null) {
     o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + d);
   } catch (e) {}
 }
+function startBgm() {
+  stopBgm();
+  if (!bgmOn) return;
+  ensureAudio();
+  const melody = [523, 659, 784, 659, 880, 784, 659, 587, 523, 587, 659, 784, 1046, 880, 784, 659];
+  const bass = [261, 261, 196, 196, 220, 220, 174, 174];
+  const tense = [220, 233, 220, 196, 220, 261, 233, 196];
+  bgmTimer = setInterval(() => {
+    if (!running || !bgmOn || paused) return;
+    const duck = performance.now() < speechDuckUntil ? 0.22 : 1.0;
+    if (lightsOut) {
+      const f = tense[bgmStep % tense.length];
+      playTone(f, 0.16, 'sawtooth', 0.026 * duck);
+      if (bgmStep % 2 === 0) playTone(f * 0.5, 0.22, 'triangle', 0.038 * duck);
+    } else {
+      const m = melody[bgmStep % melody.length];
+      const b = bass[Math.floor(bgmStep / 2) % bass.length];
+      playTone(m, 0.15, 'triangle', 0.034 * duck);
+      if (bgmStep % 2 === 0) playTone(b, 0.22, 'sine', 0.032 * duck);
+    }
+    bgmStep++;
+  }, 240);
+}
+function stopBgm() { if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; } }
+function toggleBgm() {
+  bgmOn = !bgmOn;
+  const b = document.getElementById('bgmBtn');
+  if (b) b.textContent = bgmOn ? '🎵 音乐' : '🔇 静音';
+  if (bgmOn && running) startBgm(); else stopBgm();
+}
+
+// Block iOS Safari/WeChat pinch & double-tap zoom completely!
+document.addEventListener('gesturestart', e => e.preventDefault(), { passive: false });
+document.addEventListener('gesturechange', e => e.preventDefault(), { passive: false });
+document.addEventListener('gestureend', e => e.preventDefault(), { passive: false });
+let lastTouchEnd = 0;
+document.addEventListener('touchend', e => {
+  const now = Date.now();
+  if (now - lastTouchEnd <= 300 && e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') e.preventDefault();
+  lastTouchEnd = now;
+}, { passive: false });
 function sfxOk() { playTone(560, 0.11, 'triangle', 0.07, 980); setTimeout(() => playTone(880, 0.13, 'sine', 0.06), 65); }
 function sfxBad() { playTone(190, 0.18, 'sawtooth', 0.065, 100); }
 function sfxHeartbeat() { playTone(68, 0.11, 'sine', 0.18, 42); setTimeout(() => playTone(62, 0.13, 'sine', 0.15, 38), 160); }
@@ -854,6 +912,7 @@ function stopSpeech() {
 }
 function speakWord(w, repeatCount = 2, rate = 0.85) {
   stopSpeech();
+  speechDuckUntil = performance.now() + repeatCount * 1300;
   try {
     if (!('speechSynthesis' in window)) return;
     const speakOnce = () => {
@@ -1002,7 +1061,7 @@ function refreshLobby() {
 let running = false, paused = false, rafId = null, lastTs = 0;
 let activePool = [], actors = [], myTasks = [];
 let lightsOut = false, sabotageTimer = 20, impKillCd = 7, meetingCd = 10;
-let stamina = 100, sprintHeld = false, hbAcc = 0, panicProtect = 0;
+let stamina = 100, sprintHeld = false, hbAcc = 0, panicProtect = 0, taskAutoCd = 0;
 let camera = { x: 0, y: 0 }, keys = {}, joy = { active: false, dx: 0, dy: 0 };
 let currentTaskCtx = null, selectedVoteId = null;
 let beltInterval = null, panicTimeout = null;
@@ -1098,12 +1157,13 @@ function startGame() {
   sfxOk();
 
   running = true; lastTs = performance.now();
+  startBgm();
   if (rafId) cancelAnimationFrame(rafId);
   rafId = requestAnimationFrame(loop);
 }
 
 function exitGame() {
-  running = false; clearMiniTimers(); stopSpeech();
+  running = false; clearMiniTimers(); stopSpeech(); stopBgm();
   if (rafId) cancelAnimationFrame(rafId);
   document.getElementById('gameScreen').style.display = 'none';
   document.getElementById('lobbyTopbar').style.display = 'flex';
@@ -1186,7 +1246,7 @@ function clearMiniTimers() {
   if (beltInterval) { clearInterval(beltInterval); beltInterval = null; }
   if (panicTimeout) { clearTimeout(panicTimeout); panicTimeout = null; }
 }
-function closeTaskModal() { clearMiniTimers(); stopSpeech(); document.getElementById('taskOverlay').classList.remove('show'); paused = false; }
+function closeTaskModal() { clearMiniTimers(); stopSpeech(); taskAutoCd = 3.0; document.getElementById('taskOverlay').classList.remove('show'); paused = false; }
 
 function openMiniGame(ctxObj) {
   clearMiniTimers(); paused = true; currentTaskCtx = ctxObj;
@@ -1457,7 +1517,7 @@ function endMatch(won, sub) {
 function loop(ts) { if (!running) return; const dt = Math.min(0.05, (ts - lastTs) / 1000); lastTs = ts; if (!paused) update(dt); draw(); rafId = requestAnimationFrame(loop); }
 function update(dt) {
   const p = actors[0], rk = getRankObj();
-  if (impKillCd > 0) impKillCd -= dt; if (meetingCd > 0) meetingCd -= dt; if (panicProtect > 0) panicProtect -= dt;
+  if (impKillCd > 0) impKillCd -= dt; if (meetingCd > 0) meetingCd -= dt; if (panicProtect > 0) panicProtect -= dt; if (taskAutoCd > 0) taskAutoCd -= dt;
 
   let mx = 0, my = 0;
   if (keys['KeyW'] || keys['ArrowUp']) my -= 1; if (keys['KeyS'] || keys['ArrowDown']) my += 1;
@@ -1485,6 +1545,19 @@ function update(dt) {
   const curR = getRoomAt(p.x, p.y);
   p.lastRoom = curR ? `${curR.en} (${curR.cn})` : 'Central Hall (大厅)';
   document.getElementById('hudRoomPill').textContent = p.lastRoom;
+
+  // AUTO-TRIGGER ROOM QUIZ when stepping right onto a glowing task circle!
+  if (p.alive && taskAutoCd <= 0 && !paused) {
+    if (lightsOut) {
+      const pr = ROOMS.find(r => r.id === 'power');
+      if (Math.hypot(p.x - pr.tx, p.y - pr.ty) < 62) { openMiniGame({ isLights: true, room: pr }); return; }
+    }
+    for (const t of myTasks) {
+      if (t.done) continue;
+      const r = ROOMS.find(x => x.id === t.roomId);
+      if (r && Math.hypot(p.x - r.tx, p.y - r.ty) < 62) { openMiniGame({ isLights: false, task: t, room: r }); return; }
+    }
+  }
 
   if (playerFaction === 'crew' && !lightsOut) {
     sabotageTimer -= dt;
