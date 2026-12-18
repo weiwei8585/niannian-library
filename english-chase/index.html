@@ -307,6 +307,9 @@
 </style>
 </head>
 <body>
+  <!-- REAL HTML5 AUDIO ELEMENTS (WORKS ON IPHONE/WECHAT EVEN WITH SIDE MUTE SWITCH ON!) -->
+  <audio id="bgmAudio" src="assets/v4/bgm_game.mp3" loop preload="auto" playsinline></audio>
+  <audio id="voiceAudio" preload="none" playsinline></audio>
   <header class="topbar" id="lobbyTopbar">
     <div class="brand">
       <span>二次元英语 · 狼人杀</span>
@@ -835,19 +838,19 @@ loadImg('mitsuri', 'assets/v4/v4_mitsuri.png');
 loadImg('shinobu', 'assets/v4/v4_shinobu.png');
 loadImg('muichiro', 'assets/v4/v4_muichiro.png');
 
-// === LOUDER ENGLISH VOICE + UPBEAT ANIME BGM WITH AUTO-DUCKING ===
+// === REAL HTML5 MP3 BGM + YOUDAO REAL HUMAN AMERICAN ENGLISH VOICE (100% IPHONE/WECHAT SAFE!) ===
 let actx = null;
 let speakTimers = [];
 let bgmOn = true;
-let bgmTimer = null;
-let bgmStep = 0;
-let speechDuckUntil = 0;
+let speechDuckTimer = null;
 
 function ensureAudio() {
-  if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
-  if (actx.state === 'suspended') actx.resume().catch(() => {});
+  try {
+    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === 'suspended') actx.resume().catch(() => {});
+  } catch (e) {}
 }
-function playTone(f, d, t = 'triangle', v = 0.065, f2 = null) {
+function playTone(f, d, t = 'triangle', v = 0.09, f2 = null) {
   try {
     ensureAudio();
     const o = actx.createOscillator(), g = actx.createGain();
@@ -859,35 +862,36 @@ function playTone(f, d, t = 'triangle', v = 0.065, f2 = null) {
   } catch (e) {}
 }
 function startBgm() {
-  stopBgm();
-  if (!bgmOn) return;
   ensureAudio();
-  const melody = [523, 659, 784, 659, 880, 784, 659, 587, 523, 587, 659, 784, 1046, 880, 784, 659];
-  const bass = [261, 261, 196, 196, 220, 220, 174, 174];
-  const tense = [220, 233, 220, 196, 220, 261, 233, 196];
-  bgmTimer = setInterval(() => {
-    if (!running || !bgmOn || paused) return;
-    const duck = performance.now() < speechDuckUntil ? 0.22 : 1.0;
-    if (lightsOut) {
-      const f = tense[bgmStep % tense.length];
-      playTone(f, 0.16, 'sawtooth', 0.026 * duck);
-      if (bgmStep % 2 === 0) playTone(f * 0.5, 0.22, 'triangle', 0.038 * duck);
-    } else {
-      const m = melody[bgmStep % melody.length];
-      const b = bass[Math.floor(bgmStep / 2) % bass.length];
-      playTone(m, 0.15, 'triangle', 0.034 * duck);
-      if (bgmStep % 2 === 0) playTone(b, 0.22, 'sine', 0.032 * duck);
-    }
-    bgmStep++;
-  }, 240);
+  const el = document.getElementById('bgmAudio');
+  if (!el) return;
+  el.volume = 0.42;
+  if (bgmOn) { el.play().catch(() => {}); }
 }
-function stopBgm() { if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; } }
+function stopBgm() {
+  const el = document.getElementById('bgmAudio');
+  if (el) { el.pause(); el.currentTime = 0; }
+}
 function toggleBgm() {
   bgmOn = !bgmOn;
   const b = document.getElementById('bgmBtn');
   if (b) b.textContent = bgmOn ? '🎵 音乐' : '🔇 静音';
-  if (bgmOn && running) startBgm(); else stopBgm();
+  const el = document.getElementById('bgmAudio');
+  if (bgmOn && running && el) { el.volume = 0.42; el.play().catch(() => {}); }
+  else if (el) el.pause();
 }
+
+// Unlock iOS/WeChat audio elements on very first tap anywhere
+let audioUnlocked = false;
+function unlockMobileAudio() {
+  if (audioUnlocked) return;
+  audioUnlocked = true;
+  ensureAudio();
+  const bgm = document.getElementById('bgmAudio');
+  if (bgm && bgmOn && running) { bgm.volume = 0.42; bgm.play().catch(() => {}); }
+}
+document.addEventListener('touchstart', unlockMobileAudio, { passive: true });
+document.addEventListener('pointerdown', unlockMobileAudio, { passive: true });
 
 // Block iOS Safari/WeChat pinch & double-tap zoom completely!
 document.addEventListener('gesturestart', e => e.preventDefault(), { passive: false });
@@ -899,35 +903,51 @@ document.addEventListener('touchend', e => {
   if (now - lastTouchEnd <= 300 && e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') e.preventDefault();
   lastTouchEnd = now;
 }, { passive: false });
-function sfxOk() { playTone(560, 0.11, 'triangle', 0.07, 980); setTimeout(() => playTone(880, 0.13, 'sine', 0.06), 65); }
-function sfxBad() { playTone(190, 0.18, 'sawtooth', 0.065, 100); }
-function sfxHeartbeat() { playTone(68, 0.11, 'sine', 0.18, 42); setTimeout(() => playTone(62, 0.13, 'sine', 0.15, 38), 160); }
-function sfxAlarm() { [680, 460, 680].forEach((f, i) => setTimeout(() => playTone(f, 0.12, 'square', 0.06), i * 140)); }
-function sfxWin() { [523,659,784,1046].forEach((f, i) => setTimeout(() => playTone(f, 0.16, 'triangle', 0.07), i * 75)); }
+
+function sfxOk() { playTone(560, 0.11, 'triangle', 0.09, 980); setTimeout(() => playTone(880, 0.13, 'sine', 0.08), 65); }
+function sfxBad() { playTone(190, 0.18, 'sawtooth', 0.08, 100); }
+function sfxHeartbeat() { playTone(68, 0.11, 'sine', 0.22, 42); setTimeout(() => playTone(62, 0.13, 'sine', 0.18, 38), 160); }
+function sfxAlarm() { [680, 460, 680].forEach((f, i) => setTimeout(() => playTone(f, 0.12, 'square', 0.08), i * 140)); }
+function sfxWin() { [523,659,784,1046].forEach((f, i) => setTimeout(() => playTone(f, 0.16, 'triangle', 0.09), i * 75)); }
 
 function stopSpeech() {
   speakTimers.forEach(t => clearTimeout(t));
   speakTimers = [];
+  if (speechDuckTimer) { clearTimeout(speechDuckTimer); speechDuckTimer = null; }
+  const va = document.getElementById('voiceAudio');
+  if (va) { va.pause(); }
+  const bgm = document.getElementById('bgmAudio');
+  if (bgm && bgmOn) bgm.volume = 0.42;
   try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
 }
-function speakWord(w, repeatCount = 2, rate = 0.85) {
+function speakWord(w, repeatCount = 2, rate = 0.88) {
   stopSpeech();
-  speechDuckUntil = performance.now() + repeatCount * 1300;
-  try {
-    if (!('speechSynthesis' in window)) return;
-    const speakOnce = () => {
-      const u = new SpeechSynthesisUtterance(w);
-      u.lang = 'en-US';
-      u.volume = 1.0; // Max clarity volume!
-      u.rate = rate;
-      u.pitch = 1.02;
-      window.speechSynthesis.speak(u);
-    };
-    speakOnce();
-    for (let i = 1; i < repeatCount; i++) {
-      speakTimers.push(setTimeout(speakOnce, i * 1150));
+  const bgm = document.getElementById('bgmAudio');
+  if (bgm && bgmOn) bgm.volume = 0.08; // Duck BGM while English word speaks!
+  speechDuckTimer = setTimeout(() => { if (bgm && bgmOn) bgm.volume = 0.42; }, repeatCount * 1450 + 400);
+
+  const playRealVoice = () => {
+    const va = document.getElementById('voiceAudio');
+    if (va) {
+      va.src = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(w)}&type=2`;
+      va.volume = 1.0;
+      va.playbackRate = Math.max(0.75, Math.min(1.0, rate + 0.05));
+      va.play().catch(() => {
+        // Fallback to browser TTS if offline
+        try {
+          if ('speechSynthesis' in window) {
+            const u = new SpeechSynthesisUtterance(w);
+            u.lang = 'en-US'; u.volume = 1.0; u.rate = rate;
+            window.speechSynthesis.speak(u);
+          }
+        } catch (e) {}
+      });
     }
-  } catch (e) {}
+  };
+  playRealVoice();
+  for (let i = 1; i < repeatCount; i++) {
+    speakTimers.push(setTimeout(playRealVoice, i * 1350));
+  }
 }
 
 // === LOBBY UI ===
