@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>二次元语文·神笔作文大冒险｜配套步骤与一键复刻提示词</title>
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --card: #ffffff;
+      --ink: #181a1f;
+      --muted: #5b6472;
+      --border: #e5e7eb;
+      --yellow: #ffd83d;
+      --lime: #b8f135;
+      --orange: #ff6b2c;
+      --blue: #2563eb;
+      --code-bg: #f3f5f8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      padding: 20px 14px 64px;
+    }
+    .doc {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.06);
+      padding: 36px 32px 44px;
+    }
+    @media (max-width: 600px) {
+      body { padding: 10px 8px 48px; }
+      .doc { padding: 24px 18px 32px; border-radius: 16px; }
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .badge {
+      font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+      background: #eef2ff; color: #3730a3;
+    }
+    .badge.green { background: #ecfdf5; color: #047857; }
+    .badge.amber { background: #fffbeb; color: #b45309; }
+    h1 { font-size: 28px; font-weight: 900; line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 10px; }
+    @media (max-width: 600px) { h1 { font-size: 22px; } }
+    .meta {
+      font-size: 13.5px; color: var(--muted); padding-bottom: 18px;
+      border-bottom: 1px solid var(--border); margin-bottom: 22px;
+    }
+    .callout {
+      background: #fffdf5;
+      border: 1.5px solid #fde68a;
+      border-left: 5px solid var(--orange);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 14.5px;
+      color: #334155;
+      margin-bottom: 22px;
+    }
+    .hero-cta {
+      background: linear-gradient(135deg, #181a1f 0%, #2b2147 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .hero-cta .info h2 {
+      font-size: 18px; font-weight: 900; margin: 0 0 4px; border: none; padding: 0; color: #fff;
+    }
+    .hero-cta .info p { font-size: 13.5px; color: #cbd5e1; margin: 0; }
+    .play-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      background: var(--lime); color: var(--ink); font-weight: 900; font-size: 15px;
+      padding: 12px 22px; border-radius: 12px; text-decoration: none;
+      box-shadow: 0 4px 0 #7ca61c; transition: transform 0.12s;
+      white-space: nowrap;
+    }
+    .play-btn:active { transform: translateY(2px); }
+    h2 {
+      font-size: 19px; font-weight: 900; margin: 28px 0 12px;
+      padding-left: 11px; border-left: 4px solid var(--ink);
+    }
+    p { font-size: 14.5px; color: #334155; margin-bottom: 10px; }
+    table {
+      width: 100%; border-collapse: collapse; margin: 12px 0 20px;
+      font-size: 14px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+    }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #f8fafc; font-weight: 800; color: var(--ink); width: 30%; }
+    tr:last-child td { border-bottom: none; }
+    .steps { display: grid; gap: 10px; margin: 12px 0 22px; }
+    .step {
+      display: flex; gap: 12px; align-items: flex-start;
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
+    }
+    .step-num {
+      flex-shrink: 0; width: 26px; height: 26px; border-radius: 8px;
+      background: var(--ink); color: var(--yellow); font-weight: 900; font-size: 14px;
+      display: flex; align-items: center; justify-content: center; margin-top: 2px;
+    }
+    .step-body { font-size: 14px; color: #334155; }
+    .step-body strong { color: var(--ink); }
+    .prompt-card {
+      border: 1.5px solid var(--border); border-radius: 14px; overflow: hidden;
+      margin: 14px 0 20px; background: #fff;
+    }
+    .prompt-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: #f8fafc; padding: 10px 14px; border-bottom: 1px solid var(--border);
+    }
+    .prompt-title { font-size: 14px; font-weight: 900; color: var(--ink); }
+    .copy-btn {
+      border: 1.5px solid var(--ink); background: var(--yellow); color: var(--ink);
+      font-size: 12.5px; font-weight: 900; padding: 5px 12px; border-radius: 8px;
+      cursor: pointer; white-space: nowrap; transition: background 0.15s;
+    }
+    .copy-btn.copied { background: var(--lime); }
+    .prompt-body {
+      background: var(--code-bg); padding: 14px 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px; line-height: 1.65; color: #1e293b;
+      white-space: pre-wrap; word-break: break-word;
+    }
+    .faq { background: #f8fafc; border-radius: 12px; padding: 14px 16px; border: 1px solid var(--border); }
+    .faq p { margin-bottom: 8px; font-size: 13.8px; }
+    .faq p:last-child { margin-bottom: 0; }
+    .footer {
+      margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 10px; font-size: 13px; color: var(--muted);
+    }
+    .footer a { color: var(--blue); text-decoration: none; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <main class="doc">
+    <div class="badges">
+      <span class="badge">第 003 期配套文档</span>
+      <span class="badge green">手机 / 电脑免费即玩</span>
+      <span class="badge amber">打完 3 分钟拼出 400 字高亮范文</span>
+    </div>
+
+    <h1>二次元语文 · 神笔作文大冒险｜配套步骤与一键复刻提示词</h1>
+    <div class="meta">作者：魏威 · AI 实作室 / 粘粘 BOT 军团 ｜ 专治 3–6 年级写作文憋不出字、满纸流水账</div>
+
+    <div class="callout">
+      这篇文档把视频里用到的 <strong>免费试玩入口、3 步导入自家语文老师好词清单的方法、以及完整复刻提示词</strong> 全部整理好了。与第 002 期《二次元英语·狼人杀》共用金币、段位、动漫角色和家长乘法锁（<code>16 × 7 = 112</code>）现实奖品小卖部！
+    </div>
+
+    <section class="hero-cta">
+      <div class="info">
+        <h2>🖌️ 立即免费试玩《二次元语文 · 神笔作文大冒险》</h2>
+        <p>内置 6 大高频小学作文题 · 24 只流水账怪兽 · 实时暴雨雷电魔法特效 · 400 字高亮范文 + 真人朗读 + 战报图</p>
+      </div>
+      <a class="play-btn" href="../chinese-writing/" target="_blank" rel="noopener">
+        点此打开游戏 →
+      </a>
+    </section>
+
+    <h2>一、内置 6 大高频小学作文副本</h2>
+    <table>
+      <thead>
+        <tr><th>副本名称</th><th>核心训练目标</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>1.《一场难忘的大雨》</strong></td><td>写事 · 乌云闪电环境烘托 + 动作细节 + 结尾升华</td></tr>
+        <tr><td><strong>2.《热血校园运动会》</strong></td><td>写活动 · 点面结合场面描写 + 冲刺神态与心理描写</td></tr>
+        <tr><td><strong>3.《我最喜欢的小动物》</strong></td><td>写物 · 叠词外貌描写 + 生动比喻 + 趣事反差萌</td></tr>
+        <tr><td><strong>4.《我的“超人”老爸/老妈》</strong></td><td>写人 · 外貌动作特写 + 深夜陪伴高潮 + 催泪真情</td></tr>
+        <tr><td><strong>5.《一次有趣的科学实验》</strong></td><td>写过程 · 顺序衔接 + 一波三折心理描写 + 科学启示</td></tr>
+        <tr><td><strong>6.《迷人的四季校园》</strong></td><td>写景 · 春夏秋冬五感写景 + 诗意比喻与首尾呼应</td></tr>
+      </tbody>
+    </table>
+
+    <h2>二、普通家长 3 步玩转（约 3 分钟）</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body"><strong>挑一个单元作文题打怪：</strong>让孩子选自己最想写的题目，通过挑选【环境好词牌】【比喻修辞牌】【动作神态牌】打爆 4 只流水账怪兽，屏幕实时爆发暴雨雷电、金光落叶与疾风残影特效。</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body"><strong>通关朗读 + 保存战报图：</strong>打完自动拼出 400 字黄金高亮范文，点「🔊 一键真人朗读」磨耳朵，点「📸 保存作文战报图」直接给孩子照着仿写或发朋友圈表扬。</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body"><strong>导入老师好词 + 现实小卖部激励：</strong>点大厅「➕ 家长导入好词」粘贴老师本周要求背诵的成语/好词，3 秒加入「3 秒成语护盾反杀」；点「🎁 积分换奖品」→「家长编辑模式」（密码锁 <code>16 × 7 = 112</code>）自由设置冰淇淋、电影等现实奖励。</div>
+      </div>
+    </div>
+
+    <h2>三、一键复刻提示词（点击右上角直接复制）</h2>
+
+    <div class="prompt-card">
+      <div class="prompt-head">
+        <span class="prompt-title">提示词 1｜把老师发的好词好句整理成可导入格式</span>
+        <button class="copy-btn" onclick="copyPrompt('p1', this)">📋 一键复制</button>
+      </div>
+      <div class="prompt-body" id="p1">请把下面语文老师布置的好词好句或课本成语整理成游戏导入格式，每行一条：
+成语或好词 | 一句话通俗意思（适合小学生理解）
+
+例如：
+倾盆大雨 | 形容雨下得极大，像用盆往下倒一样
+风驰电掣 | 形容跑得像风和闪电一样快
+鸦雀无声 | 形容非常安静，连乌鸦麻雀的声音都没有
+
+要求去掉序号和多余标点，保留最适合写进作文的高频好词。</div>
+    </div>
+
+    <div class="prompt-card">
+      <div class="prompt-head">
+        <span class="prompt-title">提示词 2｜复刻同款《二次元语文·神笔作文大冒险》核心结构</span>
+        <button class="copy-btn" onclick="copyPrompt('p2', this)">📋 一键复制</button>
+      </div>
+      <div class="prompt-body" id="p2">请帮我开发一个纯前端单文件 HTML 网页小游戏《二次元语文·神笔作文大冒险》，面向 3–6 年级小学生，手机竖屏与横屏自适应：
+1. 核心循环：每篇作文拆成 4 只「流水账怪兽」（开头→起因→细节高潮→结尾升华），每只怪兽头顶气泡显示小学生典型流水账；
+2. 魔法出牌：玩家依次选择【环境好词牌】【比喻修辞牌】【动作神态牌】（每组 3 选 1），选对立刻在 Canvas 舞台触发对应物理特效（暴雨雷电、风驰电掣、金光落叶、暴击震屏爆金币），选错给出 1 句幽默老师点评；
+3. 3 秒成语护盾：怪兽狂暴时弹出 3 秒紧急成语/古诗护盾赛，答对双倍金币反杀，并支持家长自定义导入好词加入题库；
+4. 通关交付：消灭 4 只怪兽后，自动把孩子选出的好词好句无缝拼成 400 字黄金高亮范文，支持一键真人语音朗读 + Canvas 生成高清战报图下载；
+5. 共用 localStorage 金币与 16×7=112 家长验证锁现实奖品小卖部。</div>
+    </div>
+
+    <h2>四、常见问题（家长必看）</h2>
+    <div class="faq">
+      <p><strong>Q1：金币和《二次元英语·狼人杀》真的互通吗？</strong><br />是的！只要在同一个手机浏览器里打开本站的两个游戏，金币、段位、解锁的二次元动漫角色、以及家长设置的现实奖品小卖部全部自动同步共用。</p>
+      <p><strong>Q2：微信里点「一键真人朗读」没声音怎么办？</strong><br />部分微信内置浏览器限制了语音合成接口，点击右上角「···」选择在 Safari / 手机默认浏览器打开，即可享受流畅真人朗读与完整背景音效。</p>
+      <p><strong>Q3：怎么保存高清作文战报图？</strong><br />点击「📸 保存作文战报图」后，电脑端会自动下载 PNG；手机或微信端直接长按弹出的高清战报图即可保存到手机相册。</p>
+    </div>
+
+    <div class="footer">
+      <span>AI 实作室 · 魏威（粘粘 BOT 军团）</span>
+      <a href="../">← 返回全部期数资料库</a>
+    </div>
+  </main>
+
+  <script>
+    function copyPrompt(id, btn) {
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.innerText;
+        btn.innerText = '✓ 已复制';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.innerText = orig; btn.classList.remove('copied'); }, 1800);
+      }).catch(() => {
+        const ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta);
+        btn.innerText = '✓ 已复制'; btn.classList.add('copied');
+        setTimeout(() => { btn.innerText = '📋 一键复制'; btn.classList.remove('copied'); }, 1800);
+      });
+    }
+  </script>
+</body>
+</html>
