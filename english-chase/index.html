@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>二次元英语 · 揪出捣蛋鬼（四年级10人推理赛）</title>
+<title>二次元英语 · 揪出捣蛋鬼 v5（悬疑追逐 · 6大机关 · 鬼灭柱养成）</title>
 <style>
   :root {
     --bg: #FBF8F1;
@@ -41,9 +41,9 @@
     background: rgba(255, 216, 61, 0.16); border: 1.5px solid var(--yellow);
     color: var(--yellow); padding: 5px 12px; border-radius: 999px; font-weight: 900; font-size: 14px;
   }
-  .lv-pill {
-    background: rgba(56, 189, 248, 0.18); border: 1.5px solid var(--sky);
-    color: #BAE6FD; padding: 5px 12px; border-radius: 999px; font-weight: 900; font-size: 13px;
+  .rank-pill {
+    background: rgba(184, 241, 53, 0.16); border: 1.5px solid var(--lime);
+    color: var(--lime); padding: 5px 12px; border-radius: 999px; font-weight: 900; font-size: 13px; cursor: pointer;
   }
   .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .btn {
@@ -58,263 +58,198 @@
   .btn-rose { background: #FFF0F3; color: var(--rose); border: 1.5px solid #FFCCD5; }
   .btn-outline { background: #FFFFFF; color: var(--ink); border: 1.5px solid var(--border); }
 
-  .wrap { max-width: 1180px; margin: 0 auto; padding: 16px 14px 36px; }
+  .wrap { max-width: 1220px; margin: 0 auto; padding: 14px 14px 36px; }
 
-  /* HERO BANNER WITH REAL 8-ROOM MAP */
+  /* HERO BANNER WITH GUIDE BUTTON RIGHT NEXT TO START */
   .hero-banner {
-    position: relative; border-radius: 26px; overflow: hidden;
-    background: #141720; color: #FFFFFF; margin-bottom: 16px;
-    border: 3px solid #181A1F; box-shadow: 0 18px 44px rgba(24,26,31,0.22);
-    min-height: 170px; display: flex; align-items: center;
+    position: relative; border-radius: 24px; overflow: hidden;
+    background: #141720; color: #FFFFFF; margin-bottom: 14px;
+    border: 3px solid #181A1F; box-shadow: 0 16px 40px rgba(24,26,31,0.2);
   }
-  .hero-bg {
-    position: absolute; inset: 0; background: url('assets/v4/v4_map_town.jpg') center/cover no-repeat;
-    opacity: 0.44;
-  }
-  .hero-grad {
-    position: absolute; inset: 0;
-    background: linear-gradient(90deg, rgba(16,20,30,0.88) 0%, rgba(16,20,30,0.52) 60%, rgba(16,20,30,0.28) 100%);
-  }
-  .hero-inner {
-    position: relative; z-index: 2; padding: 22px 26px; width: 100%;
-    display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
-  }
-  .hero-title { margin: 0 0 8px; font-size: 26px; font-weight: 900; text-shadow: 0 3px 12px rgba(0,0,0,0.5); }
-  .hero-sub { margin: 0; font-size: 13.5px; color: rgba(255,255,255,0.92); font-weight: 600; line-height: 1.6; max-width: 680px; }
+  .hero-bg { position: absolute; inset: 0; background: url('assets/v4/v4_map_town.jpg') center/cover no-repeat; opacity: 0.42; }
+  .hero-grad { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14,18,28,0.92) 0%, rgba(14,18,28,0.55) 60%, rgba(14,18,28,0.28) 100%); }
+  .hero-inner { position: relative; z-index: 2; padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .hero-title { margin: 0 0 6px; font-size: 24px; font-weight: 900; }
+  .hero-sub { margin: 0; font-size: 13px; color: rgba(255,255,255,0.9); line-height: 1.55; max-width: 640px; }
+  .hero-cta-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
-  .setup-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; }
-  @media (max-width: 880px) { .setup-grid { grid-template-columns: 1fr; } }
+  /* DAILY BOUNTY + FULL CHEST STRIP */
+  .bounty-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-bottom: 14px; }
+  @media (max-width: 920px) { .bounty-strip { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .bounty-strip { grid-template-columns: 1fr; } }
+  .bounty-card {
+    background: #FFFFFF; border: 2px solid var(--border); border-radius: 16px; padding: 10px 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .bounty-card.done { border-color: var(--emerald); background: #ECFDF5; }
+  .bounty-card.chest-card { border-color: var(--orange); background: #FFF7ED; }
+
+  .setup-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; }
+  @media (max-width: 900px) { .setup-grid { grid-template-columns: 1fr; } }
   .card {
-    background: var(--panel); border-radius: 22px; padding: 18px 20px;
-    border: 1.5px solid var(--border); box-shadow: 0 10px 26px rgba(24,26,31,0.06);
+    background: var(--panel); border-radius: 22px; padding: 16px 18px;
+    border: 1.5px solid var(--border); box-shadow: 0 8px 22px rgba(24,26,31,0.06);
   }
-  .card h3 { margin: 0 0 12px; font-size: 16px; font-weight: 900; display: flex; justify-content: space-between; align-items: center; }
+  .card h3 { margin: 0 0 10px; font-size: 15.5px; font-weight: 900; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
 
-  .skin-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 14px; }
-  @media (max-width: 640px) { .skin-grid { grid-template-columns: repeat(3, 1fr); } }
+  /* 8 CHARACTER SKINS GRID (4x2) */
+  .skin-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+  @media (max-width: 560px) { .skin-grid { grid-template-columns: repeat(2, 1fr); } }
   .skin-card {
-    border: 2.5px solid var(--border); border-radius: 18px; padding: 8px 6px; text-align: center;
+    border: 2.5px solid var(--border); border-radius: 16px; padding: 8px 6px; text-align: center;
     cursor: pointer; background: #FFFFFF; transition: all 0.14s;
   }
-  .skin-card.active {
-    border-color: #181A1F; background: #FFFBEB;
-    box-shadow: 0 8px 18px rgba(24,26,31,0.14); transform: translateY(-2px);
-  }
-  .skin-img { width: 72px; height: 72px; object-fit: contain; display: block; margin: 0 auto 4px; }
-  .skin-name { font-size: 12.5px; font-weight: 900; }
+  .skin-card.active { border-color: #181A1F; background: #FFFBEB; box-shadow: 0 6px 16px rgba(24,26,31,0.15); transform: translateY(-2px); }
+  .skin-card.locked { background: #F8FAFC; }
+  .skin-card.locked img { filter: grayscale(0.82) brightness(0.82); opacity: 0.72; }
+  .skin-img { width: 66px; height: 66px; object-fit: contain; display: block; margin: 0 auto 3px; }
+  .skin-name { font-size: 12px; font-weight: 900; }
+  .skin-lock-tag { font-size: 10.5px; font-weight: 900; color: var(--orange); margin-top: 2px; }
+  .skin-lock-tag.rank-tag { color: #2563EB; }
 
-  .role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-  .role-card { border: 2.5px solid var(--border); border-radius: 16px; padding: 12px 14px; cursor: pointer; background: #FFFFFF; }
+  .role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .role-card { border: 2.5px solid var(--border); border-radius: 15px; padding: 11px 13px; cursor: pointer; background: #FFFFFF; }
   .role-card.active.crew { border-color: var(--emerald); background: #ECFDF5; }
   .role-card.active.imp { border-color: var(--rose); background: #FFF1F2; }
 
   .unit-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
   @media (max-width: 520px) { .unit-grid { grid-template-columns: 1fr; } }
-  .unit-item {
-    border: 2px solid var(--border); border-radius: 14px; padding: 9px 11px; cursor: pointer;
-    background: #FFFFFF; display: flex; flex-direction: column; gap: 2px;
-  }
+  .unit-item { border: 2px solid var(--border); border-radius: 14px; padding: 9px 11px; cursor: pointer; background: #FFFFFF; display: flex; flex-direction: column; gap: 3px; }
   .unit-item.active { border-color: var(--orange); background: #FFF7ED; }
 
   .start-big {
-    width: 100%; padding: 15px; border-radius: 18px; font-size: 19px; font-weight: 900;
+    width: 100%; padding: 14px; border-radius: 16px; font-size: 18px; font-weight: 900;
     background: linear-gradient(135deg, #B8F135 0%, #84E824 100%); color: #181A1F;
-    border: 2.5px solid #181A1F; cursor: pointer;
-    box-shadow: 0 7px 0 #181A1F; margin-top: 10px; transition: transform 0.1s;
+    border: 2.5px solid #181A1F; cursor: pointer; box-shadow: 0 6px 0 #181A1F; margin-top: 8px;
   }
-  .start-big:active { transform: translateY(4px); box-shadow: 0 3px 0 #181A1F; }
+  .start-big:active { transform: translateY(3px); box-shadow: 0 3px 0 #181A1F; }
 
-  /* === FULL-SCREEN GAME ARENA (EGGY PARTY / AMONG US HUD) === */
-  #gameScreen {
-    display: none; position: fixed; inset: 0; z-index: 50; background: #0E131D; overflow: hidden;
-  }
+  /* === FULL-SCREEN GAMEPLAY === */
+  #gameScreen { display: none; position: fixed; inset: 0; z-index: 50; background: #0C101A; overflow: hidden; }
   canvas#gameCanvas { display: block; width: 100vw; height: 100vh; touch-action: none; }
-
-  /* TOP-LEFT TASK PANEL (EXACT EGGY PARTY STYLE) */
-  .hud-tasks {
-    position: fixed; top: 12px; left: 14px; z-index: 60; width: 256px;
-    background: rgba(18, 23, 35, 0.86); backdrop-filter: blur(8px);
-    border: 2px solid rgba(255,255,255,0.22); border-radius: 18px;
-    padding: 10px 13px; color: #FFFFFF; box-shadow: 0 10px 26px rgba(0,0,0,0.4);
+  #dangerVignette {
+    position: fixed; inset: 0; pointer-events: none; z-index: 55; opacity: 0;
+    background: radial-gradient(circle at center, rgba(255,0,40,0) 45%, rgba(225,29,72,0.58) 100%);
+    transition: opacity 0.15s;
   }
-  .role-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-  .role-badge { font-size: 12px; font-weight: 900; padding: 3px 9px; border-radius: 999px; }
+
+  /* TOP-LEFT TASK & STAMINA HUD */
+  .hud-tasks {
+    position: fixed; top: 12px; left: 14px; z-index: 60; width: 266px;
+    background: rgba(16, 21, 33, 0.88); backdrop-filter: blur(8px);
+    border: 2px solid rgba(255,255,255,0.22); border-radius: 18px;
+    padding: 10px 13px; color: #FFFFFF; box-shadow: 0 10px 26px rgba(0,0,0,0.45);
+  }
+  .role-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+  .role-badge { font-size: 11.5px; font-weight: 900; padding: 3px 9px; border-radius: 999px; }
   .rb-crew { background: #10B981; color: #FFFFFF; }
   .rb-imp { background: #FF4D6D; color: #FFFFFF; }
-  .task-prog-bg { height: 9px; background: rgba(255,255,255,0.16); border-radius: 999px; overflow: hidden; margin-bottom: 8px; }
+  .task-prog-bg { height: 8px; background: rgba(255,255,255,0.16); border-radius: 999px; overflow: hidden; margin-bottom: 7px; }
   .task-prog-fill { height: 100%; background: linear-gradient(90deg, #B8F135, #10B981); width: 0%; transition: width 0.3s; }
-  .task-line { font-size: 12.5px; font-weight: 700; margin: 4px 0; display: flex; justify-content: space-between; color: #E2E8F0; }
-  .task-line.done { color: #86EFAC; text-decoration: line-through; opacity: 0.72; }
-  .task-line.urgent { color: #FCA5A5; font-weight: 900; animation: blinkUrgent 0.7s infinite alternate; }
-  @keyframes blinkUrgent { from { opacity: 0.65; } to { opacity: 1; } }
+  .task-line { font-size: 12px; font-weight: 700; margin: 4px 0; display: flex; justify-content: space-between; color: #E2E8F0; }
+  .task-line.done { color: #86EFAC; text-decoration: line-through; opacity: 0.7; }
+  .task-line.urgent { color: #FCA5A5; font-weight: 900; animation: blinkU 0.65s infinite alternate; }
+  @keyframes blinkU { from { opacity: 0.6; } to { opacity: 1; } }
+  .stamina-row { margin-top: 7px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,0.14); display: flex; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 800; color: #BAE6FD; }
+  .stamina-bar { flex: 1; height: 7px; background: rgba(255,255,255,0.18); border-radius: 999px; overflow: hidden; }
+  .stamina-fill { height: 100%; background: linear-gradient(90deg, #38BDF8, #B8F135); width: 100%; }
 
-  /* TOP-CENTER ROOM & STATUS PILL */
-  .hud-center {
-    position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 60;
-    display: flex; gap: 8px; align-items: center;
-  }
-  .room-pill {
-    background: rgba(20, 25, 38, 0.9); color: #FFFFFF; border: 2px solid #FFD83D;
-    border-radius: 999px; padding: 6px 16px; font-size: 14px; font-weight: 900;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.35); white-space: nowrap;
-  }
-  .coin-hud {
-    background: var(--yellow); color: #181A1F; border: 2px solid #181A1F;
-    border-radius: 999px; padding: 6px 13px; font-size: 13.5px; font-weight: 900;
-  }
+  /* TOP-CENTER ROOM & COINS */
+  .hud-center { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 60; display: flex; gap: 8px; align-items: center; }
+  .room-pill { background: rgba(18, 23, 35, 0.92); color: #FFFFFF; border: 2px solid #FFD83D; border-radius: 999px; padding: 6px 15px; font-size: 13.5px; font-weight: 900; white-space: nowrap; }
+  .coin-hud { background: var(--yellow); color: #181A1F; border: 2px solid #181A1F; border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 900; }
 
-  /* TOP-RIGHT MINIMAP & CONTROLS */
-  .hud-tr {
-    position: fixed; top: 12px; right: 14px; z-index: 60;
-    display: flex; flex-direction: column; align-items: flex-end; gap: 7px;
-  }
-  canvas#minimap {
-    width: 184px; height: 104px; border-radius: 14px;
-    border: 2.5px solid rgba(255,255,255,0.85); background: #0F172A;
-    box-shadow: 0 8px 22px rgba(0,0,0,0.45);
-  }
+  /* TOP-RIGHT MINIMAP + LIFTED ACTION BAR (CLEAR OF WINDOWS TASKBAR!) */
+  .hud-tr { position: fixed; top: 12px; right: 14px; z-index: 60; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+  canvas#minimap { width: 192px; height: 108px; border-radius: 14px; border: 2.5px solid rgba(255,255,255,0.85); background: #0F172A; box-shadow: 0 8px 22px rgba(0,0,0,0.45); }
   .tr-btns { display: flex; gap: 6px; }
-  .mini-btn {
-    background: rgba(20, 25, 38, 0.88); color: #FFFFFF; border: 1.5px solid rgba(255,255,255,0.35);
-    border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 800; cursor: pointer;
-  }
-  .mini-btn:hover { background: var(--orange); }
+  .mini-btn { background: rgba(18,23,35,0.88); color: #FFFFFF; border: 1.5px solid rgba(255,255,255,0.35); border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 800; cursor: pointer; }
 
-  /* DRAMATIC SLIDE BANNER (EMERGENCY MEETING / KNOCKOUT) */
+  /* RIGHT UPPER-MIDDLE ACTION CLUSTER (Eggy Party Position — NEVER blocked by taskbar!) */
+  .action-cluster {
+    position: fixed; top: 175px; right: 16px; z-index: 65;
+    display: flex; flex-direction: column; gap: 10px; align-items: flex-end;
+  }
+  .skill-btn {
+    min-width: 112px; padding: 11px 14px; border-radius: 18px; border: 2.5px solid #181A1F;
+    background: rgba(255,255,255,0.95); font-size: 13px; font-weight: 900; color: #181A1F; cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.42); display: flex; align-items: center; justify-content: center; gap: 6px;
+    transition: transform 0.1s;
+  }
+  .skill-btn:active { transform: scale(0.94); }
+  .skill-btn.active-glow { background: linear-gradient(135deg, #FFD83D, #FFB800); box-shadow: 0 0 0 4px rgba(255,216,61,0.45), 0 8px 22px rgba(0,0,0,0.45); }
+  .skill-btn.danger-glow { background: linear-gradient(135deg, #FF4D6D, #E11D48); color: #FFFFFF; box-shadow: 0 0 0 4px rgba(255,77,109,0.45); }
+  .skill-btn.sprint-btn { background: linear-gradient(135deg, #38BDF8, #0284C7); color: #FFFFFF; }
+  .skill-btn.disabled { opacity: 0.42; pointer-events: none; }
+
   .drama-banner {
     position: fixed; left: 0; right: 0; top: 42%; transform: translateY(-50%) scaleY(0);
-    z-index: 95; padding: 18px 20px; text-align: center; color: #FFFFFF;
-    font-size: 28px; font-weight: 900; letter-spacing: 1px;
+    z-index: 95; padding: 16px 20px; text-align: center; color: #FFFFFF; font-size: 26px; font-weight: 900;
     border-top: 4px solid #FFFFFF; border-bottom: 4px solid #FFFFFF;
-    box-shadow: 0 18px 50px rgba(0,0,0,0.65); transition: transform 0.22s ease-out;
-    pointer-events: none;
+    box-shadow: 0 18px 50px rgba(0,0,0,0.65); transition: transform 0.2s ease-out; pointer-events: none;
   }
   .drama-banner.show { transform: translateY(-50%) scaleY(1); }
   .drama-blue { background: linear-gradient(90deg, #1D4ED8, #3B82F6, #1D4ED8); }
   .drama-red { background: linear-gradient(90deg, #BE123C, #FF4D6D, #BE123C); }
 
-  /* LIVE TICKER */
-  .hud-ticker {
-    position: fixed; top: 60px; left: 50%; transform: translateX(-50%); z-index: 60;
-    display: flex; flex-direction: column; align-items: center; gap: 4px; pointer-events: none;
-  }
-  .tick-item {
-    background: rgba(18, 22, 32, 0.88); color: #FFFFFF;
-    padding: 4px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
-    border: 1.5px solid rgba(184, 241, 53, 0.7);
-  }
+  .hud-ticker { position: fixed; top: 58px; left: 50%; transform: translateX(-50%); z-index: 60; display: flex; flex-direction: column; align-items: center; gap: 4px; pointer-events: none; }
+  .tick-item { background: rgba(18,22,32,0.88); color: #FFFFFF; padding: 4px 14px; border-radius: 999px; font-size: 12px; font-weight: 800; border: 1.5px solid rgba(184,241,53,0.7); }
 
-  /* ON-SCREEN JOYSTICK & EGGY ACTION WHEEL */
   .joy-zone {
-    position: fixed; bottom: 22px; left: 22px; width: 126px; height: 126px; z-index: 65;
-    border-radius: 50%; background: rgba(255,255,255,0.18);
-    border: 3px solid rgba(255,255,255,0.55); backdrop-filter: blur(4px); touch-action: none;
+    position: fixed; bottom: 26px; left: 22px; width: 120px; height: 120px; z-index: 65;
+    border-radius: 50%; background: rgba(255,255,255,0.18); border: 3px solid rgba(255,255,255,0.55); touch-action: none;
   }
-  .joy-knob {
-    position: absolute; left: 50%; top: 50%; width: 52px; height: 52px;
-    margin: -26px 0 0 -26px; border-radius: 50%;
-    background: rgba(255,255,255,0.92); border: 3px solid #181A1F; pointer-events: none;
-  }
-  .action-cluster {
-    position: fixed; bottom: 22px; right: 20px; z-index: 65;
-    display: flex; gap: 10px; align-items: flex-end;
-  }
-  .skill-btn {
-    width: 78px; height: 78px; border-radius: 50%;
-    border: 3px solid #181A1F; background: rgba(255, 255, 255, 0.94);
-    font-size: 13px; font-weight: 900; color: #181A1F; cursor: pointer;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.4); display: flex; flex-direction: column;
-    align-items: center; justify-content: center; line-height: 1.2; transition: all 0.12s;
-  }
-  .skill-btn:active { transform: scale(0.92); }
-  .skill-btn.active-glow {
-    background: linear-gradient(135deg, #FFD83D, #FFB800);
-    box-shadow: 0 0 0 5px rgba(255,216,61,0.42), 0 8px 24px rgba(0,0,0,0.45);
-    animation: pulseAct 0.85s infinite alternate;
-  }
-  .skill-btn.danger-glow {
-    background: linear-gradient(135deg, #FF4D6D, #E11D48); color: #FFFFFF;
-    box-shadow: 0 0 0 5px rgba(255,77,109,0.42), 0 8px 24px rgba(0,0,0,0.45);
-  }
-  .skill-btn.disabled { opacity: 0.42; pointer-events: none; }
-  @keyframes pulseAct { from { transform: scale(1); } to { transform: scale(1.06); } }
+  .joy-knob { position: absolute; left: 50%; top: 50%; width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; background: rgba(255,255,255,0.92); border: 3px solid #181A1F; pointer-events: none; }
 
-  /* === MODALS (ENGLISH TASK / EMERGENCY MEETING / SHOP) === */
-  .overlay {
-    position: fixed; inset: 0; background: rgba(10, 14, 24, 0.82); backdrop-filter: blur(7px);
-    z-index: 100; display: none; align-items: center; justify-content: center; padding: 14px;
-  }
+  /* MODALS */
+  .overlay { position: fixed; inset: 0; background: rgba(10,14,24,0.84); backdrop-filter: blur(7px); z-index: 100; display: none; align-items: center; justify-content: center; padding: 14px; }
   .overlay.show { display: flex; }
-  .modal-box {
-    background: #FFFDF7; border-radius: 26px; max-width: 620px; width: 100%;
-    padding: 20px 22px; border: 3px solid #181A1F;
-    box-shadow: 0 24px 60px rgba(0,0,0,0.5); max-height: 92vh; overflow-y: auto;
-  }
-  .meeting-box {
-    background: #161C2C; color: #FFFFFF; border-radius: 26px; max-width: 820px; width: 100%;
-    padding: 18px 20px; border: 3px solid #38BDF8;
-    box-shadow: 0 24px 60px rgba(0,0,0,0.65); max-height: 94vh; overflow-y: auto;
-  }
-  .meeting-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; margin-top: 12px; }
+  .modal-box { background: #FFFDF7; border-radius: 24px; max-width: 650px; width: 100%; padding: 20px 22px; border: 3px solid #181A1F; box-shadow: 0 24px 60px rgba(0,0,0,0.5); max-height: 92vh; overflow-y: auto; }
+  .meeting-box { background: #161C2C; color: #FFFFFF; border-radius: 24px; max-width: 820px; width: 100%; padding: 18px 20px; border: 3px solid #38BDF8; max-height: 94vh; overflow-y: auto; }
+  .meeting-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; margin-top: 10px; }
   @media (max-width: 720px) { .meeting-grid { grid-template-columns: 1fr; } }
   .suspects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-  .suspect-card {
-    background: #232B3E; border: 2px solid #334155; border-radius: 14px; padding: 8px 10px;
-    display: flex; align-items: center; gap: 8px; cursor: pointer; transition: all 0.12s;
-  }
-  .suspect-card:hover:not(.dead) { border-color: var(--yellow); background: #2D374E; }
+  .suspect-card { background: #232B3E; border: 2px solid #334155; border-radius: 13px; padding: 7px 9px; display: flex; align-items: center; gap: 8px; cursor: pointer; }
   .suspect-card.selected { border-color: var(--lime); background: #1E3A2F; }
-  .suspect-card.dead { opacity: 0.45; cursor: not-allowed; filter: grayscale(0.8); }
-  .suspect-ava { width: 44px; height: 44px; object-fit: contain; border-radius: 10px; background: rgba(255,255,255,0.1); }
-  .chat-feed {
-    background: #0F1420; border: 1.5px solid #334155; border-radius: 16px;
-    padding: 10px 12px; height: 320px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;
-  }
-  .clue-msg {
-    background: #1E293B; border-left: 4px solid #38BDF8; border-radius: 10px;
-    padding: 8px 10px; font-size: 13px; line-height: 1.45;
-  }
+  .suspect-card.dead { opacity: 0.42; cursor: not-allowed; filter: grayscale(0.8); }
+  .suspect-ava { width: 42px; height: 42px; object-fit: contain; border-radius: 9px; background: rgba(255,255,255,0.08); }
+  .chat-feed { background: #0F1420; border: 1.5px solid #334155; border-radius: 14px; padding: 10px; height: 310px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+  .clue-msg { background: #1E293B; border-left: 4px solid #38BDF8; border-radius: 9px; padding: 7px 10px; font-size: 12.5px; line-height: 1.45; }
   .clue-msg strong { color: #FFD83D; }
 
-  .choice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+  .choice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
   @media (max-width: 480px) { .choice-grid { grid-template-columns: 1fr; } }
-  .choice-btn {
-    padding: 14px 10px; border-radius: 16px; border: 2.5px solid #181A1F;
-    background: #FFFFFF; font-size: 17px; font-weight: 900; cursor: pointer;
-    box-shadow: 0 4px 0 #181A1F;
-  }
+  .choice-btn { padding: 13px 9px; border-radius: 15px; border: 2.5px solid #181A1F; background: #FFFFFF; font-size: 16px; font-weight: 900; cursor: pointer; box-shadow: 0 4px 0 #181A1F; }
   .choice-btn.ok { background: var(--lime); }
   .choice-btn.bad { background: #FFE4E6; border-color: var(--rose); }
-  .syl-chip {
-    display: inline-block; padding: 8px 14px; margin: 5px; border-radius: 12px;
-    border: 2.5px solid #181A1F; background: #FFFBEB; font-size: 19px; font-weight: 900; cursor: pointer;
-  }
-  .syl-chip.used { opacity: 0.3; pointer-events: none; }
+  .syl-chip { display: inline-block; padding: 8px 14px; margin: 5px; border-radius: 12px; border: 2.5px solid #181A1F; background: #FFFBEB; font-size: 18px; font-weight: 900; cursor: pointer; }
+  .syl-chip.used { opacity: 0.28; pointer-events: none; }
+  .pair-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .pair-btn { padding: 12px; border-radius: 14px; border: 2.5px solid #181A1F; background: #FFFFFF; font-weight: 900; font-size: 16px; cursor: pointer; }
+  .pair-btn.sel { background: var(--yellow); }
+  .pair-btn.matched { background: var(--lime); opacity: 0.55; pointer-events: none; }
+  .belt-track { position: relative; height: 110px; background: #1E293B; border-radius: 16px; border: 3px solid #181A1F; overflow: hidden; margin: 12px 0; }
+  .belt-item { position: absolute; top: 24px; padding: 12px 18px; border-radius: 14px; background: #FFFFFF; border: 2.5px solid #181A1F; font-weight: 900; font-size: 17px; cursor: pointer; white-space: nowrap; }
+  .mole-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: #1E293B; padding: 12px; border-radius: 18px; border: 3px solid #181A1F; margin-top: 10px; }
+  .mole-hole { height: 68px; border-radius: 13px; background: #0F172A; border: 2px solid #334155; display: flex; align-items: center; justify-content: center; cursor: pointer; font-weight: 900; font-size: 14.5px; color: #FFFFFF; }
+  .mole-hole.up { background: linear-gradient(135deg, #2DD4BF, #38BDF8); color: #181A1F; border-color: #FFFFFF; }
+  .cctv-screen { background: #0B1220; border: 3px solid #38BDF8; border-radius: 16px; padding: 12px; color: #BAE6FD; margin: 10px 0; text-align: left; }
 
-  .shop-row {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    padding: 11px 14px; border-radius: 16px; border: 2px solid var(--border);
-    margin-bottom: 9px; background: #FFFFFF;
-  }
-  .wrong-chip {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 9px 14px; border-radius: 14px; background: #FFF1F2;
-    border: 1.5px solid #FECDD3; margin-bottom: 8px; font-weight: 800;
-  }
-  textarea.import-area {
-    width: 100%; height: 125px; border-radius: 14px; border: 2px solid var(--border);
-    padding: 12px; font-size: 14px; font-family: inherit;
-  }
+  .perk-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; border-radius: 13px; border: 1.5px solid var(--border); margin-bottom: 7px; background: #FFFFFF; font-size: 13px; gap: 10px; }
+  .perk-row.cur { border-color: var(--emerald); background: #ECFDF5; }
+  .shop-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border-radius: 14px; border: 2px solid var(--border); margin-bottom: 8px; background: #FFFFFF; flex-wrap: wrap; }
+  .wrong-chip { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; border-radius: 12px; background: #FFF1F2; border: 1.5px solid #FECDD3; margin-bottom: 7px; font-weight: 800; }
+  textarea.import-area { width: 100%; height: 120px; border-radius: 14px; border: 2px solid var(--border); padding: 10px; font-size: 14px; font-family: inherit; }
 </style>
 </head>
 <body>
   <header class="topbar" id="lobbyTopbar">
     <div class="brand">
-      <span>二次元英语 · 揪出捣蛋鬼</span>
-      <span class="badge-lime">10人推理 · 8大英文房间</span>
+      <span>二次元英语 · 揪出捣蛋鬼 v5</span>
+      <span class="badge-lime">3600px大地图 · 8主角 · 6大机关</span>
     </div>
     <div class="top-actions">
-      <div class="lv-pill" id="lobbyLvPill">Lv.1 · 0/100 XP</div>
+      <div class="rank-pill" id="lobbyRankPill" onclick="openRankModal()" title="点击查看段位特权与柱角色解锁">🥉 青铜侦探 · Lv.1（点看特权）</div>
       <div class="coin-pill">🪙 <span id="coinBalance">0</span> 金币</div>
       <button class="btn btn-yellow" onclick="openShopModal()">🎁 积分换奖品</button>
       <button class="btn btn-outline" onclick="openImportModal()">➕ 导入词表</button>
@@ -328,47 +263,58 @@
       <div class="hero-grad"></div>
       <div class="hero-inner">
         <div>
-          <h1 class="hero-title">10人二次元校园《揪出捣蛋鬼》· 边推理边秒记四年级单词！</h1>
+          <h1 class="hero-title">悬疑追逐 + 6大房间机关 + 升段解锁鬼灭三柱！</h1>
           <p class="hero-sub">
-            8 个手绘二次元英文房间（Hospital / Library / Cinema / Power / Supermarket / Police / Station / Restaurant）<br/>
-            停电黑灯手电筒视野 + 英语小机关任务 + 10人紧急讨论会议看英文地点线索投票揪坏蛋！
+            真墙壁逃生 · 心跳红屏预警 · 危机格挡反杀 · 警局实时CCTV · 英语大声自动连读 2–3 遍！<br/>
+            升段位解锁「恋柱蜜璃 / 虫柱蝴蝶忍 / 霞柱无一郎」+ 永久金币加成，攒真本事换现实奖品！
           </p>
         </div>
-        <button class="btn btn-lime" style="padding:14px 26px;font-size:18px;border:2.5px solid #181A1F;" onclick="startGame()">
-          🚀 立刻进入对局
-        </button>
+        <div class="hero-cta-group">
+          <button class="btn btn-yellow" style="padding:13px 20px;font-size:16px;border:2.5px solid #181A1F;" onclick="openGuideModal()">
+            📖 玩法指南
+          </button>
+          <button class="btn btn-lime" style="padding:14px 26px;font-size:18px;border:2.5px solid #181A1F;" onclick="startGame()">
+            🚀 立刻进入对局
+          </button>
+        </div>
       </div>
     </div>
 
+    <!-- 3 DAILY BOUNTIES + FULL CHEST -->
+    <div class="bounty-strip" id="bountyStrip"></div>
+
     <div class="setup-grid">
       <div class="card">
-        <h3>1. 选择你的二次元角色 & 本局身份</h3>
+        <h3>
+          <span>1. 角色解锁与养成（共 8 位主角）</span>
+          <button class="btn btn-outline" style="padding:4px 10px;font-size:12px;" onclick="openRankModal()">🏆 查看段位特权</button>
+        </h3>
         <div class="skin-grid" id="skinGrid"></div>
 
         <div class="role-grid">
           <div class="role-card active crew" id="roleCrew" onclick="setRole('crew')">
-            <div style="font-size:15px;font-weight:900;color:#047857;">好蛋侦探（8人阵营）</div>
-            <div style="font-size:12px;color:var(--muted);margin-top:3px;">进8个英文房间做英语任务、停电修电、看线索投票把2名坏蛋揪出来！</div>
+            <div style="font-size:14.5px;font-weight:900;color:#047857;">好蛋侦探（高紧张逃生推理）</div>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:3px;">坏蛋会真的盯上追杀你！听心跳按 Shift 冲刺、看警局 CCTV、破 6 种机关！</div>
           </div>
           <div class="role-card imp" id="roleImp" onclick="setRole('imp')">
-            <div style="font-size:15px;font-weight:900;color:#BE123C;">暗影捣蛋鬼（2人阵营）</div>
-            <div style="font-size:12px;color:var(--muted);margin-top:3px;">破坏电力室拉黑灯、钻管道瞬移、答对单词解锁击倒并甩锅混淆视听！</div>
+            <div style="font-size:14.5px;font-weight:900;color:#BE123C;">暗影捣蛋鬼（潜行猎杀）</div>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:3px;">拉黑灯破坏电力、钻管道跨房瞬移、答词触发极速击倒并在会议里甩锅！</div>
           </div>
         </div>
 
-        <div style="display:flex;align-items:center;justify-content:space-between;background:#F8FAFC;border:1.5px solid var(--border);border-radius:14px;padding:10px 14px;margin-bottom:8px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;background:#F8FAFC;border:1.5px solid var(--border);border-radius:14px;padding:9px 13px;margin-bottom:8px;">
           <div>
-            <div style="font-weight:900;font-size:13.5px;">🗺️ 当前地图：<span id="mapModeLabel">四年级 · 阳光二次元小镇</span></div>
-            <div style="font-size:11.5px;color:var(--muted);" id="mapUnlockHint">达到 Lv.5 或导入新词表解锁「星夜推理模式（五年级进阶）」</div>
+            <div style="font-weight:900;font-size:13px;">🗺️ 当前地图：<span id="mapModeLabel">四年级 · 阳光二次元小镇</span></div>
+            <div style="font-size:11.5px;color:var(--muted);" id="mapUnlockHint">通关 3 个单元或导入词表解锁「五年级 · 星夜霓虹模式」</div>
           </div>
-          <button class="btn btn-outline" id="toggleMapBtn" onclick="toggleMapTheme()">切换地图</button>
+          <button class="btn btn-outline" onclick="toggleMapTheme()">切换地图</button>
         </div>
 
-        <button class="start-big" onclick="startGame()">🎮 开始 10 人《揪出捣蛋鬼》英语推理局</button>
+        <button class="start-big" onclick="startGame()">🎮 进入 3600px 大地图 · 开始推理追逐</button>
       </div>
 
       <div class="card">
-        <h3>2. 选择四年级上册单元词库 <span style="font-size:12px;color:var(--orange);" id="unitWordHint">162 词全内置</span></h3>
+        <h3>2. 四年级 6 单元主线关卡 <span style="font-size:12px;color:var(--orange);" id="unitWordHint">162 词全内置</span></h3>
         <div class="unit-grid" id="unitGrid"></div>
       </div>
     </div>
@@ -377,19 +323,23 @@
   <!-- === FULL-SCREEN GAMEPLAY === -->
   <section id="gameScreen">
     <canvas id="gameCanvas"></canvas>
+    <div id="dangerVignette"></div>
 
-    <!-- TOP-LEFT EGGY PARTY TASK HUD -->
     <div class="hud-tasks">
       <div class="role-header">
-        <span class="role-badge rb-crew" id="hudRoleBadge">好蛋阵营</span>
+        <span class="role-badge rb-crew" id="hudRoleBadge">好蛋侦探</span>
         <span style="font-size:12px;font-weight:800;color:#CBD5E1;" id="hudAliveInfo">存活 10/10</span>
       </div>
-      <div style="font-size:11.5px;color:#94A3B8;font-weight:700;margin-bottom:4px;" id="hudGoalText">目标：完成任务或淘汰所有坏蛋</div>
+      <div style="font-size:11px;color:#94A3B8;font-weight:700;margin-bottom:4px;" id="hudGoalText">完成 4 间专属机关或淘汰 2 名坏蛋</div>
       <div class="task-prog-bg"><div class="task-prog-fill" id="hudTaskBar"></div></div>
       <div id="hudTaskList"></div>
+      <div class="stamina-row">
+        <span>⚡体力</span>
+        <div class="stamina-bar"><div class="stamina-fill" id="hudStaminaFill"></div></div>
+        <span style="font-size:10.5px;">Shift冲刺</span>
+      </div>
     </div>
 
-    <!-- TOP-CENTER CURRENT ROOM & COINS -->
     <div class="hud-center">
       <div class="room-pill" id="hudRoomPill">Central Hall · 中央大厅</div>
       <div class="coin-hud">🪙 <span id="hudCoins">0</span></div>
@@ -397,47 +347,85 @@
 
     <div class="hud-ticker" id="hudTicker"></div>
 
-    <!-- TOP-RIGHT MINIMAP -->
     <div class="hud-tr">
-      <canvas id="minimap" width="184" height="104"></canvas>
+      <canvas id="minimap" width="192" height="108"></canvas>
       <div class="tr-btns">
+        <button class="mini-btn" onclick="openGuideModal()">📖 玩法</button>
         <button class="mini-btn" onclick="openShopModal()">🎁 小卖部</button>
-        <button class="mini-btn" style="background:#BE123C;" onclick="exitGame()">退出大厅</button>
+        <button class="mini-btn" style="background:#BE123C;" onclick="exitGame()">退出</button>
       </div>
     </div>
 
-    <!-- SLIDE BANNER -->
-    <div class="drama-banner drama-blue" id="dramaBanner">10号发起了紧急讨论！</div>
-
-    <!-- JOYSTICK & RIGHT SKILL CLUSTER -->
-    <div class="joy-zone" id="joyZone"><div class="joy-knob" id="joyKnob"></div></div>
-    <div class="action-cluster" id="actionCluster">
-      <button class="skill-btn disabled" id="btnReport" onclick="triggerReportOrMeeting()">📢<br/>报告/会议</button>
-      <button class="skill-btn disabled" id="btnSecondary" onclick="triggerSecondarySkill()">🕳️<br/>钻管道</button>
-      <button class="skill-btn disabled" id="btnPrimary" onclick="triggerPrimaryAction()">🔧<br/>做任务</button>
+    <!-- LIFTED RIGHT UPPER-MIDDLE ACTION BAR (CLEAR OF WINDOWS TASKBAR!) -->
+    <div class="action-cluster">
+      <button class="skill-btn disabled" id="btnPrimary" onclick="triggerPrimaryAction()">🔧 做机关 [空格]</button>
+      <button class="skill-btn disabled" id="btnReport" onclick="triggerReportOrMeeting()">📢 报告/会议 [R]</button>
+      <button class="skill-btn disabled" id="btnSecondary" onclick="triggerSecondarySkill()">🕳️ 钻管道</button>
+      <button class="skill-btn sprint-btn" onpointerdown="sprintHeld=true" onpointerup="sprintHeld=false" onpointerleave="sprintHeld=false">💨 冲刺 [Shift]</button>
     </div>
+
+    <div class="drama-banner drama-blue" id="dramaBanner">紧急讨论！</div>
+    <div class="joy-zone" id="joyZone"><div class="joy-knob" id="joyKnob"></div></div>
   </section>
 
-  <!-- === ENGLISH TASK MODAL (3 MECHANICS: AUDIO / SPELL / REPAIR) === -->
-  <div class="overlay" id="taskOverlay">
-    <div class="modal-box" style="text-align:center;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-        <span style="font-weight:900;font-size:15px;color:var(--orange);" id="taskRoomTitle">Hospital · 医院任务</span>
-        <button class="btn btn-outline" onclick="closeTaskModal()">暂离</button>
+  <!-- === HOW-TO-PLAY GUIDE MODAL === -->
+  <div class="overlay" id="guideOverlay">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2 style="margin:0;font-size:20px;font-weight:900;">📖 30 秒看懂怎么玩《揪出捣蛋鬼》</h2>
+        <button class="btn btn-outline" onclick="closeModal('guideOverlay')">知道了</button>
       </div>
-      <div style="font-size:13px;color:var(--muted);font-weight:700;" id="taskSubHint">听音选出正确中文即可完成本房间机关！</div>
-      <div id="taskBody" style="margin-top:12px;"></div>
-      <div id="taskFeedback" style="margin-top:12px;font-weight:900;font-size:15px;min-height:22px;"></div>
+      <div style="display:grid;gap:10px;font-size:13.5px;line-height:1.6;">
+        <div style="background:#ECFDF5;border:2px solid #10B981;border-radius:14px;padding:11px 14px;">
+          <strong style="color:#047857;">1. 选「好蛋侦探」怎么赢？</strong><br/>
+          • 跟着脚边黄色箭头走进 4 个英文房间，按 <b>[空格]</b> 完成不同小机关（医院配药消消乐 / 超市传送带扫码 / 影院9宫格敲音符 / 电力室拼词接电 / 警局实时CCTV监控）。<br/>
+          • <b>听到心跳声 + 屏幕变红 = 坏蛋逼近！</b> 立刻按住 <b>[Shift] 冲刺</b> 跑出门洞；万一被扑到，3.5秒内答对单词就能触发<b>危机格挡反杀</b>！<br/>
+          • 遇到停电黑灯，冲去 <b>Power 电力室</b> 答词开灯；发现倒地按 <b>[R] 报告</b>，在 10 人会议里看英文房间线索投票把 2 名坏蛋全放逐即可获胜！
+        </div>
+        <div style="background:#FFF1F2;border:2px solid #FF4D6D;border-radius:14px;padding:11px 14px;">
+          <strong style="color:#BE123C;">2. 选「暗影捣蛋鬼」怎么玩？</strong><br/>
+          • 点右侧 <b>💡 关灯破坏</b> 让全图变黑，利用角落 <b>🕳️ 钻管道</b> 跨房间瞬移，靠近孤立的好蛋按 <b>[空格]</b> 答对单词瞬间击倒，在会议里甩锅！
+        </div>
+        <div style="background:#FFFBEB;border:2px solid #FFD83D;border-radius:14px;padding:11px 14px;">
+          <strong style="color:#B45309;">3. 为什么要冲段位、做每日悬赏？</strong><br/>
+          • 升段位不仅免费送 <b>甘露寺蜜璃 / 蝴蝶忍 / 时透无一郎</b>，还永久解锁<b>体力恢复加速、心跳雷达扩大、最高 +50% 金币加成</b>！<br/>
+          • 每日 3 条悬赏全清额外开<b>全勤宝箱</b>，帮你更快攒够金币去小卖部兑换爸爸妈妈设置的现实奖品！
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- === 10-PLAYER EMERGENCY DISCUSSION & VOTING HALL === -->
+  <!-- === RANK PERKS MODAL === -->
+  <div class="overlay" id="rankOverlay">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2 style="margin:0;font-size:19px;font-weight:900;">🏆 侦探段位特权与鬼灭柱解锁</h2>
+        <button class="btn btn-outline" onclick="closeModal('rankOverlay')">关闭</button>
+      </div>
+      <div id="rankPerksList"></div>
+    </div>
+  </div>
+
+  <!-- === 6-IN-1 ROOM MINI-GAME / PANIC BLOCK MODAL === -->
+  <div class="overlay" id="taskOverlay">
+    <div class="modal-box" style="text-align:center;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <span style="font-weight:900;font-size:15px;color:var(--orange);" id="taskRoomTitle">机关挑战</span>
+        <button class="btn btn-outline" id="taskCloseBtn" onclick="closeTaskModal()">暂离</button>
+      </div>
+      <div style="font-size:13px;color:var(--muted);font-weight:700;" id="taskSubHint"></div>
+      <div id="taskBody" style="margin-top:10px;"></div>
+      <div id="taskFeedback" style="margin-top:10px;font-weight:900;font-size:15px;min-height:22px;"></div>
+    </div>
+  </div>
+
+  <!-- === 10-PLAYER EMERGENCY MEETING === -->
   <div class="overlay" id="meetingOverlay">
     <div class="meeting-box">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
         <div>
-          <h2 style="margin:0;font-size:20px;font-weight:900;color:#FFD83D;" id="meetingTitle">紧急讨论会议 · 揪出捣蛋鬼！</h2>
-          <div style="font-size:12.5px;color:#94A3B8;margin-top:2px;">结合右侧 AI 同学提供的「英文房间位置线索」，点选你怀疑的对象投票放逐！</div>
+          <h2 style="margin:0;font-size:20px;font-weight:900;color:#FFD83D;" id="meetingTitle">紧急讨论会议</h2>
+          <div style="font-size:12.5px;color:#94A3B8;margin-top:2px;">核对右侧英文房间线索，投出真坏蛋！</div>
         </div>
         <button class="btn btn-outline" style="background:#334155;color:#FFFFFF;border:none;" onclick="submitVote(null)">放弃投票</button>
       </div>
@@ -445,76 +433,79 @@
         <div>
           <div class="suspects-grid" id="suspectsGrid"></div>
           <div style="margin-top:12px;display:flex;gap:10px;align-items:center;justify-content:space-between;">
-            <span style="font-size:13px;color:#CBD5E1;font-weight:800;" id="voteHint">请点击一名存活玩家进行投票</span>
-            <button class="btn btn-lime" id="confirmVoteBtn" style="padding:10px 22px;font-size:15px;" onclick="confirmSelectedVote()">✓ 确认投票放逐</button>
+            <span style="font-size:13px;color:#CBD5E1;font-weight:800;" id="voteHint">点击存活玩家投票</span>
+            <button class="btn btn-lime" style="padding:10px 20px;font-size:14.5px;" onclick="confirmSelectedVote()">✓ 确认投票放逐</button>
           </div>
         </div>
         <div>
-          <div style="font-size:13px;font-weight:900;color:#38BDF8;margin-bottom:6px;">现场目击线索（英文房间推理）</div>
+          <div style="font-size:13px;font-weight:900;color:#38BDF8;margin-bottom:6px;">目击线索（英文房间推理）</div>
           <div class="chat-feed" id="meetingChat"></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- === MATCH RESULT MODAL === -->
+  <!-- === MATCH RESULT === -->
   <div class="overlay" id="resultOverlay">
     <div class="modal-box" style="text-align:center;">
-      <h2 style="margin:0 0 6px;font-size:26px;font-weight:900;" id="resTitle">🎉 好蛋阵营大获全胜！</h2>
-      <p style="margin:0 0 14px;color:var(--muted);font-weight:800;" id="resSub"></p>
-      <div id="resImpostors" style="background:#FFF7ED;border:2px solid #FDBA74;border-radius:16px;padding:12px;margin-bottom:14px;font-weight:900;font-size:14px;"></div>
+      <h2 style="margin:0 0 6px;font-size:24px;font-weight:900;" id="resTitle">结算</h2>
+      <p style="margin:0 0 12px;color:var(--muted);font-weight:800;" id="resSub"></p>
+      <div id="resImpostors" style="background:#FFF7ED;border:2px solid #FDBA74;border-radius:14px;padding:10px;margin-bottom:14px;font-weight:900;font-size:14px;"></div>
       <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-        <button class="btn btn-lime" style="padding:12px 22px;font-size:15px;" onclick="closeModal('resultOverlay');startGame();">🔄 再开一局</button>
-        <button class="btn btn-yellow" style="padding:12px 22px;font-size:15px;" onclick="closeModal('resultOverlay');openShopModal();">🎁 积分换奖品</button>
-        <button class="btn btn-outline" style="padding:12px 18px;font-size:15px;" onclick="closeModal('resultOverlay');exitGame();">返回大厅</button>
+        <button class="btn btn-lime" style="padding:11px 20px;font-size:15px;" onclick="closeModal('resultOverlay');startGame();">🔄 再开一局</button>
+        <button class="btn btn-yellow" style="padding:11px 20px;font-size:15px;" onclick="closeModal('resultOverlay');openShopModal();">🎁 积分换奖品</button>
+        <button class="btn btn-outline" style="padding:11px 16px;font-size:15px;" onclick="closeModal('resultOverlay');exitGame();">返回大厅</button>
       </div>
     </div>
   </div>
 
-  <!-- === REWARD SHOP MODAL === -->
+  <!-- === REWARD SHOP WITH PARENT EDIT MODE === -->
   <div class="overlay" id="shopOverlay">
     <div class="modal-box">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <h2 style="margin:0;font-size:20px;font-weight:900;">🎁 积分换奖品小卖部</h2>
-        <button class="btn btn-outline" onclick="closeModal('shopOverlay')">关闭</button>
-      </div>
-      <p style="margin:0 0 12px;font-size:13px;color:var(--muted);">
-        当前余额：<strong style="color:var(--orange);font-size:16px;" id="shopCoins">0</strong> 金币 · 家长可自定义现实奖品！
-      </p>
-      <div id="shopList"></div>
-      <div style="margin-top:12px;padding-top:12px;border-top:1.5px dashed var(--border);">
-        <div style="font-weight:900;font-size:13.5px;margin-bottom:8px;">➕ 家长添加新奖品</div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <input id="newRewardName" placeholder="如：周末买盲盒 / 看动漫20分钟" style="flex:1;min-width:170px;padding:9px 12px;border-radius:12px;border:1.5px solid var(--border);" />
-          <input id="newRewardCost" type="number" value="300" style="width:90px;padding:9px 12px;border-radius:12px;border:1.5px solid var(--border);" />
-          <button class="btn btn-orange" onclick="addCustomReward()">添加</button>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap;">
+        <h2 style="margin:0;font-size:19px;font-weight:900;">🎁 现实奖品小卖部</h2>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-orange" id="parentModeBtn" onclick="toggleParentEditMode()">🔒 家长编辑模式</button>
+          <button class="btn btn-outline" onclick="closeModal('shopOverlay')">关闭</button>
         </div>
       </div>
-      <div id="redeemLogBox" style="margin-top:12px;font-size:12px;color:var(--muted);"></div>
+      <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted);">
+        当前金币：<strong style="color:var(--orange);font-size:16px;" id="shopCoins">0</strong> · 坚持多天打卡 + 升段拿金币加成，才能兑换大奖！
+      </p>
+      <div id="shopList"></div>
+      <div id="parentAddBox" style="display:none;margin-top:12px;padding:12px;border-radius:14px;background:#FFF7ED;border:2px dashed var(--orange);">
+        <div style="font-weight:900;font-size:13px;margin-bottom:8px;color:var(--orange);">👑 家长专属：新增现实奖品</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input id="newRewardName" placeholder="奖品名（如：买一个心仪盲盒）" style="flex:1;min-width:160px;padding:8px 11px;border-radius:10px;border:1.5px solid var(--border);" />
+          <input id="newRewardCost" type="number" value="500" style="width:90px;padding:8px 11px;border-radius:10px;border:1.5px solid var(--border);" />
+          <button class="btn btn-orange" onclick="addCustomReward()">+ 添加奖品</button>
+        </div>
+      </div>
+      <div id="redeemLogBox" style="margin-top:10px;font-size:12px;color:var(--muted);"></div>
     </div>
   </div>
 
-  <!-- === IMPORT CUSTOM WORDS MODAL === -->
+  <!-- === IMPORT CUSTOM WORDS === -->
   <div class="overlay" id="importOverlay">
     <div class="modal-box">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <h2 style="margin:0;font-size:19px;font-weight:900;">📋 3秒导入自家课本/五年级词表</h2>
+        <h2 style="margin:0;font-size:18px;font-weight:900;">📋 3秒导入自家课本/五年级词表</h2>
         <button class="btn btn-outline" onclick="closeModal('importOverlay')">关闭</button>
       </div>
-      <p style="margin:0 0 8px;font-size:13px;color:var(--muted);">每行一个词，格式：<code>单词 中文</code>。导入后立刻生成新单元并解锁「星夜推理模式」！</p>
-      <input id="importTitle" value="五年级新单元 · 自家词表" style="width:100%;padding:9px 12px;border-radius:12px;border:1.5px solid var(--border);margin-bottom:8px;font-weight:800;" />
+      <p style="margin:0 0 8px;font-size:12.5px;color:var(--muted);">每行格式：<code>单词 中文</code>。导入后立刻生成新关卡并解锁星夜地图！</p>
+      <input id="importTitle" value="五年级新单元 · 自家词表" style="width:100%;padding:8px 12px;border-radius:10px;border:1.5px solid var(--border);margin-bottom:8px;font-weight:800;" />
       <textarea class="import-area" id="importText" placeholder="astronaut 宇航员&#10;rocket 火箭&#10;galaxy 银河&#10;planet 行星"></textarea>
-      <div style="display:flex;gap:8px;margin-top:10px;justify-content:flex-end;">
-        <button class="btn btn-lime" onclick="saveImportedUnit()">✓ 立刻生成单元</button>
+      <div style="display:flex;justify-content:flex-end;margin-top:10px;">
+        <button class="btn btn-lime" onclick="saveImportedUnit()">✓ 生成新单元</button>
       </div>
     </div>
   </div>
 
-  <!-- === WRONG WORDS MODAL === -->
+  <!-- === WRONG WORDS === -->
   <div class="overlay" id="wrongOverlay">
     <div class="modal-box">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <h2 style="margin:0;font-size:19px;font-weight:900;">📖 错题加油站</h2>
+        <h2 style="margin:0;font-size:18px;font-weight:900;">📖 错题加油站</h2>
         <button class="btn btn-outline" onclick="closeModal('wrongOverlay')">关闭</button>
       </div>
       <div id="wrongList"></div>
@@ -630,76 +621,115 @@ const BUILTIN_UNITS = [
   }
 ];
 
+// 8 PLAYABLE CHARACTERS (RANK UNLOCKS + COIN UNLOCKS!)
 const SKINS = [
-  { id: 'blade', name: '火焰剑士', img: 'assets/v4/v4_blade.png', color: '#FF6B2C' },
-  { id: 'miku', name: '初音双马尾', img: 'assets/v4/v4_miku.png', color: '#2DD4BF' },
-  { id: 'tianyi', name: '洛天依歌姬', img: 'assets/v4/v4_tianyi.png', color: '#38BDF8' },
-  { id: 'drill', name: '螺旋钻头王', img: 'assets/v4/v4_drill.png', color: '#FFD83D' },
-  { id: 'detective', name: '粉发小侦探', img: 'assets/v4/v4_detective.png', color: '#F472B6' }
+  { id: 'miku', name: '初音双马尾', img: 'assets/v4/v4_miku.png', cost: 0, reqLv: 1 },
+  { id: 'detective', name: '粉发小侦探', img: 'assets/v4/v4_detective.png', cost: 0, reqLv: 1 },
+  { id: 'mitsuri', name: '恋柱·蜜璃', img: 'assets/v4/v4_mitsuri.png', cost: 0, reqLv: 3, rankLabel: '白银Lv.3免费送' },
+  { id: 'shinobu', name: '虫柱·蝴蝶忍', img: 'assets/v4/v4_shinobu.png', cost: 0, reqLv: 5, rankLabel: '黄金Lv.5免费送' },
+  { id: 'muichiro', name: '霞柱·无一郎', img: 'assets/v4/v4_muichiro.png', cost: 0, reqLv: 8, rankLabel: '钻石Lv.8免费送' },
+  { id: 'blade', name: '鬼灭火焰剑士', img: 'assets/v4/v4_blade.png', cost: 180, reqLv: 1 },
+  { id: 'tianyi', name: '洛天依歌姬', img: 'assets/v4/v4_tianyi.png', cost: 320, reqLv: 1 },
+  { id: 'drill', name: '螺旋钻头王', img: 'assets/v4/v4_drill.png', cost: 500, reqLv: 1 }
+];
+
+const RANK_TIERS = [
+  { lv: 1, title: '🥉 青铜侦探', coinMult: 1.0, staminaRegen: 18, radarDist: 420, blockMs: 3500, perk: '初始开放初音 + 粉发侦探' },
+  { lv: 3, title: '🥈 白银神探', coinMult: 1.1, staminaRegen: 22, radarDist: 450, blockMs: 3700, perk: '免费解锁【恋柱·蜜璃】 + 体力恢复+20% + 金币+10%' },
+  { lv: 5, title: '🥇 黄金王牌', coinMult: 1.2, staminaRegen: 24, radarDist: 510, blockMs: 3900, perk: '免费解锁【虫柱·蝴蝶忍】 + 心跳预警雷达扩大 + 金币+20%' },
+  { lv: 8, title: '💎 钻石大师', coinMult: 1.35, staminaRegen: 26, radarDist: 540, blockMs: 4500, perk: '免费解锁【霞柱·无一郎】 + 危机格挡延长至4.5秒 + 金币+35%' },
+  { lv: 12, title: '👑 王者名侦探', coinMult: 1.5, staminaRegen: 30, radarDist: 580, blockMs: 4800, perk: '王者金色光环 + 五年级星夜图 + 金币永久+50%' }
 ];
 
 const NPC_TEMPLATES = [
-  { name: '炭火少年', skin: 'blade' }, { name: '初音应援', skin: 'miku' },
-  { name: '天依蓝', skin: 'tianyi' }, { name: '螺旋Leo', skin: 'drill' },
-  { name: '粉发小侦探', skin: 'detective' }, { name: '星夜剑客', skin: 'blade' },
-  { name: '电音Mia', skin: 'miku' }, { name: '蝶舞小雨', skin: 'tianyi' },
+  { name: '炭火少年', skin: 'blade' }, { name: '恋柱蜜璃', skin: 'mitsuri' },
+  { name: '虫柱蝴蝶忍', skin: 'shinobu' }, { name: '霞柱无一郎', skin: 'muichiro' },
+  { name: '初音应援', skin: 'miku' }, { name: '天依蓝', skin: 'tianyi' },
+  { name: '螺旋Leo', skin: 'drill' }, { name: '粉发小侦探', skin: 'detective' },
   { name: '暗影幽灵', skin: 'impostor' }
 ];
 
 const DEFAULT_REWARDS = [
-  { id: 'r1', name: '🍦 兑换一根冰淇淋', cost: 200 },
-  { id: 'r2', name: '🎬 周末看一场动漫电影', cost: 500 },
-  { id: 'r3', name: '🎨 挑一款二次元贴纸/文具', cost: 800 },
-  { id: 'r4', name: '🎁 选一个心仪小盲盒', cost: 1500 }
+  { id: 'r1', name: '🍦 兑换一根冰淇淋 / 零食', cost: 350 },
+  { id: 'r2', name: '🎬 周末看一场动漫电影', cost: 800 },
+  { id: 'r3', name: '🎨 挑一款二次元文具/贴纸', cost: 1200 },
+  { id: 'r4', name: '🎁 选一个心仪盲盒/大礼物', cost: 2500 }
 ];
 
-// === 8 REAL ROOMS ALIGNED TO v4_map_town.jpg (2400 x 1350) ===
-const WORLD_W = 2400;
-const WORLD_H = 1350;
+// === 3600 x 2025 LARGE MAP ===
+const WORLD_W = 3600;
+const WORLD_H = 2025;
 const ROOMS = [
-  { id: 'hospital', en: 'Hospital', cn: '医院', x1: 160, y1: 185, x2: 590, y2: 545, tx: 375, ty: 350, doorX: 430, doorY: 590, color: '#34D399' },
-  { id: 'library', en: 'Library', cn: '图书馆', x1: 650, y1: 155, x2: 1090, y2: 545, tx: 865, ty: 340, doorX: 820, doorY: 590, color: '#FBBF24' },
-  { id: 'cinema', en: 'Cinema', cn: '电影院', x1: 1300, y1: 155, x2: 1750, y2: 545, tx: 1525, ty: 360, doorX: 1510, doorY: 590, color: '#F87171' },
-  { id: 'power', en: 'Power', cn: '电力室', x1: 1780, y1: 185, x2: 2240, y2: 545, tx: 2020, ty: 375, doorX: 1960, doorY: 590, color: '#38BDF8' },
-  { id: 'supermarket', en: 'Supermarket', cn: '超市', x1: 130, y1: 775, x2: 580, y2: 1170, tx: 355, ty: 980, doorX: 380, doorY: 745, color: '#FB923C' },
-  { id: 'police', en: 'Police', cn: '警局', x1: 620, y1: 775, x2: 1075, y2: 1190, tx: 845, ty: 995, doorX: 830, doorY: 745, color: '#60A5FA' },
-  { id: 'station', en: 'Station', cn: '车站', x1: 1330, y1: 775, x2: 1750, y2: 1190, tx: 1520, ty: 960, doorX: 1520, doorY: 745, color: '#A78BFA' },
-  { id: 'restaurant', en: 'Restaurant', cn: '餐馆', x1: 1785, y1: 775, x2: 2260, y2: 1170, tx: 2015, ty: 980, doorX: 1980, doorY: 745, color: '#F472B6' }
+  { id: 'hospital', en: 'Hospital', cn: '医院', game: 'pair', gameName: '💉 配药消消乐', x1: 240, y1: 275, x2: 885, y2: 815, tx: 560, ty: 525, doorX: 645, doorY: 850, color: '#34D399' },
+  { id: 'library', en: 'Library', cn: '图书馆', game: 'combo', gameName: '📚 图书双连斩', x1: 975, y1: 235, x2: 1635, y2: 815, tx: 1295, ty: 510, doorX: 1230, doorY: 850, color: '#FBBF24' },
+  { id: 'cinema', en: 'Cinema', cn: '电影院', game: 'rhythm', gameName: '🎬 9宫格敲音符', x1: 1950, y1: 235, x2: 2625, y2: 815, tx: 2290, ty: 540, doorX: 2265, doorY: 850, color: '#F87171' },
+  { id: 'power', en: 'Power', cn: '电力室', game: 'spell', gameName: '⚡ 音节接电线', x1: 2670, y1: 275, x2: 3360, y2: 815, tx: 3030, ty: 560, doorX: 2940, doorY: 850, color: '#38BDF8' },
+  { id: 'supermarket', en: 'Supermarket', cn: '超市', game: 'belt', gameName: '🛒 传送带扫码', x1: 195, y1: 1165, x2: 870, y2: 1755, tx: 530, ty: 1470, doorX: 570, doorY: 1125, color: '#FB923C' },
+  { id: 'police', en: 'Police', cn: '警局', game: 'cctv', gameName: '📹 实时CCTV监控', x1: 930, y1: 1165, x2: 1612, y2: 1785, tx: 1270, ty: 1490, doorX: 1245, doorY: 1125, color: '#60A5FA' },
+  { id: 'station', en: 'Station', cn: '车站', game: 'belt', gameName: '🚆 检票传送带', x1: 1995, y1: 1165, x2: 2625, y2: 1785, tx: 2280, ty: 1440, doorX: 2280, doorY: 1125, color: '#A78BFA' },
+  { id: 'restaurant', en: 'Restaurant', cn: '餐馆', game: 'combo', gameName: '🍰 限时点单双连', x1: 2680, y1: 1165, x2: 3390, y2: 1755, tx: 3020, ty: 1470, doorX: 2970, doorY: 1125, color: '#F472B6' }
 ];
-const MEETING_TABLE = { x: 1200, y: 660, r: 105 };
+const MEETING_TABLE = { x: 1800, y: 990, r: 140 };
 const VENTS = [
-  { x: 245, y: 245, room: 'Hospital' },
-  { x: 2140, y: 260, room: 'Power' },
-  { x: 230, y: 1090, room: 'Supermarket' },
-  { x: 2150, y: 1090, room: 'Restaurant' }
+  { x: 360, y: 370, room: 'Hospital' }, { x: 3210, y: 390, room: 'Power' },
+  { x: 345, y: 1630, room: 'Supermarket' }, { x: 3225, y: 1630, room: 'Restaurant' }
+];
+const WALLS = [
+  { x: 200, y: 810, w: 350, h: 36 }, { x: 740, y: 810, w: 395, h: 36 },
+  { x: 1325, y: 810, w: 330, h: 36 }, { x: 1945, y: 810, w: 225, h: 36 },
+  { x: 2360, y: 810, w: 485, h: 36 }, { x: 3035, y: 810, w: 350, h: 36 },
+  { x: 180, y: 1142, w: 295, h: 36 }, { x: 665, y: 1142, w: 485, h: 36 },
+  { x: 1340, y: 1142, w: 315, h: 36 }, { x: 1955, y: 1142, w: 230, h: 36 },
+  { x: 2375, y: 1142, w: 500, h: 36 }, { x: 3065, y: 1142, w: 340, h: 36 },
+  { x: 910, y: 240, w: 36, h: 580 }, { x: 2635, y: 240, w: 36, h: 580 },
+  { x: 890, y: 1165, w: 36, h: 610 }, { x: 2640, y: 1165, w: 36, h: 610 }
 ];
 
-// === PERSISTENT STATE ===
-let coins = Number(localStorage.getItem('ec4_coins') || '150');
-let xp = Number(localStorage.getItem('ec4_xp') || '0');
-let wrongWords = JSON.parse(localStorage.getItem('ec4_wrong') || '[]');
-let customUnits = JSON.parse(localStorage.getItem('ec4_custom_units') || '[]');
-let rewards = JSON.parse(localStorage.getItem('ec4_rewards') || 'null') || DEFAULT_REWARDS;
-let redeemLogs = JSON.parse(localStorage.getItem('ec4_redeem_logs') || '[]');
+// === PERSISTENT STATE (0 START COINS!) ===
+let coins = Number(localStorage.getItem('ec5_coins') || '0');
+let xp = Number(localStorage.getItem('ec5_xp') || '0');
+let unlockedSkins = JSON.parse(localStorage.getItem('ec5_skins') || '["miku","detective"]');
+let unitStars = JSON.parse(localStorage.getItem('ec5_unit_stars') || '{}');
+let dailyStats = JSON.parse(localStorage.getItem('ec5_daily') || 'null') || { date: new Date().toDateString(), tasks: 0, lights: 0, votes: 0, claimed: {} };
+if (dailyStats.date !== new Date().toDateString()) dailyStats = { date: new Date().toDateString(), tasks: 0, lights: 0, votes: 0, claimed: {} };
+let wrongWords = JSON.parse(localStorage.getItem('ec5_wrong') || '[]');
+let customUnits = JSON.parse(localStorage.getItem('ec5_custom_units') || '[]');
+let rewards = JSON.parse(localStorage.getItem('ec5_rewards') || 'null') || DEFAULT_REWARDS;
+let redeemLogs = JSON.parse(localStorage.getItem('ec5_redeem_logs') || '[]');
+
 let allUnits = [...customUnits, ...BUILTIN_UNITS];
-let selectedUnitId = 'u2'; // Default Unit 2: Town rooms match the 8 rooms!
+let selectedUnitId = 'u2';
 let selectedSkinId = 'miku';
 let playerFaction = 'crew';
 let nightTheme = false;
+let parentEditMode = false;
 
-function getLevel() { return Math.floor(xp / 100) + 1; }
-function getLevelProg() { return xp % 100; }
-function isNightUnlocked() { return getLevel() >= 5 || customUnits.length > 0; }
-function saveProgress() {
-  localStorage.setItem('ec4_coins', String(coins));
-  localStorage.setItem('ec4_xp', String(xp));
-  localStorage.setItem('ec4_wrong', JSON.stringify(wrongWords));
-  localStorage.setItem('ec4_rewards', JSON.stringify(rewards));
-  localStorage.setItem('ec4_redeem_logs', JSON.stringify(redeemLogs));
+function getLevel() { return Math.floor(xp / 120) + 1; }
+function getRankObj() {
+  const lv = getLevel();
+  let best = RANK_TIERS[0];
+  for (const r of RANK_TIERS) { if (lv >= r.lv) best = r; }
+  return best;
 }
-function addReward(c, x) {
-  coins += c; xp += x; saveProgress();
-  document.getElementById('hudCoins').textContent = coins;
+function isSkinOwned(s) { return unlockedSkins.includes(s.id) || (s.cost === 0 && getLevel() >= s.reqLv); }
+function isNightUnlocked() { return Object.keys(unitStars).length >= 3 || getLevel() >= 12 || customUnits.length > 0; }
+function saveProgress() {
+  localStorage.setItem('ec5_coins', String(coins));
+  localStorage.setItem('ec5_xp', String(xp));
+  localStorage.setItem('ec5_skins', JSON.stringify(unlockedSkins));
+  localStorage.setItem('ec5_unit_stars', JSON.stringify(unitStars));
+  localStorage.setItem('ec5_daily', JSON.stringify(dailyStats));
+  localStorage.setItem('ec5_wrong', JSON.stringify(wrongWords));
+  localStorage.setItem('ec5_rewards', JSON.stringify(rewards));
+  localStorage.setItem('ec5_redeem_logs', JSON.stringify(redeemLogs));
+}
+function addReward(baseCoins, baseXp) {
+  const mult = getRankObj().coinMult;
+  const finalCoins = Math.round(baseCoins * mult);
+  coins += finalCoins; xp += baseXp; saveProgress();
+  const hc = document.getElementById('hudCoins');
+  if (hc) hc.textContent = coins;
+  return finalCoins;
 }
 function recordWrong(wObj) {
   if (!wrongWords.some(x => x.w === wObj.w)) {
@@ -709,7 +739,7 @@ function recordWrong(wObj) {
   }
 }
 
-// === PRELOAD HIGH-RES HAND-PAINTED ASSETS ===
+// === PRELOAD ALL 9 UNIFIED HAND-PAINTED ASSETS ===
 const IMGS = {};
 function loadImg(k, s) { const i = new Image(); i.src = s; IMGS[k] = i; }
 loadImg('map_town', 'assets/v4/v4_map_town.jpg');
@@ -719,10 +749,14 @@ loadImg('tianyi', 'assets/v4/v4_tianyi.png');
 loadImg('drill', 'assets/v4/v4_drill.png');
 loadImg('detective', 'assets/v4/v4_detective.png');
 loadImg('impostor', 'assets/v4/v4_impostor.png');
+loadImg('mitsuri', 'assets/v4/v4_mitsuri.png');
+loadImg('shinobu', 'assets/v4/v4_shinobu.png');
+loadImg('muichiro', 'assets/v4/v4_muichiro.png');
 
-// === SOUND & SPEECH ===
+// === LOUDER ENGLISH VOICE WITH AUTO 2x-3x REPEAT + SOFTER SFX ===
 let actx = null;
-function playTone(f, d, t = 'triangle', v = 0.13, f2 = null) {
+let speakTimers = [];
+function playTone(f, d, t = 'triangle', v = 0.065, f2 = null) {
   try {
     if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
     const o = actx.createOscillator(), g = actx.createGain();
@@ -733,17 +767,33 @@ function playTone(f, d, t = 'triangle', v = 0.13, f2 = null) {
     o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + d);
   } catch (e) {}
 }
-function sfxOk() { playTone(560, 0.13, 'triangle', 0.15, 980); setTimeout(() => playTone(880, 0.16, 'sine', 0.13), 70); }
-function sfxBad() { playTone(200, 0.22, 'sawtooth', 0.13, 105); }
-function sfxAlarm() { [680, 460, 680, 460].forEach((f, i) => setTimeout(() => playTone(f, 0.14, 'square', 0.11), i * 150)); }
-function sfxWin() { [523,659,784,1046].forEach((f, i) => setTimeout(() => playTone(f, 0.18, 'triangle', 0.15), i * 80)); }
-function speakWord(w) {
+function sfxOk() { playTone(560, 0.11, 'triangle', 0.07, 980); setTimeout(() => playTone(880, 0.13, 'sine', 0.06), 65); }
+function sfxBad() { playTone(190, 0.18, 'sawtooth', 0.065, 100); }
+function sfxHeartbeat() { playTone(68, 0.11, 'sine', 0.18, 42); setTimeout(() => playTone(62, 0.13, 'sine', 0.15, 38), 160); }
+function sfxAlarm() { [680, 460, 680].forEach((f, i) => setTimeout(() => playTone(f, 0.12, 'square', 0.06), i * 140)); }
+function sfxWin() { [523,659,784,1046].forEach((f, i) => setTimeout(() => playTone(f, 0.16, 'triangle', 0.07), i * 75)); }
+
+function stopSpeech() {
+  speakTimers.forEach(t => clearTimeout(t));
+  speakTimers = [];
+  try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+}
+function speakWord(w, repeatCount = 2, rate = 0.85) {
+  stopSpeech();
   try {
     if (!('speechSynthesis' in window)) return;
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(w);
-    u.lang = 'en-US'; u.rate = 0.92;
-    window.speechSynthesis.speak(u);
+    const speakOnce = () => {
+      const u = new SpeechSynthesisUtterance(w);
+      u.lang = 'en-US';
+      u.volume = 1.0; // Max clarity volume!
+      u.rate = rate;
+      u.pitch = 1.02;
+      window.speechSynthesis.speak(u);
+    };
+    speakOnce();
+    for (let i = 1; i < repeatCount; i++) {
+      speakTimers.push(setTimeout(speakOnce, i * 1150));
+    }
   } catch (e) {}
 }
 
@@ -753,60 +803,124 @@ function setRole(r) {
   document.getElementById('roleCrew').classList.toggle('active', r === 'crew');
   document.getElementById('roleImp').classList.toggle('active', r === 'imp');
 }
-function toggleMapTheme() {
-  if (!nightTheme && !isNightUnlocked()) {
-    alert(`继续对局升到 Lv.5（当前 Lv.${getLevel()}），或者点右上角「➕ 导入词表」就能立刻解锁【星夜推理模式】！`);
+function clickSkin(id) {
+  const s = SKINS.find(x => x.id === id);
+  if (!s) return;
+  if (isSkinOwned(s)) { selectedSkinId = id; refreshLobby(); return; }
+  if (s.cost === 0 && s.reqLv > 1) {
+    alert(`「${s.name}」是段位专属奖励！升到 Lv.${s.reqLv}（当前 Lv.${getLevel()}）就会免费解锁，快去做每日悬赏加速升段吧！`);
     return;
   }
-  nightTheme = !nightTheme;
+  if (coins >= s.cost) {
+    if (confirm(`花费 ${s.cost} 金币永久解锁「${s.name}」？`)) {
+      coins -= s.cost; unlockedSkins.push(id); selectedSkinId = id;
+      saveProgress(); sfxWin(); refreshLobby();
+    }
+  } else {
+    alert(`「${s.name}」需要 ${s.cost} 金币解锁（还差 ${s.cost - coins} 币）！`);
+  }
+}
+function claimBounty(key, rewardCoins, rewardXp) {
+  if (dailyStats.claimed[key]) return;
+  dailyStats.claimed[key] = true;
+  addReward(rewardCoins, rewardXp);
+  sfxWin();
   refreshLobby();
 }
+function toggleMapTheme() {
+  if (!nightTheme && !isNightUnlocked()) {
+    alert('通关任意 3 个四年级单元、升到王者段位或导入自家词表即可解锁「五年级 · 星夜霓虹模式」！');
+    return;
+  }
+  nightTheme = !nightTheme; refreshLobby();
+}
+function openGuideModal() { if (running) paused = true; document.getElementById('guideOverlay').classList.add('show'); }
+function openRankModal() {
+  if (running) paused = true;
+  const lv = getLevel();
+  document.getElementById('rankPerksList').innerHTML = RANK_TIERS.map(r => `
+    <div class="perk-row ${lv >= r.lv ? 'cur' : ''}">
+      <div>
+        <div style="font-weight:900;">${r.title}（Lv.${r.lv}）</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:2px;">${r.perk}</div>
+      </div>
+      <span style="font-weight:900;color:${lv >= r.lv ? '#059669' : '#94A3B8'};white-space:nowrap;">${lv >= r.lv ? '✓ 已激活' : `还差 ${r.lv - lv} 级`}</span>
+    </div>
+  `).join('');
+  document.getElementById('rankOverlay').classList.add('show');
+}
 function refreshLobby() {
+  const rk = getRankObj();
   document.getElementById('coinBalance').textContent = coins;
-  document.getElementById('lobbyLvPill').textContent = `Lv.${getLevel()} · ${getLevelProg()}/100 XP`;
+  document.getElementById('lobbyRankPill').textContent = `${rk.title} · Lv.${getLevel()}（金币×${rk.coinMult}）`;
   document.getElementById('wrongCount').textContent = wrongWords.length;
   document.getElementById('mapModeLabel').textContent = nightTheme ? '五年级进阶 · 星夜霓虹小镇' : '四年级 · 阳光二次元小镇';
-  document.getElementById('mapUnlockHint').textContent = isNightUnlocked()
-    ? '✓ 已解锁「星夜推理模式」，可自由切换！'
-    : `达到 Lv.5（还差 ${Math.max(0, 5 - getLevel())} 级）或导入新词表解锁「星夜推理模式」`;
 
-  document.getElementById('skinGrid').innerHTML = SKINS.map(s => `
-    <div class="skin-card ${s.id === selectedSkinId ? 'active' : ''}" onclick="selectedSkinId='${s.id}';refreshLobby();">
-      <img class="skin-img" src="${s.img}" alt="${s.name}" />
-      <div class="skin-name">${s.name}</div>
-    </div>
-  `).join('');
-
-  document.getElementById('unitGrid').innerHTML = allUnits.map(u => `
-    <div class="unit-item ${u.id === selectedUnitId ? 'active' : ''}" onclick="selectedUnitId='${u.id}';refreshLobby();">
-      <div style="font-weight:900;font-size:13px;display:flex;justify-content:space-between;">
-        <span>${u.name}</span><span style="color:var(--orange);">${u.words.length}词</span>
+  const bounties = [
+    { k: 'tasks', title: '悬赏① 完成6个机关', cur: dailyStats.tasks, req: 6, c: 25, x: 40 },
+    { k: 'lights', title: '悬赏② 黑灯修电1次', cur: dailyStats.lights, req: 1, c: 20, x: 35 },
+    { k: 'votes', title: '悬赏③ 揪出1名坏蛋', cur: dailyStats.votes, req: 1, c: 30, x: 45 }
+  ];
+  const allThreeDone = bounties.every(b => b.cur >= b.req);
+  const chestClaimed = !!dailyStats.claimed['all_chest'];
+  document.getElementById('bountyStrip').innerHTML = bounties.map(b => {
+    const ready = b.cur >= b.req, claimed = !!dailyStats.claimed[b.k];
+    return `
+      <div class="bounty-card ${claimed ? 'done' : ''}">
+        <div>
+          <div style="font-weight:900;font-size:12px;">${b.title}</div>
+          <div style="font-size:11px;color:var(--muted);">${Math.min(b.cur, b.req)}/${b.req} · +${b.c}币 +${b.x}经验</div>
+        </div>
+        <button class="btn ${claimed ? 'btn-outline' : (ready ? 'btn-lime' : 'btn-outline')}" style="padding:4px 9px;font-size:11.5px;" ${ready && !claimed ? `onclick="claimBounty('${b.k}',${b.c},${b.x})"` : 'disabled'}>
+          ${claimed ? '✓' : (ready ? '领' : '进行')}
+        </button>
       </div>
-      <div style="font-size:11px;color:var(--muted);">${u.words.slice(0,4).map(x=>x.w).join(' · ')}…</div>
+    `;
+  }).join('') + `
+    <div class="bounty-card chest-card ${chestClaimed ? 'done' : ''}">
+      <div>
+        <div style="font-weight:900;font-size:12px;color:var(--orange);">🎁 每日全勤宝箱</div>
+        <div style="font-size:11px;color:var(--muted);">3条全清领 +40币 +60经验</div>
+      </div>
+      <button class="btn ${chestClaimed ? 'btn-outline' : (allThreeDone ? 'btn-orange' : 'btn-outline')}" style="padding:4px 9px;font-size:11.5px;" ${allThreeDone && !chestClaimed ? `onclick="claimBounty('all_chest',40,60)"` : 'disabled'}>
+        ${chestClaimed ? '已开' : (allThreeDone ? '开箱' : '未满')}
+      </button>
     </div>
-  `).join('');
-  const cur = allUnits.find(u => u.id === selectedUnitId) || allUnits[0];
-  document.getElementById('unitWordHint').textContent = `当前 ${cur.words.length} 词`;
+  `;
+
+  document.getElementById('skinGrid').innerHTML = SKINS.map(s => {
+    const owned = isSkinOwned(s);
+    const lockTxt = s.rankLabel ? `🏆 ${s.rankLabel}` : `🔒 ${s.cost}币解锁`;
+    return `
+      <div class="skin-card ${s.id === selectedSkinId ? 'active' : ''} ${owned ? '' : 'locked'}" onclick="clickSkin('${s.id}')">
+        <img class="skin-img" src="${s.img}" alt="${s.name}" />
+        <div class="skin-name">${s.name}</div>
+        <div class="skin-lock-tag ${s.rankLabel && !owned ? 'rank-tag' : ''}">${owned ? '✓ 已拥有' : lockTxt}</div>
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('unitGrid').innerHTML = allUnits.map(u => {
+    const st = unitStars[u.id] || 0;
+    return `
+      <div class="unit-item ${u.id === selectedUnitId ? 'active' : ''}" onclick="selectedUnitId='${u.id}';refreshLobby();">
+        <div style="font-weight:900;font-size:12.5px;display:flex;justify-content:space-between;">
+          <span>${u.name}</span><span style="color:#F59E0B;">${'★'.repeat(st)}${'☆'.repeat(3 - st)}</span>
+        </div>
+        <div style="font-size:11px;color:var(--muted);">${u.words.length}词 · ${u.words.slice(0,3).map(x=>x.w).join(' / ')}…</div>
+      </div>
+    `;
+  }).join('');
 }
 
 // === LIVE MATCH STATE ===
-let running = false;
-let paused = false;
-let rafId = null;
-let lastTs = 0;
-let activePool = [];
-let actors = []; // 10 numbered players (actors[0] = YOU)
-let myTasks = []; // 4 assigned rooms
-let lightsOut = false;
-let sabotageTimer = 26;
-let impKillCd = 8;
-let meetingCd = 10;
-let camera = { x: 0, y: 0 };
-let keys = {};
-let joy = { active: false, dx: 0, dy: 0 };
-let particles = [];
-let currentTaskCtx = null;
-let selectedVoteId = null;
+let running = false, paused = false, rafId = null, lastTs = 0;
+let activePool = [], actors = [], myTasks = [];
+let lightsOut = false, sabotageTimer = 20, impKillCd = 7, meetingCd = 10;
+let stamina = 100, sprintHeld = false, hbAcc = 0, panicProtect = 0;
+let camera = { x: 0, y: 0 }, keys = {}, joy = { active: false, dx: 0, dy: 0 };
+let currentTaskCtx = null, selectedVoteId = null;
+let beltInterval = null, panicTimeout = null;
 
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
@@ -815,77 +929,53 @@ const mctx = mini.getContext('2d');
 
 function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
 window.addEventListener('resize', resizeCanvas);
-
-function getRoomAt(x, y) {
-  for (const r of ROOMS) {
-    if (x >= r.x1 && x <= r.x2 && y >= r.y1 && y <= r.y2) return r;
-  }
-  return null;
+function getRoomAt(x, y) { for (const r of ROOMS) { if (x >= r.x1 && x <= r.x2 && y >= r.y1 && y <= r.y2) return r; } return null; }
+function hitsWall(x, y, rad = 22) {
+  if (x < 185 || x > WORLD_W - 185 || y < 235 || y > WORLD_H - 235) return true;
+  for (const w of WALLS) { if (x + rad > w.x && x - rad < w.x + w.w && y + rad > w.y && y - rad < w.y + w.h) return true; }
+  return false;
 }
-
 function showDramaBanner(text, type = 'blue') {
   const b = document.getElementById('dramaBanner');
   b.className = `drama-banner ${type === 'red' ? 'drama-red' : 'drama-blue'} show`;
   b.textContent = text;
-  setTimeout(() => b.classList.remove('show'), 2200);
+  setTimeout(() => b.classList.remove('show'), 2100);
 }
-
 function pushTicker(msg) {
   const box = document.getElementById('hudTicker');
-  const d = document.createElement('div');
-  d.className = 'tick-item';
-  d.textContent = msg;
-  box.prepend(d);
-  while (box.children.length > 2) box.lastChild.remove();
-  setTimeout(() => d.remove(), 3600);
+  const d = document.createElement('div'); d.className = 'tick-item'; d.textContent = msg;
+  box.prepend(d); while (box.children.length > 2) box.lastChild.remove();
+  setTimeout(() => d.remove(), 3500);
 }
-
 function pickWord() { return activePool[Math.floor(Math.random() * activePool.length)] || BUILTIN_UNITS[0].words[0]; }
-function getDistractors(w, n = 2) {
-  return activePool.filter(x => x.w !== w.w).sort(() => Math.random() - 0.5).slice(0, n);
-}
+function getDistractors(w, n = 2) { return activePool.filter(x => x.w !== w.w).sort(() => Math.random() - 0.5).slice(0, n); }
 
 function startGame() {
   const unit = allUnits.find(u => u.id === selectedUnitId) || allUnits[0];
   activePool = unit.words;
   resizeCanvas();
-  paused = false;
-  lightsOut = false;
-  sabotageTimer = 24;
-  impKillCd = 6;
-  meetingCd = 8;
-  particles = [];
+  paused = false; lightsOut = false; sabotageTimer = 18; impKillCd = 6; meetingCd = 8; stamina = 100; panicProtect = 4;
+  document.getElementById('dangerVignette').style.opacity = '0';
 
-  // Build 10 numbered actors around the Central Hall
   actors = [];
-  const impSlots = playerFaction === 'imp' ? [0, 5] : [3, 8]; // 2 Impostors total
+  const impSlots = playerFaction === 'imp' ? [0, 5] : [3, 8];
   const meSkin = playerFaction === 'imp' ? 'impostor' : selectedSkinId;
   actors.push({
-    num: 1, name: '我', skin: meSkin, isPlayer: true,
-    isImp: impSlots.includes(0), alive: true, reported: false,
-    x: 1200, y: 745, tx: 1200, ty: 745, speed: 295, lastRoom: 'Central Hall',
-    aiWait: 0, killTimer: 16
+    num: 1, name: '我', skin: meSkin, isPlayer: true, isImp: impSlots.includes(0), alive: true, reported: false,
+    x: 1800, y: 1090, tx: 1800, ty: 1090, speed: 300, lastRoom: 'Central Hall (大厅)', aiWait: 0, killTimer: 14
   });
   for (let i = 0; i < 9; i++) {
-    const tpl = NPC_TEMPLATES[i];
-    const ang = (Math.PI * 2 * i) / 9;
-    const isImp = impSlots.includes(i + 1);
-    const r0 = ROOMS[i % ROOMS.length];
+    const tpl = NPC_TEMPLATES[i], ang = (Math.PI * 2 * i) / 9, isImp = impSlots.includes(i + 1), r0 = ROOMS[i % ROOMS.length];
     actors.push({
-      num: i + 2, name: tpl.name, skin: tpl.skin, isPlayer: false,
-      isImp, alive: true, reported: false,
-      x: 1200 + Math.cos(ang) * 145, y: 660 + Math.sin(ang) * 115,
-      tx: r0.tx, ty: r0.ty, speed: 155 + Math.random() * 32,
-      lastRoom: 'Central Hall', aiWait: 1 + Math.random() * 2, killTimer: 18 + Math.random() * 12
+      num: i + 2, name: tpl.name, skin: tpl.skin, isPlayer: false, isImp, alive: true, reported: false,
+      x: 1800 + Math.cos(ang) * 190, y: 990 + Math.sin(ang) * 145,
+      tx: r0.tx, ty: r0.ty, speed: isImp ? 205 : 175,
+      lastRoom: 'Central Hall (大厅)', aiWait: 0.8 + Math.random() * 1.5, killTimer: 12 + Math.random() * 8
     });
   }
 
-  // Assign 4 distinct room tasks
-  const shuffledRooms = [...ROOMS].sort(() => Math.random() - 0.5).slice(0, 4);
-  myTasks = shuffledRooms.map((r, idx) => ({
-    roomId: r.id, en: r.en, cn: r.cn, done: false,
-    mode: idx % 2 === 0 ? 'audio' : 'spell'
-  }));
+  const picks = [ROOMS[0], ROOMS[2], ROOMS[4], ROOMS[5], ROOMS[3], ROOMS[7]].sort(() => Math.random() - 0.5).slice(0, 4);
+  myTasks = picks.map(r => ({ roomId: r.id, en: r.en, cn: r.cn, game: r.game, gameName: r.gameName, done: false }));
 
   document.getElementById('lobbyTopbar').style.display = 'none';
   document.getElementById('lobbyScreen').style.display = 'none';
@@ -893,17 +983,16 @@ function startGame() {
   document.getElementById('hudCoins').textContent = coins;
   updateTaskHud();
 
-  showDramaBanner(playerFaction === 'imp' ? '暗影捣蛋鬼阵营 · 隐蔽击倒所有好蛋！' : '好蛋侦探阵营 · 完成英语任务或揪出2名坏蛋！', playerFaction === 'imp' ? 'red' : 'blue');
+  showDramaBanner(playerFaction === 'imp' ? '暗影捣蛋鬼 · 隐蔽追杀所有好蛋！' : '警戒！2名坏蛋混在人群中，听心跳小心被偷袭！', playerFaction === 'imp' ? 'red' : 'blue');
   sfxOk();
 
-  running = true;
-  lastTs = performance.now();
+  running = true; lastTs = performance.now();
   if (rafId) cancelAnimationFrame(rafId);
   rafId = requestAnimationFrame(loop);
 }
 
 function exitGame() {
-  running = false;
+  running = false; clearMiniTimers(); stopSpeech();
   if (rafId) cancelAnimationFrame(rafId);
   document.getElementById('gameScreen').style.display = 'none';
   document.getElementById('lobbyTopbar').style.display = 'flex';
@@ -914,29 +1003,16 @@ function exitGame() {
 function updateTaskHud() {
   const rb = document.getElementById('hudRoleBadge');
   rb.className = `role-badge ${playerFaction === 'imp' ? 'rb-imp' : 'rb-crew'}`;
-  rb.textContent = playerFaction === 'imp' ? '坏蛋阵营 (2人)' : '好蛋阵营 (8人)';
-  const aliveCount = actors.filter(a => a.alive).length;
-  document.getElementById('hudAliveInfo').textContent = `存活 ${aliveCount}/10`;
-  document.getElementById('hudGoalText').textContent = playerFaction === 'imp'
-    ? '目标：破坏电力室、击倒好蛋并在会议里隐藏身份'
-    : '目标：完成 4 个房间英语任务，或投票淘汰 2 名坏蛋';
-
+  rb.textContent = playerFaction === 'imp' ? '坏蛋阵营 (2人)' : '好蛋侦探 (8人)';
+  document.getElementById('hudAliveInfo').textContent = `存活 ${actors.filter(a => a.alive).length}/10`;
   const doneCount = myTasks.filter(t => t.done).length;
   document.getElementById('hudTaskBar').style.width = `${(doneCount / myTasks.length) * 100}%`;
-
   let html = '';
-  if (lightsOut) {
-    html += `<div class="task-line urgent"><span>⚠ 紧急：去 Power 电力室开灯</span><span>0/1</span></div>`;
-  }
-  html += myTasks.map(t => `
-    <div class="task-line ${t.done ? 'done' : ''}">
-      <span>• ${t.en} (${t.cn})</span><span>${t.done ? '✓' : '0/1'}</span>
-    </div>
-  `).join('');
+  if (lightsOut) html += `<div class="task-line urgent"><span>⚠ 紧急：去 Power 电力室开灯</span><span>0/1</span></div>`;
+  html += myTasks.map(t => `<div class="task-line ${t.done ? 'done' : ''}"><span>• ${t.en} (${t.gameName})</span><span>${t.done ? '✓' : '0/1'}</span></div>`).join('');
   document.getElementById('hudTaskList').innerHTML = html;
 }
 
-// === INPUTS ===
 window.addEventListener('keydown', e => {
   keys[e.code] = true;
   if (e.code === 'Space' && running && !paused) { e.preventDefault(); triggerPrimaryAction(); }
@@ -944,688 +1020,545 @@ window.addEventListener('keydown', e => {
 });
 window.addEventListener('keyup', e => { keys[e.code] = false; });
 
-const joyZone = document.getElementById('joyZone');
-const joyKnob = document.getElementById('joyKnob');
+const joyZone = document.getElementById('joyZone'), joyKnob = document.getElementById('joyKnob');
 function handleJoy(cx, cy) {
-  const rect = joyZone.getBoundingClientRect();
-  const ox = rect.left + rect.width / 2, oy = rect.top + rect.height / 2;
-  let dx = cx - ox, dy = cy - oy;
-  const d = Math.hypot(dx, dy), maxR = 44;
+  const rect = joyZone.getBoundingClientRect(), ox = rect.left + rect.width / 2, oy = rect.top + rect.height / 2;
+  let dx = cx - ox, dy = cy - oy; const d = Math.hypot(dx, dy), maxR = 42;
   if (d > maxR) { dx = (dx / d) * maxR; dy = (dy / d) * maxR; }
-  joyKnob.style.transform = `translate(${dx}px, ${dy}px)`;
-  joy.dx = dx / maxR; joy.dy = dy / maxR;
+  joyKnob.style.transform = `translate(${dx}px, ${dy}px)`; joy.dx = dx / maxR; joy.dy = dy / maxR;
 }
 joyZone.addEventListener('pointerdown', e => { joy.active = true; joyZone.setPointerCapture(e.pointerId); handleJoy(e.clientX, e.clientY); });
 joyZone.addEventListener('pointermove', e => { if (joy.active) handleJoy(e.clientX, e.clientY); });
 joyZone.addEventListener('pointerup', () => { joy.active = false; joy.dx = 0; joy.dy = 0; joyKnob.style.transform = ''; });
 
-// === CONTEXT ACTIONS ===
-function getNearbyBody() {
-  const p = actors[0];
-  return actors.find(a => !a.alive && !a.reported && Math.hypot(a.x - p.x, a.y - p.y) < 120);
-}
+function getNearbyBody() { const p = actors[0]; return actors.find(a => !a.alive && !a.reported && Math.hypot(a.x - p.x, a.y - p.y) < 150); }
 function getNearbyTask() {
   const p = actors[0];
-  if (lightsOut) {
-    const pr = ROOMS.find(r => r.id === 'power');
-    if (Math.hypot(p.x - pr.tx, p.y - pr.ty) < 120) return { isLights: true, room: pr };
-  }
-  for (const t of myTasks) {
-    if (t.done) continue;
-    const r = ROOMS.find(x => x.id === t.roomId);
-    if (r && Math.hypot(p.x - r.tx, p.y - r.ty) < 115) return { isLights: false, task: t, room: r };
-  }
+  if (lightsOut) { const pr = ROOMS.find(r => r.id === 'power'); if (Math.hypot(p.x - pr.tx, p.y - pr.ty) < 160) return { isLights: true, room: pr }; }
+  for (const t of myTasks) { if (t.done) continue; const r = ROOMS.find(x => x.id === t.roomId); if (r && Math.hypot(p.x - r.tx, p.y - r.ty) < 155) return { isLights: false, task: t, room: r }; }
+  const pol = ROOMS.find(r => r.id === 'police');
+  if (playerFaction === 'crew' && Math.hypot(p.x - pol.tx, p.y - pol.ty) < 155) return { isCctvOnly: true, room: pol };
   return null;
 }
 function getNearbyVictimForImp() {
   if (playerFaction !== 'imp' || impKillCd > 0) return null;
   const p = actors[0];
-  return actors.find(a => !a.isPlayer && a.alive && !a.isImp && Math.hypot(a.x - p.x, a.y - p.y) < 105);
+  return actors.find(a => !a.isPlayer && a.alive && !a.isImp && Math.hypot(a.x - p.x, a.y - p.y) < 130);
 }
-function getNearbyVent() {
-  if (playerFaction !== 'imp') return null;
-  const p = actors[0];
-  return VENTS.findIndex(v => Math.hypot(p.x - v.x, p.y - v.y) < 95);
-}
+function getNearbyVent() { if (playerFaction !== 'imp') return null; const p = actors[0]; return VENTS.findIndex(v => Math.hypot(p.x - v.x, p.y - v.y) < 120); }
 
 function triggerPrimaryAction() {
   if (paused || !actors[0].alive) return;
-  if (playerFaction === 'imp') {
-    const vic = getNearbyVictimForImp();
-    if (vic) { openEnglishTaskModal({ isKill: true, victim: vic }); return; }
-  }
-  const nearT = getNearbyTask();
-  if (nearT) { openEnglishTaskModal(nearT); return; }
-  if (playerFaction === 'imp' && !lightsOut) {
-    lightsOut = true;
-    sfxAlarm();
-    showDramaBanner('⚡ 你破坏了电力室！全图进入黑灯模式！', 'red');
-    updateTaskHud();
-  }
+  if (playerFaction === 'imp') { const vic = getNearbyVictimForImp(); if (vic) { openMiniGame({ isKill: true, victim: vic }); return; } }
+  const nt = getNearbyTask(); if (nt) { openMiniGame(nt); return; }
+  if (playerFaction === 'imp' && !lightsOut) { lightsOut = true; sfxAlarm(); showDramaBanner('⚡ 你破坏了电力室！全图黑灯！', 'red'); updateTaskHud(); }
 }
-
 function triggerSecondarySkill() {
   if (paused || !actors[0].alive) return;
   if (playerFaction === 'imp') {
     const vi = getNearbyVent();
-    if (vi >= 0) {
-      const nextV = VENTS[(vi + 1) % VENTS.length];
-      actors[0].x = nextV.x; actors[0].y = nextV.y;
-      pushTicker(`🕳️ 钻管道瞬移到 ${nextV.room}！`);
-      sfxOk();
-    } else if (!lightsOut) {
-      lightsOut = true;
-      sfxAlarm();
-      showDramaBanner('⚡ 停电破坏启动！好蛋视野大幅缩小！', 'red');
-      updateTaskHud();
-    }
+    if (vi >= 0) { const nv = VENTS[(vi + 1) % VENTS.length]; actors[0].x = nv.x; actors[0].y = nv.y; pushTicker(`🕳️ 钻管道瞬移至 ${nv.room}！`); sfxOk(); }
+    else if (!lightsOut) { lightsOut = true; sfxAlarm(); showDramaBanner('⚡ 关灯破坏！好蛋陷入黑暗！', 'red'); updateTaskHud(); }
   }
 }
-
 function triggerReportOrMeeting() {
   if (paused || !actors[0].alive) return;
   const body = getNearbyBody();
-  if (body) {
-    body.reported = true;
-    startEmergencyMeeting(`1号(我) 在 ${body.lastRoom} 发现了 ${body.num}号 的倒地现场！`, body);
-    return;
-  }
+  if (body) { body.reported = true; startEmergencyMeeting(`1号(我) 在 ${body.lastRoom} 发现了 ${body.num}号 倒地！`, body); return; }
   const p = actors[0];
-  if (Math.hypot(p.x - MEETING_TABLE.x, p.y - MEETING_TABLE.y) < MEETING_TABLE.r + 45 && meetingCd <= 0) {
-    meetingCd = 25;
-    startEmergencyMeeting('1号(我) 按下了大厅紧急讨论按钮！', null);
+  if (Math.hypot(p.x - MEETING_TABLE.x, p.y - MEETING_TABLE.y) < MEETING_TABLE.r + 65 && meetingCd <= 0) {
+    meetingCd = 24; startEmergencyMeeting('1号(我) 拍下了大厅紧急讨论按钮！', null);
   }
 }
 
-// === ENGLISH MINI-TASK MODAL ===
-function openEnglishTaskModal(ctxObj) {
-  paused = true;
-  currentTaskCtx = ctxObj;
-  const w = pickWord();
-  currentTaskCtx.word = w;
-  const titleEl = document.getElementById('taskRoomTitle');
-  const hintEl = document.getElementById('taskSubHint');
-  const bodyEl = document.getElementById('taskBody');
+function clearMiniTimers() {
+  if (beltInterval) { clearInterval(beltInterval); beltInterval = null; }
+  if (panicTimeout) { clearTimeout(panicTimeout); panicTimeout = null; }
+}
+function closeTaskModal() { clearMiniTimers(); stopSpeech(); document.getElementById('taskOverlay').classList.remove('show'); paused = false; }
+
+function openMiniGame(ctxObj) {
+  clearMiniTimers(); paused = true; currentTaskCtx = ctxObj;
+  const titleEl = document.getElementById('taskRoomTitle'), hintEl = document.getElementById('taskSubHint'), bodyEl = document.getElementById('taskBody');
   document.getElementById('taskFeedback').textContent = '';
+  document.getElementById('taskCloseBtn').style.display = ctxObj.isPanicBlock ? 'none' : 'inline-flex';
 
-  if (ctxObj.isKill) {
-    titleEl.textContent = `⚡ 暗影偷袭 · 击倒 ${ctxObj.victim.num}号(${ctxObj.victim.name})`;
-    hintEl.textContent = '3 秒内答对这个四年级单词即可瞬间击倒目标！';
-  } else if (ctxObj.isLights) {
-    titleEl.textContent = '💡 Power 电力室 · 紧急合闸开灯';
-    hintEl.textContent = '答对单词恢复全岛照明，额外奖励 +35 金币！';
-  } else {
-    titleEl.textContent = `🔧 ${ctxObj.room.en} (${ctxObj.room.cn}) · 英语房间任务`;
-    hintEl.textContent = ctxObj.task.mode === 'spell' ? '按音节顺序拼出这个四年级单词！' : '听发音选出正确中文，推满任务进度条！';
-  }
-
-  const useSpell = !ctxObj.isKill && !ctxObj.isLights && ctxObj.task.mode === 'spell' && (w.syl && w.syl.length >= 2);
-  if (useSpell) {
-    currentTaskCtx.built = [];
-    const shuffled = [...w.syl].sort(() => Math.random() - 0.5);
-    bodyEl.innerHTML = `
-      <div style="font-size:24px;font-weight:900;margin-bottom:8px;">请拼出：「${w.cn}」 <button class="btn btn-yellow" style="padding:4px 10px;" onclick="speakWord('${w.w}')">🔊 听发音</button></div>
-      <div id="spellSlots" style="min-height:48px;border:2.5px dashed #94A3B8;border-radius:14px;padding:10px;font-size:24px;font-weight:900;color:var(--orange);margin-bottom:10px;">_ _ _</div>
-      <div>${shuffled.map((s, i) => `<button class="syl-chip" onclick="pickSyl(this, '${s}')">${s}</button>`).join('')}</div>
-    `;
-  } else {
+  if (ctxObj.isPanicBlock) {
+    const w = pickWord(); ctxObj.word = w;
+    const ms = getRankObj().blockMs;
+    titleEl.textContent = `🚨 危险！${ctxObj.attacker.num}号(${ctxObj.attacker.name}) 扑过来了！`;
+    hintEl.textContent = `${(ms / 1000).toFixed(1)} 秒内选出正确词义触发【护盾反杀逃生】！`;
     const opts = [w, ...getDistractors(w, 2)].sort(() => Math.random() - 0.5);
     bodyEl.innerHTML = `
-      <div style="padding:16px;border-radius:18px;background:#FFFBEB;border:2.5px solid #181A1F;cursor:pointer;" onclick="speakWord('${w.w}')">
-        <div style="font-size:34px;font-weight:900;">${w.w}</div>
-        <div style="font-size:12.5px;color:var(--orange);font-weight:800;margin-top:4px;">🔊 点击重听标准发音</div>
-      </div>
-      <div class="choice-grid">
-        ${opts.map(o => `<button class="choice-btn" onclick="answerAudioTask(this, ${o.w === w.w})">${o.cn}</button>`).join('')}
+      <div style="padding:14px;border-radius:16px;background:#FFE4E6;border:3px solid #E11D48;margin-bottom:10px;"><div style="font-size:32px;font-weight:900;color:#BE123C;">${w.w} 🔊</div></div>
+      <div class="choice-grid">${opts.map(o => `<button class="choice-btn" onclick="answerPanicBlock(${o.w === w.w})">${o.cn}</button>`).join('')}</div>
+    `;
+    document.getElementById('taskOverlay').classList.add('show');
+    speakWord(w.w, 2, 0.9);
+    panicTimeout = setTimeout(() => answerPanicBlock(false), ms);
+    return;
+  }
+
+  if (ctxObj.isKill) {
+    const w = pickWord(); ctxObj.word = w;
+    titleEl.textContent = `⚡ 暗影偷袭 · 击倒 ${ctxObj.victim.num}号`;
+    hintEl.textContent = '答对单词立刻击倒目标！';
+    const opts = [w, ...getDistractors(w, 2)].sort(() => Math.random() - 0.5);
+    bodyEl.innerHTML = `
+      <div style="padding:14px;border-radius:16px;background:#FFFBEB;border:2.5px solid #181A1F;cursor:pointer;" onclick="speakWord('${w.w}',2)"><div style="font-size:30px;font-weight:900;">${w.w} 🔊</div></div>
+      <div class="choice-grid">${opts.map(o => `<button class="choice-btn" onclick="answerSimple(${o.w === w.w})">${o.cn}</button>`).join('')}</div>
+    `;
+    document.getElementById('taskOverlay').classList.add('show');
+    speakWord(w.w, 2); return;
+  }
+
+  if (ctxObj.isCctvOnly || ctxObj.task?.game === 'cctv') {
+    const w = pickWord(); ctxObj.word = w;
+    titleEl.textContent = '📹 Police 警局 · 实时 CCTV 监控室';
+    hintEl.textContent = '实时查看各房间谁在鬼鬼祟祟！答对安保词完成任务！';
+    const camLogs = ['hospital', 'power', 'cinema', 'restaurant'].map(rid => {
+      const r = ROOMS.find(x => x.id === rid);
+      const inside = actors.filter(a => a.alive && !a.isPlayer && getRoomAt(a.x, a.y)?.id === rid);
+      const names = inside.length ? inside.map(a => `<strong style="color:#FFD83D;">${a.num}号(${a.name})</strong>`).join('、') : '<span style="color:#64748B;">空无一人</span>';
+      return `<div style="margin:5px 0;">[CAM · ${r.en} ${r.cn}]：${names}</div>`;
+    }).join('');
+    const opts = [w, ...getDistractors(w, 2)].sort(() => Math.random() - 0.5);
+    bodyEl.innerHTML = `
+      <div class="cctv-screen"><div style="font-weight:900;color:#38BDF8;margin-bottom:6px;">● LIVE 实时监控画面</div>${camLogs}</div>
+      ${ctxObj.isCctvOnly ? '<button class="btn btn-lime" onclick="closeTaskModal()">记下线索，返回走廊</button>' : `
+        <div style="font-weight:900;font-size:20px;margin:8px 0;">安保验证词：${w.w} <button class="btn btn-yellow" style="padding:3px 9px;" onclick="speakWord('${w.w}',2)">🔊 再读2遍</button></div>
+        <div class="choice-grid">${opts.map(o => `<button class="choice-btn" onclick="answerSimple(${o.w === w.w})">${o.cn}</button>`).join('')}</div>
+      `}
+    `;
+    document.getElementById('taskOverlay').classList.add('show');
+    if (!ctxObj.isCctvOnly) speakWord(w.w, 2); return;
+  }
+
+  if (ctxObj.isLights || ctxObj.task?.game === 'spell') {
+    const cands = activePool.filter(x => x.syl && x.syl.length >= 2);
+    const w = cands.length ? cands[Math.floor(Math.random() * cands.length)] : pickWord();
+    ctxObj.word = w; ctxObj.built = [];
+    titleEl.textContent = ctxObj.isLights ? '💡 Power 电力室 · 紧急接电开灯' : '⚡ Power 电力室 · 音节接电线';
+    hintEl.textContent = `听清 2 遍发音，按顺序点音节拼出「${w.cn}」！`;
+    const shuf = [...(w.syl || [w.w])].sort(() => Math.random() - 0.5);
+    bodyEl.innerHTML = `
+      <div style="font-size:22px;font-weight:900;margin-bottom:8px;">目标：「${w.cn}」 <button class="btn btn-yellow" style="padding:4px 10px;" onclick="speakWord('${w.w}',2)">🔊 连读2遍</button></div>
+      <div id="spellSlots" style="min-height:46px;border:2.5px dashed #94A3B8;border-radius:14px;padding:9px;font-size:22px;font-weight:900;color:var(--orange);margin-bottom:10px;">_ _ _</div>
+      <div>${shuf.map(s => `<button class="syl-chip" onclick="pickSyl(this,'${s}')">${s}</button>`).join('')}</div>
+    `;
+    document.getElementById('taskOverlay').classList.add('show');
+    speakWord(w.w, 2); return;
+  }
+
+  if (ctxObj.task?.game === 'pair') {
+    const picks = [...activePool].sort(() => Math.random() - 0.5).slice(0, 3);
+    ctxObj.pairs = picks; ctxObj.selEn = null; ctxObj.matched = 0;
+    titleEl.textContent = '💉 Hospital 医院 · 3对3配药消消乐';
+    hintEl.textContent = '先点左边英文药瓶（自动读2遍），再点右边对应中文！';
+    const rightShuf = [...picks].sort(() => Math.random() - 0.5);
+    bodyEl.innerHTML = `
+      <div class="pair-grid">
+        <div style="display:flex;flex-direction:column;gap:8px;">${picks.map(p => `<button class="pair-btn" id="pe_${p.w}" onclick="clickPairEn('${p.w}')">${p.w} 🔊</button>`).join('')}</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">${rightShuf.map(p => `<button class="pair-btn" id="pc_${p.w}" onclick="clickPairCn('${p.w}')">${p.cn}</button>`).join('')}</div>
       </div>
     `;
+    document.getElementById('taskOverlay').classList.add('show'); return;
   }
+
+  if (ctxObj.task?.game === 'belt') {
+    const w = pickWord(); ctxObj.word = w;
+    titleEl.textContent = `🛒 ${ctxObj.room.en} · 传送带极速扫码`;
+    hintEl.textContent = `在商品滑出前，点中「${w.cn}」对应的英文！`;
+    const opts = [w, ...getDistractors(w, 2)].sort(() => Math.random() - 0.5);
+    bodyEl.innerHTML = `
+      <div style="font-size:24px;font-weight:900;">目标：<span style="color:var(--orange);">${w.cn}</span> <button class="btn btn-yellow" style="padding:4px 9px;" onclick="speakWord('${w.w}',2)">🔊 再读2遍</button></div>
+      <div class="belt-track">${opts.map((o, i) => `<div class="belt-item" id="bi_${i}" style="left:${i * 190 - 20}px;" onclick="answerSimple(${o.w === w.w})">${o.w}</div>`).join('')}</div>
+    `;
+    document.getElementById('taskOverlay').classList.add('show');
+    speakWord(w.w, 2);
+    beltInterval = setInterval(() => {
+      for (let i = 0; i < 3; i++) {
+        const el = document.getElementById('bi_' + i); if (!el) continue;
+        let x = parseFloat(el.style.left) + 3.8; if (x > 560) x = -130; el.style.left = x + 'px';
+      }
+    }, 30);
+    return;
+  }
+
+  if (ctxObj.task?.game === 'rhythm') {
+    ctxObj.hits = 0;
+    titleEl.textContent = '🎬 Cinema 电影院 · 节奏敲音符 (连中2次)';
+    hintEl.textContent = '看中文听发音，敲击亮起的正确英文格！';
+    bodyEl.innerHTML = `<div style="font-size:21px;font-weight:900;">目标：<span id="rhyTarget" style="color:var(--orange);"></span> · <span id="rhyProg">0/2</span></div><div class="mole-grid" id="moleGrid"></div>`;
+    document.getElementById('taskOverlay').classList.add('show');
+    spawnRhythmWave(); return;
+  }
+
+  ctxObj.comboLeft = 2;
+  titleEl.textContent = `🍰 ${ctxObj.room.en} · 限时双连点单`;
+  hintEl.textContent = '连续答对 2 道词题即可极速出餐！';
   document.getElementById('taskOverlay').classList.add('show');
-  speakWord(w.w);
+  renderComboStep();
 }
 
+function answerPanicBlock(ok) {
+  clearMiniTimers(); stopSpeech();
+  document.getElementById('taskOverlay').classList.remove('show');
+  paused = false;
+  if (ok) {
+    panicProtect = 6.0; currentTaskCtx.attacker.killTimer = 14;
+    const p = actors[0], a = currentTaskCtx.attacker, ang = Math.atan2(a.y - p.y, a.x - p.x);
+    a.x += Math.cos(ang) * 260; a.y += Math.sin(ang) * 260;
+    sfxWin(); const got = addReward(10, 15);
+    showDramaBanner(`🛡️ 极限格挡成功！反手震飞偷袭者！(+${got}币)`, 'blue');
+  } else {
+    actors[0].alive = false; sfxBad();
+    showDramaBanner(`💥 你被 ${currentTaskCtx.attacker.num}号(${currentTaskCtx.attacker.name}) 击倒了！`, 'red');
+    setTimeout(() => checkWinCondition(), 1200);
+  }
+}
+function clickPairEn(w) { speakWord(w, 2); currentTaskCtx.selEn = w; document.querySelectorAll('[id^="pe_"]').forEach(b => b.classList.remove('sel')); document.getElementById('pe_' + w)?.classList.add('sel'); }
+function clickPairCn(w) {
+  if (!currentTaskCtx.selEn) return;
+  if (currentTaskCtx.selEn === w) {
+    sfxOk(); document.getElementById('pe_' + w)?.classList.add('matched'); document.getElementById('pc_' + w)?.classList.add('matched');
+    currentTaskCtx.selEn = null; currentTaskCtx.matched++;
+    if (currentTaskCtx.matched >= 3) completeTaskSuccess();
+  } else { sfxBad(); document.getElementById('taskFeedback').style.color = '#E11D48'; document.getElementById('taskFeedback').textContent = '配错啦，听完再配对！'; speakWord(currentTaskCtx.selEn, 3, 0.78); }
+}
+function spawnRhythmWave() {
+  const w = pickWord(); currentTaskCtx.word = w;
+  document.getElementById('rhyTarget').textContent = w.cn; speakWord(w.w, 2);
+  const opts = [w, ...getDistractors(w, 2)], slots = Array(9).fill(null);
+  [0,1,2,3,4,5,6,7,8].sort(() => Math.random() - 0.5).slice(0, 3).forEach((pos, i) => slots[pos] = opts[i]);
+  document.getElementById('moleGrid').innerHTML = slots.map(item => item ? `<div class="mole-hole up" onclick="hitRhythm(${item.w === w.w})">${item.w}</div>` : `<div class="mole-hole">·</div>`).join('');
+}
+function hitRhythm(ok) {
+  if (ok) { sfxOk(); currentTaskCtx.hits++; document.getElementById('rhyProg').textContent = `${currentTaskCtx.hits}/2`; if (currentTaskCtx.hits >= 2) completeTaskSuccess(); else spawnRhythmWave(); }
+  else { sfxBad(); recordWrong(currentTaskCtx.word); document.getElementById('taskFeedback').style.color = '#E11D48'; document.getElementById('taskFeedback').textContent = `敲错啦！要找「${currentTaskCtx.word.cn}」`; speakWord(currentTaskCtx.word.w, 3, 0.78); }
+}
+function renderComboStep() {
+  const w = pickWord(); currentTaskCtx.word = w;
+  const opts = [w, ...getDistractors(w, 2)].sort(() => Math.random() - 0.5);
+  document.getElementById('taskBody').innerHTML = `
+    <div style="padding:14px;border-radius:16px;background:#FFFBEB;border:2.5px solid #181A1F;cursor:pointer;" onclick="speakWord('${w.w}',2)">
+      <div style="font-size:30px;font-weight:900;">${w.w} 🔊</div><div style="font-size:12px;color:var(--orange);font-weight:800;">还需连对 ${currentTaskCtx.comboLeft} 题（点我再读2遍）</div>
+    </div>
+    <div class="choice-grid">${opts.map(o => `<button class="choice-btn" onclick="answerCombo(${o.w === w.w})">${o.cn}</button>`).join('')}</div>
+  `;
+  speakWord(w.w, 2);
+}
+function answerCombo(ok) {
+  if (ok) { sfxOk(); currentTaskCtx.comboLeft--; if (currentTaskCtx.comboLeft <= 0) completeTaskSuccess(); else renderComboStep(); }
+  else { sfxBad(); recordWrong(currentTaskCtx.word); document.getElementById('taskFeedback').style.color = '#E11D48'; document.getElementById('taskFeedback').textContent = `错了！${currentTaskCtx.word.w} = ${currentTaskCtx.word.cn}（慢速连读3遍）`; speakWord(currentTaskCtx.word.w, 3, 0.78); }
+}
 function pickSyl(btn, syl) {
-  btn.classList.add('used');
-  currentTaskCtx.built.push(syl);
+  btn.classList.add('used'); currentTaskCtx.built.push(syl);
   document.getElementById('spellSlots').textContent = currentTaskCtx.built.join(' - ');
-  const target = currentTaskCtx.word.syl;
+  const target = currentTaskCtx.word.syl || [currentTaskCtx.word.w];
   if (currentTaskCtx.built.length === target.length) {
     if (currentTaskCtx.built.join('') === target.join('')) completeTaskSuccess();
     else {
-      sfxBad();
-      recordWrong(currentTaskCtx.word);
-      document.getElementById('taskFeedback').style.color = '#E11D48';
-      document.getElementById('taskFeedback').textContent = `拼错啦！正确拼法是 ${currentTaskCtx.word.w}，再试一次！`;
-      currentTaskCtx.built = [];
-      document.getElementById('spellSlots').textContent = '_ _ _';
+      sfxBad(); recordWrong(currentTaskCtx.word);
+      document.getElementById('taskFeedback').style.color = '#E11D48'; document.getElementById('taskFeedback').textContent = `拼错啦！正确是 ${currentTaskCtx.word.w}`;
+      speakWord(currentTaskCtx.word.w, 3, 0.78);
+      currentTaskCtx.built = []; document.getElementById('spellSlots').textContent = '_ _ _';
       document.querySelectorAll('.syl-chip').forEach(c => c.classList.remove('used'));
     }
   }
 }
-
-function answerAudioTask(btn, isOk) {
-  if (isOk) { btn.classList.add('ok'); completeTaskSuccess(); }
+function answerSimple(ok) {
+  if (ok) completeTaskSuccess();
   else {
-    btn.classList.add('bad');
-    sfxBad();
-    recordWrong(currentTaskCtx.word);
+    sfxBad(); recordWrong(currentTaskCtx.word);
     document.getElementById('taskFeedback').style.color = '#E11D48';
-    document.getElementById('taskFeedback').textContent = `答错啦！${currentTaskCtx.word.w} 的意思是「${currentTaskCtx.word.cn}」`;
-    speakWord(currentTaskCtx.word.w);
+    document.getElementById('taskFeedback').textContent = `答错啦！${currentTaskCtx.word.w} = ${currentTaskCtx.word.cn}（自动慢速连读3遍）`;
+    speakWord(currentTaskCtx.word.w, 3, 0.78);
   }
 }
-
 function completeTaskSuccess() {
-  sfxOk();
-  const fb = document.getElementById('taskFeedback');
-  fb.style.color = '#15803D';
-  if (currentTaskCtx.isKill) {
-    currentTaskCtx.victim.alive = false;
-    impKillCd = 14;
-    addReward(40, 35);
-    fb.textContent = `⚡ 偷袭成功！击倒了 ${currentTaskCtx.victim.num}号 (+40币)`;
-  } else if (currentTaskCtx.isLights) {
-    lightsOut = false;
-    sabotageTimer = 32;
-    addReward(35, 30);
-    fb.textContent = '💡 电力恢复！全图重新亮起 (+35币 +30XP)';
-  } else {
-    currentTaskCtx.task.done = true;
-    addReward(30, 28);
-    fb.textContent = `✓ ${currentTaskCtx.room.en} 机关完成！(+30币 +28XP)`;
-  }
+  clearMiniTimers(); stopSpeech(); sfxOk();
+  const fb = document.getElementById('taskFeedback'); fb.style.color = '#15803D';
+  if (currentTaskCtx.isKill) { currentTaskCtx.victim.alive = false; impKillCd = 13; const got = addReward(12, 20); fb.textContent = `⚡ 击倒 ${currentTaskCtx.victim.num}号 (+${got}币)`; }
+  else if (currentTaskCtx.isLights) { lightsOut = false; sabotageTimer = 28; dailyStats.lights++; saveProgress(); const got = addReward(15, 25); fb.textContent = `💡 电力恢复！(+${got}币)`; }
+  else { currentTaskCtx.task.done = true; dailyStats.tasks++; saveProgress(); const got = addReward(10, 20); fb.textContent = `✓ ${currentTaskCtx.room.en} 机关完成！(+${got}币)`; }
   updateTaskHud();
-  setTimeout(() => {
-    closeTaskModal();
-    checkWinCondition();
-  }, 680);
+  setTimeout(() => { closeTaskModal(); checkWinCondition(); }, 620);
 }
 
-function closeTaskModal() {
-  document.getElementById('taskOverlay').classList.remove('show');
-  paused = false;
-}
-
-// === 10-PLAYER EMERGENCY MEETING & LOCATION-CLUE DEDUCTION ===
+// === EMERGENCY MEETING ===
 function startEmergencyMeeting(headline, bodyActor) {
-  paused = true;
-  selectedVoteId = null;
-  sfxAlarm();
-  showDramaBanner(headline, 'blue');
-
-  // Gather everyone back around Central Hall
-  actors.forEach((a, idx) => {
-    if (!a.alive) return;
-    const ang = (Math.PI * 2 * idx) / 10;
-    a.x = 1200 + Math.cos(ang) * 145;
-    a.y = 660 + Math.sin(ang) * 115;
-  });
-
-  setTimeout(() => {
-    document.getElementById('meetingTitle').textContent = headline;
-    renderMeetingSuspects();
-    generateMeetingClues(bodyActor);
-    document.getElementById('meetingOverlay').classList.add('show');
-  }, 900);
+  paused = true; selectedVoteId = null; sfxAlarm(); showDramaBanner(headline, 'blue');
+  actors.forEach((a, idx) => { if (!a.alive) return; const ang = (Math.PI * 2 * idx) / 10; a.x = 1800 + Math.cos(ang) * 190; a.y = 990 + Math.sin(ang) * 145; });
+  setTimeout(() => { document.getElementById('meetingTitle').textContent = headline; renderMeetingSuspects(); generateMeetingClues(bodyActor); document.getElementById('meetingOverlay').classList.add('show'); }, 850);
 }
-
 function renderMeetingSuspects() {
-  const grid = document.getElementById('suspectsGrid');
-  grid.innerHTML = actors.map(a => {
+  document.getElementById('suspectsGrid').innerHTML = actors.map(a => {
     const imgSrc = a.skin === 'impostor' ? 'assets/v4/v4_impostor.png' : (SKINS.find(s => s.id === a.skin)?.img || 'assets/v4/v4_miku.png');
-    const isSel = selectedVoteId === a.num;
-    return `
-      <div class="suspect-card ${a.alive ? '' : 'dead'} ${isSel ? 'selected' : ''}" onclick="${a.alive ? `selectSuspect(${a.num})` : ''}">
-        <img class="suspect-ava" src="${imgSrc}" />
-        <div style="flex:1;min-width:0;">
-          <div style="font-weight:900;font-size:13.5px;display:flex;justify-content:space-between;">
-            <span>${a.num}号 · ${a.name}</span>
-            <span style="font-size:11px;color:${a.alive ? '#86EFAC' : '#FCA5A5'};">${a.alive ? '存活' : '已淘汰'}</span>
-          </div>
-          <div style="font-size:11px;color:#94A3B8;">最近位置：${a.lastRoom}</div>
-        </div>
-      </div>
-    `;
+    return `<div class="suspect-card ${a.alive ? '' : 'dead'} ${selectedVoteId === a.num ? 'selected' : ''}" onclick="${a.alive ? `selectSuspect(${a.num})` : ''}"><img class="suspect-ava" src="${imgSrc}" /><div style="flex:1;min-width:0;"><div style="font-weight:900;font-size:13px;display:flex;justify-content:space-between;"><span>${a.num}号 · ${a.name}</span><span style="font-size:11px;color:${a.alive ? '#86EFAC' : '#FCA5A5'};">${a.alive ? '存活' : '淘汰'}</span></div><div style="font-size:11px;color:#94A3B8;">位置：${a.lastRoom}</div></div></div>`;
   }).join('');
 }
-
-function selectSuspect(num) {
-  selectedVoteId = num;
-  document.getElementById('voteHint').textContent = `已选中：${num}号，点击右侧按钮确认放逐！`;
-  renderMeetingSuspects();
-}
-
+function selectSuspect(num) { selectedVoteId = num; document.getElementById('voteHint').textContent = `已选 ${num}号，点击右侧确认放逐！`; renderMeetingSuspects(); }
 function generateMeetingClues(bodyActor) {
-  const chat = document.getElementById('meetingChat');
-  const aliveAis = actors.filter(a => !a.isPlayer && a.alive);
-  const aliveImps = actors.filter(a => a.alive && a.isImp);
-  const realImp = aliveImps[0];
-  const msgs = [];
-
-  if (bodyActor) {
-    msgs.push({ who: '系统播报', text: `倒地现场位于 <strong>${bodyActor.lastRoom}</strong>！快看谁刚从那里离开！` });
-  }
+  const aliveAis = actors.filter(a => !a.isPlayer && a.alive), realImp = actors.find(a => a.alive && a.isImp), msgs = [];
+  if (bodyActor) msgs.push({ who: '系统播报', text: `倒地现场在 <strong>${bodyActor.lastRoom}</strong>！` });
   aliveAis.slice(0, 5).forEach((ai, i) => {
-    if (ai.isImp) {
-      const fakeRoom = ROOMS[Math.floor(Math.random() * ROOMS.length)];
-      const innocent = aliveAis.find(x => !x.isImp) || actors[0];
-      msgs.push({ who: `${ai.num}号·${ai.name}`, text: `我一直在 <strong>${fakeRoom.en} (${fakeRoom.cn})</strong> 做任务，我觉得 ${innocent.num}号 鬼鬼祟祟的！` });
-    } else if (i === 0 && realImp) {
-      msgs.push({ who: `${ai.num}号·${ai.name}`, text: `🚨 重要线索！我刚才经过 <strong>${realImp.lastRoom}</strong>，亲眼看见 <strong>${realImp.num}号(${realImp.name})</strong> 从里面冲出来！` });
-    } else if (i === 1 && realImp) {
-      msgs.push({ who: `${ai.num}号·${ai.name}`, text: `我也怀疑 <strong>${realImp.num}号</strong>，刚才停电的时候只有他往 <strong>Power (电力室)</strong> 方向跑了！` });
-    } else {
-      msgs.push({ who: `${ai.num}号·${ai.name}`, text: `我刚才在 <strong>${ai.lastRoom}</strong> 做完任务，大家仔细核对英文房间位置！` });
-    }
+    if (ai.isImp) { const f = ROOMS[Math.floor(Math.random() * ROOMS.length)], inn = aliveAis.find(x => !x.isImp) || actors[0]; msgs.push({ who: `${ai.num}号·${ai.name}`, text: `我在 <strong>${f.en} (${f.cn})</strong> 做机关，我觉得 ${inn.num}号 很可疑！` }); }
+    else if (i === 0 && realImp) msgs.push({ who: `${ai.num}号·${ai.name}`, text: `🚨 目击！我刚经过 <strong>${realImp.lastRoom}</strong>，看见 <strong>${realImp.num}号(${realImp.name})</strong> 慌张跑出来！` });
+    else if (i === 1 && realImp) msgs.push({ who: `${ai.num}号·${ai.name}`, text: `刚才停电前，只有 <strong>${realImp.num}号</strong> 在 <strong>Power (电力室)</strong> 门口徘徊！` });
+    else msgs.push({ who: `${ai.num}号·${ai.name}`, text: `我一直在 <strong>${ai.lastRoom}</strong>，大家可以去 Police 警局看监控核实！` });
   });
-
-  chat.innerHTML = msgs.map(m => `<div class="clue-msg"><strong>${m.who}：</strong>${m.text}</div>`).join('');
+  document.getElementById('meetingChat').innerHTML = msgs.map(m => `<div class="clue-msg"><strong>${m.who}：</strong>${m.text}</div>`).join('');
 }
-
-function confirmSelectedVote() {
-  if (!selectedVoteId) { alert('请先点选左侧一名存活玩家，或点右上角「放弃投票」'); return; }
-  submitVote(selectedVoteId);
-}
-
+function confirmSelectedVote() { if (!selectedVoteId) { alert('请先点选一名存活玩家，或点放弃投票'); return; } submitVote(selectedVoteId); }
 function submitVote(targetNum) {
   document.getElementById('meetingOverlay').classList.remove('show');
   if (targetNum) {
     const t = actors.find(a => a.num === targetNum);
     if (t) {
       t.alive = false; t.reported = true;
-      const wasImp = t.isImp;
-      if (wasImp && playerFaction === 'crew') addReward(60, 50);
-      showDramaBanner(`${t.num}号(${t.name}) 被放逐！身份是【${wasImp ? '坏蛋捣蛋鬼！' : '无辜好蛋'}】`, wasImp ? 'blue' : 'red');
-      sfxOk();
+      if (t.isImp && playerFaction === 'crew') { dailyStats.votes++; addReward(20, 30); }
+      showDramaBanner(`${t.num}号(${t.name}) 被放逐！身份：【${t.isImp ? '真坏蛋！' : '无辜好蛋'}】`, t.isImp ? 'blue' : 'red'); sfxOk();
     }
-  } else {
-    showDramaBanner('本轮平票/放弃，无人被放逐，继续排查！', 'blue');
-  }
-  updateTaskHud();
-  paused = false;
-  setTimeout(checkWinCondition, 1100);
+  } else showDramaBanner('无人被放逐，继续排查！', 'blue');
+  updateTaskHud(); paused = false; setTimeout(checkWinCondition, 1000);
 }
-
 function checkWinCondition() {
-  const aliveImps = actors.filter(a => a.alive && a.isImp).length;
-  const aliveCrew = actors.filter(a => a.alive && !a.isImp).length;
-  const allTasksDone = myTasks.every(t => t.done);
-
-  if (aliveImps === 0 || (playerFaction === 'crew' && allTasksDone)) {
-    endMatch(playerFaction === 'crew', allTasksDone ? '你完成了全部 4 个英文房间任务，好蛋阵营大胜！' : '所有暗影捣蛋鬼已被成功揪出！');
-  } else if (aliveImps >= aliveCrew || !actors[0].alive) {
-    endMatch(playerFaction === 'imp', !actors[0].alive ? '你被坏蛋暗袭淘汰了，下次记得停电时结伴行动！' : '暗影捣蛋鬼控制了全场！');
-  }
+  const aliveImps = actors.filter(a => a.alive && a.isImp).length, aliveCrew = actors.filter(a => a.alive && !a.isImp).length, allDone = myTasks.every(t => t.done);
+  if (aliveImps === 0 || (playerFaction === 'crew' && allDone)) endMatch(playerFaction === 'crew', allDone ? '你完成了全部 4 间专属机关，好蛋大获全胜！' : '所有暗影捣蛋鬼已被放逐！');
+  else if (aliveImps >= aliveCrew || !actors[0].alive) endMatch(playerFaction === 'imp', !actors[0].alive ? '你在追逐中被坏蛋偷袭淘汰了，下次记得冲刺逃命+危机格挡！' : '暗影捣蛋鬼掌控了全镇！');
 }
-
-function endMatch(playerWon, subText) {
-  running = false;
-  if (rafId) cancelAnimationFrame(rafId);
-  if (playerWon) { addReward(100, 80); sfxWin(); } else { addReward(30, 25); sfxBad(); }
-  document.getElementById('resTitle').textContent = playerWon ? '🏆 胜利！获得 +100 金币 & +80 XP！' : '💥 惜败！获得参与奖励 +30 金币';
-  document.getElementById('resSub').textContent = subText;
-  const imps = actors.filter(a => a.isImp).map(a => `${a.num}号(${a.name})`).join('、');
-  document.getElementById('resImpostors').textContent = `本局真正的暗影捣蛋鬼是：${imps}`;
+function endMatch(won, sub) {
+  running = false; clearMiniTimers(); stopSpeech(); if (rafId) cancelAnimationFrame(rafId);
+  const got = won ? addReward(25, 45) : addReward(8, 15);
+  if (won) { sfxWin(); unitStars[selectedUnitId] = Math.min(3, (unitStars[selectedUnitId] || 0) + 1); saveProgress(); } else sfxBad();
+  document.getElementById('resTitle').textContent = won ? `🏆 胜利！获得 +${got} 金币 & 段位经验！` : `💥 惜败！获得鼓励奖 +${got} 金币`;
+  document.getElementById('resSub').textContent = sub;
+  document.getElementById('resImpostors').textContent = `本局暗影捣蛋鬼：${actors.filter(a => a.isImp).map(a => `${a.num}号(${a.name})`).join('、')}`;
   document.getElementById('resultOverlay').classList.add('show');
 }
 
 // === MAIN LOOP ===
-function loop(ts) {
-  if (!running) return;
-  const dt = Math.min(0.05, (ts - lastTs) / 1000);
-  lastTs = ts;
-  if (!paused) update(dt);
-  draw();
-  rafId = requestAnimationFrame(loop);
-}
-
+function loop(ts) { if (!running) return; const dt = Math.min(0.05, (ts - lastTs) / 1000); lastTs = ts; if (!paused) update(dt); draw(); rafId = requestAnimationFrame(loop); }
 function update(dt) {
-  const p = actors[0];
-  if (impKillCd > 0) impKillCd -= dt;
-  if (meetingCd > 0) meetingCd -= dt;
+  const p = actors[0], rk = getRankObj();
+  if (impKillCd > 0) impKillCd -= dt; if (meetingCd > 0) meetingCd -= dt; if (panicProtect > 0) panicProtect -= dt;
 
-  // Player Movement
   let mx = 0, my = 0;
-  if (keys['KeyW'] || keys['ArrowUp']) my -= 1;
-  if (keys['KeyS'] || keys['ArrowDown']) my += 1;
-  if (keys['KeyA'] || keys['ArrowLeft']) mx -= 1;
-  if (keys['KeyD'] || keys['ArrowRight']) mx += 1;
+  if (keys['KeyW'] || keys['ArrowUp']) my -= 1; if (keys['KeyS'] || keys['ArrowDown']) my += 1;
+  if (keys['KeyA'] || keys['ArrowLeft']) mx -= 1; if (keys['KeyD'] || keys['ArrowRight']) mx += 1;
   if (joy.active) { mx = joy.dx; my = joy.dy; }
-  const len = Math.hypot(mx, my);
-  if (len > 1) { mx /= len; my /= len; }
+  const len = Math.hypot(mx, my); if (len > 1) { mx /= len; my /= len; }
 
-  p.x = Math.max(125, Math.min(WORLD_W - 125, p.x + mx * p.speed * dt));
-  p.y = Math.max(165, Math.min(WORLD_H - 165, p.y + my * p.speed * dt));
-  const curRoom = getRoomAt(p.x, p.y);
-  p.lastRoom = curRoom ? `${curRoom.en} (${curRoom.cn})` : 'Central Hall (大厅)';
+  const isSprinting = (keys['ShiftLeft'] || keys['ShiftRight'] || sprintHeld) && len > 0.1 && stamina > 5;
+  if (isSprinting) stamina = Math.max(0, stamina - 34 * dt); else stamina = Math.min(100, stamina + rk.staminaRegen * dt);
+  document.getElementById('hudStaminaFill').style.width = `${stamina}%`;
+
+  const sp = p.speed * (isSprinting ? 1.52 : 1);
+  const nx = p.x + mx * sp * dt, ny = p.y + my * sp * dt;
+  if (!hitsWall(nx, p.y)) p.x = nx; if (!hitsWall(p.x, ny)) p.y = ny;
+
+  const curR = getRoomAt(p.x, p.y);
+  p.lastRoom = curR ? `${curR.en} (${curR.cn})` : 'Central Hall (大厅)';
   document.getElementById('hudRoomPill').textContent = p.lastRoom;
 
-  // Auto Lights-Out Sabotage by AI Impostor (when player is Crew)
   if (playerFaction === 'crew' && !lightsOut) {
     sabotageTimer -= dt;
-    if (sabotageTimer <= 0) {
-      lightsOut = true;
-      sfxAlarm();
-      showDramaBanner('⚠ 坏蛋破坏了电力室！全图黑灯，快去 Power 室开灯！', 'red');
-      updateTaskHud();
-    }
+    if (sabotageTimer <= 0) { lightsOut = true; sfxAlarm(); showDramaBanner('⚠ 坏蛋切断电源！快听心跳冲去 Power 室开灯！', 'red'); updateTaskHud(); }
   }
 
-  // AI Movement & Impostor AI Knockouts
+  let minImpDist = 9999;
   actors.forEach(a => {
     if (a.isPlayer || !a.alive) return;
-    if (a.aiWait > 0) { a.aiWait -= dt; return; }
-    const dx = a.tx - a.x, dy = a.ty - a.y;
-    const d = Math.hypot(dx, dy);
-    if (d < 22) {
-      a.aiWait = 1.6 + Math.random() * 2.5;
-      const nextR = ROOMS[Math.floor(Math.random() * ROOMS.length)];
-      a.tx = nextR.tx + (Math.random() - 0.5) * 140;
-      a.ty = nextR.ty + (Math.random() - 0.5) * 110;
-    } else {
-      a.x += (dx / d) * a.speed * dt;
-      a.y += (dy / d) * a.speed * dt;
-    }
-    const r = getRoomAt(a.x, a.y);
-    if (r) a.lastRoom = `${r.en} (${r.cn})`;
+    if (a.isImp) a.killTimer = Math.max(0, a.killTimer - dt);
+    const distToP = Math.hypot(p.x - a.x, p.y - a.y);
+    if (playerFaction === 'crew' && a.isImp && distToP < minImpDist) minImpDist = distToP;
 
-    // AI Impostor occasional knockout of another AI in isolated room
-    if (a.isImp) {
-      a.killTimer -= dt;
-      if (a.killTimer <= 0) {
-        const vic = actors.find(v => !v.isPlayer && v.alive && !v.isImp && Math.hypot(v.x - a.x, v.y - a.y) < 110);
-        if (vic) {
-          vic.alive = false;
-          a.killTimer = 26;
-          pushTicker(`⚠ 远处传来异响…似乎有人在 ${vic.lastRoom} 倒地了！`);
-          updateTaskHud();
-        }
+    const chasingPlayer = playerFaction === 'crew' && a.isImp && p.alive && panicProtect <= 0 && a.killTimer <= 0 && distToP < (lightsOut ? 560 : 420);
+    let tx = a.tx, ty = a.ty, spd = a.speed;
+    if (chasingPlayer) {
+      tx = p.x; ty = p.y; spd = 258;
+      if (distToP < 64) { openMiniGame({ isPanicBlock: true, attacker: a }); return; }
+    } else {
+      if (a.aiWait > 0) { a.aiWait -= dt; return; }
+      if (Math.hypot(tx - a.x, ty - a.y) < 36) {
+        a.aiWait = 1.2 + Math.random() * 2.0;
+        const nr = ROOMS[Math.floor(Math.random() * ROOMS.length)];
+        a.tx = nr.tx + (Math.random() - 0.5) * 180; a.ty = nr.ty + (Math.random() - 0.5) * 140;
       }
+    }
+    const dx = tx - a.x, dy = ty - a.y, d = Math.hypot(dx, dy);
+    if (d > 6) {
+      const anx = a.x + (dx / d) * spd * dt, any = a.y + (dy / d) * spd * dt;
+      if (!hitsWall(anx, a.y, 18)) a.x = anx; if (!hitsWall(a.x, any, 18)) a.y = any;
+    }
+    const ar = getRoomAt(a.x, a.y); if (ar) a.lastRoom = `${ar.en} (${ar.cn})`;
+    if (a.isImp && a.killTimer <= 0) {
+      const vic = actors.find(v => !v.isPlayer && v.alive && !v.isImp && Math.hypot(v.x - a.x, v.y - a.y) < 105);
+      if (vic) { vic.alive = false; a.killTimer = 22; pushTicker(`⚠ 远处传来异响！似乎有人在 ${vic.lastRoom} 倒地了！`); updateTaskHud(); }
     }
   });
 
-  // Update Bottom-Right Skill Buttons State
-  const btnP = document.getElementById('btnPrimary');
-  const btnS = document.getElementById('btnSecondary');
-  const btnR = document.getElementById('btnReport');
+  const vig = document.getElementById('dangerVignette');
+  if (playerFaction === 'crew' && minImpDist < rk.radarDist && p.alive) {
+    const intensity = Math.max(0, 1 - minImpDist / rk.radarDist);
+    vig.style.opacity = String((intensity * 0.85).toFixed(2));
+    hbAcc -= dt; if (hbAcc <= 0) { sfxHeartbeat(); hbAcc = Math.max(0.38, 1.05 - intensity * 0.65); }
+  } else vig.style.opacity = '0';
 
-  const body = getNearbyBody();
-  const nearTable = Math.hypot(p.x - MEETING_TABLE.x, p.y - MEETING_TABLE.y) < MEETING_TABLE.r + 45 && meetingCd <= 0;
-  if (body) {
-    btnR.className = 'skill-btn danger-glow'; btnR.innerHTML = '📢<br/>报告现场';
-  } else if (nearTable) {
-    btnR.className = 'skill-btn active-glow'; btnR.innerHTML = '🚨<br/>紧急会议';
-  } else {
-    btnR.className = 'skill-btn disabled'; btnR.innerHTML = '📢<br/>报告/会议';
-  }
+  const btnP = document.getElementById('btnPrimary'), btnS = document.getElementById('btnSecondary'), btnR = document.getElementById('btnReport');
+  const body = getNearbyBody(), nearTable = Math.hypot(p.x - MEETING_TABLE.x, p.y - MEETING_TABLE.y) < MEETING_TABLE.r + 65 && meetingCd <= 0;
+  if (body) { btnR.className = 'skill-btn danger-glow'; btnR.textContent = '📢 报告现场 [R]'; }
+  else if (nearTable) { btnR.className = 'skill-btn active-glow'; btnR.textContent = '🚨 紧急会议 [R]'; }
+  else { btnR.className = 'skill-btn disabled'; btnR.textContent = '📢 报告/会议 [R]'; }
 
   if (playerFaction === 'imp') {
     const vic = getNearbyVictimForImp();
     btnP.className = vic ? 'skill-btn danger-glow' : 'skill-btn disabled';
-    btnP.innerHTML = vic ? '⚡<br/>击倒' : `⚡<br/>${impKillCd > 0 ? Math.ceil(impKillCd) + 's' : '靠近击倒'}`;
+    btnP.textContent = vic ? '⚡ 击倒目标 [空格]' : `⚡ ${impKillCd > 0 ? Math.ceil(impKillCd) + 's冷却' : '靠近击倒'}`;
     const vi = getNearbyVent();
+    btnS.style.display = 'flex';
     btnS.className = (vi >= 0 || !lightsOut) ? 'skill-btn active-glow' : 'skill-btn disabled';
-    btnS.innerHTML = vi >= 0 ? '🕳️<br/>钻管道' : '💡<br/>关灯破坏';
+    btnS.textContent = vi >= 0 ? '🕳️ 钻管道瞬移' : '💡 关灯破坏';
   } else {
     const nt = getNearbyTask();
     btnP.className = nt ? 'skill-btn active-glow' : 'skill-btn disabled';
-    btnP.innerHTML = nt ? (nt.isLights ? '💡<br/>修电开灯' : '🔧<br/>做任务') : '🔧<br/>做任务';
+    btnP.textContent = nt ? (nt.isLights ? '💡 开灯 [空格]' : (nt.isCctvOnly ? '📹 看监控 [空格]' : '🔧 做机关 [空格]')) : '🔧 做机关 [空格]';
     btnS.style.display = 'none';
   }
 
-  // Smooth Camera Follow
-  const tcx = Math.max(0, Math.min(WORLD_W - canvas.width, p.x - canvas.width / 2));
-  const tcy = Math.max(0, Math.min(WORLD_H - canvas.height, p.y - canvas.height / 2));
-  camera.x += (tcx - camera.x) * Math.min(1, dt * 8);
-  camera.y += (tcy - camera.y) * Math.min(1, dt * 8);
+  const tcx = Math.max(0, Math.min(WORLD_W - canvas.width, p.x - canvas.width / 2)), tcy = Math.max(0, Math.min(WORLD_H - canvas.height, p.y - canvas.height / 2));
+  camera.x += (tcx - camera.x) * Math.min(1, dt * 8); camera.y += (tcy - camera.y) * Math.min(1, dt * 8);
 }
 
 function draw() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.save();
-  ctx.translate(-camera.x, -camera.y);
-
-  // 1. Hand-Painted Studio 8-Room Map!
+  ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.save(); ctx.translate(-camera.x, -camera.y);
   if (IMGS.map_town && IMGS.map_town.complete) {
     ctx.drawImage(IMGS.map_town, 0, 0, WORLD_W, WORLD_H);
-    if (nightTheme) {
-      ctx.fillStyle = 'rgba(15, 23, 62, 0.36)';
-      ctx.fillRect(0, 0, WORLD_W, WORLD_H);
-    }
+    if (nightTheme) { ctx.fillStyle = 'rgba(15,23,62,0.38)'; ctx.fillRect(0, 0, WORLD_W, WORLD_H); }
   }
-
-  // 2. Clean Room Name Plaques & Glowing Task Beacons
   const pulse = Math.sin(performance.now() * 0.007) * 6;
   ROOMS.forEach(r => {
-    // Subtle crisp bilingual floor sign
-    ctx.save();
-    ctx.font = '900 15px "Microsoft YaHei", sans-serif';
-    const label = `${r.en} · ${r.cn}`;
-    const tw = ctx.measureText(label).width + 20;
-    ctx.fillStyle = 'rgba(18, 23, 35, 0.78)';
-    ctx.beginPath(); ctx.roundRect(r.tx - tw / 2, r.y1 + 8, tw, 26, 13); ctx.fill();
-    ctx.strokeStyle = r.color; ctx.lineWidth = 2; ctx.stroke();
-    ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center';
-    ctx.fillText(label, r.tx, r.y1 + 26);
-
-    // Highlight active task or urgent Power Lights-Out beacon
-    const isUrgentPower = lightsOut && r.id === 'power';
-    const hasTask = myTasks.some(t => t.roomId === r.id && !t.done);
-    if (isUrgentPower || hasTask) {
-      const col = isUrgentPower ? '#FF4D6D' : '#FFD83D';
-      ctx.strokeStyle = col; ctx.lineWidth = 5;
-      ctx.beginPath(); ctx.arc(r.tx, r.ty, 36 + pulse, 0, Math.PI * 2); ctx.stroke();
-      ctx.fillStyle = isUrgentPower ? 'rgba(255,77,109,0.28)' : 'rgba(255,216,61,0.28)';
-      ctx.fill();
-      ctx.fillStyle = '#181A1F';
-      ctx.beginPath(); ctx.roundRect(r.tx - 44, r.ty - 14, 88, 28, 14); ctx.fill();
-      ctx.fillStyle = col; ctx.font = '900 13px "Microsoft YaHei", sans-serif';
-      ctx.fillText(isUrgentPower ? '⚡ 点此开灯' : '★ 英语机关', r.tx, r.ty + 5);
+    ctx.save(); ctx.font = '900 16px "Microsoft YaHei", sans-serif';
+    const label = `${r.en} · ${r.cn}`, tw = ctx.measureText(label).width + 22;
+    ctx.fillStyle = 'rgba(16,21,33,0.82)'; ctx.beginPath(); ctx.roundRect(r.tx - tw / 2, r.y1 + 12, tw, 28, 14); ctx.fill();
+    ctx.strokeStyle = r.color; ctx.lineWidth = 2; ctx.stroke(); ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.fillText(label, r.tx, r.y1 + 31);
+    const isUrgent = lightsOut && r.id === 'power', hasTask = myTasks.some(t => t.roomId === r.id && !t.done), isCctv = playerFaction === 'crew' && r.id === 'police';
+    if (isUrgent || hasTask || isCctv) {
+      const col = isUrgent ? '#FF4D6D' : (hasTask ? '#FFD83D' : '#38BDF8');
+      ctx.strokeStyle = col; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(r.tx, r.ty, 42 + pulse, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = 'rgba(18,23,35,0.9)'; ctx.beginPath(); ctx.roundRect(r.tx - 58, r.ty - 15, 116, 30, 15); ctx.fill();
+      ctx.fillStyle = col; ctx.font = '900 13px "Microsoft YaHei", sans-serif'; ctx.fillText(isUrgent ? '⚡ 点此开灯' : (hasTask ? r.gameName : '📹 查实时监控'), r.tx, r.ty + 5);
     }
     ctx.restore();
   });
-
-  // Vents visible to Impostor
   if (playerFaction === 'imp') {
     VENTS.forEach(v => {
-      ctx.save();
-      ctx.fillStyle = 'rgba(30,41,59,0.88)'; ctx.strokeStyle = '#38BDF8'; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.roundRect(v.x - 24, v.y - 16, 48, 32, 8); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#38BDF8'; ctx.font = '800 11px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText('VENT', v.x, v.y + 4);
-      ctx.restore();
+      ctx.save(); ctx.fillStyle = 'rgba(20,30,48,0.9)'; ctx.strokeStyle = '#38BDF8'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.roundRect(v.x - 28, v.y - 18, 56, 36, 9); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#38BDF8'; ctx.font = '900 12px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('VENT', v.x, v.y + 5); ctx.restore();
     });
   }
-
-  // 3. Draw All 10 Unified Hand-Painted Anime Characters (Y-sorted)
-  const sorted = [...actors].sort((a, b) => a.y - b.y);
-  sorted.forEach(a => {
-    const img = IMGS[a.skin] || IMGS.miku;
-    ctx.save();
+  [...actors].sort((a, b) => a.y - b.y).forEach(a => {
+    const img = IMGS[a.skin] || IMGS.miku; ctx.save();
     if (!a.alive) {
       if (a.reported) { ctx.restore(); return; }
-      ctx.translate(a.x, a.y);
-      ctx.rotate(Math.PI / 2);
-      ctx.globalAlpha = 0.85;
-      if (img && img.complete) ctx.drawImage(img, -36, -36, 72, 72);
-      ctx.restore();
-      ctx.save();
-      ctx.fillStyle = '#FF4D6D'; ctx.font = '900 13px "Microsoft YaHei", sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(`⚠ ${a.num}号倒地（可报告）`, a.x, a.y - 42);
-      ctx.restore();
-      return;
+      ctx.translate(a.x, a.y); ctx.rotate(Math.PI / 2); ctx.globalAlpha = 0.85;
+      if (img && img.complete) ctx.drawImage(img, -40, -40, 80, 80); ctx.restore();
+      ctx.save(); ctx.fillStyle = '#FF4D6D'; ctx.font = '900 14px "Microsoft YaHei", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(`⚠ ${a.num}号倒地（按R报告）`, a.x, a.y - 46); ctx.restore(); return;
     }
-    // Soft ground shadow
-    ctx.fillStyle = 'rgba(0,0,0,0.28)';
-    ctx.beginPath(); ctx.ellipse(a.x, a.y + 30, 24, 9, 0, 0, Math.PI * 2); ctx.fill();
-
-    const bob = Math.sin(performance.now() * 0.011 + a.num) * 3;
-    if (img && img.complete) ctx.drawImage(img, a.x - 42, a.y - 52 + bob, 84, 84);
-
-    // Numbered badge pill (Eggy Party style!)
-    const tag = `${a.num}号·${a.name}`;
-    ctx.font = '900 12px "Microsoft YaHei", sans-serif';
-    const tw = ctx.measureText(tag).width + 14;
-    const pillBg = a.isPlayer ? '#B8F135' : ((playerFaction === 'imp' && a.isImp) ? '#FF4D6D' : 'rgba(18,23,35,0.84)');
-    const pillFg = a.isPlayer ? '#181A1F' : '#FFFFFF';
-    ctx.fillStyle = pillBg;
-    ctx.beginPath(); ctx.roundRect(a.x - tw / 2, a.y - 72 + bob, tw, 21, 10); ctx.fill();
-    ctx.fillStyle = pillFg; ctx.textAlign = 'center';
-    ctx.fillText(tag, a.x, a.y - 57 + bob);
-    ctx.restore();
+    if (a.isPlayer && getLevel() >= 12) {
+      ctx.strokeStyle = '#FFD83D'; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(a.x, a.y + 30, 38, 16, 0, 0, Math.PI * 2); ctx.stroke();
+    }
+    ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.ellipse(a.x, a.y + 34, 28, 10, 0, 0, Math.PI * 2); ctx.fill();
+    const bob = Math.sin(performance.now() * 0.012 + a.num) * 3.5;
+    if (img && img.complete) ctx.drawImage(img, a.x - 46, a.y - 56 + bob, 92, 92);
+    const tag = `${a.num}号·${a.name}`; ctx.font = '900 13px "Microsoft YaHei", sans-serif';
+    const tw = ctx.measureText(tag).width + 16;
+    ctx.fillStyle = a.isPlayer ? '#B8F135' : ((playerFaction === 'imp' && a.isImp) ? '#FF4D6D' : 'rgba(18,23,35,0.85)');
+    ctx.beginPath(); ctx.roundRect(a.x - tw / 2, a.y - 78 + bob, tw, 22, 11); ctx.fill();
+    ctx.fillStyle = a.isPlayer ? '#181A1F' : '#FFFFFF'; ctx.textAlign = 'center'; ctx.fillText(tag, a.x, a.y - 62 + bob); ctx.restore();
   });
-
-  // 4. Navigation Arrow pointing to Active Task / Urgent Power
-  const p = actors[0];
-  let navTarget = null;
-  if (lightsOut) navTarget = ROOMS.find(r => r.id === 'power');
-  else {
-    const nextT = myTasks.find(t => !t.done);
-    if (nextT) navTarget = ROOMS.find(r => r.id === nextT.roomId);
+  const p = actors[0], navT = lightsOut ? ROOMS.find(r => r.id === 'power') : ROOMS.find(r => r.id === myTasks.find(t => !t.done)?.roomId);
+  if (navT && p.alive && Math.hypot(navT.tx - p.x, navT.ty - p.y) > 160) {
+    const ang = Math.atan2(navT.ty - p.y, navT.tx - p.x);
+    ctx.save(); ctx.translate(p.x + Math.cos(ang) * 86, p.y + Math.sin(ang) * 86); ctx.rotate(ang);
+    ctx.fillStyle = lightsOut ? '#FF4D6D' : '#FFD83D'; ctx.strokeStyle = '#181A1F'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(18, 0); ctx.lineTo(-10, -12); ctx.lineTo(-5, 0); ctx.lineTo(-10, 12); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
   }
-  if (navTarget && p.alive) {
-    const ang = Math.atan2(navTarget.ty - p.y, navTarget.tx - p.x);
-    const dist = Math.hypot(navTarget.tx - p.x, navTarget.ty - p.y);
-    if (dist > 130) {
-      const ax = p.x + Math.cos(ang) * 78, ay = p.y + Math.sin(ang) * 78;
-      ctx.save();
-      ctx.translate(ax, ay); ctx.rotate(ang);
-      ctx.fillStyle = lightsOut ? '#FF4D6D' : '#FFD83D';
-      ctx.strokeStyle = '#181A1F'; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.moveTo(16, 0); ctx.lineTo(-10, -11); ctx.lineTo(-5, 0); ctx.lineTo(-10, 11); ctx.closePath();
-      ctx.fill(); ctx.stroke();
-      ctx.restore();
-    }
-  }
-
   ctx.restore();
-
-  // 5. DRAMATIC LIGHTS-OUT FLASHLIGHT OVERLAY (EXACT EGGY PARTY THRILL!)
   if (lightsOut && playerFaction === 'crew') {
-    const px = p.x - camera.x, py = p.y - camera.y;
-    const grad = ctx.createRadialGradient(px, py, 95, px, py, 270);
-    grad.addColorStop(0, 'rgba(0,0,0,0)');
-    grad.addColorStop(0.65, 'rgba(5,8,16,0.82)');
-    grad.addColorStop(1, 'rgba(4,6,12,0.97)');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    const px = p.x - camera.x, py = p.y - camera.y, g = ctx.createRadialGradient(px, py, 95, px, py, 275);
+    g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.65, 'rgba(5,8,16,0.84)'); g.addColorStop(1, 'rgba(4,6,12,0.97)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, canvas.width, canvas.height);
   }
-
   drawMinimap();
 }
-
 function drawMinimap() {
-  const mw = mini.width, mh = mini.height;
-  mctx.clearRect(0, 0, mw, mh);
-  if (IMGS.map_town && IMGS.map_town.complete) {
-    mctx.globalAlpha = 0.72;
-    mctx.drawImage(IMGS.map_town, 0, 0, mw, mh);
-    mctx.globalAlpha = 1;
-  }
+  const mw = mini.width, mh = mini.height; mctx.clearRect(0, 0, mw, mh);
+  if (IMGS.map_town && IMGS.map_town.complete) { mctx.globalAlpha = 0.72; mctx.drawImage(IMGS.map_town, 0, 0, mw, mh); mctx.globalAlpha = 1; }
   const sx = mw / WORLD_W, sy = mh / WORLD_H;
-  // Active task dots
-  myTasks.forEach(t => {
-    if (t.done) return;
-    const r = ROOMS.find(x => x.id === t.roomId);
-    if (!r) return;
-    mctx.fillStyle = '#FFD83D';
-    mctx.beginPath(); mctx.arc(r.tx * sx, r.ty * sy, 4, 0, Math.PI * 2); mctx.fill();
-  });
-  if (lightsOut) {
-    const pr = ROOMS.find(x => x.id === 'power');
-    mctx.fillStyle = '#FF4D6D';
-    mctx.beginPath(); mctx.arc(pr.tx * sx, pr.ty * sy, 5.5, 0, Math.PI * 2); mctx.fill();
-  }
-  // Player dot
-  const p = actors[0];
-  if (p) {
-    mctx.fillStyle = '#B8F135';
-    mctx.beginPath(); mctx.arc(p.x * sx, p.y * sy, 4.5, 0, Math.PI * 2); mctx.fill();
-    mctx.strokeStyle = '#181A1F'; mctx.lineWidth = 1.5; mctx.stroke();
-  }
+  myTasks.forEach(t => { if (t.done) return; const r = ROOMS.find(x => x.id === t.roomId); if (!r) return; mctx.fillStyle = '#FFD83D'; mctx.beginPath(); mctx.arc(r.tx * sx, r.ty * sy, 4, 0, Math.PI * 2); mctx.fill(); });
+  if (lightsOut) { const pr = ROOMS.find(x => x.id === 'power'); mctx.fillStyle = '#FF4D6D'; mctx.beginPath(); mctx.arc(pr.tx * sx, pr.ty * sy, 5.5, 0, Math.PI * 2); mctx.fill(); }
+  const p = actors[0]; if (p) { mctx.fillStyle = '#B8F135'; mctx.beginPath(); mctx.arc(p.x * sx, p.y * sy, 4.5, 0, Math.PI * 2); mctx.fill(); mctx.strokeStyle = '#181A1F'; mctx.lineWidth = 1.5; mctx.stroke(); }
 }
 
-// === SHOP / IMPORT / WRONG WORDS ===
-function closeModal(id) {
-  document.getElementById(id).classList.remove('show');
-  if (running) paused = false;
+// === SHOP / IMPORT / WRONG ===
+function closeModal(id) { document.getElementById(id).classList.remove('show'); if (running) paused = false; }
+function toggleParentEditMode() {
+  if (!parentEditMode) { const ans = prompt('家长身份验证：请输入 16 × 7 的结果（防止孩子自己改价）'); if (String(ans).trim() !== '112') { alert('验证未通过'); return; } parentEditMode = true; }
+  else parentEditMode = false;
+  openShopModal();
 }
 function openShopModal() {
   if (running) paused = true;
   document.getElementById('shopCoins').textContent = coins;
-  document.getElementById('shopList').innerHTML = rewards.map(r => `
+  document.getElementById('parentModeBtn').textContent = parentEditMode ? '🔓 退出家长编辑' : '🔒 家长编辑模式';
+  document.getElementById('parentAddBox').style.display = parentEditMode ? 'block' : 'none';
+  document.getElementById('shopList').innerHTML = rewards.map((r, idx) => `
     <div class="shop-row">
-      <div>
-        <div style="font-weight:900;font-size:14.5px;">${r.name}</div>
-        <div style="font-size:12px;color:var(--orange);font-weight:800;">🪙 ${r.cost} 金币</div>
+      <div style="flex:1;min-width:160px;"><div style="font-weight:900;font-size:14px;">${r.name}</div><div style="font-size:12px;color:var(--orange);font-weight:800;">🪙 ${r.cost} 金币</div></div>
+      <div style="display:flex;gap:6px;">
+        ${parentEditMode ? `<button class="btn btn-outline" style="padding:5px 9px;" onclick="editReward(${idx})">✏️ 改名/改价</button><button class="btn btn-rose" style="padding:5px 9px;" onclick="deleteReward(${idx})">🗑️ 删</button>`
+        : `<button class="btn ${coins >= r.cost ? 'btn-lime' : 'btn-outline'}" onclick="redeemReward('${r.id}')">${coins >= r.cost ? '立刻兑换' : `还差 ${r.cost - coins} 币`}</button>`}
       </div>
-      <button class="btn ${coins >= r.cost ? 'btn-lime' : 'btn-outline'}" onclick="redeemReward('${r.id}')">
-        ${coins >= r.cost ? '立刻兑换' : '金币不足'}
-      </button>
     </div>
   `).join('');
-  document.getElementById('redeemLogBox').innerHTML = redeemLogs.length
-    ? '<strong>已兑换记录：</strong>' + redeemLogs.slice(0, 4).join(' · ')
-    : '还没有兑换记录，快去对局里推理赚金币吧！';
+  document.getElementById('redeemLogBox').innerHTML = redeemLogs.length ? '<strong>已兑换记录：</strong>' + redeemLogs.slice(0, 4).join(' · ') : '还没有兑换记录，坚持打卡攒金币来换现实奖品吧！';
   document.getElementById('shopOverlay').classList.add('show');
 }
+function editReward(idx) {
+  const r = rewards[idx], nName = prompt('修改奖品名称：', r.name); if (nName === null) return;
+  const nCost = prompt('修改所需金币（建议 300~3000）：', String(r.cost)); if (nCost === null) return;
+  r.name = nName.trim() || r.name; r.cost = Math.max(50, Number(nCost) || r.cost); saveProgress(); openShopModal();
+}
+function deleteReward(idx) { if (!confirm(`确定删除奖品「${rewards[idx].name}」？`)) return; rewards.splice(idx, 1); saveProgress(); openShopModal(); }
 function redeemReward(id) {
-  const r = rewards.find(x => x.id === id);
-  if (!r) return;
-  if (coins < r.cost) { alert(`还差 ${r.cost - coins} 金币，赢一局推理赛就能攒够！`); return; }
-  coins -= r.cost;
-  redeemLogs.unshift(`${r.name} (${new Date().toLocaleDateString()})`);
-  saveProgress();
-  sfxWin();
-  openShopModal();
-  refreshLobby();
+  const r = rewards.find(x => x.id === id); if (!r) return;
+  if (coins < r.cost) { alert(`还差 ${r.cost - coins} 金币！`); return; }
+  coins -= r.cost; redeemLogs.unshift(`${r.name} (${new Date().toLocaleDateString()})`); saveProgress(); sfxWin(); openShopModal(); refreshLobby();
   if (running) document.getElementById('hudCoins').textContent = coins;
 }
 function addCustomReward() {
-  const name = document.getElementById('newRewardName').value.trim();
-  const cost = Math.max(50, Number(document.getElementById('newRewardCost').value) || 300);
-  if (!name) return;
-  rewards.push({ id: 'r_' + Date.now(), name, cost });
-  saveProgress();
-  document.getElementById('newRewardName').value = '';
-  openShopModal();
+  const name = document.getElementById('newRewardName').value.trim(), cost = Math.max(50, Number(document.getElementById('newRewardCost').value) || 500);
+  if (!name) return; rewards.push({ id: 'r_' + Date.now(), name, cost }); saveProgress(); document.getElementById('newRewardName').value = ''; openShopModal();
 }
-function openImportModal() {
-  if (running) paused = true;
-  document.getElementById('importOverlay').classList.add('show');
-}
+function openImportModal() { if (running) paused = true; document.getElementById('importOverlay').classList.add('show'); }
 function saveImportedUnit() {
-  const title = document.getElementById('importTitle').value.trim() || '自家导入词表';
-  const lines = document.getElementById('importText').value.trim().split(/\r?\n/);
-  const words = [];
-  lines.forEach(line => {
-    const parts = line.trim().split(/[\s,，:：-]+/);
-    if (parts.length >= 2) words.push({ w: parts[0], cn: parts.slice(1).join(' '), syl: [parts[0]] });
-  });
-  if (words.length < 3) { alert('请至少输入 3 个单词（每行格式：单词 中文）'); return; }
+  const title = document.getElementById('importTitle').value.trim() || '自家词表', lines = document.getElementById('importText').value.trim().split(/\r?\n/), words = [];
+  lines.forEach(l => { const p = l.trim().split(/[\s,，:：-]+/); if (p.length >= 2) words.push({ w: p[0], cn: p.slice(1).join(' '), syl: [p[0]] }); });
+  if (words.length < 3) { alert('请至少输入 3 个词（每行：单词 中文）'); return; }
   const nu = { id: 'custom_' + Date.now(), name: `⭐ ${title}`, words };
-  customUnits.unshift(nu);
-  localStorage.setItem('ec4_custom_units', JSON.stringify(customUnits));
-  allUnits = [...customUnits, ...BUILTIN_UNITS];
-  selectedUnitId = nu.id;
-  closeModal('importOverlay');
-  refreshLobby();
-  alert(`导入成功！已生成「${nu.name}」（${words.length}词），并提前解锁「星夜推理模式」！`);
+  customUnits.unshift(nu); localStorage.setItem('ec5_custom_units', JSON.stringify(customUnits));
+  allUnits = [...customUnits, ...BUILTIN_UNITS]; selectedUnitId = nu.id; closeModal('importOverlay'); refreshLobby();
+  alert(`导入成功！「${nu.name}」已生成并解锁星夜模式！`);
 }
 function openWrongModal() {
   if (running) paused = true;
-  const box = document.getElementById('wrongList');
-  box.innerHTML = wrongWords.length
-    ? wrongWords.map((w, i) => `
-      <div class="wrong-chip">
-        <span>${w.w} — ${w.cn}</span>
-        <div>
-          <button class="btn btn-outline" style="padding:4px 10px;" onclick="speakWord('${w.w}')">🔊</button>
-          <button class="btn btn-lime" style="padding:4px 10px;" onclick="wrongWords.splice(${i},1);saveProgress();openWrongModal();refreshLobby();">✓ 会了</button>
-        </div>
-      </div>
-    `).join('')
-    : '<p style="text-align:center;color:var(--muted);padding:18px 0;">目前没有错题，继续保持！</p>';
+  document.getElementById('wrongList').innerHTML = wrongWords.length
+    ? wrongWords.map((w, i) => `<div class="wrong-chip"><span>${w.w} — ${w.cn}</span><div><button class="btn btn-outline" style="padding:4px 9px;" onclick="speakWord('${w.w}',2)">🔊</button><button class="btn btn-lime" style="padding:4px 9px;" onclick="wrongWords.splice(${i},1);saveProgress();openWrongModal();refreshLobby();">✓ 会了</button></div></div>`).join('')
+    : '<p style="text-align:center;color:var(--muted);padding:16px 0;">目前没有错题！</p>';
   document.getElementById('wrongOverlay').classList.add('show');
 }
 
