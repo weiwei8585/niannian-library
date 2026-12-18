@@ -212,6 +212,76 @@ window.NIANNIAN_EPISODES = [
     "notes": "诚实边界：1）这是我自己的一套岗位设定，不是行业标准，我也在边用边改；2）视频里说的月成本，指的是 AI 工具的订阅费，口径约一百美元一个月（六百多元），电脑、网络和我自己花的时间没有算在里面；3）岗位名字（粘粘、Ivy、Jules……）只是展示名，换成你自己的就行；4）提示词里【】的位置要换成你自己的情况；5）X运营的涨粉进度我只在视频里展示过当天的日报（跑了两天，粉丝约 330），不代表你照搬就能涨到同样的数。"
   },
   {
+    "id": "d02",
+    "number": "第 002 期",
+    "date": "2026-12-18",
+    "title": "不懂代码，我用 AI 把四年级英语课本做成「二次元英语·狼人杀」",
+    "subtitle": "10 岁女儿亲测上头！打开链接直接免费试玩 + 家长 3 步一键复刻提示词（含统一手绘出图与 6 条防翻车铁律）",
+    "categories": [
+      "亲子AI实战",
+      "小游戏开发",
+      "提示词模板"
+    ],
+    "tags": [
+      "英语背单词",
+      "二次元狼人杀",
+      "零代码做游戏",
+      "四年级英语",
+      "可复制提示词"
+    ],
+    "cover": "english-chase/assets/v4/v4_map_town.jpg",
+    "duration": "对应视频《用AI把四年级英语课本做成二次元狼人杀》",
+    "summary": "为了让我 10 岁四年级的女儿主动背英语单词，我一开始用 AI 做了个点读小游戏，她看一眼扭头就走。后来观察她玩蛋仔派对才明白：10 岁孩子真正着迷的是「停电黑灯心跳追逐 + 10 人会议推理找内鬼 + 攒金币解锁人气动漫角色」。于是我把外研版四年级上册全部 162 个真实单词，塞进了 8 个手绘二次元房间 + 6 种不同小机关 + 真人美式英语大声连读 + 带家长乘法锁的现实奖品小卖部！点此立刻免费试玩：https://weiwei8585.github.io/niannian-library/english-chase/ （手机建议在 Safari 点「分享 → 添加到主屏幕」，秒变 0 白边真全屏小 APP）。",
+    "highlights": [
+      "直接在线免费玩（支持 3 秒导入自家课本）：https://weiwei8585.github.io/niannian-library/english-chase/",
+      "8 个四年级课本英文房间（Hospital / Library / Cinema / Power / Supermarket / Police / Station / Restaurant），开会推理全靠英文地点线索。",
+      "6 种不同房间小机关不腻味：医院 3v3 配药错排消消乐、超市/车站传送带扫码、影院 9 宫格敲音符、电力室音节拼词开灯、警局实时 CCTV 监控室、餐馆双连点单。",
+      "真紧张追逐体验：坏蛋主动盯人追捕 + 心跳红屏预警 + 体力冲刺 + 3.5 秒限时单词危机格挡反杀。",
+      "真人美式英语 MP3 发音：出题自动清晰连读 2 遍、答错慢速连读 3 遍，且有轻快 MP3 背景音乐自动闪避不抢人声。",
+      "高门槛真激励：0 金币起步，升段位免费解锁人气剑士角色 + 永久金币加成；小卖部支持「🔒 家长编辑模式」（需答对 16×7=112 防娃锁）自由修改现实奖品与金币门槛。"
+    ],
+    "stepsTitle": "普通家长 3 步一键复刻自家孩子专属版",
+    "steps": [
+      {
+        "step": "Step 01",
+        "title": "先直接试玩成品（或 3 秒导入自家课本词表）",
+        "detail": "直接打开 https://weiwei8585.github.io/niannian-library/english-chase/ 就能玩！如果想换成自家孩子的年级/教材，点右上角「➕ 导入词表」，把单词和中文粘贴进去，3 秒立刻生成专属新关卡，所有数据只存在你自己设备本地。"
+      },
+      {
+        "step": "Step 02",
+        "title": "拍孩子课本单词表 → 用「提示词 ①」提取结构化词库",
+        "detail": "用手机拍下孩子英语书后面的单词表（注意遮挡或提醒 AI 剔除孩子姓名、班级和学号），发给任意 AI 助手，复制下方「提示词 ①」，10 秒输出带音节拆分的标准 JSON 词库。"
+      },
+      {
+        "step": "Step 03",
+        "title": "用「提示词 ②」生成统一手绘 2.5D 地图和纯白底角色组图",
+        "detail": "画面不廉价的核心秘诀：绝对不要让 AI 用代码画色块或 Emoji 充数！先用生图工具按「提示词 ②」出 1 张无文字无人物的 8 房间俯视手绘底图 + 1 张纯白底粗黑描边 Q 版角色组图，再让 AI 写个小脚本自动透明抠图。"
+      },
+      {
+        "step": "Step 04",
+        "title": "复制「提示词 ③」母版架构，一键生成完整游戏",
+        "detail": "把你替换好【孩子年级 / 喜欢角色 / 词库 JSON】的「提示词 ③」发给 Antigravity / Cursor / Claude Code / Codex，它会自动把我们踩过 5 轮坑才总结出的 6 条防翻车规则全部写死，一次出片就是可直接给孩子玩的高精版本！"
+      }
+    ],
+    "prompts": [
+      {
+        "title": "提示词 ① · 拍课本 10 秒提取结构化英语词库",
+        "lang": "text",
+        "content": "请把图片里这本小学英语课本的单词表，按单元整理成标准 JSON 数组，格式为：\n{ id: 'u1', name: 'Unit 1 · 单元主题', words: [{ w: 'supermarket', cn: '超市', syl: ['su', 'per', 'mar', 'ket'] }] }\n\n要求：\n1. 只提取真实的英文单词/短语和简明中文释义，去掉页码、音标符号和多余说明；\n2. 给每个多音节单词做好自然拼读音节拆分（syl 数组）；\n3. 严格隐私保护：如果图片里拍到了孩子的姓名、班级、学号或学校名，全部忽略，绝不写入输出内容。"
+      },
+      {
+        "title": "提示词 ② · 统一手绘 2.5D 地图 + 纯白底角色组图（告别廉价感的核心）",
+        "lang": "text",
+        "content": "【1. 8房间手绘2.5D大地图提示词（16:9）】\nGenerate ONE high-resolution 16:9 top-down 2.5D hand-painted Japanese anime campus town game map (Brawl Stars / Eggy Party bright sunlit cel-shaded art style). Symmetrical 8 connected rooms with clear thick walls, wide open doorways, and a central circular plaza hall with a big red emergency button table in the middle. Top row (left to right): Hospital clinic, Cozy Library, Mini Cinema, Glowing Power Generator Room. Bottom row (left to right): Colorful Supermarket, Police Security CCTV Room, Train Station platform, Cozy Restaurant cafe. STRICT NEGATIVE: NO characters, NO people, NO text, NO letters, NO UI buttons.\n\n【2. 统一画风 6合1 Q版二次元角色组图提示词（16:9，方便自动透明抠图）】\nGenerate ONE crisp 16:9 cel-shaded chibi anime character sprite sheet showing 6 cute-cool characters arranged evenly in a 3x2 grid on a PURE SOLID FLAT WHITE (#FFFFFF) background. Bold clean dark ink outlines around every character, vibrant colors, generous white spacing so none touch. NO floor shadows, NO grid lines, NO text. Characters: [填入孩子喜欢的 5 个二次元角色 + 1 个兜帽神秘狼人角色]。"
+      },
+      {
+        "title": "提示词 ③ · 一键搭建《二次元英语·狼人杀》母版架构（内置 6 条防翻车硬规则）",
+        "lang": "text",
+        "content": "请帮我做一个单文件 HTML5 网页游戏《二次元英语·狼人杀》，专为【填：10岁小学四年级女生】设计，把【填：上面的英语词库 JSON】无缝融进玩法里，电脑、iPad、手机微信打开就能直接玩。\n\n请把以下 6 条实战防翻车规则全部写死：\n1. 【美术零廉价感】：绝不用 Emoji 或代码色块充数！直接加载我准备好的手绘 8 房间底图和透明抠图 PNG 角色；加图片加载失败自动重试 3 次 + 暖色地板兜底，防止弱网黑屏。\n2. 【防眼晕宽视野 + 不卡墙寻路 + 真实跑动动画】：地图采用高清宽视野（2240×1260），房间出入口画清晰的门洞标识；9 名 AI 同学用「出门→走廊→目标门洞」路径寻路绝不卡墙；人物移动带左右转身、弹跳步态、倾斜挤压拉伸和脚下扬尘，告别僵尸平移。\n3. 【高紧张追逐 + 6 种不同房间机关】：支持「🎲 随机盲抽 / 好蛋侦探 / 隐藏狼人」三种身份；坏蛋会主动盯人追捕并触发心跳声+屏幕红光预警，被追上触发 3.5 秒限时单词危机格挡反杀；停电黑灯时全图只剩手电筒光圈；走进房间发光圈自动触发机关（医院 3v3 强制错排配药消消乐、超市/车站传送带扫码、影院 9 宫格敲音符、电力室音节拼词开灯、警局实时 CCTV 监控室、餐馆双连点单）；支持 10 人紧急讨论会议看英文房间线索投票。\n4. 【iPhone/微信真声音 + 大声连读】：背景音乐用真实 HTML5 <audio loop> MP3（防止苹果静音键吞掉 WebAudio），英语单词用真人美式英语 MP3（如 dict.youdao.com/dictvoice）出题自动连读 2 遍、答错慢速连读 3 遍，朗读时背景音乐自动闪避压低。\n5. 【全设备自适应 + 多指触控防放大】：手机竖屏、横屏、iPad、电脑全部用 clamp() 等比自适应，技能键改用 onpointerdown 原生多指触控，并拦截 iOS 双击/双指缩放。\n6. 【长线养成 + 家长锁小卖部】：0 金币起步收紧门槛，设青铜到王者 5 大段位（升段免费解锁人气角色 + 体力恢复加速 + 最高 +50% 金币加成）和每日 3 条悬赏+全勤宝箱；现实奖品小卖部内置「家长编辑模式」（需答对两位数乘法锁），家长可自由增删改奖品名和金币门槛，并支持 3 秒导入自定义新词表。"
+      }
+    ]
+  },
+  {
     "id": "d01",
     "number": "D01",
     "date": "2026-12-17",
