@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>新仙剑 · 神笔奇侠传（古风作文大冒险）</title>
+<title>新仙剑 · 神笔奇侠传（6大作文卷宗 · 国风RPG）</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
   html, body { width: 100%; height: 100%; overflow: hidden; background: #09080c; font-family: "Microsoft YaHei", "PingFang SC", "STKaiti", serif; color: #f6ecd6; }
@@ -11,11 +11,10 @@
   #game-container { position: relative; width: 100%; max-width: 177.78vh; aspect-ratio: 16 / 9; overflow: hidden; box-shadow: 0 0 60px rgba(0,0,0,0.9); background: #000; }
   canvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
 
-  /* Classic Xianjian Lacquer-Gold UI Panels */
   .xj-panel {
-    background: linear-gradient(180deg, rgba(20,16,28,0.92), rgba(11,9,17,0.95));
+    background: linear-gradient(180deg, rgba(22,17,30,0.94), rgba(11,9,17,0.96));
     border: 2px solid #d4af66;
-    box-shadow: inset 0 0 12px rgba(212,175,102,0.22), 0 6px 24px rgba(0,0,0,0.72);
+    box-shadow: inset 0 0 12px rgba(212,175,102,0.22), 0 6px 24px rgba(0,0,0,0.75);
     border-radius: 8px;
   }
   .xj-btn {
@@ -27,98 +26,144 @@
     cursor: pointer;
     font-size: 14px;
     font-family: inherit;
-    transition: all 0.15s;
+    transition: all 0.14s;
     text-align: left;
   }
   .xj-btn:hover { background: linear-gradient(180deg, #5d4425, #3a2813); border-color: #ffe28a; transform: translateY(-1px); color: #fff; }
   .xj-btn:active { transform: scale(0.98); }
+  .xj-btn.opt-picked-ok {
+    background: linear-gradient(90deg, #1b6b45, #2a8c5a) !important;
+    border: 2.5px solid #7cffb2 !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 16px rgba(100,255,170,0.75) !important;
+    transform: scale(1.015);
+  }
+  .xj-btn.opt-picked-bad {
+    background: linear-gradient(90deg, #7a222b, #54141b) !important;
+    border: 2.5px solid #ff7b89 !important;
+    color: #ffe2e5 !important;
+    box-shadow: 0 0 14px rgba(255,95,110,0.65) !important;
+  }
+
+  /* Title Screen: Hero Select + 6 Essay Quest Scrolls */
+  #title-screen {
+    position: absolute; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: radial-gradient(circle at center, rgba(16,12,24,0.55), rgba(6,5,10,0.92));
+    padding: 16px 24px; overflow-y: auto;
+  }
+  #title-logo { font-size: clamp(24px, 3.6vw, 42px); font-weight: 900; letter-spacing: 5px; color: #ffe388; text-shadow: 0 4px 20px #000, 0 0 20px rgba(255,195,70,0.4); }
+  #title-sub { font-size: 13px; color: #c7d9ec; letter-spacing: 2px; margin: 4px 0 12px; }
+  .setup-wrap { width: 100%; max-width: 960px; display: flex; flex-direction: column; gap: 10px; }
+  .setup-sec { padding: 10px 14px; }
+  .sec-hd { font-size: 13px; font-weight: bold; color: #ffd966; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+  #hero-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .hero-card {
+    display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 7px; cursor: pointer;
+    background: rgba(34,26,46,0.85); border: 1.5px solid rgba(212,175,102,0.4); transition: all 0.15s;
+  }
+  .hero-card.active { background: linear-gradient(135deg, rgba(110,78,30,0.9), rgba(48,32,16,0.95)); border: 2px solid #ffe484; box-shadow: 0 0 14px rgba(255,215,95,0.45); }
+  .hero-thumb { width: 42px; height: 42px; background-size: 400% 400%; background-position: 0 0; image-rendering: pixelated; flex-shrink: 0; }
+  .hero-meta b { font-size: 13px; color: #fff2c4; display: block; }
+  .hero-meta span { font-size: 11px; color: #9ad8f0; }
+
+  #quest-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .quest-card {
+    padding: 8px 11px; border-radius: 7px; cursor: pointer; text-align: left;
+    background: rgba(28,22,40,0.88); border: 1.5px solid rgba(212,175,102,0.38); transition: all 0.15s; position: relative;
+  }
+  .quest-card.active { background: linear-gradient(135deg, rgba(96,68,26,0.92), rgba(36,24,14,0.96)); border: 2px solid #ffe484; box-shadow: 0 0 14px rgba(255,215,95,0.4); }
+  .q-tag { display: inline-block; font-size: 10px; padding: 1px 6px; border-radius: 10px; background: rgba(94,230,255,0.16); color: #7eeeff; border: 1px solid rgba(94,230,255,0.4); margin-bottom: 3px; }
+  .q-done { position: absolute; top: 6px; right: 8px; font-size: 10px; color: #5ef29a; font-weight: bold; }
+  .quest-card b { font-size: 13px; color: #fff3cf; display: block; margin-bottom: 2px; }
+  .quest-card p { font-size: 11px; color: #b9c2d4; line-height: 1.35; }
+
+  .title-footer { display: flex; gap: 12px; align-items: center; justify-content: center; margin-top: 4px; }
+  #name-input {
+    background: rgba(16,12,24,0.9); border: 1.5px solid #c9a255; color: #ffe9a8; border-radius: 6px;
+    padding: 8px 12px; font-size: 14px; width: 150px; outline: none; font-family: inherit;
+  }
+  #start-btn { font-size: 16px; font-weight: bold; padding: 9px 32px; letter-spacing: 3px; text-align: center; }
 
   /* Top HUD */
-  #hud-top { position: absolute; top: 12px; left: 14px; right: 14px; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; z-index: 10; }
-  #hud-left { padding: 8px 14px; pointer-events: auto; }
-  #loc-name { font-size: 16px; font-weight: bold; color: #ffe184; letter-spacing: 1px; margin-bottom: 4px; }
-  #scroll-bar { display: flex; gap: 10px; font-size: 12px; color: #9ea6b8; }
+  #hud-top { position: absolute; top: 10px; left: 12px; right: 12px; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; z-index: 10; }
+  #hud-left { padding: 7px 13px; pointer-events: auto; }
+  #loc-name { font-size: 15px; font-weight: bold; color: #ffe184; letter-spacing: 1px; margin-bottom: 3px; }
+  #scroll-bar { display: flex; gap: 9px; font-size: 12px; color: #9ea6b8; }
   .scroll-done { color: #5ef29a !important; font-weight: bold; }
-  #hud-right { padding: 8px 14px; display: flex; gap: 14px; align-items: center; font-size: 13px; color: #ffe599; pointer-events: auto; }
-  .hud-pill { background: rgba(255,215,120,0.12); border: 1px solid rgba(212,175,102,0.5); padding: 3px 9px; border-radius: 14px; }
-  #bag-btn { cursor: pointer; background: rgba(180,120,40,0.28); border: 1px solid #e2bc6b; color: #fff2c6; padding: 3px 10px; border-radius: 14px; font-size: 12px; }
+  #hud-right { padding: 7px 12px; display: flex; gap: 10px; align-items: center; font-size: 12px; color: #ffe599; pointer-events: auto; }
+  .hud-pill { background: rgba(255,215,120,0.12); border: 1px solid rgba(212,175,102,0.5); padding: 3px 8px; border-radius: 14px; }
+  #bag-btn { cursor: pointer; background: rgba(180,120,40,0.28); border: 1px solid #e2bc6b; color: #fff2c6; padding: 3px 9px; border-radius: 14px; font-size: 12px; }
   #bag-btn:hover { background: rgba(212,155,55,0.45); }
 
-  /* Zone Entry Banner */
+  /* Carved Wood Banner */
   #zone-banner {
-    position: absolute; top: 16%; left: 50%; transform: translateX(-50%);
-    padding: 10px 36px; font-size: 22px; font-weight: bold; letter-spacing: 4px;
+    position: absolute; top: 14%; left: 50%; transform: translateX(-50%);
+    padding: 9px 34px; font-size: 21px; font-weight: bold; letter-spacing: 4px;
     color: #fff1be; pointer-events: none; z-index: 15; opacity: 0; transition: opacity 0.45s;
+    background: linear-gradient(180deg, rgba(58,34,18,0.95), rgba(32,18,10,0.97));
+    border: 2px solid #e3be6b;
   }
 
-  /* Toast */
   #toast {
-    position: absolute; bottom: 14px; left: 14px; padding: 7px 14px; font-size: 13px; color: #ffe9a3;
-    z-index: 12; pointer-events: none; max-width: 65%;
+    position: absolute; bottom: 12px; left: 12px; padding: 6px 13px; font-size: 12px; color: #ffe9a3;
+    z-index: 12; pointer-events: none; max-width: 60%;
   }
 
-  /* Interact Prompt */
   #interact-btn {
-    position: absolute; bottom: 68px; left: 50%; transform: translateX(-50%);
-    padding: 8px 22px; font-size: 15px; font-weight: bold; color: #ffe37e;
+    position: absolute; bottom: 62px; left: 50%; transform: translateX(-50%);
+    padding: 8px 22px; font-size: 14px; font-weight: bold; color: #ffe37e;
     cursor: pointer; z-index: 14; display: none; animation: pulseBtn 1.4s infinite;
   }
   @keyframes pulseBtn { 0%,100% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.04); } }
 
-  /* Classic Xianjian Portrait Dialogue & Quiz Modal */
+  /* Portrait Dialogue */
   #dialog-overlay {
-    position: absolute; inset: 0; background: rgba(0,0,0,0.38); z-index: 30;
-    display: none; align-items: flex-end; justify-content: center; padding: 20px;
+    position: absolute; inset: 0; background: rgba(0,0,0,0.40); z-index: 30;
+    display: none; align-items: flex-end; justify-content: center; padding: 18px;
   }
-  #dialog-box { width: 92%; max-width: 880px; padding: 16px 20px; display: flex; gap: 16px; align-items: flex-start; }
-  #dialog-portrait { width: 88px; height: 88px; border: 2px solid #d4af66; border-radius: 8px; background: rgba(30,24,42,0.9); object-fit: contain; image-rendering: pixelated; flex-shrink: 0; }
+  #dialog-box { width: 92%; max-width: 880px; padding: 15px 18px; display: flex; gap: 15px; align-items: flex-start; }
+  #dialog-portrait { width: 84px; height: 84px; border: 2px solid #d4af66; border-radius: 8px; background: rgba(30,24,42,0.9); object-fit: contain; image-rendering: pixelated; flex-shrink: 0; }
   #dialog-body { flex: 1; min-width: 0; }
-  #dialog-speaker { font-size: 16px; font-weight: bold; color: #ffd966; margin-bottom: 6px; }
-  #dialog-text { font-size: 15px; line-height: 1.65; color: #f7efe0; margin-bottom: 10px; }
-  #dialog-opts { display: flex; flex-direction: column; gap: 7px; }
-  #dialog-tip { margin-top: 8px; font-size: 13px; color: #7ee8ff; min-height: 18px; }
+  #dialog-speaker { font-size: 16px; font-weight: bold; color: #ffd966; margin-bottom: 5px; }
+  #dialog-text { font-size: 15px; line-height: 1.62; color: #f7efe0; margin-bottom: 9px; }
+  #dialog-opts { display: flex; flex-direction: column; gap: 6px; }
+  #dialog-tip { margin-top: 7px; font-size: 13px; color: #7ee8ff; min-height: 18px; }
 
   /* Battle HUD */
   #battle-ui { position: absolute; inset: 0; z-index: 25; display: none; pointer-events: none; }
-  #bt-top { position: absolute; top: 12px; left: 14px; right: 14px; display: flex; justify-content: space-between; align-items: flex-start; }
-  #bt-enemy-card { padding: 10px 16px; min-width: 280px; }
-  #bt-enemy-name { font-size: 16px; font-weight: bold; color: #ffdf78; margin-bottom: 5px; }
+  #bt-top { position: absolute; top: 10px; left: 12px; right: 12px; display: flex; justify-content: space-between; align-items: flex-start; }
+  #bt-enemy-card { padding: 9px 15px; min-width: 280px; }
+  #bt-enemy-name { font-size: 16px; font-weight: bold; color: #ffdf78; margin-bottom: 4px; }
   .hp-track { width: 100%; height: 10px; background: rgba(255,255,255,0.14); border-radius: 5px; overflow: hidden; margin: 4px 0; }
   .hp-fill { height: 100%; background: linear-gradient(90deg, #e03c4b, #ff7a59); transition: width 0.25s; }
-  .mp-fill { height: 100%; background: linear-gradient(90deg, #2b8cff, #5ce1ff); transition: width 0.25s; }
-  #bt-party-card { padding: 8px 14px; width: 250px; font-size: 12px; }
-  .bt-member { display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px solid rgba(212,175,102,0.18); }
-  .bt-member:last-child { border-bottom: none; }
-  #bt-bottom { position: absolute; bottom: 12px; left: 14px; right: 14px; display: flex; gap: 12px; align-items: flex-end; pointer-events: auto; }
-  #bt-log-box { flex: 1; padding: 12px 16px; min-height: 112px; }
-  #bt-log-title { font-size: 14px; color: #6ee7ff; font-weight: bold; margin-bottom: 5px; }
-  #bt-log-text { font-size: 14px; line-height: 1.55; color: #f6edd8; }
-  #bt-cmd-box { width: 320px; padding: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  #bt-party-card { padding: 7px 12px; width: 275px; font-size: 12px; }
+  .bt-member { display: flex; justify-content: space-between; align-items: center; padding: 4px 6px; border-radius: 5px; margin-bottom: 2px; border: 1px solid transparent; }
+  .bt-member.turn-now { background: rgba(255,215,95,0.18); border-color: #ffe280; }
+  .bt-badge { font-size: 10px; padding: 1px 6px; border-radius: 8px; }
+  .bt-badge-act { background: #ffe066; color: #1b1306; font-weight: bold; }
+  .bt-badge-wait { background: rgba(120,220,255,0.15); color: #93e5ff; }
+  .bt-badge-lock { background: rgba(255,255,255,0.08); color: #8c95a6; }
+
+  #bt-bottom { position: absolute; bottom: 10px; left: 12px; right: 12px; display: flex; gap: 10px; align-items: flex-end; pointer-events: auto; }
+  #bt-log-box { flex: 1; padding: 11px 15px; min-height: 110px; }
+  #bt-log-title { font-size: 14px; color: #6ee7ff; font-weight: bold; margin-bottom: 4px; }
+  #bt-log-text { font-size: 14px; line-height: 1.5; color: #f6edd8; }
+  #bt-cmd-box { width: 350px; padding: 9px; display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
   #bt-spell-modal {
-    position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); width: 92%; max-width: 820px;
+    position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); width: 92%; max-width: 840px;
     padding: 14px 18px; display: none; pointer-events: auto;
   }
 
-  /* Victory 400-Char Essay Modal */
+  /* Victory Essay Modal */
   #essay-modal {
-    position: absolute; inset: 0; background: rgba(6,5,10,0.82); z-index: 40;
-    display: none; align-items: center; justify-content: center; padding: 18px;
+    position: absolute; inset: 0; background: rgba(6,5,10,0.84); z-index: 40;
+    display: none; align-items: center; justify-content: center; padding: 16px;
   }
-  #essay-card { width: 94%; max-width: 820px; max-height: 92%; display: flex; flex-direction: column; padding: 20px 24px; }
-  #essay-scroll { overflow-y: auto; flex: 1; margin: 12px 0; padding: 14px 18px; background: rgba(255,248,228,0.06); border: 1px solid rgba(212,175,102,0.4); border-radius: 6px; font-size: 15px; line-height: 1.85; color: #fff4d6; }
+  #essay-card { width: 94%; max-width: 840px; max-height: 92%; display: flex; flex-direction: column; padding: 18px 22px; }
+  #essay-scroll { overflow-y: auto; flex: 1; margin: 10px 0; padding: 14px 18px; background: rgba(255,248,228,0.06); border: 1px solid rgba(212,175,102,0.4); border-radius: 6px; font-size: 15px; line-height: 1.85; color: #fff4d6; }
   .kw { color: #ffd859; font-weight: bold; text-decoration: underline; text-underline-offset: 3px; }
   #essay-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
 
-  /* Start Title Overlay */
-  #title-screen {
-    position: absolute; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    background: radial-gradient(circle at center, rgba(16,12,24,0.45), rgba(6,5,10,0.88));
-  }
-  #title-logo { font-size: clamp(32px, 5vw, 54px); font-weight: 900; letter-spacing: 6px; color: #ffe388; text-shadow: 0 4px 24px rgba(0,0,0,0.95), 0 0 22px rgba(255,195,70,0.45); margin-bottom: 10px; }
-  #title-sub { font-size: clamp(14px, 2vw, 18px); color: #d8e6f5; letter-spacing: 3px; margin-bottom: 28px; text-shadow: 0 2px 10px #000; }
-  #start-btn { font-size: 18px; font-weight: bold; padding: 12px 40px; letter-spacing: 3px; text-align: center; }
-
-  /* Ink Swirl Transition */
   #trans-veil { position: absolute; inset: 0; background: #050508; opacity: 0; pointer-events: none; z-index: 45; transition: opacity 0.35s; }
 </style>
 </head>
@@ -127,11 +172,25 @@
   <div id="game-container">
     <canvas id="cv" width="1280" height="720"></canvas>
 
-    <!-- Start Title Screen -->
+    <!-- Start Screen: Choose Hero + 6 Essay Writing Quests -->
     <div id="title-screen">
       <div id="title-logo">新仙剑 · 神笔奇侠传</div>
-      <div id="title-sub">江南客栈 · 十里坡遇敌 · 锁妖塔决战 · 写就 400 字满分作文</div>
-      <button id="start-btn" class="xj-btn" onclick="startGame()">⚔ 踏入江湖（开始冒险）</button>
+      <div id="title-sub">选少侠 · 挑作文卷宗 · 剧情招募队友 · 经典仙剑配乐 · 写就 400 字高分范文</div>
+      <div class="setup-wrap">
+        <div class="setup-sec xj-panel">
+          <div class="sec-hd"><span>① 选择出征主角（开局 1 人独行，剧情沿途招募其余 3 位伙伴！）</span><span style="color:#8de8ff;font-weight:normal;">每位侠客拥有独立战斗仙术</span></div>
+          <div id="hero-grid"></div>
+        </div>
+        <div class="setup-sec xj-panel">
+          <div class="sec-hd"><span>② 选择江湖作文卷宗（6 大高频小学考题 · 6 种不同写作手法）</span><span id="quest-progress" style="color:#5ef29a;font-weight:normal;">已通关 0 / 6</span></div>
+          <div id="quest-grid"></div>
+        </div>
+        <div class="title-footer">
+          <span style="font-size:13px;color:#ffd978;">少侠名号：</span>
+          <input id="name-input" type="text" value="神笔少侠" maxlength="8" />
+          <button id="start-btn" class="xj-btn" onclick="startGame()">⚔ 踏入江湖（开始冒险）</button>
+        </div>
+      </div>
     </div>
 
     <!-- Explore HUD -->
@@ -139,25 +198,26 @@
       <div id="hud-left" class="xj-panel">
         <div id="loc-name">★ 余杭书香客栈</div>
         <div id="scroll-bar">
-          <span id="sc-0">①开头残卷</span>
-          <span id="sc-1">②起因残卷</span>
-          <span id="sc-2">③高潮残卷</span>
+          <span id="sc-0">①开头</span>
+          <span id="sc-1">②起因</span>
+          <span id="sc-2">③高潮</span>
           <span id="sc-3">④结尾决战</span>
         </div>
       </div>
       <div id="hud-right" class="xj-panel">
-        <span class="hud-pill" id="hud-lv">Lv.1 少侠</span>
+        <span class="hud-pill" id="hud-party">队伍 1/4</span>
+        <span class="hud-pill" id="hud-lv">Lv.1</span>
         <span class="hud-pill" id="hud-hp">气血 120/120</span>
         <span class="hud-pill" id="hud-gold">银两 50</span>
-        <button id="bag-btn" onclick="openBagModal()">🎒 行囊 / 装备</button>
+        <button id="bag-btn" onclick="openBagModal()">🎒 行囊</button>
       </div>
     </div>
 
     <div id="zone-banner" class="xj-panel">余杭书香客栈</div>
     <button id="interact-btn" class="xj-panel" onclick="triggerInteract()">[ 按 E / 点击 ] 交互</button>
-    <div id="toast" class="xj-panel" style="display:none">WASD 或点击地面自由行走 · 翻找宝箱酒坛 · 与 NPC 对话推进剧情</div>
+    <div id="toast" class="xj-panel" style="display:none">WASD 或点击地面行走 · 找掌柜娘领取第一卷线索并招募首位伙伴！</div>
 
-    <!-- Classic Portrait Dialogue / Shop / Bag Modal -->
+    <!-- Dialogue / Shop / Bag Modal -->
     <div id="dialog-overlay">
       <div id="dialog-box" class="xj-panel">
         <img id="dialog-portrait" src="assets/sprites/npc_innkeeper.png" alt="立绘">
@@ -174,49 +234,43 @@
     <div id="battle-ui">
       <div id="bt-top">
         <div id="bt-enemy-card" class="xj-panel">
-          <div id="bt-enemy-name">墨雾幽狼 Lv.2</div>
+          <div id="bt-enemy-name">墨雾幽狼</div>
           <div class="hp-track"><div id="bt-enemy-hp" class="hp-fill" style="width:100%"></div></div>
           <div id="bt-enemy-sub" style="font-size:12px;color:#93e5ff;">HP 90 / 90</div>
         </div>
-        <div id="bt-party-card" class="xj-panel">
-          <div class="bt-member"><span style="color:#ffe280">神笔少侠</span><span id="bt-p0">HP 120 | MP 60</span></div>
-          <div class="bt-member"><span>青衣书生</span><span style="color:#8cf0b2">助阵 · 妙笔+15%</span></div>
-          <div class="bt-member"><span>斗笠剑客</span><span style="color:#8cf0b2">助阵 · 剑气+15%</span></div>
-          <div class="bt-member"><span>提灯小妹</span><span style="color:#8cf0b2">助阵 · 回气+10</span></div>
-        </div>
+        <div id="bt-party-card" class="xj-panel"></div>
       </div>
 
       <div id="bt-bottom">
         <div id="bt-log-box" class="xj-panel">
-          <div id="bt-log-title">⚔ 仙剑回合制战斗 · 我方回合</div>
-          <div id="bt-log-text">妖魔拦路！可直接使用【剑斩】攻击，或消耗真气发动【御剑·万词诀】吟诵佳句打出 3 倍破盾暴击！</div>
+          <div id="bt-log-title">⚔ 仙剑回合制战斗</div>
+          <div id="bt-log-text"></div>
         </div>
         <div id="bt-cmd-box" class="xj-panel">
-          <button class="xj-btn" onclick="btAttack()">⚔ 剑斩（普攻）</button>
-          <button class="xj-btn" style="border-color:#5ce1ff;color:#aef3ff;" onclick="btOpenSpell()">✨ 仙术 · 万词诀</button>
+          <button class="xj-btn" id="bt-atk-btn" onclick="btAttack()">⚔ 剑斩（普攻）</button>
+          <button class="xj-btn" id="bt-spell-btn" style="border-color:#5ce1ff;color:#aef3ff;" onclick="btOpenSpell()">✨ 御笔·万词诀</button>
           <button class="xj-btn" onclick="btUseHerb()">🧪 吃止血草 (<span id="bt-herb-cnt">3</span>)</button>
           <button class="xj-btn" id="bt-flee-btn" onclick="btDefendOrFlee()">🛡 凝神回气</button>
         </div>
       </div>
 
-      <!-- Spell Incantation Panel (Essay / High-Score Expression) -->
       <div id="bt-spell-modal" class="xj-panel">
-        <div id="bt-spell-title" style="font-size:15px;font-weight:bold;color:#6ce8ff;margin-bottom:6px;">✨ 吟诵【御剑·万词诀】口诀（无倒计时，选对触发全屏剑阵 3 倍暴击！）</div>
+        <div id="bt-spell-title" style="font-size:15px;font-weight:bold;color:#6ce8ff;margin-bottom:6px;"></div>
         <div id="bt-spell-ctx" style="font-size:15px;line-height:1.6;color:#fff2cc;margin-bottom:10px;"></div>
         <div id="bt-spell-opts" style="display:flex;flex-direction:column;gap:7px;"></div>
       </div>
     </div>
 
-    <!-- Victory 400-Char Model Essay -->
+    <!-- Victory 400-Char Essay Modal -->
     <div id="essay-modal">
       <div id="essay-card" class="xj-panel">
-        <div style="font-size:20px;font-weight:bold;color:#ffe27a;">★ 斩妖凯旋！400 字高分范文《夜游余杭古镇奇遇》已自动成卷！</div>
+        <div id="essay-title" style="font-size:20px;font-weight:bold;color:#ffe27a;">★ 斩妖凯旋！400 字高分范文已自动成卷！</div>
         <div id="essay-meta" style="font-size:13px;color:#9ee8ff;margin-top:4px;"></div>
         <div id="essay-scroll"></div>
         <div id="essay-actions">
-          <button class="xj-btn" onclick="readEssayAloud()">🔊 真人朗读范文</button>
+          <button class="xj-btn" id="tts-btn" onclick="readEssayAloud()">🔊 真人朗读范文（自动压低配乐）</button>
           <button class="xj-btn" onclick="copyEssay()">📋 复制完整作文</button>
-          <button class="xj-btn" onclick="location.reload()">⚔ 再闯江湖</button>
+          <button class="xj-btn" onclick="location.reload()">📜 切换其他作文卷宗</button>
         </div>
       </div>
     </div>
@@ -231,7 +285,7 @@ const ctx = cv.getContext('2d');
 ctx.imageSmoothingEnabled = false;
 
 // ============================================================================
-// 1. ASSETS & AUDIO
+// 1. ASSETS & CLASSIC XIANJIAN 1 BGM + SFX (WITH TTS AUDIO DUCKING!)
 // ============================================================================
 const IMGS = {};
 const IMG_FILES = {
@@ -252,32 +306,225 @@ const IMG_FILES = {
   mon_wisp: 'assets/sprites/mon_forest_wisp.png',
   mon_golem: 'assets/sprites/mon_moss_golem.png',
 };
-let loadedCount = 0;
 for (const [k, src] of Object.entries(IMG_FILES)) {
-  const im = new Image();
-  im.src = src;
-  im.onload = () => { loadedCount++; };
-  IMGS[k] = im;
+  const im = new Image(); im.src = src; IMGS[k] = im;
 }
 
 const SFX = {};
 for (const k of ['slash', 'break', 'boost', 'hit', 'clue', 'victory']) {
-  const a = new Audio(`assets/audio/sfx_${k}.wav`);
-  a.volume = 0.55;
-  SFX[k] = a;
+  const a = new Audio(`assets/audio/sfx_${k}.wav`); a.volume = 0.55; SFX[k] = a;
 }
-const BGM = new Audio('assets/audio/bgm_game.mp3');
-BGM.loop = true; BGM.volume = 0.28;
+const BGM_MAP = {
+  town: new Audio('assets/audio/bgm_town.mp3'),
+  bamboo: new Audio('assets/audio/bgm_bamboo.mp3'),
+  battle: new Audio('assets/audio/bgm_battle.mp3'),
+  boss: new Audio('assets/audio/bgm_boss.mp3'),
+  win: new Audio('assets/audio/bgm_win.mp3'),
+};
+Object.values(BGM_MAP).forEach(a => { a.loop = true; a.volume = 0.30; });
+BGM_MAP.win.loop = false;
+
+let curBgmKey = null;
+let bgmBaseVol = 0.30;
+function playBgm(key) {
+  if (curBgmKey === key) return;
+  if (curBgmKey && BGM_MAP[curBgmKey]) { BGM_MAP[curBgmKey].pause(); BGM_MAP[curBgmKey].currentTime = 0; }
+  curBgmKey = key;
+  const a = BGM_MAP[key];
+  if (a) { a.volume = bgmBaseVol; a.play().catch(()=>{}); }
+}
+function duckBgm(isDucked) {
+  // Duck BGM to 22% during TTS voiceover so speech is crystal-clear!
+  bgmBaseVol = isDucked ? 0.065 : 0.30;
+  if (curBgmKey && BGM_MAP[curBgmKey]) BGM_MAP[curBgmKey].volume = bgmBaseVol;
+}
 function playSfx(k) {
   try { const a = SFX[k]; if (a) { a.currentTime = 0; a.play().catch(()=>{}); } } catch(e){}
 }
 
 // ============================================================================
-// 2. GAME STATE & XIANJIAN RPG STATS
+// 2. 4 PLAYABLE HEROES (DISTINCT SKILLS) & 6 ESSAY QUEST SCROLLS
 // ============================================================================
+const HERO_ROSTER = [
+  { id: 'hero', name: '神笔少侠', img: 'hero', atkName: '⚔ 神笔剑斩', spellName: '✨ 御笔·万词诀', spellType: 'sword', desc: '万剑暴击 · 3倍伤害', mult: 3.1 },
+  { id: 'p1',   name: '青衣书生', img: 'p1',   atkName: '⚔ 墨扇拂尘', spellName: '📜 文曲·星雨阵', spellType: 'star',  desc: '文曲星雨 · 破盾+2', mult: 2.8, shieldBreak: 2 },
+  { id: 'p2',   name: '斗笠剑客', img: 'p2',   atkName: '⚔ 拔剑快斩', spellName: '🌪 疾风·青锋三斩', spellType: 'wind',  desc: '三连剑气 · 超高暴击', mult: 3.3 },
+  { id: 'p3',   name: '提灯小妹', img: 'p3',   atkName: '⚔ 灵灯灼击', spellName: '🏮 琉璃·回春灯阵', spellType: 'heal',  desc: '群疗回血+55并灼敌', mult: 2.3, healAmt: 55 },
+];
+
+const ESSAY_QUESTS = [
+  {
+    id: 'xianjian', title: '《夜游余杭古镇奇遇》', tag: '写景游记 · 环境与比喻',
+    desc: '漫步江南石桥、十里坡翠竹林与锁妖古塔，用五感与比喻写就仙侠风游记。',
+    clues: [
+      { tpl: '傍晚时分，一场细雨悄然落在了余杭古镇。河畔的石拱桥在暖红灯笼的映照下%s，岸边垂柳随风轻摆，倒映在碧绿的河水中宛如%s，令人瞬间沉醉其中。',
+        steps: [
+          { label: '环境好词', opts: [{ t: '如梦似幻、古色古香', ok: true, tip: '✓ 妙笔生花！四字好词瞬间点亮古镇暮色！' }, { t: '非常好看、很亮', ok: false, tip: '💡 告别流水账，换个更有古镇画面的四字词！' }, { t: '黑漆漆啥也看不见', ok: false, tip: '💡 河畔亮着暖红灯笼哦，选最唯美的描写！' }] },
+          { label: '比喻佳句', opts: [{ t: '一幅缓缓展开的江南水墨画卷', ok: true, tip: '✓ 开头残卷收集完毕！' }, { t: '绿色的水里面有树', ok: false, tip: '💡 用“宛如……水墨画卷”做比喻更惊艳！' }, { t: '一条很普通的小河', ok: false, tip: '💡 试着把垂柳倒影比作水墨画卷！' }] }
+        ] },
+      { tpl: '推开客栈沉重的木门，一股淡淡的茶香与雨后青草气息%s。石桥旁说书先生展开一卷泛黄古图，纸页间竟在微光中%s，指引着我们踏上东边十里坡的探险之路。',
+        steps: [
+          { label: '感官动词', opts: [{ t: '迎面扑来，瞬间驱散了心头的倦意', ok: true, tip: '✓ 嗅觉与心情结合，画面感拉满！' }, { t: '闻起来挺香的', ok: false, tip: '💡 用“迎面扑来”写活气息的流动感！' }, { t: '什么味道也没有', ok: false, tip: '💡 选出最有嗅觉画面感的动词！' }] },
+          { label: '神秘细节', opts: [{ t: '浮现出点点青金流光，仿佛在轻声召唤着少年侠客', ok: true, tip: '✓ 起因残卷收集完毕！' }, { t: '画着几条黑线', ok: false, tip: '💡 加点拟人修辞，故事立刻扣人心弦！' }, { t: '被雨水淋湿了', ok: false, tip: '💡 选出最有仙剑奇遇氛围的描写！' }] }
+        ] }
+    ],
+    spells: [
+      { ctx: '顺着青石山道深入十里坡竹林，脚边溪水潺潺，翠竹在晚风中%s。面对拦路的墨雾妖魔，我与伙伴们毫不退缩！',
+        opts: [{ t: '沙沙作响，犹如千百位青衣剑客齐声吟唱', ok: true }, { t: '风吹着竹子一直在晃', ok: false }, { t: '长得很高很绿', ok: false }],
+        para: '顺着青石山道深入十里坡竹林，脚边溪水潺潺，翠竹在晚风中沙沙作响，犹如千百位青衣剑客齐声吟唱。面对拦路的墨雾妖魔，我与伙伴们默契配合，朗朗书声与璀璨剑光交织，一路过关斩将，终于登上了云雾缭绕的锁妖古塔灵坛！' },
+      { ctx: '面对盘踞在八卦灵坛上的妖王，我深吸一口气，%s，一道璀璨金光化作万道剑气直冲云霄！',
+        opts: [{ t: '稳稳举起神笔，手腕疾转，在空中凌空挥洒出苍劲有力的字迹', ok: true }, { t: '随便画了两下打中了它', ok: false }, { t: '吓得站在原地不敢动', ok: false }] },
+      { ctx: '当晨曦刺破锁妖塔顶的云海，妖雾尽散，我终于懂得：%s。这场古镇奇遇将永远闪耀在我的记忆里！',
+        opts: [{ t: '只要用心观察世间的一草一木、一光一影，平淡的文字也能化作惊艳人心的画卷', ok: true }, { t: '今天玩得很开心，下次还来', ok: false }, { t: '终于打完怪兽可以回家了', ok: false }],
+        para: '面对盘踞在八卦灵坛上的妖王，我深吸一口气，稳稳举起神笔，手腕疾转，在空中凌空挥洒出苍劲有力的字迹，一道璀璨金光化作万道剑气直冲云霄！当晨曦刺破锁妖塔顶的云海，妖雾尽散，我终于懂得：只要用心观察世间的一草一木、一光一影，平淡的文字也能化作惊艳人心的画卷。这场古镇奇遇将永远闪耀在我的记忆里！' }
+    ]
+  },
+  {
+    id: 'rain', title: '《一场难忘的大雨》', tag: '写事叙事 · 环境烘托与动作',
+    desc: '告别“放学下雨跑回家”！用乌云闪电、倾盆大雨和暖心动作细节写出满分叙事文。',
+    clues: [
+      { tpl: '下午刚走出校门，原本晴朗的天空突然%s。厚重的乌云像一块巨大的黑布压了下来，狂风卷着落叶%s，一场暴雨眼看就要倾盆而下。',
+        steps: [
+          { label: '天气突变四字词', opts: [{ t: '乌云密布、电闪雷鸣', ok: true, tip: '✓ 精准烘托暴雨前的紧张气氛！' }, { t: '变得很黑很黑', ok: false, tip: '💡 把口语升级成四字好词“乌云密布、电闪雷鸣”！' }, { t: '阳光明媚、万里无云', ok: false, tip: '💡 暴风雨就要来啦，不能选阳光明媚哦！' }] },
+          { label: '动态细节', opts: [{ t: '在街角疯狂打着旋儿，把路旁的小树吹得东倒西歪', ok: true, tip: '✓ 开头环境烘托完成！' }, { t: '到处乱飞', ok: false, tip: '💡 写出落叶打旋儿和小树东倒西歪的画面！' }, { t: '安静地躺在地上', ok: false, tip: '💡 狂风大作时落叶可不会安静躺着哦！' }] }
+        ] },
+      { tpl: '转眼间，豆大的雨点%s，砸在青石板上溅起一片白茫茫的水雾。我没带雨伞，正焦急地缩在屋檐下%s，心里急得像热锅上的蚂蚁。',
+        steps: [
+          { label: '大雨比喻', opts: [{ t: '像断了线的珠子般劈头盖脸地砸了下来', ok: true, tip: '✓ 经典高分比喻！' }, { t: '下得特别特别大', ok: false, tip: '💡 用“断了线的珠子”写出雨势之猛！' }, { t: '一滴一滴慢慢飘下来', ok: false, tip: '💡 这可是倾盆大雨哦！' }] },
+          { label: '心理与神态', opts: [{ t: '不停地踮起脚尖向路口张望，眉头拧成了一个“川”字', ok: true, tip: '✓ 起因残卷完成！' }, { t: '觉得非常着急', ok: false, tip: '💡 用“踮起脚尖张望、眉头拧成川字”表现着急！' }, { t: '开心地看风景', ok: false, tip: '💡 没带伞正焦急呢！' }] }
+        ] }
+    ],
+    spells: [
+      { ctx: '就在我一筹莫展时，一把温暖的花伞悄然挡在了头顶，同学笑着将伞%s，自己的半边肩膀却很快被雨水打湿了。',
+        opts: [{ t: '稳稳地向我这边倾斜了大半，拉起我的书包快步冲进雨幕', ok: true }, { t: '给我打了一下伞', ok: false }, { t: '随便举在头顶上', ok: false }],
+        para: '就在我一筹莫展时，一把温暖的花伞悄然挡在了头顶，同学笑着将伞稳稳地向我这边倾斜了大半，拉起我的书包快步冲进雨幕，自己的半边肩膀却很快被雨水打湿了。我们踩着水花一路小跑，清脆的笑声竟然压过了轰隆的雷声！' },
+      { ctx: '雨水顺着伞骨滑落，我望着他湿透的衣袖，%s，一股暖流瞬间涌遍全身。',
+        opts: [{ t: '鼻尖微微发酸，心里却像揣了一团暖烘烘的小火苗', ok: true }, { t: '觉得他真是个好人', ok: false }, { t: '什么感觉也没有', ok: false }] },
+      { ctx: '那场倾盆大雨虽然淋湿了街道，却%s，让我永远记住了这份雨中最珍贵的同窗情谊！',
+        opts: [{ t: '像一面明镜照见了人与人之间最真挚的善意，温暖了我整个童年', ok: true }, { t: '后来雨停了我就回家了', ok: false }, { t: '反正衣服洗洗就干了', ok: false }],
+        para: '雨水顺着伞骨滑落，我望着他湿透的衣袖，鼻尖微微发酸，心里却像揣了一团暖烘烘的小火苗。那场倾盆大雨虽然淋湿了街道，却像一面明镜照见了人与人之间最真挚的善意，温暖了我整个童年，让我永远记住了这份雨中最珍贵的同窗情谊！' }
+    ]
+  },
+  {
+    id: 'sports', title: '《热血校园运动会》', tag: '写活动 · 点面结合与神态',
+    desc: '拒绝“加油喊得很大声”！用点面结合写出彩旗飘扬、百米冲刺的燃爆赛场！',
+    clues: [
+      { tpl: '金秋十月，阳光洒满校园操场。彩旗在微风中%s，看台上早已%s，一年一度的秋季运动会就在震天的欢呼声中拉开了帷幕！',
+        steps: [
+          { label: '赛场环境', opts: [{ t: '迎风招展、猎猎作响', ok: true, tip: '✓ 声音与画面双绝！' }, { t: '挂在那里很好看', ok: false, tip: '💡 用四字好词写活彩旗飘扬的气势！' }, { t: '一动不动', ok: false, tip: '💡 秋风吹拂下彩旗可是迎风招展的哦！' }] },
+          { label: '场面描写（面）', opts: [{ t: '人声鼎沸、摩肩接踵，加油的呐喊声一浪高过一浪', ok: true, tip: '✓ 点面结合之“面”完美完成！' }, { t: '有很多人在说话', ok: false, tip: '💡 用“人声鼎沸、一浪高过一浪”写出热烈气氛！' }, { t: '鸦雀无声', ok: false, tip: '💡 运动会开幕可是最热闹的时候！' }] }
+        ] },
+      { tpl: '最激动人心的 4×100 米接力赛开始了！起跑线上，我班选手%s，只听“砰”的一声发令枪响，他便%s冲了出去！',
+        steps: [
+          { label: '人物神态（点）', opts: [{ t: '微微躬身，目光如炬地紧盯着前方的红白跑道', ok: true, tip: '✓ 聚焦特写，紧张感拉满！' }, { t: '站在那里等开始', ok: false, tip: '💡 写出起跑前的躬身姿势和专注眼神！' }, { t: '四处东张西望', ok: false, tip: '💡 即将起跑当然要全神贯注哦！' }] },
+          { label: '冲刺比喻', opts: [{ t: '如离弦之箭般风驰电掣地', ok: true, tip: '✓ 起因残卷完成！' }, { t: '很快很快地', ok: false, tip: '💡 用“离弦之箭、风驰电掣”代替“很快”！' }, { t: '慢吞吞地', ok: false, tip: '💡 短跑冲刺可不能慢吞吞！' }] }
+        ] }
+    ],
+    spells: [
+      { ctx: '最后五十米冲刺时刻，棒次完美交接，冲刺队员%s，在全班排山倒海的助威声中第一个撞破了红线！',
+        opts: [{ t: '咬紧牙关，双臂如风车般奋力摆动，豆大的汗珠顺着脸颊滚落', ok: true }, { t: '跑得特别用力拿了第一', ok: false }, { t: '随便跑了两步就到了', ok: false }],
+        para: '最后五十米冲刺时刻，棒次完美交接，冲刺队员咬紧牙关，双臂如风车般奋力摆动，豆大的汗珠顺着脸颊滚落，在全班排山倒海的助威声中第一个撞破了红线！操场上瞬间爆发出雷鸣般的掌声与欢呼！' },
+      { ctx: '领奖台上，我们高高举起金灿灿的奖状，%s，连秋风都仿佛在为我们鼓掌！',
+        opts: [{ t: '每个人的脸上都绽放出比秋日暖阳还要灿烂的笑容', ok: true }, { t: '大家都很开心', ok: false }, { t: '站成一排拍了照', ok: false }] },
+      { ctx: '这场热血沸腾的运动会不仅让我们收获了荣誉，更让我深深明白：%s！',
+        opts: [{ t: '只要全班团结一心、永不言弃，就没有跨不过的终点线', ok: true }, { t: '以后还要多跑步', ok: false }, { t: '运动会真好玩', ok: false }],
+        para: '领奖台上，我们高高举起金灿灿的奖状，每个人的脸上都绽放出比秋日暖阳还要灿烂的笑容，连秋风都仿佛在为我们鼓掌！这场热血沸腾的运动会不仅让我们收获了荣誉，更让我深深明白：只要全班团结一心、永不言弃，就没有跨不过的终点线！' }
+    ]
+  },
+  {
+    id: 'pet', title: '《我最喜欢的小动物》', tag: '写物状物 · 外形与趣事',
+    desc: '告别“它很可爱很听话”！用灵动外形描写与生活趣事，让毛孩子跃然纸上！',
+    clues: [
+      { tpl: '我家养了一只名叫“雪球”的橘白小猫。它浑身披着%s，一对圆溜溜的大眼睛在阳光下%s，走起路来尾巴翘得像一根骄傲的小天线。',
+        steps: [
+          { label: '外形比喻', opts: [{ t: '蓬松柔软、宛如云朵般的绒毛', ok: true, tip: '✓ 触感与视觉结合！' }, { t: '白色和黄色的毛', ok: false, tip: '💡 加个比喻“宛如云朵般蓬松柔软”！' }, { t: '很厚很长的毛', ok: false, tip: '💡 选出最有绒毛质感的描写！' }] },
+          { label: '眼睛特写', opts: [{ t: '宛如两颗晶莹剔透的琥珀宝石，闪着机灵的光芒', ok: true, tip: '✓ 开头外形描写满分！' }, { t: '亮亮的很好看', ok: false, tip: '💡 把猫眼比作琥珀宝石，立刻高级起来！' }, { t: '一直闭着不睁开', ok: false, tip: '💡 写出小猫机灵有神的眼睛！' }] }
+        ] },
+      { tpl: '别看雪球平时睡起觉来像个懒洋洋的毛线团，一见到滚落的毛线球，它立刻%s，紧接着%s，活脱脱一位身手敏捷的“武林高手”！',
+        steps: [
+          { label: '动作捕捉', opts: [{ t: '竖起两只粉嫩的小耳朵，压低身子蓄势待发', ok: true, tip: '✓ 连续细节动词太传神了！' }, { t: '跑过去玩毛线', ok: false, tip: '💡 拆解成“竖耳朵、压低身子”更有画面！' }, { t: '看都不看一眼', ok: false, tip: '💡 小猫最爱追毛线球啦！' }] },
+          { label: '扑击趣事', opts: [{ t: '纵身一跃、前爪凌空一拍，把毛线球按在怀里滚作一团', ok: true, tip: '✓ 趣事残卷完成！' }, { t: '把它抓住了', ok: false, tip: '💡 写出“纵身一跃、滚作一团”的俏皮感！' }, { t: '吓得躲到沙发下', ok: false, tip: '💡 它可是武林高手呢！' }] }
+        ] }
+    ],
+    spells: [
+      { ctx: '每当我写作业累了，雪球总会悄无声息地跳上书桌，%s，仿佛在温柔地提醒我劳逸结合。',
+        opts: [{ t: '用温热的小脑袋轻轻蹭着我的手背，喉咙里发出呼噜呼噜的治愈声响', ok: true }, { t: '趴在旁边看我写字', ok: false }, { t: '把我的本子踩脏了', ok: false }],
+        para: '每当我写作业累了，雪球总会悄无声息地跳上书桌，用温热的小脑袋轻轻蹭着我的手背，喉咙里发出呼噜呼噜的治愈声响，仿佛在温柔地提醒我劳逸结合。那一刻，所有的疲惫都会被它融化。' },
+      { ctx: '有一次我不小心考砸了，躲在房间闷闷不乐，它竟%s，逗得我破涕为笑。',
+        opts: [{ t: '叼来自己最心爱的铃铛球推到我脚边，歪着小脑袋眨巴着眼睛', ok: true }, { t: '一直在我旁边叫', ok: false }, { t: '自己去吃猫粮了', ok: false }] },
+      { ctx: '雪球不仅是一只调皮可爱的小猫，更是%s，让我的每一天都充满欢声笑语！',
+        opts: [{ t: '陪伴我成长、懂我喜怒哀乐的忠实小伙伴', ok: true }, { t: '我们家养的一只宠物', ok: false }, { t: '一只很会抓老鼠的猫', ok: false }],
+        para: '有一次我不小心考砸了，躲在房间闷闷不乐，它竟叼来自己最心爱的铃铛球推到我脚边，歪着小脑袋眨巴着眼睛，逗得我破涕为笑。雪球不仅是一只调皮可爱的小猫，更是陪伴我成长、懂我喜怒哀乐的忠实小伙伴，让我的每一天都充满欢声笑语！' }
+    ]
+  },
+  {
+    id: 'parent', title: '《我的“超人”老爸/老妈》', tag: '写人记事 · 细节与真情',
+    desc: '告别“妈妈对我很好”！用外貌特征、深夜陪伴与真情细节写哭阅卷老师！',
+    clues: [
+      { tpl: '在我心里，妈妈就是一位无所不能的“超级英雄”。她虽然没有披风，却长着一双%s，眼角总是挂着%s，让人一看就觉得无比安心。',
+        steps: [
+          { label: '外貌细节', opts: [{ t: '既灵巧又温暖、仿佛会变魔术般的手', ok: true, tip: '✓ 从“手”切入写人物，立意极佳！' }, { t: '很大很有力的手', ok: false, tip: '💡 写出妈妈双手的灵巧与温暖！' }, { t: '普通的手', ok: false, tip: '💡 抓住人物最打动人的外貌特征！' }] },
+          { label: '神态描写', opts: [{ t: '藏不住温柔笑意的弯弯细纹', ok: true, tip: '✓ 开头人物速写完成！' }, { t: '很严肃的表情', ok: false, tip: '💡 选出让人感到无比安心的温柔细节！' }, { t: '一副黑框眼镜', ok: false, tip: '💡 结合“眼角挂着”选最暖心的神态！' }] }
+        ] },
+      { tpl: '记得那个寒风呼啸的深夜，我突发高烧难受得直哭。迷糊中，我感觉一只微凉却轻柔的手%s，耳边传来她%s。',
+        steps: [
+          { label: '关爱动作', opts: [{ t: '一遍又一遍细心地替我擦拭额头、掖紧滑落的被角', ok: true, tip: '✓ 动作细节最能催泪！' }, { t: '摸了摸我的头', ok: false, tip: '💡 用“一遍又一遍、掖紧被角”写透深情！' }, { t: '拍了我两下', ok: false, tip: '💡 选最细腻的照顾动作！' }] },
+          { label: '语言/声音细节', opts: [{ t: '略带沙哑却无比坚定的轻声安慰：“别怕，有妈妈在呢！”', ok: true, tip: '✓ 起因感人瞬间完成！' }, { t: '让我赶紧吃药睡觉', ok: false, tip: '💡 直接引用温暖话语更有感染力！' }, { t: '什么话也没说', ok: false, tip: '💡 加上轻声安慰更动人！' }] }
+        ] }
+    ],
+    spells: [
+      { ctx: '等我清晨退烧醒来，看见妈妈正趴在床边打盹，%s，我的眼眶一下子就湿润了。',
+        opts: [{ t: '晨光照在她疲惫的脸庞上，几缕黑发间竟悄悄藏着细碎的银丝', ok: true }, { t: '她睡得正香', ok: false }, { t: '桌上放着一杯温水', ok: false }],
+        para: '等我清晨退烧醒来，看见妈妈正趴在床边打盹，晨光照在她疲惫的脸庞上，几缕黑发间竟悄悄藏着细碎的银丝，我的眼眶一下子就湿润了。原来她一整夜都没有合眼！' },
+      { ctx: '我悄悄起身，%s，心里默默许下了一个长大的心愿。',
+        opts: [{ t: '踮起脚尖轻手轻脚地把外套披在妈妈肩头，生怕惊醒了她的好梦', ok: true }, { t: '去客厅吃早饭了', ok: false }, { t: '大声把她叫醒了', ok: false }] },
+      { ctx: '母爱从来不在惊天动地的誓言里，而是%s。谢谢你，我最爱的“超人”妈妈！',
+        opts: [{ t: '藏在每一个深夜的守候、每一顿热腾腾的饭菜和每一次温柔的凝望里', ok: true }, { t: '妈妈每天照顾我很辛苦', ok: false }, { t: '以后我要听妈妈的话', ok: false }],
+        para: '我悄悄起身，踮起脚尖轻手轻脚地把外套披在妈妈肩头，生怕惊醒了她的好梦。母爱从来不在惊天动地的誓言里，而是藏在每一个深夜的守候、每一顿热腾腾的饭菜和每一次温柔的凝望里。谢谢你，我最爱的“超人”妈妈！' }
+    ]
+  },
+  {
+    id: 'science', title: '《一次有趣的科学实验》', tag: '写过程 · 顺序与悬念心理',
+    desc: '告别“第一步第二步成功了”！用顺序词、悬念心理与奇幻变化写出电影级小实验！',
+    clues: [
+      { tpl: '“一张薄薄的白纸，竟然能托住一整杯水不洒出来？”科学课上，老师刚抛出这个问题，教室里立刻%s，大家全都%s！',
+        steps: [
+          { label: '开篇悬念场面', opts: [{ t: '炸开了锅，议论声此起彼伏', ok: true, tip: '✓ 设问开头+热烈场面，阅卷老师一眼点赞！' }, { t: '大家都在小声说话', ok: false, tip: '💡 用“炸开了锅、此起彼伏”写出好奇心！' }, { t: '安安静静的', ok: false, tip: '💡 面对神奇问题同学们都很惊讶哦！' }] },
+          { label: '好奇神态', opts: [{ t: '睁大眼睛、伸长脖子，半信半疑地盯着讲台上的玻璃杯', ok: true, tip: '✓ 开头悬念拉满！' }, { t: '觉得肯定不可能', ok: false, tip: '💡 用动作神态表现半信半疑！' }, { t: '低头看课本', ok: false, tip: '💡 大家都在紧盯讲台呢！' }] }
+        ] },
+      { tpl: '实验开始啦！首先，我小心翼翼地把清水倒满杯口；接着，将硬卡纸轻轻盖住杯沿；最后，我屏住呼吸，%s，心里像揣了只小兔子似的%s！',
+        steps: [
+          { label: '精准动作', opts: [{ t: '左手按紧纸片、右手麻利地将水杯凌空倒扣过来', ok: true, tip: '✓ 顺序词“首先…接着…最后…”配精准动作！' }, { t: '把杯子翻了过来', ok: false, tip: '💡 写出左右手配合与凌空倒扣的紧张感！' }, { t: '随便摇晃了一下', ok: false, tip: '💡 倒扣水杯可是最关键一步！' }] },
+          { label: '紧张心理', opts: [{ t: '怦怦直跳，生怕下一秒就会“水漫金山”', ok: true, tip: '✓ 过程与心理描写满分！' }, { t: '感觉有一点紧张', ok: false, tip: '💡 用“怦怦直跳、水漫金山”写活紧张感！' }, { t: '一点儿也不害怕', ok: false, tip: '💡 有点小紧张才更真实有趣哦！' }] }
+        ] }
+    ],
+    spells: [
+      { ctx: '当我缓缓松开按住卡纸的左手时，奇迹发生了！那张薄纸仿佛被施了定身术，%s，一滴水也没有漏下来！',
+        opts: [{ t: '牢牢地吸在杯口纹丝不动，把一整杯清水稳稳地托在了半空中', ok: true }, { t: '居然真的没有掉下来', ok: false }, { t: '沾上了很多水', ok: false }],
+        para: '当我缓缓松开按住卡纸的左手时，奇迹发生了！那张薄纸仿佛被施了定身术，牢牢地吸在杯口纹丝不动，把一整杯清水稳稳地托在了半空中，一滴水也没有漏下来！全班顿时爆发出阵阵惊叹！' },
+      { ctx: '老师微笑着揭晓了谜底：原来是看不见的%s，把纸片紧紧托住了！',
+        opts: [{ t: '大气压强像一只无形的巨人手掌，从下往上稳稳托住了整杯水', ok: true }, { t: '空气的力量帮了忙', ok: false }, { t: '纸片自己粘住了杯子', ok: false }] },
+      { ctx: '这次奇妙的小实验让我彻底爱上了科学，也让我懂得：%s！',
+        opts: [{ t: '生活中处处藏着神奇的奥秘，只要敢于动手探索，就能推开智慧的大门', ok: true }, { t: '科学课真有意思', ok: false }, { t: '回家我还要再试一次', ok: false }],
+        para: '老师微笑着揭晓了谜底：原来是看不见的大气压强像一只无形的巨人手掌，从下往上稳稳托住了整杯水！这次奇妙的小实验让我彻底爱上了科学，也让我懂得：生活中处处藏着神奇的奥秘，只要敢于动手探索，就能推开智慧的大门！' }
+    ]
+  }
+];
+
+// ============================================================================
+// 3. GAME STATE & PROGRESSIVE PARTY RECRUITMENT
+// ============================================================================
+let selectedHeroIdx = 0;
+let selectedQuestIdx = 0;
+let clearedQuests = JSON.parse(localStorage.getItem('xj_cleared_quests') || '[]');
+
 const STATE = {
   mode: 'title', // title | explore | dialog | battle | victory
   scene: 0,      // 0:Inn | 1:Town | 2:Bamboo | 3:Tower
+  heroName: '神笔少侠',
+  quest: ESSAY_QUESTS[0],
+  party: [],     // Starts with 1 hero! Recruits up to 4 via story!
+  unrecruited: [],
   lv: 1, xp: 0, nextXp: 60,
   hp: 120, maxHp: 120, mp: 60, maxMp: 60, atk: 28,
   gold: 50,
@@ -289,42 +536,63 @@ const STATE = {
   introDone: false,
 };
 
-// 4-Hero Caterpillar Party
 const HERO = { x: 640, y: 455, dir: 0, frame: 0, wt: 0, target: null };
 const PATH = [];
-const FOLLOWERS = [
-  { img: 'p1', x: 590, y: 475, dir: 0, frame: 0, wt: 0 },
-  { img: 'p2', x: 540, y: 495, dir: 0, frame: 0, wt: 0 },
-  { img: 'p3', x: 490, y: 515, dir: 0, frame: 0, wt: 0 },
-];
+const FOLLOWERS = []; // Populated dynamically as teammates join!
 
-// Ambient Particles
 const PARTICLES = Array.from({length: 36}, () => ({
   x: Math.random()*1280, y: Math.random()*720,
   vx: (Math.random()-0.5)*0.6, vy: -0.3 - Math.random()*0.6,
   r: 2 + Math.random()*3, ph: Math.random()*6.28
 }));
 
+// Render Title Screen Cards
+function renderTitleSelectors() {
+  const hg = document.getElementById('hero-grid');
+  hg.innerHTML = '';
+  HERO_ROSTER.forEach((h, i) => {
+    const d = document.createElement('div');
+    d.className = 'hero-card' + (i === selectedHeroIdx ? ' active' : '');
+    d.innerHTML = `<div class="hero-thumb" style="background-image:url('${IMG_FILES[h.img]}')"></div>
+      <div class="hero-meta"><b>${h.name}</b><span>${h.desc}</span></div>`;
+    d.onclick = () => {
+      selectedHeroIdx = i;
+      document.getElementById('name-input').value = h.name;
+      playSfx('boost');
+      renderTitleSelectors();
+    };
+    hg.appendChild(d);
+  });
+
+  const qg = document.getElementById('quest-grid');
+  qg.innerHTML = '';
+  document.getElementById('quest-progress').textContent = `已通关 ${clearedQuests.length} / ${ESSAY_QUESTS.length}`;
+  ESSAY_QUESTS.forEach((q, i) => {
+    const done = clearedQuests.includes(q.id);
+    const d = document.createElement('div');
+    d.className = 'quest-card' + (i === selectedQuestIdx ? ' active' : '');
+    d.innerHTML = `<span class="q-tag">${q.tag}</span>${done ? '<span class="q-done">✓ 已通关</span>' : ''}
+      <b>${q.title}</b><p>${q.desc}</p>`;
+    d.onclick = () => { selectedQuestIdx = i; playSfx('boost'); renderTitleSelectors(); };
+    qg.appendChild(d);
+  });
+}
+renderTitleSelectors();
+
 // ============================================================================
-// 3. SCENES, NPCS, CHESTS, PATROLLING MONSTERS & PORTALS
+// 4. SCENES, NPCS, CHESTS, PATROLLING MONSTERS & PORTALS
 // ============================================================================
 const SCENES = [
   {
-    id: 0, name: '余杭书香客栈', bg: 'map_inn',
+    id: 0, name: '余杭书香客栈', bg: 'map_inn', bgm: 'town',
     bounds: { x1: 230, x2: 1040, y1: 300, y2: 635 },
-    npcs: [
-      { id: 'innkeeper', name: '客栈掌柜娘', img: 'npc_inn', x: 430, y: 350, scrollIdx: 0 }
-    ],
-    chests: [
-      { id: 'inn_jar', label: '青花酒坛', x: 285, y: 420, reward: { herb: 2, gold: 30 }, msg: '翻查客栈墙角酒坛，意外找到【止血草×2】与【银两 30】！' }
-    ],
-    portals: [
-      { label: '推门前往【江南余杭古镇】', x: 640, y: 615, to: 1, tx: 960, ty: 440 }
-    ],
+    npcs: [{ id: 'innkeeper', name: '客栈掌柜娘', img: 'npc_inn', x: 430, y: 350, scrollIdx: 0 }],
+    chests: [{ id: 'inn_jar', label: '青花酒坛', x: 285, y: 420, reward: { herb: 2, gold: 30 }, msg: '翻查客栈墙角酒坛，意外找到【止血草×2】与【银两 30】！' }],
+    portals: [{ label: '前往【江南余杭古镇】', x: 640, y: 615, to: 1, tx: 960, ty: 440 }],
     monsters: []
   },
   {
-    id: 1, name: '江南余杭青石古镇', bg: 'map_town',
+    id: 1, name: '江南余杭青石古镇', bg: 'map_town', bgm: 'town',
     bounds: { x1: 120, x2: 1140, y1: 220, y2: 635 },
     npcs: [
       { id: 'sage', name: '古镇说书先生', img: 'npc_sage', x: 745, y: 435, scrollIdx: 1 },
@@ -336,20 +604,18 @@ const SCENES = [
     ],
     portals: [
       { label: '返回【余杭书香客栈】', x: 985, y: 390, to: 0, tx: 640, ty: 560 },
-      { label: '出镇前往【十里坡翠竹林】', x: 1110, y: 245, to: 2, tx: 220, ty: 580 }
+      { label: '前往【十里坡翠竹林】', x: 1110, y: 245, to: 2, tx: 220, ty: 580 }
     ],
     monsters: []
   },
   {
-    id: 2, name: '十里坡迷雾翠竹林', bg: 'map_bamboo',
+    id: 2, name: '十里坡迷雾翠竹林', bg: 'map_bamboo', bgm: 'bamboo',
     bounds: { x1: 110, x2: 1160, y1: 185, y2: 635 },
     npcs: [],
-    chests: [
-      { id: 'bamboo_shrine', label: '石灯暗格', x: 605, y: 335, reward: { herb: 2, ink: 1, gold: 50 }, msg: '轻推石灯青苔暗格，获得【止血草×2】【灵墨丹×1】与【银两 50】！' }
-    ],
+    chests: [{ id: 'bamboo_shrine', label: '石灯暗格', x: 605, y: 335, reward: { herb: 2, ink: 1, gold: 50 }, msg: '轻推石灯青苔暗格，获得【止血草×2】【灵墨丹×1】与【银两 50】！' }],
     portals: [
       { label: '返回【江南余杭古镇】', x: 160, y: 605, to: 1, tx: 1030, ty: 265 },
-      { label: '登阶前往【锁妖古塔灵坛】', x: 1120, y: 205, to: 3, tx: 370, ty: 550 }
+      { label: '登阶【锁妖古塔灵坛】', x: 1120, y: 205, to: 3, tx: 370, ty: 550 }
     ],
     monsters: [
       { id: 'm_wolf', name: '墨雾幽狼', img: 'mon_wolf', x: 485, y: 505, bx: 485, by: 505, range: 65, hp: 90, atk: 14, xp: 45, gold: 35, scrollIdx: 2 },
@@ -358,94 +624,26 @@ const SCENES = [
     ]
   },
   {
-    id: 3, name: '锁妖古塔 · 云巅八卦灵坛', bg: 'map_tower',
+    id: 3, name: '锁妖古塔 · 云巅八卦灵坛', bg: 'map_tower', bgm: 'bamboo',
     bounds: { x1: 250, x2: 1020, y1: 230, y2: 615 },
     npcs: [],
-    chests: [
-      { id: 'tower_chest', label: '古塔灵匣', x: 625, y: 255, reward: { herb: 3, ink: 2, gold: 60 }, msg: '开启灵坛古匣，获得决战补给【止血草×3】【灵墨丹×2】！' }
-    ],
-    portals: [
-      { label: '返回【十里坡翠竹林】', x: 355, y: 590, to: 2, tx: 1040, ty: 230 }
-    ],
+    chests: [{ id: 'tower_chest', label: '古塔灵匣', x: 625, y: 255, reward: { herb: 3, ink: 2, gold: 60 }, msg: '开启灵坛古匣，获得决战补给【止血草×3】【灵墨丹×2】！' }],
+    portals: [{ label: '返回【十里坡翠竹林】', x: 355, y: 590, to: 2, tx: 1040, ty: 230 }],
     monsters: [
-      { id: 'm_boss', name: '墨渊古树龙王', img: 'boss', x: 640, y: 390, bx: 640, by: 390, range: 0, hp: 220, atk: 24, xp: 200, gold: 200, isBoss: true, shield: 3, scrollIdx: 3 }
+      { id: 'm_boss', name: '墨渊古树龙王', img: 'boss', x: 640, y: 390, bx: 640, by: 390, range: 0, hp: 230, atk: 22, xp: 200, gold: 200, isBoss: true, shield: 3, scrollIdx: 3 }
     ]
   }
 ];
 
-// ============================================================================
-// 4. ESSAY SCROLL DATA (Coherent 400-Char Xianxia-Style Adventure Essay!)
-// ============================================================================
-const SCROLL_CLUES = [
-  {
-    speaker: '客栈掌柜娘', portrait: 'assets/sprites/npc_innkeeper.png',
-    intro: '少侠你可算醒了！十里坡妖雾四起，镇上流传的《夜游余杭古镇奇遇》第一卷被墨妖弄糊了，快帮婶婶补上最传神的开头好词，我便把传家神笔交给你！',
-    tpl: '傍晚时分，一场细雨悄然落在了余杭古镇。河畔的石拱桥在暖红灯笼的映照下%s，岸边垂柳随风轻摆，倒映在碧绿的河水中宛如%s，令人瞬间沉醉其中。',
-    steps: [
-      { label: '环境好词', opts: [
-        { t: '如梦似幻、古色古香', ok: true, tip: '✓ 掌柜娘拍手称赞：好一个“如梦似幻、古色古香”！' },
-        { t: '非常好看、很亮', ok: false, tip: '💡 掌柜娘笑道：太像流水账啦，换个有古镇画面的四字词！' },
-        { t: '黑漆漆啥也看不见', ok: false, tip: '💡 河畔挂满暖红灯笼呢，选出最唯美的描写吧！' }
-      ]},
-      { label: '比喻佳句', opts: [
-        { t: '一幅缓缓展开的江南水墨画卷', ok: true, tip: '✓ 获得【第一卷 · 开头灵笔残页】与银两 +40！推门去余杭古镇逛逛吧！' },
-        { t: '绿色的水里面有树', ok: false, tip: '💡 用“宛如……水墨画卷”做比喻，作文一下子就有仙气啦！' },
-        { t: '一条很普通的小河', ok: false, tip: '💡 试着把垂柳倒影比作一幅水墨画卷！' }
-      ]}
-    ]
-  },
-  {
-    speaker: '古镇说书先生', portrait: 'assets/sprites/npc_old_sage.png',
-    intro: '少侠留步！方才老夫见青衣妖风掠过古井，冲向了东边十里坡竹林。若能补全这第二卷【起因残页】，老夫便为你指明进山破妖之法！',
-    tpl: '推开客栈沉重的木门，一股淡淡的茶香与雨后青草气息%s。石桥旁说书先生展开一卷泛黄古图，纸页间竟在微光中%s，指引着我们踏上东边十里坡的探险之路。',
-    steps: [
-      { label: '感官动词', opts: [
-        { t: '迎面扑来，瞬间驱散了心头的倦意', ok: true, tip: '✓ 说书先生抚须赞叹：嗅觉与心情结合，妙极！' },
-        { t: '闻起来挺香的', ok: false, tip: '💡 用“迎面扑来”写活气息的流动感！' },
-        { t: '什么味道也没有', ok: false, tip: '💡 雨后古镇满是茶香与青草香哦！' }
-      ]},
-      { label: '神秘细节', opts: [
-        { t: '浮现出点点青金流光，仿佛在轻声召唤着少年侠客', ok: true, tip: '✓ 获得【第二卷 · 起因灵笔残页】！快去药铺买点补给，往东北出镇闯十里坡！' },
-        { t: '画着几条黑线', ok: false, tip: '💡 加点奇幻光影与拟人修辞，故事立刻扣人心弦！' },
-        { t: '被雨水淋湿了', ok: false, tip: '💡 选出最有仙剑奇遇氛围的描写吧！' }
-      ]}
-    ]
-  }
-];
-
-const SPELL_QUESTIONS = [
-  {
-    name: '御剑 · 万词破云诀',
-    ctx: '顺着青石山道深入十里坡竹林，脚边溪水潺潺，翠竹在晚风中%s。面对拦路的墨雾妖魔，我与三位伙伴毫不退缩，挥剑迎敌！',
-    opts: [
-      { t: '沙沙作响，犹如千百位青衣剑客齐声吟唱', ok: true },
-      { t: '风吹着竹子一直在晃', ok: false },
-      { t: '长得很高很绿', ok: false }
-    ],
-    scrollIdx: 2,
-    fullPara: '顺着青石山道深入十里坡竹林，脚边溪水潺潺，翠竹在晚风中沙沙作响，犹如千百位青衣剑客齐声吟唱。面对拦路的墨雾妖魔，我与青衣书生、斗笠剑客、提灯小妹默契配合，朗朗书声与璀璨剑光交织，一路过关斩将，终于登上了云雾缭绕的锁妖古塔灵坛！'
-  },
-  {
-    name: '神笔 · 龙吟破盾斩',
-    ctx: '面对盘踞在八卦灵坛上的墨渊古树龙王，我深吸一口气，%s，一道璀璨金光化作万道剑气直冲云霄！',
-    opts: [
-      { t: '稳稳举起神笔，手腕疾转，在空中凌空挥洒出苍劲有力的字迹', ok: true },
-      { t: '随便画了两下打中了它', ok: false },
-      { t: '吓得站在原地不敢动', ok: false }
-    ]
-  },
-  {
-    name: '四人合体 · 诗仙归元阵',
-    ctx: '当晨曦刺破锁妖塔顶的云海，妖雾尽散，我终于懂得：%s。这场宛如仙剑梦境般的古镇奇遇，将永远闪耀在我的成长记忆里！',
-    opts: [
-      { t: '只要用心观察世间的一草一木、一光一影，平淡的文字也能化作惊艳人心的画卷', ok: true },
-      { t: '今天玩得很开心，下次还来', ok: false },
-      { t: '终于打完怪兽可以回家了', ok: false }
-    ],
-    scrollIdx: 3,
-    fullPara: '面对盘踞在八卦灵坛上的墨渊古树龙王，我深吸一口气，稳稳举起神笔，手腕疾转，在空中凌空挥洒出苍劲有力的字迹，一道璀璨金光化作万道剑气直冲云霄！当晨曦刺破锁妖塔顶的云海，妖雾尽散，我终于懂得：只要用心观察世间的一草一木、一光一影，平淡的文字也能化作惊艳人心的画卷。这场宛如仙剑梦境般的古镇奇遇，将永远闪耀在我的成长记忆里！'
-  }
-];
+function recruitNextCompanion(reason) {
+  if (STATE.unrecruited.length === 0) return null;
+  const mate = STATE.unrecruited.shift();
+  STATE.party.push(mate);
+  FOLLOWERS.push({ img: mate.img, x: HERO.x - FOLLOWERS.length*38 - 38, y: HERO.y + 18, dir: HERO.dir, frame: 0, wt: 0 });
+  updateHud();
+  showToast(`★ 伙伴【${mate.name}】加入队伍！（${reason} · 习得专属仙术：${mate.spellName}）`);
+  return mate;
+}
 
 // ============================================================================
 // 5. INPUT & NAVIGATION
@@ -458,7 +656,11 @@ window.addEventListener('keydown', e => {
     if (e.code === 'Digit1') switchScene(0, 640, 460);
     if (e.code === 'Digit2') switchScene(1, 640, 480);
     if (e.code === 'Digit3') switchScene(2, 320, 540);
-    if (e.code === 'Digit4') switchScene(3, 460, 500);
+    if (e.code === 'Digit4') {
+      // Rally full 4-hero squad if jumping straight to Boss Altar for recording
+      while (STATE.unrecruited.length > 0) recruitNextCompanion('赶赴锁妖塔支援');
+      switchScene(3, 460, 500);
+    }
   }
 });
 window.addEventListener('keyup', e => { KEYS[e.code] = false; });
@@ -473,35 +675,38 @@ cv.addEventListener('pointerdown', e => {
     x: Math.max(sc.bounds.x1, Math.min(sc.bounds.x2, mx)),
     y: Math.max(sc.bounds.y1, Math.min(sc.bounds.y2, my))
   };
-  // If clicked near an interactive object and hero is close, trigger it
-  if (nearObj && Math.hypot(mx - nearObj.x, my - nearObj.y) < 70) triggerInteract();
+  if (nearObj && Math.hypot(mx - nearObj.x, my - nearObj.y) < 75) triggerInteract();
 });
 
 function startGame() {
+  const lead = Object.assign({}, HERO_ROSTER[selectedHeroIdx]);
+  const customName = document.getElementById('name-input').value.trim();
+  lead.name = customName || lead.name;
+  STATE.heroName = lead.name;
+  STATE.quest = ESSAY_QUESTS[selectedQuestIdx];
+  STATE.party = [lead];
+  STATE.unrecruited = HERO_ROSTER.filter((_, idx) => idx !== selectedHeroIdx).map(h => Object.assign({}, h));
+  FOLLOWERS.length = 0;
+
   document.getElementById('title-screen').style.display = 'none';
   document.getElementById('hud-top').style.display = 'flex';
   document.getElementById('toast').style.display = 'block';
-  BGM.play().catch(()=>{});
+  playBgm('town');
   playSfx('boost');
   STATE.mode = 'explore';
-  showZoneBanner(SCENES[0].name);
+  showZoneBanner(`${SCENES[0].name} · ${STATE.quest.title}`);
   updateHud();
-  // Trigger classic Xianjian Inn Opening Story Dialogue!
   setTimeout(() => {
     if (!STATE.introDone) {
       STATE.introDone = true;
-      openStoryIntro();
+      STATE.mode = 'dialog';
+      showDialog('客栈掌柜娘', 'assets/sprites/npc_innkeeper.png',
+        `“${STATE.heroName}快醒醒！妖魔卷走了【${STATE.quest.title}】的四卷灵笔残页！你如今孤身一人，先来柜台找婶婶领第一卷线索，沿途还能结识三位身怀绝技的江湖伙伴与你并肩作战！”`,
+        [{ text: '⚔ 领命出发！先找掌柜娘领取第一卷线索', fn: () => { closeDialog(); playSfx('boost'); } }],
+        '提示：走到掌柜娘身旁按 [E] 或直接点击对话；墙角青花酒坛还能翻出隐藏宝物！'
+      );
     }
-  }, 550);
-}
-
-function openStoryIntro() {
-  STATE.mode = 'dialog';
-  showDialog('客栈掌柜娘', 'assets/sprites/npc_innkeeper.png',
-    '“少侠快醒醒！昨夜十里坡妖雾弥漫，墨渊龙王竟把古镇四卷【神笔残页】卷走了！青衣书生、斗笠剑客和提灯小妹已在楼下候着，快先找婶婶拿【新手紫毫笔】和第一卷线索吧！”',
-    [{ text: '⚔ 领命！立刻出发探寻神笔残卷', fn: () => { closeDialog(); playSfx('boost'); } }],
-    '提示：走到掌柜娘身旁按 [E]（或直接点击）对话；墙角酒坛也能翻出隐藏宝物！'
-  );
+  }, 500);
 }
 
 function showZoneBanner(text) {
@@ -511,14 +716,12 @@ function showZoneBanner(text) {
   clearTimeout(b._t);
   b._t = setTimeout(() => { b.style.opacity = '0'; }, 2200);
 }
-
-function showToast(text) {
-  document.getElementById('toast').textContent = text;
-}
+function showToast(text) { document.getElementById('toast').textContent = text; }
 
 function updateHud() {
-  document.getElementById('loc-name').textContent = '★ ' + SCENES[STATE.scene].name;
-  document.getElementById('hud-lv').textContent = `Lv.${STATE.lv} 少侠`;
+  document.getElementById('loc-name').textContent = `★ ${SCENES[STATE.scene].name} ｜ ${STATE.quest.title}`;
+  document.getElementById('hud-party').textContent = `队伍 ${STATE.party.length}/4`;
+  document.getElementById('hud-lv').textContent = `Lv.${STATE.lv} ${STATE.heroName}`;
   document.getElementById('hud-hp').textContent = `气血 ${STATE.hp}/${STATE.maxHp}`;
   document.getElementById('hud-gold').textContent = `银两 ${STATE.gold}`;
   for (let i = 0; i < 4; i++) {
@@ -538,6 +741,7 @@ function switchScene(id, tx, ty) {
     PATH.length = 0;
     for (let i = 0; i < 60; i++) PATH.push({ x: tx - i*1.2, y: ty + i*0.6 });
     FOLLOWERS.forEach((f, idx) => { f.x = tx - (idx+1)*38; f.y = ty + (idx+1)*18; });
+    playBgm(SCENES[id].bgm);
     updateHud();
     showZoneBanner(SCENES[id].name);
     veil.style.opacity = '0';
@@ -545,7 +749,7 @@ function switchScene(id, tx, ty) {
 }
 
 // ============================================================================
-// 6. DIALOGUE, CLUES, CHESTS, SHOP & BAG
+// 6. DIALOGUE, CLUES (WITH BRIGHT CLICK HIGHLIGHT!), SHOP & BAG
 // ============================================================================
 function showDialog(speaker, portrait, text, opts, tip='') {
   document.getElementById('dialog-speaker').textContent = speaker;
@@ -558,7 +762,7 @@ function showDialog(speaker, portrait, text, opts, tip='') {
     const b = document.createElement('button');
     b.className = 'xj-btn';
     b.textContent = o.text;
-    b.onclick = o.fn;
+    b.onclick = () => o.fn(b);
     box.appendChild(b);
   }
   document.getElementById('dialog-overlay').style.display = 'flex';
@@ -570,37 +774,56 @@ function closeDialog() {
 
 function openClueFlow(clueIdx) {
   STATE.mode = 'dialog';
-  const c = SCROLL_CLUES[clueIdx];
+  const meta = clueIdx === 0
+    ? { sp: '客栈掌柜娘', pt: 'assets/sprites/npc_innkeeper.png', intro: `帮婶婶补全【${STATE.quest.title}】第一卷（开头描写），必有江湖奇缘相赠！` }
+    : { sp: '古镇说书先生', pt: 'assets/sprites/npc_old_sage.png', intro: `少侠请看这第二卷【${STATE.quest.title}】残页，补全高分细节便可再招一位侠客同行！` };
+  const c = STATE.quest.clues[clueIdx];
   if (STATE.scrolls[clueIdx]) {
-    showDialog(c.speaker, c.portrait, '这一卷灵笔残页已经完美补全啦！快去后面的场景闯荡吧！', [{ text: '继续冒险', fn: closeDialog }]);
+    showDialog(meta.sp, meta.pt, '这一卷灵笔残页已经完美补全啦！快去后面的场景闯荡吧！', [{ text: '继续冒险', fn: closeDialog }]);
     return;
   }
-  let step = 0, picks = ['', ''];
+  let step = 0, picks = ['', ''], locked = false;
   function renderStep() {
+    locked = false;
     const p0 = picks[0] ? `<span class="kw">${picks[0]}</span>` : '<span style="color:#6ee7ff">[ 待选好词 1 ]</span>';
     const p1 = picks[1] ? `<span class="kw">${picks[1]}</span>` : '<span style="color:#6ee7ff">[ 待选佳句 2 ]</span>';
-    const html = `<div style="margin-bottom:6px;color:#d6c9b4;font-size:13px;">${c.intro}</div>` +
+    const html = `<div style="margin-bottom:6px;color:#d6c9b4;font-size:13px;">${meta.intro}</div>` +
                  c.tpl.replace('%s', p0).replace('%s', p1);
     const st = c.steps[step];
     const opts = st.opts.map(o => ({
       text: `[${st.label}] ${o.t}`,
-      fn: () => {
+      fn: (btn) => {
+        if (locked) return;
         document.getElementById('dialog-tip').textContent = o.tip;
         if (o.ok) {
+          locked = true;
+          btn.classList.add('opt-picked-ok');
+          btn.textContent = '✓ 已选：' + o.t;
           playSfx('clue');
           picks[step] = o.t;
           STATE.gold += 20;
-          step++;
-          if (step >= 2) {
-            STATE.scrolls[clueIdx] = c.tpl.replace('%s', picks[0]).replace('%s', picks[1]);
-            updateHud();
-            showToast(`★ 成功收集第 ${clueIdx+1} 卷灵笔残页！银两 +40`);
-            setTimeout(closeDialog, 850);
-          } else renderStep();
-        } else playSfx('hit');
+          setTimeout(() => {
+            step++;
+            if (step >= 2) {
+              STATE.scrolls[clueIdx] = c.tpl.replace('%s', picks[0]).replace('%s', picks[1]);
+              const mate = recruitNextCompanion(clueIdx === 0 ? '客栈慕名同行' : '古镇仗义相助');
+              updateHud();
+              if (mate) {
+                showDialog(`★ 伙伴入队：${mate.name}`, IMG_FILES[mate.img].replace('4x4','').includes('4x4') ? 'assets/sprites/npc_old_sage.png' : 'assets/sprites/npc_old_sage.png',
+                  `【${mate.name}】抱拳道：“${STATE.heroName}文采绝伦！我愿加入队伍与你同闯十里坡与锁妖塔！”<br><span style="color:#7eeeff">解锁战斗专属仙术：${mate.spellName}（${mate.desc}）</span>`,
+                  [{ text: '⚔ 欢迎入队！继续江湖探险', fn: closeDialog }]
+                );
+              } else closeDialog();
+            } else renderStep();
+          }, 420);
+        } else {
+          btn.classList.add('opt-picked-bad');
+          playSfx('hit');
+          setTimeout(() => btn.classList.remove('opt-picked-bad'), 450);
+        }
       }
     }));
-    showDialog(c.speaker, c.portrait, html, opts, '深度思考（无倒计时）：选出最有画面感的词句补全残卷');
+    showDialog(meta.sp, meta.pt, html, opts, '深度思考（无倒计时）：点击选出最有画面感的高分词句');
   }
   renderStep();
 }
@@ -609,18 +832,18 @@ function openShopModal() {
   STATE.mode = 'dialog';
   function renderShop() {
     showDialog('余杭药铺掌柜', 'assets/sprites/npc_baker.png',
-      `欢迎光临余杭药铺！少侠当前持有 <b style="color:#ffe070">${STATE.gold} 两银子</b>，装备：【${STATE.weapon}】（攻击 ${STATE.atk}）。十里坡妖魔凶险，多备些良药吧！`,
+      `欢迎光临余杭药铺！少侠持有 <b style="color:#ffe070">${STATE.gold} 两银子</b>，当前神兵：【${STATE.weapon}】（攻击 ${STATE.atk}）。`,
       [
-        { text: '🧪 购买【止血草】（恢复 70 气血）—— 20 银两', fn: () => {
+        { text: '🧪 购买【止血草】（回血 +70）—— 20 银两', fn: () => {
           if (STATE.gold >= 20) { STATE.gold -= 20; STATE.bag.herb++; playSfx('clue'); updateHud(); renderShop(); }
           else document.getElementById('dialog-tip').textContent = '银两不足，去翻找宝箱或十里坡打小怪赚银子吧！';
         }},
-        { text: '💧 购买【灵墨丹】（恢复 35 真气）—— 25 银两', fn: () => {
+        { text: '💧 购买【灵墨丹】（回蓝 +35）—— 25 银两', fn: () => {
           if (STATE.gold >= 25) { STATE.gold -= 25; STATE.bag.ink++; playSfx('clue'); updateHud(); renderShop(); }
           else document.getElementById('dialog-tip').textContent = '银两不足哦！';
         }},
-        { text: '🖌 锻造神兵【青锋神笔】（攻击 +18）—— 60 银两', fn: () => {
-          if (STATE.weapon === '青锋神笔') { document.getElementById('dialog-tip').textContent = '少侠已经装备了【青锋神笔】啦！'; return; }
+        { text: '🖌 锻造神兵【青锋神笔】（全队攻击 +18）—— 60 银两', fn: () => {
+          if (STATE.weapon === '青锋神笔') { document.getElementById('dialog-tip').textContent = '已经装备【青锋神笔】啦！'; return; }
           if (STATE.gold >= 60) { STATE.gold -= 60; STATE.weapon = '青锋神笔'; STATE.atk += 18; playSfx('boost'); updateHud(); renderShop(); }
           else document.getElementById('dialog-tip').textContent = '还差一点银两，翻找柳下宝箱和瓦罐就能凑齐！';
         }},
@@ -635,10 +858,11 @@ function openShopModal() {
 function openBagModal() {
   if (STATE.mode !== 'explore') return;
   STATE.mode = 'dialog';
-  showDialog('少侠行囊与状态', 'assets/sprites/npc_old_sage.png',
-    `等级：<b>Lv.${STATE.lv}</b>（经验 ${STATE.xp}/${STATE.nextXp}）｜ 气血：<b>${STATE.hp}/${STATE.maxHp}</b> ｜ 真气：<b>${STATE.mp}/${STATE.maxMp}</b><br>` +
-    `神兵：<b>【${STATE.weapon}】</b>（攻击力 ${STATE.atk}）｜ 银两：<b>${STATE.gold} 两</b><br>` +
-    `已收集灵笔残卷：<b>${STATE.scrolls.filter(Boolean).length} / 4</b>`,
+  const members = STATE.party.map(m => `${m.name}(${m.spellName})`).join('、');
+  showDialog('少侠行囊与队伍', 'assets/sprites/npc_old_sage.png',
+    `当前卷宗：<b>${STATE.quest.title}</b>（${STATE.quest.tag}）<br>` +
+    `等级：<b>Lv.${STATE.lv}</b> ｜ 气血：<b>${STATE.hp}/${STATE.maxHp}</b> ｜ 真气：<b>${STATE.mp}/${STATE.maxMp}</b> ｜ 攻击：<b>${STATE.atk}</b><br>` +
+    `已入队伙伴（${STATE.party.length}/4）：<span style="color:#8de8ff">${members}</span>`,
     [
       { text: `🧪 服用止血草（剩余 ${STATE.bag.herb}，回血 +70）`, fn: () => {
         if (STATE.bag.herb > 0) { STATE.bag.herb--; STATE.hp = Math.min(STATE.maxHp, STATE.hp+70); playSfx('clue'); updateHud(); openBagModal(); }
@@ -652,11 +876,12 @@ function openBagModal() {
 }
 
 // ============================================================================
-// 7. TRUE XIANJIAN OBLIQUE 45° TURN-BASED BATTLE ENGINE
+// 7. FULL-PARTY ROTATING TURN BATTLE + DISTINCT HERO SKILLS + BOSS SHATTER!
 // ============================================================================
 let BT = null;
 const BT_FX = [];
 const BT_POPUPS = [];
+const BT_SHARDS = [];
 
 function startBattle(mon) {
   STATE.mode = 'battle';
@@ -664,50 +889,69 @@ function startBattle(mon) {
   document.getElementById('toast').style.display = 'none';
   document.getElementById('interact-btn').style.display = 'none';
   document.getElementById('bt-spell-modal').style.display = 'none';
+  playBgm(mon.isBoss ? 'boss' : 'battle');
 
   BT = {
     mon,
     hp: mon.hp, maxHp: mon.hp,
     shield: mon.shield || 0,
+    turnIdx: 0, // Rotates through all recruited party members!
     busy: false,
-    heroDash: 0,
-    enemyDash: 0,
-    enemyFlash: 0,
-    heroFlash: 0,
+    dashIdx: -1, dashAmt: 0,
+    enemyDash: 0, enemyFlash: 0, heroFlash: 0,
+    bossDissolve: 0, // 0 -> 1 fade/shatter animation on Boss defeat!
     shake: 0,
     spellIdx: mon.isBoss ? 1 : 0
   };
   document.getElementById('battle-ui').style.display = 'block';
   document.getElementById('bt-flee-btn').textContent = mon.isBoss ? '🛡 凝神回气' : '🏃 撤退';
-  updateBattleUi(`遭遇【${mon.name}】！可先用【剑斩】试探，或发动【仙术 · 万词诀】吟诵佳句打出 3 倍全屏剑阵暴击！`);
+  updateBattleUi(`遭遇【${mon.name}】！轮到【${STATE.party[0].name}】行动，可用普攻或发动专属仙术【${STATE.party[0].spellName}】！`);
   playSfx('boost');
 }
 
+function getActiveHero() { return STATE.party[BT.turnIdx % STATE.party.length]; }
+
 function updateBattleUi(logTxt) {
   if (!BT) return;
+  const act = getActiveHero();
   const sh = BT.shield > 0 ? '  |  护盾: ' + '◆ '.repeat(BT.shield) : '';
   document.getElementById('bt-enemy-name').textContent = `${BT.mon.name}${BT.mon.isBoss ? '（锁妖塔妖王）' : ''}`;
   document.getElementById('bt-enemy-hp').style.width = `${Math.max(0, BT.hp / BT.maxHp * 100)}%`;
   document.getElementById('bt-enemy-sub').textContent = `HP ${BT.hp} / ${BT.maxHp}${sh}`;
-  document.getElementById('bt-p0').textContent = `HP ${STATE.hp} | MP ${STATE.mp}`;
+
+  // Clear status badges (NO confusing red X!)
+  const pCard = document.getElementById('bt-party-card');
+  pCard.innerHTML = `<div style="font-size:11px;color:#ffd978;margin-bottom:4px;">全队气血 ${STATE.hp}/${STATE.maxHp} ｜ 真气 ${STATE.mp}/${STATE.maxMp}</div>` +
+    STATE.party.map((m, idx) => {
+      const isNow = idx === (BT.turnIdx % STATE.party.length);
+      return `<div class="bt-member ${isNow ? 'turn-now' : ''}">
+        <span style="color:${isNow ? '#ffe680' : '#e6decb'};font-weight:${isNow ? 'bold' : 'normal'}">${m.name}</span>
+        <span class="bt-badge ${isNow ? 'bt-badge-act' : 'bt-badge-wait'}">${isNow ? '✦ 行动中' : '待命'}</span>
+      </div>`;
+    }).join('') +
+    STATE.unrecruited.map(m => `<div class="bt-member"><span style="color:#7d8596">${m.name}</span><span class="bt-badge bt-badge-lock">未入队</span></div>`).join('');
+
+  document.getElementById('bt-log-title').textContent = `⚔ 仙剑回合制 · 当前行动：【${act.name}】`;
+  document.getElementById('bt-atk-btn').textContent = act.atkName;
+  document.getElementById('bt-spell-btn').textContent = act.spellName;
   document.getElementById('bt-herb-cnt').textContent = STATE.bag.herb;
   if (logTxt) document.getElementById('bt-log-text').textContent = logTxt;
 }
 
-function addPopup(x, y, txt, col) {
-  BT_POPUPS.push({ x, y, txt, col, life: 1.0 });
-}
+function addPopup(x, y, txt, col) { BT_POPUPS.push({ x, y, txt, col, life: 1.05 }); }
 
-function spawnSwordRain(tx, ty, count=14) {
+function spawnSkillVfx(type, tx, ty) {
+  const count = type === 'wind' ? 12 : 18;
   for (let i = 0; i < count; i++) {
+    const col = type === 'star' ? '#70f3ff' : (type === 'wind' ? '#ff9d5c' : (type === 'heal' ? '#6dffaa' : (i%2===0 ? '#ffe169' : '#66f2ff')));
     BT_FX.push({
-      type: 'sword',
+      type: type === 'wind' ? 'slash' : 'sword',
       x: tx + (Math.random()-0.5)*220,
-      y: ty - 260 - Math.random()*140,
+      y: type === 'wind' ? ty + (Math.random()-0.5)*110 : ty - 260 - Math.random()*140,
       tx: tx + (Math.random()-0.5)*160,
       ty: ty + (Math.random()-0.5)*90,
-      life: 0.55 + Math.random()*0.25,
-      col: i % 2 === 0 ? '#ffe169' : '#66f2ff'
+      life: 0.50 + Math.random()*0.25,
+      col
     });
   }
 }
@@ -715,74 +959,88 @@ function spawnSwordRain(tx, ty, count=14) {
 function btAttack() {
   if (!BT || BT.busy) return;
   BT.busy = true;
-  BT.heroDash = 1.0;
+  const act = getActiveHero();
+  BT.dashIdx = BT.turnIdx % STATE.party.length;
+  BT.dashAmt = 1.0;
   setTimeout(() => {
     playSfx('slash');
-    const dmg = Math.round(STATE.atk * (0.95 + Math.random()*0.2));
+    const dmg = Math.round(STATE.atk * (0.95 + Math.random()*0.22));
     BT.hp = Math.max(0, BT.hp - dmg);
-    BT.enemyFlash = 0.25;
-    BT.shake = 0.35;
+    BT.enemyFlash = 0.25; BT.shake = 0.35;
     BT_FX.push({ type: 'slash', x: 350, y: 360, life: 0.35, col: '#ffe278' });
     addPopup(350, 290, `-${dmg}`, '#ffe97d');
-    updateBattleUi(`神笔少侠冲锋施展【剑斩】，对【${BT.mon.name}】造成 ${dmg} 点伤害！`);
+    updateBattleUi(`【${act.name}】冲锋施展${act.atkName}，对【${BT.mon.name}】造成 ${dmg} 点伤害！`);
     setTimeout(() => {
-      BT.heroDash = 0;
+      BT.dashAmt = 0; BT.dashIdx = -1;
       if (BT.hp <= 0) finishBattleWin();
-      else enemyTurn();
-    }, 500);
+      else advanceTurn();
+    }, 520);
   }, 180);
 }
 
 function btOpenSpell() {
   if (!BT || BT.busy) return;
   if (STATE.mp < 15) {
-    updateBattleUi('真气不足（需要 15 MP）！可点击【凝神回气】恢复真气，或用普通【剑斩】攻击！');
+    updateBattleUi('真气不足（需要 15 MP）！可点击【凝神回气】恢复真气，或用普通攻击！');
     return;
   }
-  const q = SPELL_QUESTIONS[BT.spellIdx % SPELL_QUESTIONS.length];
-  document.getElementById('bt-spell-title').textContent = `✨ 施展仙术【${q.name}】—— 吟诵正确口诀触发全屏万剑暴击！`;
+  const act = getActiveHero();
+  const q = STATE.quest.spells[BT.spellIdx % STATE.quest.spells.length];
+  document.getElementById('bt-spell-title').textContent = `✨ 【${act.name}】施展 ${act.spellName} —— 吟诵高分佳句触发绝招！`;
   document.getElementById('bt-spell-ctx').innerHTML = q.ctx.replace('%s', '<span class="kw">______</span>');
   const box = document.getElementById('bt-spell-opts');
   box.innerHTML = '';
+  let picked = false;
   for (const o of q.opts) {
     const b = document.createElement('button');
     b.className = 'xj-btn';
     b.textContent = '  ✦ ' + o.t;
-    b.onclick = () => executeSpell(q, o);
+    b.onclick = () => {
+      if (picked) return;
+      picked = true;
+      b.classList.add(o.ok ? 'opt-picked-ok' : 'opt-picked-bad');
+      if (o.ok) b.textContent = '  ✓ 已选：' + o.t;
+      setTimeout(() => executeSpell(act, q, o), 360);
+    };
     box.appendChild(b);
   }
   document.getElementById('bt-spell-modal').style.display = 'block';
 }
 
-function executeSpell(q, opt) {
+function executeSpell(act, q, opt) {
   document.getElementById('bt-spell-modal').style.display = 'none';
   BT.busy = true;
   STATE.mp = Math.max(0, STATE.mp - 15);
   if (opt.ok) {
-    BT.heroDash = 1.0;
+    BT.dashIdx = BT.turnIdx % STATE.party.length;
+    BT.dashAmt = 1.0;
     playSfx('break');
-    spawnSwordRain(350, 360, 18);
-    const dmg = Math.round(STATE.atk * 3.1);
+    spawnSkillVfx(act.spellType, 350, 360);
+    const dmg = Math.round(STATE.atk * act.mult);
     BT.hp = Math.max(0, BT.hp - dmg);
-    if (BT.shield > 0) BT.shield--;
-    BT.enemyFlash = 0.4;
-    BT.shake = 0.9;
-    addPopup(350, 260, `暴击! -${dmg}`, '#66f2ff');
-    if (q.scrollIdx !== undefined && q.fullPara && !STATE.scrolls[q.scrollIdx]) {
-      STATE.scrolls[q.scrollIdx] = q.fullPara;
+    if (BT.shield > 0) BT.shield = Math.max(0, BT.shield - (act.shieldBreak || 1));
+    if (act.healAmt) {
+      STATE.hp = Math.min(STATE.maxHp, STATE.hp + act.healAmt);
+      STATE.mp = Math.min(STATE.maxMp, STATE.mp + 15);
+      addPopup(880, 310, `回春 +${act.healAmt}`, '#6dffaa');
     }
+    BT.enemyFlash = 0.45; BT.shake = 0.9;
+    addPopup(350, 255, `暴击! -${dmg}`, '#66f2ff');
+    const qIdx = BT.spellIdx % STATE.quest.spells.length;
+    if (qIdx === 0 && q.para && !STATE.scrolls[2]) STATE.scrolls[2] = q.para;
+    if (qIdx === 2 && q.para && !STATE.scrolls[3]) STATE.scrolls[3] = q.para;
     BT.spellIdx++;
-    updateBattleUi(`⚡【${q.name}】万剑齐发命中弱点！造成 ${dmg} 点巨额暴击伤害！`);
+    updateBattleUi(`⚡【${act.name}】发动${act.spellName}命中弱点！造成 ${dmg} 点暴击伤害！`);
     setTimeout(() => {
-      BT.heroDash = 0;
+      BT.dashAmt = 0; BT.dashIdx = -1;
       if (BT.hp <= 0) finishBattleWin();
-      else enemyTurn();
+      else advanceTurn();
     }, 850);
   } else {
     playSfx('hit');
     addPopup(860, 320, '走火入魔!', '#ff6666');
-    updateBattleUi('口诀略显流水账，仙术凝聚失败！小心妖魔趁机反击！');
-    setTimeout(enemyTurn, 650);
+    updateBattleUi('口诀略显平淡，仙术凝聚失败！妖魔趁机反击！');
+    setTimeout(enemyTurn, 620);
   }
 }
 
@@ -794,8 +1052,8 @@ function btUseHerb() {
   STATE.hp = Math.min(STATE.maxHp, STATE.hp + 70);
   playSfx('clue');
   addPopup(860, 320, '+70 气血', '#5ef29a');
-  updateBattleUi('服下【止血草】，气血瞬间恢复 70 点！');
-  setTimeout(enemyTurn, 600);
+  updateBattleUi('服下【止血草】，全队气血恢复 70 点！');
+  setTimeout(advanceTurn, 550);
 }
 
 function btDefendOrFlee() {
@@ -810,7 +1068,19 @@ function btDefendOrFlee() {
   playSfx('boost');
   addPopup(860, 320, '+25 真气', '#6ce8ff');
   updateBattleUi('全队凝神聚气，真气恢复 25 点！');
-  setTimeout(enemyTurn, 600);
+  setTimeout(advanceTurn, 550);
+}
+
+function advanceTurn() {
+  if (!BT) return;
+  BT.turnIdx++;
+  // After every 2 hero actions (or 1 if solo), enemy strikes back!
+  if (BT.turnIdx % Math.min(2, STATE.party.length) === 0) enemyTurn();
+  else {
+    BT.busy = false;
+    const nxt = getActiveHero();
+    updateBattleUi(`轮到【${nxt.name}】出手！可发动专属仙术【${nxt.spellName}】！`);
+  }
 }
 
 function enemyTurn() {
@@ -818,48 +1088,81 @@ function enemyTurn() {
   BT.enemyDash = 1.0;
   setTimeout(() => {
     playSfx('hit');
-    const dmg = Math.max(8, Math.round(BT.mon.atk * (0.85 + Math.random()*0.3)));
+    const dmg = Math.max(8, Math.round(BT.mon.atk * (0.85 + Math.random()*0.28)));
     STATE.hp = Math.max(15, STATE.hp - dmg);
-    BT.heroFlash = 0.3;
-    BT.shake = 0.5;
+    BT.heroFlash = 0.3; BT.shake = 0.5;
     BT_FX.push({ type: 'slash', x: 860, y: 390, life: 0.35, col: '#ff5263' });
     addPopup(860, 310, `-${dmg}`, '#ff5e6c');
-    updateBattleUi(`【${BT.mon.name}】扑击反攻，造成 ${dmg} 点伤害！轮到我方回合！`);
     setTimeout(() => {
       BT.enemyDash = 0;
       BT.busy = false;
+      const nxt = getActiveHero();
+      updateBattleUi(`【${BT.mon.name}】反击造成 ${dmg} 伤害！轮到【${nxt.name}】行动！`);
     }, 450);
   }, 220);
 }
 
 function finishBattleWin() {
-  playSfx('victory');
+  playSfx('break');
+  playBgm('win');
   const m = BT.mon;
   STATE.defeatedMons[m.id] = true;
   STATE.gold += m.gold;
   STATE.xp += m.xp;
+
+  // Trigger dramatic 0.9s Boss/Monster Shatter & Pixel Dissolve Animation!
+  BT.bossDissolve = 0.01;
+  BT.shake = 1.2;
+  for (let i = 0; i < (m.isBoss ? 38 : 18); i++) {
+    BT_SHARDS.push({
+      x: 350 + (Math.random()-0.5)*140,
+      y: 350 + (Math.random()-0.5)*140,
+      vx: (Math.random()-0.5)*360,
+      vy: -140 - Math.random()*240,
+      sz: 6 + Math.random()*9,
+      col: i % 2 === 0 ? '#66f2ff' : '#ffe270',
+      life: 1.0
+    });
+  }
+
   let lvMsg = '';
   if (STATE.xp >= STATE.nextXp) {
-    STATE.lv++;
-    STATE.xp -= STATE.nextXp;
-    STATE.nextXp = Math.round(STATE.nextXp * 1.5);
-    STATE.maxHp += 25; STATE.hp = STATE.maxHp;
-    STATE.maxMp += 15; STATE.mp = STATE.maxMp;
-    STATE.atk += 8;
-    lvMsg = ` ★ 升级至 Lv.${STATE.lv}（全属性大幅提升！）`;
+    STATE.lv++; STATE.xp -= STATE.nextXp; STATE.nextXp = Math.round(STATE.nextXp * 1.5);
+    STATE.maxHp += 25; STATE.hp = STATE.maxHp; STATE.maxMp += 15; STATE.mp = STATE.maxMp; STATE.atk += 8;
+    lvMsg = ` ★ 升级至 Lv.${STATE.lv}！`;
   }
-  if (m.scrollIdx === 2 && !STATE.scrolls[2]) STATE.scrolls[2] = SPELL_QUESTIONS[0].fullPara;
+  if (m.scrollIdx === 2 && !STATE.scrolls[2]) STATE.scrolls[2] = STATE.quest.spells[0].para;
+
   if (m.isBoss) {
-    if (!STATE.scrolls[0]) STATE.scrolls[0] = SCROLL_CLUES[0].tpl.replace('%s', SCROLL_CLUES[0].steps[0].opts[0].t).replace('%s', SCROLL_CLUES[0].steps[1].opts[0].t);
-    if (!STATE.scrolls[1]) STATE.scrolls[1] = SCROLL_CLUES[1].tpl.replace('%s', SCROLL_CLUES[1].steps[0].opts[0].t).replace('%s', SCROLL_CLUES[1].steps[1].opts[0].t);
-    if (!STATE.scrolls[2]) STATE.scrolls[2] = SPELL_QUESTIONS[0].fullPara;
-    if (!STATE.scrolls[3]) STATE.scrolls[3] = SPELL_QUESTIONS[2].fullPara;
-    updateBattleUi(`★ 斩杀【墨渊古树龙王】！四卷灵笔残页彻底重聚！`);
-    setTimeout(showVictoryEssay, 1000);
+    const q = STATE.quest;
+    if (!STATE.scrolls[0]) STATE.scrolls[0] = q.clues[0].tpl.replace('%s', q.clues[0].steps[0].opts[0].t).replace('%s', q.clues[0].steps[1].opts[0].t);
+    if (!STATE.scrolls[1]) STATE.scrolls[1] = q.clues[1].tpl.replace('%s', q.clues[1].steps[0].opts[0].t).replace('%s', q.clues[1].steps[1].opts[0].t);
+    if (!STATE.scrolls[2]) STATE.scrolls[2] = q.spells[0].para;
+    if (!STATE.scrolls[3]) STATE.scrolls[3] = q.spells[2].para;
+    if (!clearedQuests.includes(q.id)) {
+      clearedQuests.push(q.id);
+      localStorage.setItem('xj_cleared_quests', JSON.stringify(clearedQuests));
+    }
+    updateBattleUi(`★ 斩杀【${m.name}】！妖魔碎裂消散，四卷灵笔残页彻底重聚！`);
+    setTimeout(showVictoryEssay, 1150);
     return;
   }
-  updateBattleUi(`★ 战斗胜利！获得经验 +${m.xp}、银两 +${m.gold}${lvMsg}`);
-  setTimeout(() => exitBattle(`击败【${m.name}】！经验 +${m.xp}，银两 +${m.gold}${lvMsg}`), 1200);
+
+  updateBattleUi(`★ 战斗胜利！经验 +${m.xp}、银两 +${m.gold}${lvMsg}`);
+  setTimeout(() => {
+    exitBattle(`击败【${m.name}】！经验 +${m.xp}，银两 +${m.gold}${lvMsg}`);
+    // Recruit final teammate on first wild battle victory in Bamboo Trail!
+    if (STATE.unrecruited.length > 0) {
+      const mate = recruitNextCompanion('十里坡获救同行');
+      if (mate) {
+        STATE.mode = 'dialog';
+        showDialog(`★ 伙伴入队：${mate.name}`, 'assets/sprites/npc_innkeeper.png',
+          `【${mate.name}】欣喜道：“多谢 ${STATE.heroName} 击退妖魔！我愿随你共闯锁妖古塔！”<br><span style="color:#7eeeff">解锁战斗专属仙术：${mate.spellName}（${mate.desc}）</span>`,
+          [{ text: '⚔ 全员集结！剑指锁妖古塔！', fn: closeDialog }]
+        );
+      }
+    }
+  }, 1100);
 }
 
 function exitBattle(toastMsg) {
@@ -868,12 +1171,13 @@ function exitBattle(toastMsg) {
   document.getElementById('battle-ui').style.display = 'none';
   document.getElementById('hud-top').style.display = 'flex';
   document.getElementById('toast').style.display = 'block';
+  playBgm(SCENES[STATE.scene].bgm);
   updateHud();
   showToast(toastMsg);
 }
 
 // ============================================================================
-// 8. VICTORY 400-CHAR ESSAY + READ ALOUD
+// 8. VICTORY 400-CHAR ESSAY + TTS WITH AUTO BGM DUCKING!
 // ============================================================================
 function showVictoryEssay() {
   BT = null;
@@ -881,23 +1185,33 @@ function showVictoryEssay() {
   document.getElementById('battle-ui').style.display = 'none';
   const full = STATE.scrolls.map(p => '　　' + p).join('<br><br>');
   const plain = STATE.scrolls.join('\n');
-  document.getElementById('essay-meta').textContent = `侠客等级：Lv.${STATE.lv} ｜ 获得银两：${STATE.gold} 两 ｜ 全文约 ${plain.length} 字（自动融合开头、起因、高潮与结尾）`;
+  document.getElementById('essay-title').textContent = `★ 斩妖凯旋！400 字高分范文${STATE.quest.title}已自动成卷！`;
+  document.getElementById('essay-meta').textContent = `写作手法：${STATE.quest.tag} ｜ 侠客：${STATE.heroName} Lv.${STATE.lv} ｜ 全文约 ${plain.length} 字`;
   document.getElementById('essay-scroll').innerHTML = full;
   document.getElementById('essay-modal').style.display = 'flex';
 }
+
 function readEssayAloud() {
   if (!window.speechSynthesis) return;
   window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance('夜游余杭古镇奇遇。' + STATE.scrolls.join(' '));
+  duckBgm(true); // Smoothly duck BGM to ~20% so TTS voice is crystal-clear!
+  const btn = document.getElementById('tts-btn');
+  btn.textContent = '🔊 正在朗读中（配乐已自动压低）...';
+  const u = new SpeechSynthesisUtterance(STATE.quest.title + '。' + STATE.scrolls.join(' '));
   u.lang = 'zh-CN'; u.rate = 0.96;
+  u.onend = u.onerror = () => {
+    duckBgm(false);
+    btn.textContent = '🔊 重新朗读范文（自动压低配乐）';
+  };
   window.speechSynthesis.speak(u);
 }
+
 function copyEssay() {
-  navigator.clipboard?.writeText('《夜游余杭古镇奇遇》\n\n' + STATE.scrolls.map(p => '    ' + p).join('\n')).then(() => alert('完整 400 字高分范文已复制到剪贴板！'));
+  navigator.clipboard?.writeText(`${STATE.quest.title}\n\n` + STATE.scrolls.map(p => '    ' + p).join('\n')).then(() => alert('完整 400 字高分范文已复制到剪贴板！'));
 }
 
 // ============================================================================
-// 9. EXPLORATION INTERACTION & MAIN LOOP (60 FPS)
+// 9. EXPLORATION INTERACTION & MAIN LOOP (WITH CARVED WOOD PLAQUE LABELS!)
 // ============================================================================
 let nearObj = null;
 function triggerInteract() {
@@ -932,10 +1246,8 @@ function loop(now) {
 }
 
 function update(dt, t) {
-  // Particles
   for (const p of PARTICLES) {
-    p.x += p.vx + Math.sin(t + p.ph)*0.3;
-    p.y += p.vy;
+    p.x += p.vx + Math.sin(t + p.ph)*0.3; p.y += p.vy;
     if (p.y < -10) { p.y = 730; p.x = Math.random()*1280; }
     if (p.x < -10) p.x = 1290;
     if (p.x > 1290) p.x = -10;
@@ -961,15 +1273,11 @@ function update(dt, t) {
       HERO.y = Math.max(sc.bounds.y1, Math.min(sc.bounds.y2, HERO.y + (dy/len)*sp));
       if (Math.abs(dx) > Math.abs(dy)) HERO.dir = dx > 0 ? 2 : 1;
       else HERO.dir = dy > 0 ? 0 : 3;
-      HERO.wt += dt * 9;
-      HERO.frame = Math.floor(HERO.wt) % 4;
+      HERO.wt += dt * 9; HERO.frame = Math.floor(HERO.wt) % 4;
       PATH.unshift({ x: HERO.x, y: HERO.y });
       if (PATH.length > 70) PATH.pop();
-    } else {
-      HERO.frame = 0;
-    }
+    } else HERO.frame = 0;
 
-    // 4-Hero Caterpillar Walk with Real 4-Dir Turning!
     const lags = [14, 28, 42];
     FOLLOWERS.forEach((f, i) => {
       const pt = PATH[Math.min(lags[i], PATH.length - 1)];
@@ -978,47 +1286,32 @@ function update(dt, t) {
         if (Math.hypot(fx, fy) > 4) {
           if (Math.abs(fx) > Math.abs(fy)) f.dir = fx > 0 ? 2 : 1;
           else f.dir = fy > 0 ? 0 : 3;
-          f.wt += dt * 9;
-          f.frame = Math.floor(f.wt) % 4;
-          f.x += fx * Math.min(1, dt * 10);
-          f.y += fy * Math.min(1, dt * 10);
+          f.wt += dt * 9; f.frame = Math.floor(f.wt) % 4;
+          f.x += fx * Math.min(1, dt * 10); f.y += fy * Math.min(1, dt * 10);
         } else f.frame = 0;
       }
     });
 
-    // Patrolling Field Monsters & Direct Contact Encounter!
     for (const m of sc.monsters) {
       if (STATE.defeatedMons[m.id]) continue;
       if (!m.isBoss) {
         m.x = m.bx + Math.sin(t * 1.4 + m.by) * m.range;
-        if (Math.hypot(HERO.x - m.x, HERO.y - m.y) < 52) {
-          startBattle(m);
-          return;
-        }
+        if (Math.hypot(HERO.x - m.x, HERO.y - m.y) < 52) { startBattle(m); return; }
       }
     }
 
-    // Proximity Check
     nearObj = null;
     for (const n of sc.npcs) {
-      if (Math.hypot(HERO.x - n.x, HERO.y - n.y) < 90) {
-        nearObj = { kind: 'npc', x: n.x, y: n.y, label: `与【${n.name}】对话`, ref: n }; break;
-      }
+      if (Math.hypot(HERO.x - n.x, HERO.y - n.y) < 90) { nearObj = { kind: 'npc', x: n.x, y: n.y, label: `与【${n.name}】对话`, ref: n }; break; }
     }
     if (!nearObj) for (const c of sc.chests) {
-      if (!STATE.openedChests[c.id] && Math.hypot(HERO.x - c.x, HERO.y - c.y) < 75) {
-        nearObj = { kind: 'chest', x: c.x, y: c.y, label: `搜查【${c.label}】`, ref: c }; break;
-      }
+      if (!STATE.openedChests[c.id] && Math.hypot(HERO.x - c.x, HERO.y - c.y) < 75) { nearObj = { kind: 'chest', x: c.x, y: c.y, label: `搜查【${c.label}】`, ref: c }; break; }
     }
     if (!nearObj) for (const m of sc.monsters) {
-      if (m.isBoss && !STATE.defeatedMons[m.id] && Math.hypot(HERO.x - m.x, HERO.y - m.y) < 140) {
-        nearObj = { kind: 'boss', x: m.x, y: m.y, label: `决战【${m.name}】`, ref: m }; break;
-      }
+      if (m.isBoss && !STATE.defeatedMons[m.id] && Math.hypot(HERO.x - m.x, HERO.y - m.y) < 140) { nearObj = { kind: 'boss', x: m.x, y: m.y, label: `决战【${m.name}】`, ref: m }; break; }
     }
     if (!nearObj) for (const p of sc.portals) {
-      if (Math.hypot(HERO.x - p.x, HERO.y - p.y) < 75) {
-        nearObj = { kind: 'portal', x: p.x, y: p.y, label: p.label, ref: p }; break;
-      }
+      if (Math.hypot(HERO.x - p.x, HERO.y - p.y) < 75) { nearObj = { kind: 'portal', x: p.x, y: p.y, label: p.label, ref: p }; break; }
     }
     const ib = document.getElementById('interact-btn');
     if (nearObj) { ib.textContent = `[ 按 E / 点击 ] ${nearObj.label}`; ib.style.display = 'block'; }
@@ -1029,22 +1322,36 @@ function update(dt, t) {
     if (BT.enemyFlash > 0) BT.enemyFlash -= dt;
     if (BT.heroFlash > 0) BT.heroFlash -= dt;
     if (BT.shake > 0) BT.shake = Math.max(0, BT.shake - dt * 2.5);
+    if (BT.bossDissolve > 0 && BT.bossDissolve < 1) BT.bossDissolve = Math.min(1, BT.bossDissolve + dt * 1.15);
   }
-  for (let i = BT_FX.length - 1; i >= 0; i--) {
-    BT_FX[i].life -= dt;
-    if (BT_FX[i].life <= 0) BT_FX.splice(i, 1);
-  }
-  for (let i = BT_POPUPS.length - 1; i >= 0; i--) {
-    BT_POPUPS[i].life -= dt;
-    BT_POPUPS[i].y -= dt * 48;
-    if (BT_POPUPS[i].life <= 0) BT_POPUPS.splice(i, 1);
+  for (let i = BT_FX.length - 1; i >= 0; i--) { BT_FX[i].life -= dt; if (BT_FX[i].life <= 0) BT_FX.splice(i, 1); }
+  for (let i = BT_POPUPS.length - 1; i >= 0; i--) { BT_POPUPS[i].life -= dt; BT_POPUPS[i].y -= dt * 48; if (BT_POPUPS[i].life <= 0) BT_POPUPS.splice(i, 1); }
+  for (let i = BT_SHARDS.length - 1; i >= 0; i--) {
+    const s = BT_SHARDS[i];
+    s.x += s.vx * dt; s.y += s.vy * dt; s.vy += 420 * dt; s.life -= dt * 1.1;
+    if (s.life <= 0) BT_SHARDS.splice(i, 1);
   }
 }
 
-function draw4x4(imgKey, x, y, dir, frame, size=76) {
+function drawPlaque(text, x, y, textCol='#fff2c6', borderCol='#d4af66') {
+  ctx.save();
+  ctx.font = 'bold 13px "Microsoft YaHei"';
+  const tw = ctx.measureText(text).width;
+  const pw = tw + 16, ph = 22;
+  ctx.fillStyle = 'rgba(26,17,12,0.88)';
+  ctx.strokeStyle = borderCol;
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.roundRect(x - pw/2, y - ph + 4, pw, ph, 5);
+  ctx.fill(); ctx.stroke();
+  ctx.fillStyle = textCol; ctx.textAlign = 'center';
+  ctx.fillText(text, x, y);
+  ctx.restore();
+}
+
+function draw4x4(imgKey, x, y, dir, frame, size=78) {
   const im = IMGS[imgKey];
   if (!im || !im.complete) return;
-  // Soft oval shadow
   ctx.fillStyle = 'rgba(0,0,0,0.38)';
   ctx.beginPath(); ctx.ellipse(x, y + 2, size*0.26, size*0.11, 0, 0, Math.PI*2); ctx.fill();
   const cw = im.width / 4, ch = im.height / 4;
@@ -1060,35 +1367,55 @@ function render(t) {
     const bg = IMGS.bg_battle;
     if (bg.complete) ctx.drawImage(bg, 0, 0, 1280, 720);
 
-    // Left Enemy / Boss
-    const ex = 350 + BT.enemyDash * 160;
-    const ey = 415 + Math.sin(t * 2.8) * 6;
-    const eImg = IMGS[BT.mon.img];
-    const esize = BT.mon.isBoss ? 290 : 175;
-    ctx.fillStyle = 'rgba(0,0,0,0.42)';
-    ctx.beginPath(); ctx.ellipse(ex, ey + 10, esize*0.36, esize*0.12, 0, 0, Math.PI*2); ctx.fill();
-    if (eImg && eImg.complete) {
+    // Left Enemy / Boss (With Smooth Shatter & Dissolve Animation!)
+    if (BT.bossDissolve < 1) {
+      const ex = 350 + BT.enemyDash * 160 + (BT.bossDissolve > 0 ? (Math.random()-0.5)*18 : 0);
+      const ey = 415 + Math.sin(t * 2.8) * 6 - BT.bossDissolve * 35;
+      const eImg = IMGS[BT.mon.img];
+      const esize = BT.mon.isBoss ? 290 : 175;
       ctx.save();
-      if (BT.enemyFlash > 0) ctx.filter = 'brightness(2.5) saturate(2)';
-      ctx.drawImage(eImg, ex - esize/2, ey - esize + 25, esize, esize);
+      ctx.globalAlpha = Math.max(0, 1 - BT.bossDissolve);
+      ctx.fillStyle = 'rgba(0,0,0,0.42)';
+      ctx.beginPath(); ctx.ellipse(ex, ey + 10, esize*0.36, esize*0.12, 0, 0, Math.PI*2); ctx.fill();
+      if (eImg && eImg.complete) {
+        if (BT.enemyFlash > 0 || BT.bossDissolve > 0) ctx.filter = 'brightness(2.6) saturate(1.8)';
+        ctx.drawImage(eImg, ex - esize/2, ey - esize + 25, esize, esize);
+      }
       ctx.restore();
     }
 
-    // Right 4-Hero Oblique Staggered Formation Facing LEFT (dir=1)!
-    const hx = 860 - BT.heroDash * 260, hy = 410;
-    // Glowing golden ring beneath active hero
-    ctx.strokeStyle = 'rgba(255,224,102,0.85)'; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.ellipse(hx, hy + 4, 34, 14, 0, 0, Math.PI*2); ctx.stroke();
+    // Exploding Boss Crystal Shards
+    for (const s of BT_SHARDS) {
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, s.life);
+      ctx.fillStyle = s.col; ctx.shadowColor = s.col; ctx.shadowBlur = 10;
+      ctx.fillRect(s.x - s.sz/2, s.y - s.sz/2, s.sz, s.sz);
+      ctx.restore();
+    }
 
-    ctx.save();
-    if (BT.heroFlash > 0) ctx.filter = 'brightness(2.2) hue-rotate(-30deg)';
-    draw4x4('p2', 965, 365, 1, 0, 88);
-    draw4x4('hero', hx, hy, 1, BT.heroDash > 0 ? 1 : 0, 96);
-    draw4x4('p1', 945, 455, 1, 0, 88);
-    draw4x4('p3', 1035, 420, 1, 0, 88);
-    ctx.restore();
+    // Right Recruited Party in Staggered Oblique Formation Facing LEFT!
+    const slots = [
+      { x: 860, y: 410, sz: 96 },
+      { x: 965, y: 365, sz: 88 },
+      { x: 945, y: 455, sz: 88 },
+      { x: 1035, y: 420, sz: 88 },
+    ];
+    const activeIdx = BT.turnIdx % STATE.party.length;
+    const renderOrder = STATE.party.map((m, idx) => ({ m, idx, sl: slots[idx] })).sort((a, b) => a.sl.y - b.sl.y);
+    for (const item of renderOrder) {
+      const dashX = (BT.dashIdx === item.idx) ? -BT.dashAmt * 260 : 0;
+      const px = item.sl.x + dashX, py = item.sl.y;
+      if (item.idx === activeIdx && BT.bossDissolve === 0) {
+        ctx.strokeStyle = 'rgba(255,224,102,0.92)'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.ellipse(px, py + 4, 34, 14, 0, 0, Math.PI*2); ctx.stroke();
+      }
+      ctx.save();
+      if (BT.heroFlash > 0) ctx.filter = 'brightness(2.1) hue-rotate(-30deg)';
+      draw4x4(item.m.img, px, py, 1, BT.dashIdx === item.idx ? 1 : 0, item.sl.sz);
+      ctx.restore();
+    }
 
-    // Sword Rain & Slash FX
+    // Skill VFX
     for (const fx of BT_FX) {
       ctx.save();
       ctx.strokeStyle = fx.col; ctx.shadowColor = fx.col; ctx.shadowBlur = 16;
@@ -1096,7 +1423,7 @@ function render(t) {
         ctx.lineWidth = 8;
         ctx.beginPath(); ctx.moveTo(fx.x - 75, fx.y - 65); ctx.lineTo(fx.x + 75, fx.y + 65); ctx.stroke();
         ctx.beginPath(); ctx.moveTo(fx.x + 75, fx.y - 65); ctx.lineTo(fx.x - 75, fx.y + 65); ctx.stroke();
-      } else if (fx.type === 'sword') {
+      } else {
         const p = 1 - fx.life / 0.7;
         const cx = fx.x + (fx.tx - fx.x) * Math.min(1, p*1.4);
         const cy = fx.y + (fx.ty - fx.y) * Math.min(1, p*1.4);
@@ -1106,11 +1433,9 @@ function render(t) {
       ctx.restore();
     }
 
-    // Floating Damage Numbers
     for (const pop of BT_POPUPS) {
       ctx.save();
-      ctx.font = 'bold 38px "Microsoft YaHei"';
-      ctx.textAlign = 'center';
+      ctx.font = 'bold 38px "Microsoft YaHei"'; ctx.textAlign = 'center';
       ctx.strokeStyle = '#000'; ctx.lineWidth = 6; ctx.strokeText(pop.txt, pop.x, pop.y);
       ctx.fillStyle = pop.col; ctx.fillText(pop.txt, pop.x, pop.y);
       ctx.restore();
@@ -1119,45 +1444,38 @@ function render(t) {
     return;
   }
 
-  // Explore / Title Scene Render
+  // Explore / Title Map Render
   const sc = SCENES[STATE.scene];
   const bg = IMGS[sc.bg];
   if (bg && bg.complete) ctx.drawImage(bg, 0, 0, 1280, 720);
 
-  // Portals (Soft glowing Xianjian floor runes)
   for (const p of sc.portals) {
     ctx.save();
     ctx.strokeStyle = `rgba(105,235,255,${0.55 + Math.sin(t*4)*0.3})`;
     ctx.lineWidth = 3;
     ctx.beginPath(); ctx.ellipse(p.x, p.y, 26, 12, 0, 0, Math.PI*2); ctx.stroke();
-    ctx.fillStyle = 'rgba(255,240,180,0.92)';
-    ctx.font = 'bold 13px "Microsoft YaHei"'; ctx.textAlign = 'center';
-    ctx.fillText('✦ ' + p.label, p.x, p.y - 18);
     ctx.restore();
+    drawPlaque('✦ ' + p.label, p.x, p.y - 18, '#aef4ff', '#5ec8e8');
   }
 
-  // Unopened Chests / Hidden Jars (Pulsing Golden Sparkle)
   for (const c of sc.chests) {
     if (STATE.openedChests[c.id]) continue;
     const g = 7 + Math.sin(t * 5) * 3;
     ctx.save();
-    ctx.fillStyle = 'rgba(255,222,95,0.88)';
-    ctx.shadowColor = '#ffd24c'; ctx.shadowBlur = 14;
+    ctx.fillStyle = 'rgba(255,222,95,0.88)'; ctx.shadowColor = '#ffd24c'; ctx.shadowBlur = 14;
     ctx.beginPath(); ctx.arc(c.x, c.y - 14, g, 0, Math.PI*2); ctx.fill();
-    ctx.fillStyle = '#fff5cc'; ctx.font = '12px "Microsoft YaHei"'; ctx.textAlign = 'center';
-    ctx.fillText('✦ ' + c.label, c.x, c.y - 28);
     ctx.restore();
+    drawPlaque('✦ ' + c.label, c.x, c.y - 30, '#ffe896', '#d4af66');
   }
 
-  // Y-Sorted Entities (NPCs, Monsters, 4-Hero Party!)
+  const leadImg = STATE.party[0] ? STATE.party[0].img : 'hero';
   const drawList = [];
   for (const n of sc.npcs) drawList.push({ y: n.y, fn: () => {
     const im = IMGS[n.img];
     ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.beginPath(); ctx.ellipse(n.x, n.y+2, 22, 9, 0, 0, Math.PI*2); ctx.fill();
-    if (im && im.complete) ctx.drawImage(im, n.x - 36, n.y - 72, 72, 72);
-    ctx.fillStyle = '#ffe588'; ctx.font = 'bold 13px "Microsoft YaHei"'; ctx.textAlign = 'center';
+    if (im && im.complete) ctx.drawImage(im, n.x - 26, n.y - 70, 52, 70);
     const tag = (n.scrollIdx !== undefined && !STATE.scrolls[n.scrollIdx]) ? '❗ ' : '';
-    ctx.fillText(tag + n.name, n.x, n.y - 78);
+    drawPlaque(tag + n.name, n.x, n.y - 78, '#ffe68c', '#d4af66');
   }});
   for (const m of sc.monsters) {
     if (STATE.defeatedMons[m.id]) continue;
@@ -1167,17 +1485,14 @@ function render(t) {
       const bob = Math.sin(t * 3 + m.bx) * 4;
       ctx.fillStyle = 'rgba(0,0,0,0.42)'; ctx.beginPath(); ctx.ellipse(m.x, m.y+4, sz*0.32, sz*0.12, 0, 0, Math.PI*2); ctx.fill();
       if (im && im.complete) ctx.drawImage(im, m.x - sz/2, m.y - sz + 12 + bob, sz, sz);
-      ctx.fillStyle = m.isBoss ? '#6ef2ff' : '#ff9494';
-      ctx.font = 'bold 13px "Microsoft YaHei"'; ctx.textAlign = 'center';
-      ctx.fillText('⚔ ' + m.name, m.x, m.y - sz + 4);
+      drawPlaque('⚔ ' + m.name, m.x, m.y - sz + 4, m.isBoss ? '#7ef4ff' : '#ffb0b8', m.isBoss ? '#5ce1ff' : '#e05868');
     }});
   }
-  drawList.push({ y: HERO.y, fn: () => draw4x4('hero', HERO.x, HERO.y, HERO.dir, HERO.frame, 80) });
+  drawList.push({ y: HERO.y, fn: () => draw4x4(leadImg, HERO.x, HERO.y, HERO.dir, HERO.frame, 80) });
   FOLLOWERS.forEach(f => drawList.push({ y: f.y, fn: () => draw4x4(f.img, f.x, f.y, f.dir, f.frame, 76) }));
   drawList.sort((a, b) => a.y - b.y);
   for (const d of drawList) d.fn();
 
-  // Ambient Petals / Fireflies / Lantern Motes
   const pCol = STATE.scene === 2 ? 'rgba(110,255,215,0.75)' : (STATE.scene === 3 ? 'rgba(120,235,255,0.78)' : 'rgba(255,224,130,0.68)');
   ctx.fillStyle = pCol;
   for (const p of PARTICLES) {
