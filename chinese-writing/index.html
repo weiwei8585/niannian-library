@@ -323,12 +323,12 @@
     <!-- Mobile Touch D-Pad + Big Interact Button -->
     <div id="mobile-controls">
       <div class="dpad">
-        <div class="dpad-btn dp-up" onpointerdown="KEYS.ArrowUp=true" onpointerup="KEYS.ArrowUp=false" onpointerleave="KEYS.ArrowUp=false" onpointercancel="KEYS.ArrowUp=false">▲</div>
-        <div class="dpad-btn dp-dn" onpointerdown="KEYS.ArrowDown=true" onpointerup="KEYS.ArrowDown=false" onpointerleave="KEYS.ArrowDown=false" onpointercancel="KEYS.ArrowDown=false">▼</div>
-        <div class="dpad-btn dp-lt" onpointerdown="KEYS.ArrowLeft=true" onpointerup="KEYS.ArrowLeft=false" onpointerleave="KEYS.ArrowLeft=false" onpointercancel="KEYS.ArrowLeft=false">◀</div>
-        <div class="dpad-btn dp-rt" onpointerdown="KEYS.ArrowRight=true" onpointerup="KEYS.ArrowRight=false" onpointerleave="KEYS.ArrowRight=false" onpointercancel="KEYS.ArrowRight=false">▶</div>
+        <div class="dpad-btn dp-up" ontouchstart="event.preventDefault();KEYS.ArrowUp=true" ontouchend="KEYS.ArrowUp=false" ontouchcancel="KEYS.ArrowUp=false" onpointerdown="KEYS.ArrowUp=true" onpointerup="KEYS.ArrowUp=false" onpointerleave="KEYS.ArrowUp=false">▲</div>
+        <div class="dpad-btn dp-dn" ontouchstart="event.preventDefault();KEYS.ArrowDown=true" ontouchend="KEYS.ArrowDown=false" ontouchcancel="KEYS.ArrowDown=false" onpointerdown="KEYS.ArrowDown=true" onpointerup="KEYS.ArrowDown=false" onpointerleave="KEYS.ArrowDown=false">▼</div>
+        <div class="dpad-btn dp-lt" ontouchstart="event.preventDefault();KEYS.ArrowLeft=true" ontouchend="KEYS.ArrowLeft=false" ontouchcancel="KEYS.ArrowLeft=false" onpointerdown="KEYS.ArrowLeft=true" onpointerup="KEYS.ArrowLeft=false" onpointerleave="KEYS.ArrowLeft=false">◀</div>
+        <div class="dpad-btn dp-rt" ontouchstart="event.preventDefault();KEYS.ArrowRight=true" ontouchend="KEYS.ArrowRight=false" ontouchcancel="KEYS.ArrowRight=false" onpointerdown="KEYS.ArrowRight=true" onpointerup="KEYS.ArrowRight=false" onpointerleave="KEYS.ArrowRight=false">▶</div>
       </div>
-      <button id="mob-act-btn" onclick="triggerInteract()">💬<br>交互</button>
+      <button id="mob-act-btn" ontouchstart="event.preventDefault();triggerInteract()" onclick="triggerInteract()">💬<br>交互</button>
     </div>
 
     <!-- TOP-CENTER XUAN-PAPER DIALOGUE MODAL -->
@@ -447,7 +447,7 @@ const PORTRAITS = {
 
 const SFX = {};
 for (const k of ['slash', 'break', 'boost', 'hit', 'clue', 'victory']) {
-  const a = new Audio(`assets/audio/sfx_${k}.wav`); a.volume = 0.55; SFX[k] = a;
+  const a = new Audio(`assets/audio/sfx_${k}.wav`); a.preload = 'none'; a.volume = 0.55; SFX[k] = a;
 }
 const BGM_MAP = {
   inn: new Audio('assets/audio/bgm_town.mp3'),
@@ -457,7 +457,7 @@ const BGM_MAP = {
   boss: new Audio('assets/audio/bgm_boss.mp3'),
   win: new Audio('assets/audio/bgm_win.mp3'),
 };
-Object.values(BGM_MAP).forEach(a => { a.loop = true; a.volume = 0.22; });
+Object.values(BGM_MAP).forEach(a => { a.preload = 'none'; a.loop = true; a.volume = 0.22; });
 BGM_MAP.win.loop = false;
 
 let curBgmKey = null, bgmMuted = false, bgmBaseVol = 0.22;
