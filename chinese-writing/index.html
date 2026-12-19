@@ -1477,7 +1477,13 @@ function render(t) {
       ctx.beginPath(); ctx.ellipse(ex, ey + 10, esize*0.36, esize*0.12, 0, 0, Math.PI*2); ctx.fill();
       if (eImg && eImg.complete) {
         if (BT.enemyFlash > 0 || BT.bossDissolve > 0) ctx.filter = 'brightness(2.6) saturate(1.8)';
-        ctx.drawImage(eImg, ex - esize/2, ey - esize + 25, esize, esize);
+        if (BT.mon.isBoss) {
+          ctx.translate(ex, 0);
+          ctx.scale(-1, 1);
+          ctx.drawImage(eImg, -esize/2, ey - esize + 25, esize, esize);
+        } else {
+          ctx.drawImage(eImg, ex - esize/2, ey - esize + 25, esize, esize);
+        }
       }
       ctx.restore();
     }
