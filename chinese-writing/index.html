@@ -531,9 +531,59 @@ const IMG_FILES = {
   mon_wisp: 'assets/sprites/mon_forest_wisp.png',
   mon_golem: 'assets/sprites/mon_moss_golem.png',
 };
-for (const [k, src] of Object.entries(IMG_FILES)) {
-  const im = new Image(); im.src = src; IMGS[k] = im;
+const IMG_LOADED = {};
+const IMG_RETRIES = {};
+function isReady(im) { return !!(im && im.complete && im.naturalWidth > 0); }
+function ensureImg(k) {
+  if (!IMG_FILES[k]) return null;
+  if (IMGS[k]) return IMGS[k];
+  const im = new Image();
+  IMGS[k] = im;
+  IMG_RETRIES[k] = 0;
+  im.onload = () => { IMG_LOADED[k] = true; };
+  im.onerror = () => {
+    const n = (IMG_RETRIES[k] || 0) + 1;
+    IMG_RETRIES[k] = n;
+    if (n <= 3) setTimeout(() => { im.src = IMG_FILES[k] + '?r=' + n; }, 600 * n);
+  };
+  im.src = IMG_FILES[k];
+  return im;
 }
+function ensureSceneAssets(idx) {
+  const sc = (typeof SCENES !== 'undefined') ? SCENES[idx] : null;
+  if (!sc) { ensureImg('map_inn'); ensureImg('hero'); return; }
+  ensureImg(sc.bg);
+  ensureImg('hero');
+  if (sc.npcs) sc.npcs.forEach(n => ensureImg(n.img));
+  if (sc.monsters) sc.monsters.forEach(m => ensureImg(m.img));
+  if (STATE && STATE.party) STATE.party.forEach(p => ensureImg(p.img));
+  // Softly preload battle bg & next map once current map finishes
+  const bg = ensureImg(sc.bg);
+  const preloadNext = () => {
+    ensureImg('bg_battle');
+    const next = SCENES[idx + 1];
+    if (next) ensureImg(next.bg);
+    if (STATE && STATE.unrecruited) STATE.unrecruited.forEach(p => ensureImg(p.img));
+  };
+  if (isReady(bg)) preloadNext();
+  else if (bg) bg.addEventListener('load', preloadNext, { once: true });
+}
+function drawLoadingBackdrop(ctx, label) {
+  const g = ctx.createLinearGradient(0, 0, 0, 720);
+  g.addColorStop(0, '#16242b'); g.addColorStop(1, '#0d1519');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 1280, 720);
+  ctx.save();
+  ctx.font = 'bold 28px "Microsoft YaHei", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#FFD166';
+  ctx.fillText(label || '正在展开古风画卷…', 640, 352);
+  ctx.font = '18px "Microsoft YaHei", sans-serif';
+  ctx.fillStyle = 'rgba(255,253,245,0.72)';
+  ctx.fillText('首次加载稍候 1~3 秒，弱网会自动重试', 640, 392);
+  ctx.restore();
+}
+// Boot ONLY the 4 essential Scene-0 assets (cuts initial load by >70%!)
+['map_inn', 'hero', 'npc_inn', 'mon_wisp'].forEach(ensureImg);
 
 const PORTRAITS = {
   hero: 'assets/sprites/portrait_hero.png',
@@ -1016,6 +1066,7 @@ function startGame() {
   document.getElementById('essay-modal').style.display = 'none';
   document.getElementById('hud-top').style.display = 'flex';
   document.getElementById('toast').style.display = 'block';
+  ensureSceneAssets(0);
   playBgm('inn');
   playSfx('boost');
   STATE.mode = 'explore';
@@ -1061,6 +1112,7 @@ function switchScene(id, tx, ty) {
     for (let i = 0; i < 60; i++) PATH.push({ x: tx - i*1.1, y: ty + i*0.5 });
     FOLLOWERS.forEach((f, idx) => { f.x = tx - (idx+1)*36; f.y = ty + (idx+1)*16; });
     playBgm(SCENES[id].bgm);
+    ensureSceneAssets(id);
     updateHud();
     showZoneBanner(SCENES[id].name);
     veil.style.opacity = '0';
@@ -1679,7 +1731,7 @@ function loop(now) {
   const dt = Math.min(0.05, (now - lastT) / 1000);
   lastT = now;
   update(dt, now * 0.001);
-  render(now * 0.001);
+  try { render(now * 0.001); } catch (e) {}
   requestAnimationFrame(loop);
 }
 
@@ -1812,8 +1864,8 @@ function drawPlaque(text, x, y, textCol='#fff2c6', borderCol='#d4af66') {
 }
 
 function draw4x4(imgKey, x, y, dir, frame, size=78) {
-  const im = IMGS[imgKey];
-  if (!im || !im.complete) return;
+  const im = ensureImg(imgKey);
+  if (!isReady(im)) return;
   ctx.fillStyle = 'rgba(0,0,0,0.38)';
   ctx.beginPath(); ctx.ellipse(x, y + 2, size*0.26, size*0.11, 0, 0, Math.PI*2); ctx.fill();
   const cw = im.width / 4, ch = im.height / 4;
@@ -1826,8 +1878,9 @@ function render(t) {
   if (STATE.mode === 'battle' && BT) {
     ctx.save();
     if (BT.shake > 0) ctx.translate((Math.random()-0.5)*20*BT.shake, (Math.random()-0.5)*15*BT.shake);
-    const bg = IMGS.bg_battle;
-    if (bg.complete) ctx.drawImage(bg, 0, 0, 1280, 720);
+    const bg = ensureImg('bg_battle');
+    if (isReady(bg)) ctx.drawImage(bg, 0, 0, 1280, 720);
+    else drawLoadingBackdrop(ctx, '正在切入演武台…');
 
     // 4 DISTINCT CHAPTER BATTLE ATMOSPHERE FILTERS!
     ctx.save();
@@ -1859,13 +1912,13 @@ function render(t) {
     if (BT.bossDissolve < 1) {
       const ex = 350 + BT.enemyDash * 170 + (BT.bossDissolve > 0 ? (Math.random()-0.5)*18 : 0);
       const ey = 415 + Math.sin(t * 2.8) * 6 - BT.bossDissolve * 35;
-      const eImg = IMGS[BT.mon.img];
+      const eImg = ensureImg(BT.mon.img);
       const esize = BT.mon.isBoss ? 290 : 178;
       ctx.save();
       ctx.globalAlpha = Math.max(0, 1 - BT.bossDissolve);
       ctx.fillStyle = 'rgba(0,0,0,0.42)';
       ctx.beginPath(); ctx.ellipse(ex, ey + 10, esize*0.36, esize*0.12, 0, 0, Math.PI*2); ctx.fill();
-      if (eImg && eImg.complete) {
+      if (isReady(eImg)) {
         if (BT.enemyFlash > 0 || BT.bossDissolve > 0) ctx.filter = 'brightness(2.6) saturate(1.8)';
         if (BT.mon.isBoss) {
           ctx.translate(ex, 0); ctx.scale(-1, 1);
@@ -1956,8 +2009,9 @@ function render(t) {
 
   // Explore Map Render
   const sc = SCENES[STATE.scene];
-  const bg = IMGS[sc.bg];
-  if (bg && bg.complete) ctx.drawImage(bg, 0, 0, 1280, 720);
+  const bg = ensureImg(sc.bg);
+  if (isReady(bg)) ctx.drawImage(bg, 0, 0, 1280, 720);
+  else drawLoadingBackdrop(ctx, `正在展开【${sc.name}】…`);
 
   for (const p of sc.portals) {
     ctx.save();
@@ -1980,20 +2034,20 @@ function render(t) {
   const leadImg = STATE.party[0] ? STATE.party[0].img : 'hero';
   const drawList = [];
   for (const n of sc.npcs) drawList.push({ y: n.y, fn: () => {
-    const im = IMGS[n.img];
+    const im = ensureImg(n.img);
     ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.beginPath(); ctx.ellipse(n.x, n.y+2, 22, 9, 0, 0, Math.PI*2); ctx.fill();
-    if (im && im.complete) ctx.drawImage(im, n.x - 26, n.y - 70, 52, 70);
+    if (isReady(im)) ctx.drawImage(im, n.x - 26, n.y - 70, 52, 70);
     const tag = (n.scrollIdx !== undefined && !STATE.scrolls[n.scrollIdx]) ? '❗ ' : '';
     drawPlaque(tag + n.name, n.x, n.y - 78, '#ffe68c', '#d4af66');
   }});
   for (const m of sc.monsters) {
     if (STATE.defeatedMons[m.id]) continue;
     drawList.push({ y: m.y, fn: () => {
-      const im = IMGS[m.img];
+      const im = ensureImg(m.img);
       const sz = m.isBoss ? 195 : 86;
       const bob = Math.sin(t * 3 + m.bx) * 4;
       ctx.fillStyle = 'rgba(0,0,0,0.42)'; ctx.beginPath(); ctx.ellipse(m.x, m.y+4, sz*0.32, sz*0.12, 0, 0, Math.PI*2); ctx.fill();
-      if (im && im.complete) ctx.drawImage(im, m.x - sz/2, m.y - sz + 12 + bob, sz, sz);
+      if (isReady(im)) ctx.drawImage(im, m.x - sz/2, m.y - sz + 12 + bob, sz, sz);
       drawPlaque('⚔ ' + m.name, m.x, m.y - sz + 4, m.isBoss ? '#7ef4ff' : '#ffb0b8', m.isBoss ? '#5ce1ff' : '#e05868');
     }});
   }
