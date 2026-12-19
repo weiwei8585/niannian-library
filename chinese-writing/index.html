@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>新仙剑 · 神笔奇侠传（6大古风场景 · 6大作文卷宗）</title>
+<title>神笔奇侠传 · 古风作文RPG</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
   html, body { width: 100%; height: 100%; overflow: hidden; background: #09080c; font-family: "Microsoft YaHei", "PingFang SC", "STKaiti", serif; color: #f6ecd6; }
@@ -11,59 +11,86 @@
   #game-container { position: relative; width: 100%; max-width: 177.78vh; aspect-ratio: 16 / 9; overflow: hidden; box-shadow: 0 0 60px rgba(0,0,0,0.9); background: #000; }
   canvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
 
+  /* Dark Lacquer HUD Panels (for compact corner HUD) */
   .xj-panel {
     background: linear-gradient(180deg, rgba(22,17,30,0.95), rgba(11,9,17,0.97));
     border: 2px solid #d4af66;
     box-shadow: inset 0 0 12px rgba(212,175,102,0.22), 0 6px 24px rgba(0,0,0,0.78);
     border-radius: 8px;
   }
+
+  /* HIGH-CONTRAST XUAN PAPER / PARCHMENT CARDS (Mobile & Douyin Ultra-Legible!) */
+  .paper-card {
+    background: linear-gradient(180deg, #fdf8ea 0%, #f5e8cb 100%);
+    border: 3px solid #8c5220;
+    box-shadow: inset 0 0 24px rgba(168,118,54,0.25), 0 12px 36px rgba(0,0,0,0.82);
+    border-radius: 12px;
+    color: #23160c;
+  }
+  .paper-btn {
+    background: linear-gradient(180deg, #fffdf6, #f1dfba);
+    border: 2px solid #9e6328;
+    color: #231408;
+    padding: 12px 18px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 20px;
+    font-weight: 700;
+    font-family: inherit;
+    line-height: 1.4;
+    transition: all 0.14s;
+    text-align: left;
+    box-shadow: 0 3px 0 rgba(120,70,22,0.35);
+  }
+  .paper-btn:hover { background: linear-gradient(180deg, #fff5d4, #edd08c); border-color: #b83b24; transform: translateY(-1px); }
+  .paper-btn:active { transform: scale(0.985); }
+  .paper-btn.opt-picked-ok {
+    background: linear-gradient(90deg, #1b7a4b, #279c62) !important;
+    border: 3px solid #0f5231 !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 22px rgba(38,185,112,0.75) !important;
+    transform: scale(1.02);
+  }
+  .paper-btn.opt-picked-bad {
+    background: linear-gradient(90deg, #b82b37, #8f1d27) !important;
+    border: 3px solid #6b1119 !important;
+    color: #ffffff !important;
+  }
+
   .xj-btn {
     background: linear-gradient(180deg, rgba(46,35,58,0.96), rgba(26,19,36,0.98));
     border: 1.5px solid #c9a255;
     color: #fff3d1;
-    padding: 9px 15px;
+    padding: 9px 14px;
     border-radius: 6px;
     cursor: pointer;
-    font-size: 15px;
+    font-size: 16px;
+    font-weight: bold;
     font-family: inherit;
     transition: all 0.14s;
     text-align: left;
   }
   .xj-btn:hover { background: linear-gradient(180deg, #5d4425, #3a2813); border-color: #ffe28a; transform: translateY(-1px); color: #fff; }
-  .xj-btn:active { transform: scale(0.98); }
-  .xj-btn.opt-picked-ok {
-    background: linear-gradient(90deg, #1b6b45, #2a8c5a) !important;
-    border: 2.5px solid #7cffb2 !important;
-    color: #ffffff !important;
-    box-shadow: 0 0 18px rgba(100,255,170,0.8) !important;
-    transform: scale(1.015);
-  }
-  .xj-btn.opt-picked-bad {
-    background: linear-gradient(90deg, #7a222b, #54141b) !important;
-    border: 2.5px solid #ff7b89 !important;
-    color: #ffe2e5 !important;
-    box-shadow: 0 0 14px rgba(255,95,110,0.7) !important;
-  }
 
   /* Title Screen */
   #title-screen {
     position: absolute; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    background: radial-gradient(circle at center, rgba(16,12,24,0.55), rgba(6,5,10,0.92));
-    padding: 14px 22px; overflow-y: auto;
+    background: radial-gradient(circle at center, rgba(16,12,24,0.52), rgba(6,5,10,0.92));
+    padding: 12px 20px; overflow-y: auto;
   }
-  #title-logo { font-size: clamp(24px, 3.6vw, 42px); font-weight: 900; letter-spacing: 5px; color: #ffe388; text-shadow: 0 4px 20px #000, 0 0 20px rgba(255,195,70,0.4); }
-  #title-sub { font-size: 13px; color: #c7d9ec; letter-spacing: 2px; margin: 4px 0 10px; }
-  .setup-wrap { width: 100%; max-width: 960px; display: flex; flex-direction: column; gap: 9px; }
+  #title-logo { font-size: clamp(26px, 3.8vw, 44px); font-weight: 900; letter-spacing: 5px; color: #ffe388; text-shadow: 0 4px 20px #000, 0 0 20px rgba(255,195,70,0.45); }
+  #title-sub { font-size: 14px; color: #d5e4f5; letter-spacing: 2px; margin: 4px 0 10px; }
+  .setup-wrap { width: 100%; max-width: 980px; display: flex; flex-direction: column; gap: 9px; }
   .setup-sec { padding: 10px 14px; }
-  .sec-hd { font-size: 13px; font-weight: bold; color: #ffd966; margin-bottom: 7px; display: flex; justify-content: space-between; align-items: center; }
+  .sec-hd { font-size: 14px; font-weight: bold; color: #ffd966; margin-bottom: 7px; display: flex; justify-content: space-between; align-items: center; }
   #hero-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
   .hero-card {
     display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 7px; cursor: pointer;
-    background: rgba(34,26,46,0.85); border: 1.5px solid rgba(212,175,102,0.4); transition: all 0.15s;
+    background: rgba(34,26,46,0.86); border: 1.5px solid rgba(212,175,102,0.4); transition: all 0.15s;
   }
   .hero-card.active { background: linear-gradient(135deg, rgba(110,78,30,0.92), rgba(48,32,16,0.96)); border: 2px solid #ffe484; box-shadow: 0 0 14px rgba(255,215,95,0.45); }
   .hero-thumb { width: 42px; height: 42px; background-size: 400% 400%; background-position: 0 0; image-rendering: pixelated; flex-shrink: 0; }
-  .hero-meta b { font-size: 13px; color: #fff2c4; display: block; }
+  .hero-meta b { font-size: 14px; color: #fff2c4; display: block; }
   .hero-meta span { font-size: 11px; color: #9ad8f0; }
 
   #quest-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -72,17 +99,17 @@
     background: rgba(28,22,40,0.88); border: 1.5px solid rgba(212,175,102,0.38); transition: all 0.15s; position: relative;
   }
   .quest-card.active { background: linear-gradient(135deg, rgba(96,68,26,0.92), rgba(36,24,14,0.96)); border: 2px solid #ffe484; box-shadow: 0 0 14px rgba(255,215,95,0.4); }
-  .q-tag { display: inline-block; font-size: 10px; padding: 1px 6px; border-radius: 10px; background: rgba(94,230,255,0.16); color: #7eeeff; border: 1px solid rgba(94,230,255,0.4); margin-bottom: 3px; }
-  .q-done { position: absolute; top: 6px; right: 8px; font-size: 10px; color: #5ef29a; font-weight: bold; }
-  .quest-card b { font-size: 13px; color: #fff3cf; display: block; margin-bottom: 2px; }
+  .q-tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 10px; background: rgba(94,230,255,0.16); color: #7eeeff; border: 1px solid rgba(94,230,255,0.4); margin-bottom: 3px; }
+  .q-done { position: absolute; top: 6px; right: 8px; font-size: 11px; color: #5ef29a; font-weight: bold; }
+  .quest-card b { font-size: 14px; color: #fff3cf; display: block; margin-bottom: 2px; }
   .quest-card p { font-size: 11px; color: #b9c2d4; line-height: 1.35; }
 
-  .title-footer { display: flex; gap: 12px; align-items: center; justify-content: center; margin-top: 4px; }
+  .title-footer { display: flex; gap: 12px; align-items: center; justify-content: center; margin-top: 4px; flex-wrap: wrap; }
   #name-input {
     background: rgba(16,12,24,0.9); border: 1.5px solid #c9a255; color: #ffe9a8; border-radius: 6px;
-    padding: 8px 12px; font-size: 14px; width: 150px; outline: none; font-family: inherit;
+    padding: 8px 12px; font-size: 15px; width: 150px; outline: none; font-family: inherit;
   }
-  #start-btn { font-size: 16px; font-weight: bold; padding: 9px 32px; letter-spacing: 3px; text-align: center; }
+  #start-btn { font-size: 18px; font-weight: bold; padding: 10px 34px; letter-spacing: 3px; text-align: center; }
 
   /* Top HUD */
   #hud-top { position: absolute; top: 10px; left: 12px; right: 12px; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; z-index: 10; }
@@ -90,81 +117,152 @@
   #loc-name { font-size: 15px; font-weight: bold; color: #ffe184; letter-spacing: 1px; margin-bottom: 3px; }
   #scroll-bar { display: flex; gap: 9px; font-size: 12px; color: #9ea6b8; }
   .scroll-done { color: #5ef29a !important; font-weight: bold; }
-  #hud-right { padding: 7px 12px; display: flex; gap: 8px; align-items: center; font-size: 12px; color: #ffe599; pointer-events: auto; }
+  #hud-right { padding: 7px 10px; display: flex; gap: 7px; align-items: center; font-size: 12px; color: #ffe599; pointer-events: auto; flex-wrap: wrap; }
   .hud-pill { background: rgba(255,215,120,0.12); border: 1px solid rgba(212,175,102,0.5); padding: 3px 8px; border-radius: 14px; }
   .hud-btn { cursor: pointer; background: rgba(180,120,40,0.28); border: 1px solid #e2bc6b; color: #fff2c6; padding: 3px 9px; border-radius: 14px; font-size: 12px; }
   .hud-btn:hover { background: rgba(212,155,55,0.45); }
 
-  /* Carved Wood Banner */
   #zone-banner {
     position: absolute; top: 14%; left: 50%; transform: translateX(-50%);
-    padding: 9px 34px; font-size: 21px; font-weight: bold; letter-spacing: 4px;
+    padding: 9px 34px; font-size: 22px; font-weight: bold; letter-spacing: 4px;
     color: #fff1be; pointer-events: none; z-index: 15; opacity: 0; transition: opacity 0.45s;
     background: linear-gradient(180deg, rgba(58,34,18,0.95), rgba(32,18,10,0.97));
     border: 2px solid #e3be6b;
   }
 
   #toast {
-    position: absolute; bottom: 12px; left: 12px; padding: 6px 13px; font-size: 12px; color: #ffe9a3;
-    z-index: 12; pointer-events: none; max-width: 62%;
+    position: absolute; bottom: 12px; left: 12px; padding: 7px 14px; font-size: 14px; color: #ffe9a3;
+    z-index: 12; pointer-events: none; max-width: 64%;
   }
 
   #interact-btn {
-    position: absolute; bottom: 62px; left: 50%; transform: translateX(-50%);
-    padding: 8px 22px; font-size: 15px; font-weight: bold; color: #ffe37e;
+    position: absolute; bottom: 64px; left: 50%; transform: translateX(-50%);
+    padding: 10px 26px; font-size: 17px; font-weight: bold; color: #ffe37e;
     cursor: pointer; z-index: 14; display: none; animation: pulseBtn 1.4s infinite;
   }
   @keyframes pulseBtn { 0%,100% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.04); } }
 
-  /* TOP-CENTER Dialogue Modal (Easy to watch on Douyin & never covered by bottom bars!) */
-  #dialog-overlay {
-    position: absolute; inset: 0; background: rgba(0,0,0,0.34); z-index: 30;
-    display: none; align-items: flex-start; justify-content: center; padding: 66px 18px 18px;
+  /* Mobile On-Screen Virtual D-Pad & Big Action Button (Replaces WASD + E on phones!) */
+  #mobile-controls {
+    position: fixed; bottom: 16px; left: 16px; right: 16px; display: none;
+    justify-content: space-between; align-items: flex-end; pointer-events: none; z-index: 22;
   }
-  #dialog-box { width: 92%; max-width: 900px; padding: 16px 20px; display: flex; gap: 16px; align-items: flex-start; }
-  #dialog-portrait { width: 88px; height: 88px; border: 2px solid #d4af66; border-radius: 8px; background: rgba(30,24,42,0.92); object-fit: contain; image-rendering: pixelated; flex-shrink: 0; }
+  .dpad { position: relative; width: 132px; height: 132px; pointer-events: auto; }
+  .dpad-btn {
+    position: absolute; width: 44px; height: 44px; border-radius: 10px;
+    background: rgba(20,16,28,0.72); border: 2px solid rgba(226,188,107,0.85);
+    color: #ffe89e; font-size: 18px; font-weight: bold; display: flex; align-items: center; justify-content: center;
+    touch-action: none;
+  }
+  .dpad-btn:active { background: rgba(212,155,55,0.85); color: #1b1206; }
+  .dp-up { top: 0; left: 44px; } .dp-dn { bottom: 0; left: 44px; }
+  .dp-lt { top: 44px; left: 0; } .dp-rt { top: 44px; right: 0; }
+  #mob-act-btn {
+    pointer-events: auto; width: 84px; height: 84px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(196,130,36,0.92), rgba(112,64,14,0.96));
+    border: 3px solid #ffe484; color: #fff8de; font-size: 16px; font-weight: 900;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: center; text-align: center;
+    touch-action: none;
+  }
+  #mob-act-btn:active { transform: scale(0.93); }
+
+  /* Mobile Portrait & Landscape Responsive Rules (Zero Clipping on iPhone!) */
+  @media (max-width: 960px), (pointer: coarse) {
+    #mobile-controls.show-mob { display: flex; }
+    #title-screen, #dialog-overlay, #essay-modal { position: fixed; inset: 0; }
+    #title-screen { justify-content: flex-start; padding: 14px 12px 24px; }
+    #hero-grid { grid-template-columns: repeat(2, 1fr); }
+    #quest-grid { grid-template-columns: repeat(2, 1fr); }
+    #dialog-overlay { padding: 14px 10px; align-items: center; }
+    #dialog-box { width: 98%; padding: 14px 16px; gap: 12px; max-height: 92dvh; }
+    #dialog-portrait { width: 64px; height: 64px; }
+    #dialog-speaker { font-size: 18px; }
+    #dialog-text { font-size: 17px; }
+    .paper-btn { font-size: 16px; padding: 10px 14px; }
+    #bt-spell-modal { position: fixed; top: 12px; width: 96%; padding: 14px 16px; max-height: 92dvh; }
+    #bt-spell-title { font-size: 17px; }
+    #bt-spell-ctx { font-size: 17px; }
+    #bt-bottom { flex-direction: column; align-items: stretch; }
+    #bt-cmd-box { width: 100%; }
+    #bt-log-box { min-height: 64px; padding: 8px 12px; }
+    #bt-log-text { font-size: 14px; }
+    #essay-card { width: 98%; max-height: 95dvh; padding: 14px 16px; }
+    #essay-title { font-size: 18px; }
+    #essay-scroll { font-size: 17px; padding: 12px 14px; }
+    #toast { display: none !important; }
+  }
+  @media (max-width: 560px) {
+    #quest-grid { grid-template-columns: 1fr; }
+    #hud-top { flex-direction: column; gap: 6px; }
+  }
+
+  /* TOP-CENTER XUAN-PAPER DIALOGUE MODAL (1.9x Font Size, Ultra High Contrast!) */
+  #dialog-overlay {
+    position: absolute; inset: 0; background: rgba(0,0,0,0.42); z-index: 30;
+    display: none; align-items: flex-start; justify-content: center; padding: 54px 16px 16px;
+  }
+  #dialog-box { width: 95%; max-width: 980px; padding: 18px 24px; display: flex; gap: 18px; align-items: flex-start; max-height: 86%; overflow-y: auto; }
+  #dialog-portrait { width: 92px; height: 92px; border: 3px solid #8c5220; border-radius: 10px; background: #fff9eb; object-fit: contain; image-rendering: pixelated; flex-shrink: 0; }
   #dialog-body { flex: 1; min-width: 0; }
-  #dialog-speaker { font-size: 17px; font-weight: bold; color: #ffd966; margin-bottom: 6px; }
-  #dialog-text { font-size: 16px; line-height: 1.65; color: #f7efe0; margin-bottom: 10px; }
-  #dialog-opts { display: flex; flex-direction: column; gap: 7px; }
-  #dialog-tip { margin-top: 8px; font-size: 13px; color: #7ee8ff; min-height: 18px; }
+  #dialog-speaker { font-size: 22px; font-weight: 900; color: #9c2b1c; margin-bottom: 6px; }
+  #dialog-text { font-size: 21px; line-height: 1.55; color: #24160b; font-weight: 600; margin-bottom: 12px; }
+  #dialog-opts { display: flex; flex-direction: column; gap: 9px; }
+  #dialog-tip { margin-top: 9px; font-size: 16px; font-weight: bold; color: #196844; min-height: 22px; }
+
+  .bad-pill {
+    display: inline-block; background: #fde2e1; color: #a81c22; border: 1.5px solid #d9666b;
+    padding: 3px 10px; border-radius: 6px; font-size: 17px; font-weight: bold; margin-bottom: 8px;
+  }
+  .kw-paper {
+    color: #b51f18; font-weight: 900; background: #ffe88f; padding: 1px 5px; border-radius: 4px;
+    border-bottom: 2px solid #c9402a;
+  }
 
   /* Battle HUD */
   #battle-ui { position: absolute; inset: 0; z-index: 25; display: none; pointer-events: none; }
   #bt-top { position: absolute; top: 10px; left: 12px; right: 12px; display: flex; justify-content: space-between; align-items: flex-start; }
-  #bt-enemy-card { padding: 9px 15px; min-width: 280px; }
-  #bt-enemy-name { font-size: 16px; font-weight: bold; color: #ffdf78; margin-bottom: 4px; }
-  .hp-track { width: 100%; height: 10px; background: rgba(255,255,255,0.14); border-radius: 5px; overflow: hidden; margin: 4px 0; }
+  #bt-enemy-card { padding: 9px 15px; min-width: 290px; }
+  #bt-enemy-name { font-size: 17px; font-weight: bold; color: #ffdf78; margin-bottom: 4px; }
+  .hp-track { width: 100%; height: 11px; background: rgba(255,255,255,0.16); border-radius: 5px; overflow: hidden; margin: 4px 0; }
   .hp-fill { height: 100%; background: linear-gradient(90deg, #e03c4b, #ff7a59); transition: width 0.25s; }
-  #bt-party-card { padding: 7px 12px; width: 275px; font-size: 12px; }
+  #bt-party-card { padding: 7px 12px; width: 280px; font-size: 13px; }
   .bt-member { display: flex; justify-content: space-between; align-items: center; padding: 4px 6px; border-radius: 5px; margin-bottom: 2px; border: 1px solid transparent; }
-  .bt-member.turn-now { background: rgba(255,215,95,0.18); border-color: #ffe280; }
-  .bt-badge { font-size: 10px; padding: 1px 6px; border-radius: 8px; }
+  .bt-member.turn-now { background: rgba(255,215,95,0.22); border-color: #ffe280; }
+  .bt-badge { font-size: 11px; padding: 1px 6px; border-radius: 8px; }
   .bt-badge-act { background: #ffe066; color: #1b1306; font-weight: bold; }
-  .bt-badge-wait { background: rgba(120,220,255,0.15); color: #93e5ff; }
+  .bt-badge-wait { background: rgba(120,220,255,0.16); color: #93e5ff; }
   .bt-badge-lock { background: rgba(255,255,255,0.08); color: #8c95a6; }
 
   #bt-bottom { position: absolute; bottom: 10px; left: 12px; right: 12px; display: flex; gap: 10px; align-items: flex-end; pointer-events: auto; }
-  #bt-log-box { flex: 1; padding: 11px 15px; min-height: 110px; }
-  #bt-log-title { font-size: 14px; color: #6ee7ff; font-weight: bold; margin-bottom: 4px; }
-  #bt-log-text { font-size: 15px; line-height: 1.52; color: #f6edd8; }
-  #bt-cmd-box { width: 356px; padding: 9px; display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  #bt-log-box { flex: 1; padding: 12px 16px; min-height: 114px; }
+  #bt-log-title { font-size: 15px; color: #6ee7ff; font-weight: bold; margin-bottom: 4px; }
+  #bt-log-text { font-size: 16px; line-height: 1.5; color: #f6edd8; }
+  #bt-cmd-box { width: 370px; padding: 9px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
-  /* TOP-CENTER Battle Spell Modal (Zero overlap with bottom bar!) */
+  /* TOP-CENTER XUAN-PAPER BATTLE SPELL MODAL (2x Font Size, Instant Mobile Clarity!) */
   #bt-spell-modal {
-    position: absolute; top: 82px; left: 50%; transform: translateX(-50%); width: 90%; max-width: 860px;
-    padding: 16px 20px; display: none; pointer-events: auto;
+    position: absolute; top: 56px; left: 50%; transform: translateX(-50%); width: 94%; max-width: 960px;
+    padding: 18px 24px; display: none; pointer-events: auto; max-height: 84%; overflow-y: auto;
   }
+  #bt-spell-title { font-size: 21px; font-weight: 900; color: #9c2b1c; margin-bottom: 6px; }
+  #bt-spell-ctx { font-size: 22px; line-height: 1.55; color: #24160b; font-weight: 700; margin-bottom: 12px; }
+  #bt-spell-opts { display: flex; flex-direction: column; gap: 9px; }
 
-  /* Victory 420+ Word Highlighted Essay Modal */
+  /* XUAN-PAPER VICTORY ESSAY MODAL (Parent Closed-Loop!) */
   #essay-modal {
-    position: absolute; inset: 0; background: rgba(6,5,10,0.84); z-index: 40;
-    display: none; align-items: center; justify-content: center; padding: 16px;
+    position: absolute; inset: 0; background: rgba(6,5,10,0.82); z-index: 40;
+    display: none; align-items: center; justify-content: center; padding: 14px;
   }
-  #essay-card { width: 94%; max-width: 860px; max-height: 92%; display: flex; flex-direction: column; padding: 18px 22px; }
-  #essay-scroll { overflow-y: auto; flex: 1; margin: 10px 0; padding: 14px 18px; background: rgba(255,248,228,0.06); border: 1px solid rgba(212,175,102,0.4); border-radius: 6px; font-size: 16px; line-height: 1.88; color: #fff4d6; }
-  .kw { color: #ffd859; font-weight: bold; text-decoration: underline; text-underline-offset: 4px; background: rgba(255,216,89,0.12); padding: 0 3px; border-radius: 3px; }
-  #essay-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+  #essay-card { width: 96%; max-width: 980px; max-height: 94%; display: flex; flex-direction: column; padding: 18px 24px; }
+  #essay-title { font-size: 24px; font-weight: 900; color: #9c2318; }
+  #essay-meta { font-size: 15px; font-weight: bold; color: #6b451c; margin-top: 4px; }
+  #essay-scroll {
+    overflow-y: auto; flex: 1; margin: 10px 0; padding: 16px 20px;
+    background: #fffdf5; border: 2px solid #c29553; border-radius: 8px;
+    font-size: 22px; line-height: 1.78; color: #22140a; font-weight: 600;
+  }
+  #essay-actions { display: flex; gap: 9px; justify-content: flex-end; flex-wrap: wrap; }
+  #essay-actions .paper-btn { font-size: 16px; padding: 9px 16px; text-align: center; }
 
   #trans-veil { position: absolute; inset: 0; background: #050508; opacity: 0; pointer-events: none; z-index: 45; transition: opacity 0.35s; }
 </style>
@@ -176,21 +274,22 @@
 
     <!-- Start Screen -->
     <div id="title-screen">
-      <div id="title-logo">新仙剑 · 神笔奇侠传</div>
-      <div id="title-sub">6 大手绘国风场景 · 6 大小学作文卷宗 · 剧情招募队友 · 经典仙剑配乐</div>
+      <div id="title-logo">神笔奇侠传 · 古风作文RPG</div>
+      <div id="title-sub">6 大手绘国风场景 · 6 大常考小学作文卷宗 · 开局 10 秒遇怪开打 · 420+ 字金色高亮范文</div>
       <div class="setup-wrap">
         <div class="setup-sec xj-panel">
-          <div class="sec-hd"><span>① 选择出征主角（开局 1 人独行，剧情沿途招募其余 3 位伙伴！）</span><span style="color:#8de8ff;font-weight:normal;">全队轮流出手 · 专属元素仙术</span></div>
+          <div class="sec-hd"><span>① 选择出征主角（开局 1 人独行，沿途剧情招募其余 3 位侠客！）</span><span style="color:#8de8ff;font-weight:normal;">全队轮流出手 · 专属元素大招</span></div>
           <div id="hero-grid"></div>
         </div>
         <div class="setup-sec xj-panel">
-          <div class="sec-hd"><span>② 选择江湖作文卷宗（6 大高频小学考题 · 真 420+ 字金色高亮范文）</span><span id="quest-progress" style="color:#5ef29a;font-weight:normal;">已通关 0 / 6</span></div>
+          <div class="sec-hd"><span>② 选择作文卷宗（6 大高频小学考题 · 真 420+ 字高分范文）</span><span id="quest-progress" style="color:#5ef29a;font-weight:normal;">已通关 0 / 6</span></div>
           <div id="quest-grid"></div>
         </div>
         <div class="title-footer">
-          <span style="font-size:13px;color:#ffd978;">少侠名号：</span>
+          <span style="font-size:14px;color:#ffd978;">少侠名号：</span>
           <input id="name-input" type="text" value="神笔少侠" maxlength="8" />
           <button id="start-btn" class="xj-btn" onclick="startGame()">⚔ 踏入江湖（开始冒险）</button>
+          <button class="xj-btn" onclick="openParentShop()">🏪 家长小卖部</button>
         </div>
       </div>
     </div>
@@ -210,19 +309,31 @@
         <span class="hud-pill" id="hud-party">队伍 1/4</span>
         <span class="hud-pill" id="hud-lv">Lv.1</span>
         <span class="hud-pill" id="hud-hp">气血 130/130</span>
-        <span class="hud-pill" id="hud-gold">银两 50</span>
+        <span class="hud-pill" id="hud-gold">金币 50</span>
         <button class="hud-btn" onclick="openBagModal()">🎒 行囊</button>
+        <button class="hud-btn" onclick="openParentShop()">🏪 家长小卖部</button>
         <button class="hud-btn" id="bgm-btn" onclick="toggleMute()">🔊 音乐</button>
       </div>
     </div>
 
     <div id="zone-banner" class="xj-panel">余杭书香客栈</div>
-    <button id="interact-btn" class="xj-panel" onclick="triggerInteract()">[ 按 E / 点击 ] 交互</button>
-    <div id="toast" class="xj-panel" style="display:none">WASD 或点击地面行走 · 找柜台后的掌柜娘领线索并招募首位伙伴！</div>
+    <button id="interact-btn" class="xj-panel" onclick="triggerInteract()">点击交互</button>
+    <div id="toast" class="xj-panel" style="display:none">WASD 或点击地面行走 · 客栈大堂正有【流水账小妖】作乱，快上前教训它！</div>
 
-    <!-- TOP-CENTER Dialogue Modal -->
+    <!-- Mobile Touch D-Pad + Big Interact Button -->
+    <div id="mobile-controls">
+      <div class="dpad">
+        <div class="dpad-btn dp-up" onpointerdown="KEYS.ArrowUp=true" onpointerup="KEYS.ArrowUp=false" onpointerleave="KEYS.ArrowUp=false" onpointercancel="KEYS.ArrowUp=false">▲</div>
+        <div class="dpad-btn dp-dn" onpointerdown="KEYS.ArrowDown=true" onpointerup="KEYS.ArrowDown=false" onpointerleave="KEYS.ArrowDown=false" onpointercancel="KEYS.ArrowDown=false">▼</div>
+        <div class="dpad-btn dp-lt" onpointerdown="KEYS.ArrowLeft=true" onpointerup="KEYS.ArrowLeft=false" onpointerleave="KEYS.ArrowLeft=false" onpointercancel="KEYS.ArrowLeft=false">◀</div>
+        <div class="dpad-btn dp-rt" onpointerdown="KEYS.ArrowRight=true" onpointerup="KEYS.ArrowRight=false" onpointerleave="KEYS.ArrowRight=false" onpointercancel="KEYS.ArrowRight=false">▶</div>
+      </div>
+      <button id="mob-act-btn" onclick="triggerInteract()">💬<br>交互</button>
+    </div>
+
+    <!-- TOP-CENTER XUAN-PAPER DIALOGUE MODAL -->
     <div id="dialog-overlay">
-      <div id="dialog-box" class="xj-panel">
+      <div id="dialog-box" class="paper-card">
         <img id="dialog-portrait" src="assets/sprites/npc_innkeeper.png" alt="立绘">
         <div id="dialog-body">
           <div id="dialog-speaker">客栈掌柜娘</div>
@@ -233,20 +344,20 @@
       </div>
     </div>
 
-    <!-- Oblique 45° Xianjian Battle UI -->
+    <!-- Oblique 45° Turn-Based Battle UI -->
     <div id="battle-ui">
       <div id="bt-top">
         <div id="bt-enemy-card" class="xj-panel">
-          <div id="bt-enemy-name">墨雾幽狼</div>
+          <div id="bt-enemy-name">流水账小妖</div>
           <div class="hp-track"><div id="bt-enemy-hp" class="hp-fill" style="width:100%"></div></div>
-          <div id="bt-enemy-sub" style="font-size:12px;color:#93e5ff;">HP 180 / 180</div>
+          <div id="bt-enemy-sub" style="font-size:13px;color:#93e5ff;">HP 160 / 160</div>
         </div>
         <div id="bt-party-card" class="xj-panel"></div>
       </div>
 
       <div id="bt-bottom">
         <div id="bt-log-box" class="xj-panel">
-          <div id="bt-log-title">⚔ 仙剑回合制战斗</div>
+          <div id="bt-log-title">⚔ 古风回合制战斗</div>
           <div id="bt-log-text"></div>
         </div>
         <div id="bt-cmd-box" class="xj-panel">
@@ -257,23 +368,26 @@
         </div>
       </div>
 
-      <div id="bt-spell-modal" class="xj-panel">
-        <div id="bt-spell-title" style="font-size:16px;font-weight:bold;color:#6ce8ff;margin-bottom:7px;"></div>
-        <div id="bt-spell-ctx" style="font-size:16px;line-height:1.65;color:#fff2cc;margin-bottom:10px;"></div>
-        <div id="bt-spell-opts" style="display:flex;flex-direction:column;gap:7px;"></div>
+      <!-- TOP-CENTER XUAN-PAPER SPELL MODAL -->
+      <div id="bt-spell-modal" class="paper-card">
+        <div id="bt-spell-title"></div>
+        <div id="bt-spell-bad" class="bad-pill"></div>
+        <div id="bt-spell-ctx"></div>
+        <div id="bt-spell-opts"></div>
       </div>
     </div>
 
-    <!-- Victory 420+ Word Highlighted Essay Modal -->
+    <!-- XUAN-PAPER VICTORY ESSAY MODAL (Parent Closed-Loop!) -->
     <div id="essay-modal">
-      <div id="essay-card" class="xj-panel">
-        <div id="essay-title" style="font-size:20px;font-weight:bold;color:#ffe27a;">★ 斩妖凯旋！400+ 字高分范文已自动成卷！</div>
-        <div id="essay-meta" style="font-size:13px;color:#9ee8ff;margin-top:4px;"></div>
+      <div id="essay-card" class="paper-card">
+        <div id="essay-title">★ 斩妖凯旋！400+ 字满分范文已自动成卷！</div>
+        <div id="essay-meta"></div>
         <div id="essay-scroll"></div>
         <div id="essay-actions">
-          <button class="xj-btn" id="tts-btn" onclick="readEssayAloud()">🔊 真人朗读范文（自动压低配乐）</button>
-          <button class="xj-btn" onclick="copyEssay()">📋 复制完整作文</button>
-          <button class="xj-btn" onclick="location.reload()">📜 切换其他作文卷宗</button>
+          <button class="paper-btn" id="tts-btn" onclick="readEssayAloud()">🔊 朗读范文（语音）</button>
+          <button class="paper-btn" onclick="saveEssayCardPng()">🖼️ 保存作文卡片图</button>
+          <button class="paper-btn" onclick="openParentShop()">🏪 家长小卖部</button>
+          <button class="paper-btn" onclick="openQuestSwitcher()">📜 切换作文题目</button>
         </div>
       </div>
     </div>
@@ -297,7 +411,7 @@ function shuffle(arr) {
 }
 
 // ============================================================================
-// 1. ASSETS & BALANCED CLASSIC XIANJIAN 1 BGM + SFX
+// 1. ASSETS & BALANCED CLASSIC BGM + SFX
 // ============================================================================
 const IMGS = {};
 const IMG_FILES = {
@@ -333,7 +447,7 @@ const PORTRAITS = {
 
 const SFX = {};
 for (const k of ['slash', 'break', 'boost', 'hit', 'clue', 'victory']) {
-  const a = new Audio(`assets/audio/sfx_${k}.wav`); a.volume = 0.52; SFX[k] = a;
+  const a = new Audio(`assets/audio/sfx_${k}.wav`); a.volume = 0.55; SFX[k] = a;
 }
 const BGM_MAP = {
   inn: new Audio('assets/audio/bgm_town.mp3'),
@@ -369,201 +483,220 @@ function playSfx(k) {
 }
 
 // ============================================================================
-// 2. 4 PLAYABLE HEROES & 6 TRUE 420+ WORD HIGHLIGHTED ESSAY QUESTS
+// 2. 4 HEROES + NON-REPEATING WILD POOL + 6 ESSAY QUESTS (420+ WORDS)
 // ============================================================================
 const HERO_ROSTER = [
-  { id: 'hero', name: '神笔少侠', img: 'hero', atkName: '⚔ 神笔剑斩', spellName: '✨ 御笔·万词诀', spellType: 'sword', desc: '万剑暴击 · 高爆发', mult: 2.5 },
-  { id: 'p1',   name: '青衣书生', img: 'p1',   atkName: '⚔ 墨扇拂尘', spellName: '📜 文曲·星雨阵', spellType: 'star',  desc: '星光剑雨 · 破盾+2', mult: 2.3, shieldBreak: 2 },
-  { id: 'p2',   name: '斗笠剑客', img: 'p2',   atkName: '⚔ 拔剑快斩', spellName: '🌪 疾风·青锋三斩', spellType: 'wind',  desc: '三连风刃 · 极速暴击', mult: 2.7 },
-  { id: 'p3',   name: '提灯小妹', img: 'p3',   atkName: '⚔ 灵灯灼击', spellName: '🏮 琉璃·回春灯阵', spellType: 'heal',  desc: '群疗回血+65并灼敌', mult: 1.9, healAmt: 65 },
+  { id: 'hero', name: '神笔少侠', img: 'hero', atkName: '⚔ 神笔剑斩', spellName: '✨ 御笔·万词诀', spellType: 'sword', desc: '水墨万剑 · 超大暴击', critWord: '妙笔暴击', mult: 3.8 },
+  { id: 'p1',   name: '青衣书生', img: 'p1',   atkName: '⚔ 墨扇拂尘', spellName: '📜 文曲·星雨阵', spellType: 'star',  desc: '星光剑雨 · 破盾+2', critWord: '文曲破盾', mult: 3.5, shieldBreak: 2 },
+  { id: 'p2',   name: '斗笠剑客', img: 'p2',   atkName: '⚔ 拔剑快斩', spellName: '🌪 疾风·青锋三斩', spellType: 'wind',  desc: '三连风刃 · 极速斩击', critWord: '青锋暴击', mult: 4.1 },
+  { id: 'p3',   name: '提灯小妹', img: 'p3',   atkName: '⚔ 灵灯灼击', spellName: '🏮 琉璃·回春灯阵', spellType: 'heal',  desc: '群疗+70并灼烧妖魔', critWord: '灵灯天罚', mult: 3.0, healAmt: 70 },
 ];
 
-// Dedicated non-repeating idiom/metaphor charge pool for Wild Field Monsters!
 const WILD_SPELL_POOL = [
-  { ctx: '形容山路幽深寂静、连鸟儿的叫声都格外清晰，最恰当的成语是：%s。', opts: [{ t: '鸟语花香、曲径通幽', ok: true }, { t: '人山人海、车水马龙', ok: false }, { t: '非常安静很好看', ok: false }] },
-  { ctx: '要把“桃花随风飘落”写得充满仙气，最出彩的比喻句是：%s。', opts: [{ t: '粉嫩的花瓣打着旋儿飘落，宛如一场温柔的粉色花雨', ok: true }, { t: '很多粉色的花掉在地上了', ok: false }, { t: '风把树上的花全吹掉了', ok: false }] },
-  { ctx: '描写瀑布从悬崖奔腾而下的壮观气势，最震撼的四字词是：%s。', opts: [{ t: '飞流直下、气势磅礴', ok: true }, { t: '水流得非常快非常多', ok: false }, { t: '风平浪静、波光粼粼', ok: false }] },
-  { ctx: '形容伙伴们齐心协力、配合默契共渡难关，最贴切的成语是：%s。', opts: [{ t: '同舟共济、齐心协力', ok: true }, { t: '各走各的、互不相干', ok: false }, { t: '大家一起帮了点忙', ok: false }] },
-  { ctx: '要把“月亮倒映在湖面上”写活，最生动的拟人句是：%s。', opts: [{ t: '皎洁的明月在碧波里轻轻摇晃，仿佛正对着荷花悄悄微笑', ok: true }, { t: '水里能看见一个圆圆的月亮', ok: false }, { t: '湖面上很亮', ok: false }] },
-  { ctx: '描写山间晨雾缭绕、远山时隐时现的意境，最精准的四字词是：%s。', opts: [{ t: '云雾缭绕、若隐若现', ok: true }, { t: '白茫茫的什么也看不清', ok: false }, { t: '清清楚楚、一目了然', ok: false }] },
+  { bad: '流水账原句：今天天气很好，路上很安静。', ctx: '改写升级：形容山路幽深寂静、风景宜人，最恰当的成语是：%s。', opts: [{ t: '鸟语花香、曲径通幽', ok: true }, { t: '人山人海、车水马龙', ok: false }, { t: '非常安静很好看', ok: false }] },
+  { bad: '流水账原句：很多粉色的花掉在地上了。', ctx: '改写升级：要把“桃花随风飘落”写得充满美感，最出彩的比喻句是：%s。', opts: [{ t: '粉嫩的花瓣打着旋儿飘落，宛如一场温柔的粉色花雨', ok: true }, { t: '很多粉色的花掉在地上了', ok: false }, { t: '风把树上的花全吹掉了', ok: false }] },
+  { bad: '流水账原句：瀑布的水流得非常快非常多。', ctx: '改写升级：描写瀑布从悬崖奔腾而下的壮观气势，最震撼的四字词是：%s。', opts: [{ t: '飞流直下、气势磅礴', ok: true }, { t: '水流得非常快非常多', ok: false }, { t: '风平浪静、波光粼粼', ok: false }] },
+  { bad: '流水账原句：大家一起帮了点忙。', ctx: '改写升级：形容伙伴们齐心协力、配合默契共渡难关，最贴切的成语是：%s。', opts: [{ t: '同舟共济、齐心协力', ok: true }, { t: '各走各的、互不相干', ok: false }, { t: '大家一起帮了点忙', ok: false }] },
+  { bad: '流水账原句：水里能看见一个圆圆的月亮。', ctx: '改写升级：要把“月亮倒映在湖面上”写活，最生动的拟人句是：%s。', opts: [{ t: '皎洁的明月在碧波里轻轻摇晃，仿佛正对着荷花悄悄微笑', ok: true }, { t: '水里能看见一个圆圆的月亮', ok: false }, { t: '湖面上很亮', ok: false }] },
+  { bad: '流水账原句：山上白茫茫的什么也看不清。', ctx: '改写升级：描写山间晨雾缭绕、远山时隐时现的意境，最精准的四字词是：%s。', opts: [{ t: '云雾缭绕、若隐若现', ok: true }, { t: '白茫茫的什么也看不清', ok: false }, { t: '清清楚楚、一目了然', ok: false }] },
 ];
 
 const ESSAY_QUESTS = [
   {
-    id: 'xianjian', title: '《夜游余杭古镇奇遇》', tag: '写景游记 · 环境与比喻',
-    desc: '漫步江南石桥、仙灵岛与锁妖古塔，用五感与比喻写就 440 字仙侠游记。',
+    id: 'guzhen', title: '《夜游余杭古镇奇遇》', tag: '写景游记 · 环境与比喻',
+    desc: '漫步江南石桥、桃花水榭与云巅古塔，用五感与比喻写就 440 字古风游记。',
     clues: [
-      { tpl: '傍晚时分，一场细雨悄然落在了余杭古镇。青石板路被雨水冲刷得发亮，河畔的石拱桥在暖红灯笼的映照下%s。岸边成排的垂柳随晚风轻摆，细长的枝条轻拂过水面，倒映在碧绿的河波中宛如%s，令每一位踏足此地的游人瞬间沉醉其中，仿佛闯进了千年前的江南梦境。',
+      { bad: '流水账原句：傍晚下小雨了，桥上灯笼很亮，河边有柳树。',
+        tpl: '傍晚时分，一场细雨悄然落在了余杭古镇。青石板路被雨水冲刷得发亮，河畔的石拱桥在暖红灯笼的映照下%s。岸边成排的垂柳随晚风轻摆，细长的枝条轻拂过水面，倒映在碧绿的河波中宛如%s，令每一位踏足此地的游人瞬间沉醉其中，仿佛闯进了千年前的江南梦境。',
         steps: [
           { label: '环境好词', opts: [{ t: '如梦似幻、古色古香', ok: true, tip: '✓ 妙笔生花！四字好词瞬间点亮古镇暮色！' }, { t: '非常好看、很亮', ok: false, tip: '💡 告别流水账，换个更有古镇画面的四字词！' }, { t: '黑漆漆啥也看不见', ok: false, tip: '💡 河畔亮着暖红灯笼哦，选最唯美的描写！' }] },
           { label: '比喻佳句', opts: [{ t: '一幅缓缓展开的江南水墨画卷', ok: true, tip: '✓ 开头残卷收集完毕！' }, { t: '绿色的水里面有树', ok: false, tip: '💡 用“宛如……水墨画卷”做比喻更惊艳！' }, { t: '一条很普通的小河', ok: false, tip: '💡 试着把垂柳倒影比作水墨画卷！' }] }
         ] },
-      { tpl: '推开客栈沉重的雕花木门，一股淡淡的龙井茶香与雨后青草的清新气息%s。穿过熙熙攘攘的古镇集市，石桥旁一位白须说书先生缓缓展开泛黄古图，纸页间竟在灯火微光中%s。我们立刻背起行囊，沿着石桥跨过仙灵岛桃花水榭，满怀期待地踏上了探寻十里坡古塔的奇幻旅程。',
+      { bad: '流水账原句：走进古镇闻到茶味，老爷爷给了我们一张地图。',
+        tpl: '推开客栈沉重的雕花木门，一股淡淡的龙井茶香与雨后青草的清新气息%s。穿过熙熙攘攘的古镇集市，石桥旁一位白须说书先生缓缓展开泛黄古图，纸页间竟在灯火微光中%s。我们立刻背起行囊，沿着石桥跨过桃花水榭，满怀期待地踏上了探寻十里坡古塔的奇幻旅程。',
         steps: [
           { label: '感官动词', opts: [{ t: '迎面扑来，瞬间驱散了心头的倦意', ok: true, tip: '✓ 嗅觉与心情结合，画面感拉满！' }, { t: '闻起来挺香的', ok: false, tip: '💡 用“迎面扑来”写活气息的流动感！' }, { t: '什么味道也没有', ok: false, tip: '💡 选出最有嗅觉画面感的动词！' }] },
-          { label: '神秘细节', opts: [{ t: '浮现出点点青金流光，仿佛在轻声召唤着少年侠客', ok: true, tip: '✓ 起因残卷收集完毕！' }, { t: '画着几条黑线', ok: false, tip: '💡 加点拟人修辞，故事立刻扣人心弦！' }, { t: '被雨水淋湿了', ok: false, tip: '💡 选出最有仙剑奇遇氛围的描写！' }] }
+          { label: '神秘细节', opts: [{ t: '浮现出点点青金流光，仿佛在轻声召唤着少年侠客', ok: true, tip: '✓ 起因残卷收集完毕！' }, { t: '画着几条黑线', ok: false, tip: '💡 加点拟人修辞，故事立刻扣人心弦！' }, { t: '被雨水淋湿了', ok: false, tip: '💡 选出最有江湖奇遇氛围的描写！' }] }
         ] }
     ],
     spells: [
-      { ctx: '顺着蜿蜒的青石山道深入十里坡竹林，脚边溪水潺潺流淌，漫山翠竹在晚风中%s。',
+      { bad: '流水账原句：风吹着竹子一直在晃。', ctx: '顺着蜿蜒的青石山道深入十里坡竹林，脚边溪水潺潺流淌，漫山翠竹在晚风中%s。',
         opts: [{ t: '沙沙作响，犹如千百位青衣剑客齐声吟唱', ok: true }, { t: '风吹着竹子一直在晃', ok: false }, { t: '长得很高很绿', ok: false }],
-        para: '顺着蜿蜒的青石山道深入十里坡竹林，脚边溪水潺潺流淌，漫山翠竹在晚风中<span class="kw">沙沙作响，犹如千百位青衣剑客齐声吟唱</span>。穿过云雾缭绕的翠微古栈道，耳畔瀑布轰鸣，成群的青绿萤火虫在石灯旁翩翩起舞。面对拦路的墨雾妖魔，我与青衣书生、斗笠剑客、提灯小妹默契配合，朗朗书声与璀璨剑光交织在一起，一路披荆斩棘登上了锁妖古塔灵坛！' },
-      { ctx: '面对盘踞在八卦灵坛上的墨渊龙王，我深吸一口气，%s，一道璀璨金光化作万道剑气直冲云霄！',
+        para: '顺着蜿蜒的青石山道深入十里坡竹林，脚边溪水潺潺流淌，漫山翠竹在晚风中<span class="kw-paper">沙沙作响，犹如千百位青衣剑客齐声吟唱</span>。穿过云雾缭绕的翠微古栈道，耳畔瀑布轰鸣，成群的青绿萤火虫在石灯旁翩翩起舞。面对拦路的墨雾妖魔，我与青衣书生、斗笠剑客、提灯小妹默契配合，朗朗书声与璀璨剑光交织在一起，一路披荆斩棘登上了锁妖古塔灵坛！' },
+      { bad: '流水账原句：我拿起笔随便画了两下打中了它。', ctx: '面对盘踞在八卦灵坛上的墨渊龙王，我深吸一口气，%s，一道璀璨金光化作万道剑气直冲云霄！',
         opts: [{ t: '稳稳举起神笔，手腕疾转，在空中凌空挥洒出苍劲有力的字迹', ok: true }, { t: '随便画了两下打中了它', ok: false }, { t: '吓得站在原地不敢动', ok: false }] },
-      { ctx: '当第一缕晨曦刺破锁妖塔顶的云海，妖雾尽散，我终于懂得：%s。',
+      { bad: '流水账原句：今天玩得很开心，下次还来。', ctx: '当第一缕晨曦刺破古塔顶的云海，妖雾尽散，我终于懂得：%s。',
         opts: [{ t: '只要用心观察世间的一草一木、一光一影，平淡的文字也能化作惊艳人心的画卷', ok: true }, { t: '今天玩得很开心，下次还来', ok: false }, { t: '终于打完怪兽可以回家了', ok: false }],
-        para: '面对盘踞在八卦灵坛上的墨渊龙王，我深吸一口气，<span class="kw">稳稳举起神笔，手腕疾转，在空中凌空挥洒出苍劲有力的字迹</span>，一道璀璨金光化作万道剑气直冲云霄！当第一缕晨曦刺破锁妖塔顶的云海，妖雾尽散，我终于懂得：<span class="kw">只要用心观察世间的一草一木、一光一影，平淡的文字也能化作惊艳人心的画卷</span>。这场宛如仙剑梦境般的古镇奇遇，将永远闪耀在我的成长记忆里！' }
+        para: '面对盘踞在八卦灵坛上的墨渊龙王，我深吸一口气，<span class="kw-paper">稳稳举起神笔，手腕疾转，在空中凌空挥洒出苍劲有力的字迹</span>，一道璀璨金光化作万道剑气直冲云霄！当第一缕晨曦刺破古塔顶的云海，妖雾尽散，我终于懂得：<span class="kw-paper">只要用心观察世间的一草一木、一光一影，平淡的文字也能化作惊艳人心的画卷</span>。这场古风奇遇将永远闪耀在我的成长记忆里！' }
     ]
   },
   {
     id: 'rain', title: '《一场难忘的大雨》', tag: '写事叙事 · 环境烘托与动作',
     desc: '告别“放学下雨跑回家”！用乌云闪电、倾盆大雨和暖心动作写出 440 字满分叙事文。',
     clues: [
-      { tpl: '周五下午刚走出校门，原本晴朗蔚蓝的天空突然%s。厚重的墨色乌云像一块巨大的黑幕缓缓压了下来，原本明亮的街道瞬间暗得如同傍晚。一阵狂风呼啸着席卷而来，卷起地上的枯叶%s，路人纷纷加快了脚步，一场来势汹汹的倾盆暴雨眼看就要砸向大地。',
+      { bad: '流水账原句：放学了，天变黑了，刮风了。',
+        tpl: '周五下午刚走出校门，原本晴朗蔚蓝的天空突然%s。厚重的墨色乌云像一块巨大的黑幕缓缓压了下来，原本明亮的街道瞬间暗得如同傍晚。一阵狂风呼啸着席卷而来，卷起地上的枯叶%s，路人纷纷加快了脚步，一场来势汹汹的倾盆暴雨眼看就要砸向大地。',
         steps: [
           { label: '天气突变四字词', opts: [{ t: '乌云密布、电闪雷鸣', ok: true, tip: '✓ 精准烘托暴雨前的紧张气氛！' }, { t: '变得很黑很黑', ok: false, tip: '💡 把口语升级成四字好词“乌云密布、电闪雷鸣”！' }, { t: '阳光明媚、万里无云', ok: false, tip: '💡 暴风雨就要来啦，不能选阳光明媚哦！' }] },
           { label: '动态细节', opts: [{ t: '在街角疯狂打着旋儿，把路旁的小树吹得东倒西歪', ok: true, tip: '✓ 开头环境烘托完成！' }, { t: '到处乱飞', ok: false, tip: '💡 写出落叶打旋儿和小树东倒西歪的画面！' }, { t: '安静地躺在地上', ok: false, tip: '💡 狂风大作时落叶可不会安静躺着哦！' }] }
         ] },
-      { tpl: '还没等我跑过路口，豆大的雨点便%s，密密麻麻地砸在青石板上，瞬间溅起一片白茫茫的雨雾，街边很快汇成了潺潺流动的小溪。我出门忘了带雨伞，只好紧紧抱住书包缩在屋檐下，一边听着屋顶噼里啪啦的雨声，一边%s，心里急得像热锅上的蚂蚁。',
+      { bad: '流水账原句：雨下得特别大，我没带伞很着急。',
+        tpl: '还没等我跑过路口，豆大的雨点便%s，密密麻麻地砸在青石板上，瞬间溅起一片白茫茫的雨雾，街边很快汇成了潺潺流动的小溪。我出门忘了带雨伞，只好紧紧抱住书包缩在屋檐下，一边听着屋顶噼里啪啦的雨声，一边%s，心里急得像热锅上的蚂蚁。',
         steps: [
           { label: '大雨比喻', opts: [{ t: '像断了线的珠子般劈头盖脸地砸了下来', ok: true, tip: '✓ 经典高分比喻！' }, { t: '下得特别特别大', ok: false, tip: '💡 用“断了线的珠子”写出雨势之猛！' }, { t: '一滴一滴慢慢飘下来', ok: false, tip: '💡 这可是倾盆大雨哦！' }] },
           { label: '心理与神态', opts: [{ t: '不停地踮起脚尖向路口张望，眉头拧成了一个“川”字', ok: true, tip: '✓ 起因残卷完成！' }, { t: '觉得非常着急', ok: false, tip: '💡 用“踮起脚尖张望、眉头拧成川字”表现着急！' }, { t: '开心地看风景', ok: false, tip: '💡 没带伞正焦急呢！' }] }
         ] }
     ],
     spells: [
-      { ctx: '就在我一筹莫展时，一把温暖的花伞悄然挡在了头顶，同学笑着将伞%s，自己的半边肩膀却很快被雨水打湿了。',
+      { bad: '流水账原句：同学给我打了一下伞。', ctx: '就在我一筹莫展时，一把温暖的花伞悄然挡在了头顶，同学笑着将伞%s，自己的半边肩膀却很快被雨水打湿了。',
         opts: [{ t: '稳稳地向我这边倾斜了大半，拉起我的书包快步冲进雨幕', ok: true }, { t: '给我打了一下伞', ok: false }, { t: '随便举在头顶上', ok: false }],
-        para: '就在我一筹莫展时，一把温暖的花伞悄然挡在了头顶。回头一看，竟是同班的班长小宇！他二话不说，笑着将伞<span class="kw">稳稳地向我这边倾斜了大半，拉起我的书包快步冲进雨幕</span>，自己的半边肩膀却很快被无情的雨水打湿了。我们并肩踩着水花一路小跑，鞋面溅满了泥点，可清脆的笑声竟然压过了轰隆作响的雷声！' },
-      { ctx: '晶莹的雨水顺着伞骨滑落，我望着他湿透的衣袖，%s，一股暖流瞬间涌遍全身。',
+        para: '就在我一筹莫展时，一把温暖的花伞悄然挡在了头顶。回头一看，竟是同班的班长小宇！他二话不说，笑着将伞<span class="kw-paper">稳稳地向我这边倾斜了大半，拉起我的书包快步冲进雨幕</span>，自己的半边肩膀却很快被无情的雨水打湿了。我们并肩踩着水花一路小跑，鞋面溅满了泥点，可清脆的笑声竟然压过了轰隆作响的雷声！' },
+      { bad: '流水账原句：我觉得他真是个好人。', ctx: '晶莹的雨水顺着伞骨滑落，我望着他湿透的衣袖，%s，一股暖流瞬间涌遍全身。',
         opts: [{ t: '鼻尖微微发酸，心里却像揣了一团暖烘烘的小火苗', ok: true }, { t: '觉得他真是个好人', ok: false }, { t: '什么感觉也没有', ok: false }] },
-      { ctx: '那场突如其来的倾盆大雨虽然淋湿了街道，却%s，让我永远记住了这份雨中最珍贵的同窗情谊！',
+      { bad: '流水账原句：后来雨停了我就回家了。', ctx: '那场突如其来的倾盆大雨虽然淋湿了街道，却%s，让我永远记住了这份雨中最珍贵的同窗情谊！',
         opts: [{ t: '像一面明镜照见了人与人之间最真挚的善意，温暖了我整个童年', ok: true }, { t: '后来雨停了我就回家了', ok: false }, { t: '反正衣服洗洗就干了', ok: false }],
-        para: '晶莹的雨水顺着伞骨滑落，我望着他湿透的衣袖，<span class="kw">鼻尖微微发酸，心里却像揣了一团暖烘烘的小火苗</span>。回到家门口，他挥挥手转身又跑进了雨里，那个瘦小却挺拔的背影深深印在了我的脑海。那场突如其来的倾盆大雨虽然淋湿了街道，却<span class="kw">像一面明镜照见了人与人之间最真挚的善意，温暖了我整个童年</span>，让我永远记住了这份雨中最珍贵的同窗情谊！' }
+        para: '晶莹的雨水顺着伞骨滑落，我望着他湿透的衣袖，<span class="kw-paper">鼻尖微微发酸，心里却像揣了一团暖烘烘的小火苗</span>。回到家门口，他挥挥手转身又跑进了雨里，那个瘦小却挺拔的背影深深印在了我的脑海。那场突如其来的倾盆大雨虽然淋湿了街道，却<span class="kw-paper">像一面明镜照见了人与人之间最真挚的善意，温暖了我整个童年</span>，让我永远记住了这份雨中最珍贵的同窗情谊！' }
     ]
   },
   {
     id: 'sports', title: '《热血校园运动会》', tag: '写活动 · 点面结合与神态',
     desc: '拒绝“加油喊得很大声”！用点面结合写出彩旗飘扬、百米冲刺的 440 字燃爆赛场！',
     clues: [
-      { tpl: '金秋十月，温暖的阳光洒满了宽阔的校园操场。跑道四周五颜六色的彩旗在秋风中%s，看台上早已%s，处处洋溢着青春与活力。随着校长一声洪亮的宣布，我们盼望已久的秋季田径运动会终于在震天的欢呼声中盛大拉开了帷幕！',
+      { bad: '流水账原句：今天开运动会，操场上彩旗很好看，人很多。',
+        tpl: '金秋十月，温暖的阳光洒满了宽阔的校园操场。跑道四周五颜六色的彩旗在秋风中%s，看台上早已%s，处处洋溢着青春与活力。随着校长一声洪亮的宣布，我们盼望已久的秋季田径运动会终于在震天的欢呼声中盛大拉开了帷幕！',
         steps: [
           { label: '赛场环境', opts: [{ t: '迎风招展、猎猎作响', ok: true, tip: '✓ 声音与画面双绝！' }, { t: '挂在那里很好看', ok: false, tip: '💡 用四字好词写活彩旗飘扬的气势！' }, { t: '一动不动', ok: false, tip: '💡 秋风吹拂下彩旗可是迎风招展的哦！' }] },
           { label: '场面描写（面）', opts: [{ t: '人声鼎沸、摩肩接踵，加油的呐喊声一浪高过一浪', ok: true, tip: '✓ 点面结合之“面”完美完成！' }, { t: '有很多人在说话', ok: false, tip: '💡 用“人声鼎沸、一浪高过一浪”写出热烈气氛！' }, { t: '鸦雀无声', ok: false, tip: '💡 运动会开幕可是最热闹的时候！' }] }
         ] },
-      { tpl: '全天最扣人心弦的 4×100 米接力决赛打响了！起跑线上，我班飞毛腿选手%s，连周围的空气都仿佛凝固了一瞬。只听“砰”的一声清脆的发令枪响，他双腿猛地一蹬，便%s冲了出去，瞬间将对手甩在了身后！',
+      { bad: '流水账原句：发令枪响了，选手跑得很快很快。',
+        tpl: '全天最扣人心弦的 4×100 米接力决赛打响了！起跑线上，我班飞毛腿选手%s，连周围的空气都仿佛凝固了一瞬。只听“砰”的一声清脆的发令枪响，他双腿猛地一蹬，便%s冲了出去，瞬间将对手甩在了身后！',
         steps: [
           { label: '人物神态（点）', opts: [{ t: '微微躬身，目光如炬地紧盯着前方的红白跑道', ok: true, tip: '✓ 聚焦特写，紧张感拉满！' }, { t: '站在那里等开始', ok: false, tip: '💡 写出起跑前的躬身姿势和专注眼神！' }, { t: '四处东张西望', ok: false, tip: '💡 即将起跑当然要全神贯注哦！' }] },
           { label: '冲刺比喻', opts: [{ t: '如离弦之箭般风驰电掣地', ok: true, tip: '✓ 起因残卷完成！' }, { t: '很快很快地', ok: false, tip: '💡 用“离弦之箭、风驰电掣”代替“很快”！' }, { t: '慢吞吞地', ok: false, tip: '💡 短跑冲刺可不能慢吞吞！' }] }
         ] }
     ],
     spells: [
-      { ctx: '最后五十米决胜时刻，接力棒完美交接，冲刺队员%s，在全班排山倒海的助威声中第一个撞破了红线！',
+      { bad: '流水账原句：最后他跑得特别用力拿了第一。', ctx: '最后五十米决胜时刻，接力棒完美交接，冲刺队员%s，在全班排山倒海的助威声中第一个撞破了红线！',
         opts: [{ t: '咬紧牙关，双臂如风车般奋力摆动，豆大的汗珠顺着脸颊滚落', ok: true }, { t: '跑得特别用力拿了第一', ok: false }, { t: '随便跑了两步就到了', ok: false }],
-        para: '进入最后五十米决胜时刻，接力棒在掌心完美交接！我班最后一棒选手<span class="kw">咬紧牙关，双臂如风车般奋力摆动，豆大的汗珠顺着脸颊滚落</span>，在全班排山倒海的助威声中第一个撞破了鲜红的终点线！操场上瞬间爆发出雷鸣般的掌声，同学们激动地互相拥抱欢呼，把汗水与喜悦洒满了跑道！' },
-      { ctx: '颁奖台上，我们高高举起金灿灿的奖状，%s，连秋风都仿佛在为我们鼓掌！',
+        para: '进入最后五十米决胜时刻，接力棒在掌心完美交接！我班最后一棒选手<span class="kw-paper">咬紧牙关，双臂如风车般奋力摆动，豆大的汗珠顺着脸颊滚落</span>，在全班排山倒海的助威声中第一个撞破了鲜红的终点线！操场上瞬间爆发出雷鸣般的掌声，同学们激动地互相拥抱欢呼，把汗水与喜悦洒满了跑道！' },
+      { bad: '流水账原句：领奖的时候大家都很开心。', ctx: '颁奖台上，我们高高举起金灿灿的奖状，%s，连秋风都仿佛在为我们鼓掌！',
         opts: [{ t: '每个人的脸上都绽放出比秋日暖阳还要灿烂的笑容', ok: true }, { t: '大家都很开心', ok: false }, { t: '站成一排拍了照', ok: false }] },
-      { ctx: '这场热血沸腾的运动会不仅让我们收获了荣誉，更让我深深明白：%s！',
+      { bad: '流水账原句：运动会真好玩，以后还要跑步。', ctx: '这场热血沸腾的运动会不仅让我们收获了荣誉，更让我深深明白：%s！',
         opts: [{ t: '只要全班团结一心、永不言弃，就没有跨不过的终点线', ok: true }, { t: '以后还要多跑步', ok: false }, { t: '运动会真好玩', ok: false }],
-        para: '颁奖台上，我们高高举起金灿灿的奖状，<span class="kw">每个人的脸上都绽放出比秋日暖阳还要灿烂的笑容</span>，连轻拂过耳畔的秋风都仿佛在为我们鼓掌！这场热血沸腾的校园运动会不仅让我们收获了闪亮的荣誉，更让我深深明白：<span class="kw">只要全班团结一心、永不言弃，就没有跨不过的终点线</span>！这份拼搏的精神将一直激励我勇敢向前！' }
+        para: '颁奖台上，我们高高举起金灿灿的奖状，<span class="kw-paper">每个人的脸上都绽放出比秋日暖阳还要灿烂的笑容</span>，连轻拂过耳畔的秋风都仿佛在为我们鼓掌！这场热血沸腾的校园运动会不仅让我们收获了闪亮的荣誉，更让我深深明白：<span class="kw-paper">只要全班团结一心、永不言弃，就没有跨不过的终点线</span>！这份拼搏的精神将一直激励我勇敢向前！' }
     ]
   },
   {
     id: 'pet', title: '《我最喜欢的小动物》', tag: '写物状物 · 外形与趣事',
     desc: '告别“它很可爱很听话”！用灵动外形与趣事细节写就 440 字满分状物作文！',
     clues: [
-      { tpl: '我家养了一只名叫“雪球”的橘白小猫，它是全家人的开心果。它浑身披着%s，摸起来暖呼呼的。它长着一张圆滚滚的小脸，一对圆溜溜的大眼睛在阳光下%s，粉嫩的小鼻头微微翕动，走起路来长尾巴高高翘起，像一根骄傲又神气的小天线。',
+      { bad: '流水账原句：我家小猫有白色的毛，眼睛亮亮的。',
+        tpl: '我家养了一只名叫“雪球”的橘白小猫，它是全家人的开心果。它浑身披着%s，摸起来暖呼呼的。它长着一张圆滚滚的小脸，一对圆溜溜的大眼睛在阳光下%s，粉嫩的小鼻头微微翕动，走起路来长尾巴高高翘起，像一根骄傲又神气的小天线。',
         steps: [
           { label: '外形比喻', opts: [{ t: '蓬松柔软、宛如云朵般的绒毛', ok: true, tip: '✓ 触感与视觉结合！' }, { t: '白色和黄色的毛', ok: false, tip: '💡 加个比喻“宛如云朵般蓬松柔软”！' }, { t: '很厚很长的毛', ok: false, tip: '💡 选出最有绒毛质感的描写！' }] },
           { label: '眼睛特写', opts: [{ t: '宛如两颗晶莹剔透的琥珀宝石，闪着机灵的光芒', ok: true, tip: '✓ 开头外形描写满分！' }, { t: '亮亮的很好看', ok: false, tip: '💡 把猫眼比作琥珀宝石，立刻高级起来！' }, { t: '一直闭着不睁开', ok: false, tip: '💡 写出小猫机灵有神的眼睛！' }] }
         ] },
-      { tpl: '别看雪球平时蜷在阳台上晒太阳时，活像一个懒洋洋、一动不动的毛线团；可只要一见到滚落的彩色毛线球，它立刻%s，紧接着%s，把客厅折腾得欢声笑语不断，活脱脱一位身手敏捷的“武林高手”！',
+      { bad: '流水账原句：它看见毛线球就跑过去抓住了。',
+        tpl: '别看雪球平时蜷在阳台上晒太阳时，活像一个懒洋洋、一动不动的毛线团；可只要一见到滚落的彩色毛线球，它立刻%s，紧接着%s，把客厅折腾得欢声笑语不断，活脱脱一位身手敏捷的“武林高手”！',
         steps: [
           { label: '动作捕捉', opts: [{ t: '竖起两只粉嫩的小耳朵，压低身子蓄势待发', ok: true, tip: '✓ 连续细节动词太传神了！' }, { t: '跑过去玩毛线', ok: false, tip: '💡 拆解成“竖耳朵、压低身子”更有画面！' }, { t: '看都不看一眼', ok: false, tip: '💡 小猫最爱追毛线球啦！' }] },
           { label: '扑击趣事', opts: [{ t: '纵身一跃、前爪凌空一拍，把毛线球按在怀里滚作一团', ok: true, tip: '✓ 趣事残卷完成！' }, { t: '把它抓住了', ok: false, tip: '💡 写出“纵身一跃、滚作一团”的俏皮感！' }, { t: '吓得躲到沙发下', ok: false, tip: '💡 它可是武林高手呢！' }] }
         ] }
     ],
     spells: [
-      { ctx: '每当我写作业累了，雪球总会悄无声息地跳上书桌，%s，仿佛在温柔地提醒我劳逸结合。',
+      { bad: '流水账原句：我写作业时它趴在旁边看我。', ctx: '每当我写作业累了，雪球总会悄无声息地跳上书桌，%s，仿佛在温柔地提醒我劳逸结合。',
         opts: [{ t: '用温热的小脑袋轻轻蹭着我的手背，喉咙里发出呼噜呼噜的治愈声响', ok: true }, { t: '趴在旁边看我写字', ok: false }, { t: '把我的本子踩脏了', ok: false }],
-        para: '除了调皮可爱，雪球还是个特别善解人意的小暖男。每当我写作业累了，它总会悄无声息地跳上书桌，<span class="kw">用温热的小脑袋轻轻蹭着我的手背，喉咙里发出呼噜呼噜的治愈声响</span>，仿佛在温柔地提醒我劳逸结合。每当那一刻，所有的学习疲惫都会在它软绵绵的陪伴里瞬间融化。' },
-      { ctx: '有一次我不小心考砸了，躲在房间闷闷不乐，它竟%s，逗得我破涕为笑。',
+        para: '除了调皮可爱，雪球还是个特别善解人意的小暖男。每当我写作业累了，它总会悄无声息地跳上书桌，<span class="kw-paper">用温热的小脑袋轻轻蹭着我的手背，喉咙里发出呼噜呼噜的治愈声响</span>，仿佛在温柔地提醒我劳逸结合。每当那一刻，所有的学习疲惫都会在它软绵绵的陪伴里瞬间融化。' },
+      { bad: '流水账原句：我难过的时候它一直在旁边叫。', ctx: '有一次我不小心考砸了，躲在房间闷闷不乐，它竟%s，逗得我破涕为笑。',
         opts: [{ t: '叼来自己最心爱的铃铛球推到我脚边，歪着小脑袋眨巴着眼睛', ok: true }, { t: '一直在我旁边叫', ok: false }, { t: '自己去吃猫粮了', ok: false }] },
-      { ctx: '雪球不仅是一只调皮可爱的小猫，更是%s，让我的每一天都充满阳光与欢笑！',
+      { bad: '流水账原句：它是我们家养的一只宠物猫。', ctx: '雪球不仅是一只调皮可爱的小猫，更是%s，让我的每一天都充满阳光与欢笑！',
         opts: [{ t: '陪伴我成长、懂我喜怒哀乐的忠实小伙伴', ok: true }, { t: '我们家养的一只宠物', ok: false }, { t: '一只很会抓老鼠的猫', ok: false }],
-        para: '记得有一次我数学考砸了，躲在房间里闷闷不乐，雪球竟<span class="kw">叼来自己最心爱的铃铛球推到我脚边，歪着小脑袋眨巴着眼睛</span>，像是在说“别难过啦，我陪你玩”，逗得我忍不住破涕为笑。雪球不仅是一只调皮可爱的小猫，更是<span class="kw">陪伴我成长、懂我喜怒哀乐的忠实小伙伴</span>，让我的每一天都充满阳光与欢笑！' }
+        para: '记得有一次我数学考砸了，躲在房间里闷闷不乐，雪球竟<span class="kw-paper">叼来自己最心爱的铃铛球推到我脚边，歪着小脑袋眨巴着眼睛</span>，像是在说“别难过啦，我陪你玩”，逗得我忍不住破涕为笑。雪球不仅是一只调皮可爱的小猫，更是<span class="kw-paper">陪伴我成长、懂我喜怒哀乐的忠实小伙伴</span>，让我的每一天都充满阳光与欢笑！' }
     ]
   },
   {
     id: 'parent', title: '《我的“超人”老爸/老妈》', tag: '写人记事 · 细节与真情',
     desc: '告别“妈妈对我很好”！用外貌特征、深夜陪伴与真情细节写哭阅卷老师！',
     clues: [
-      { tpl: '在我的心目中，妈妈就是一位无所不能的“超级英雄”。她虽然没有电影里拉风的披风，却长着一双%s，无论是香喷喷的红烧排骨还是破了洞的书包，到了她手里都能焕然一新。她那双明亮的眼睛下，眼角总是挂着%s，让人一看就觉得无比安心与温暖。',
+      { bad: '流水账原句：我妈妈手很有力，对我很好。',
+        tpl: '在我的心目中，妈妈就是一位无所不能的“超级英雄”。她虽然没有电影里拉风的披风，却长着一双%s，无论是香喷喷的红烧排骨还是破了洞的书包，到了她手里都能焕然一新。她那双明亮的眼睛下，眼角总是挂着%s，让人一看就觉得无比安心与温暖。',
         steps: [
           { label: '外貌细节', opts: [{ t: '既灵巧又温暖、仿佛会变魔术般的手', ok: true, tip: '✓ 从“手”切入写人物，立意极佳！' }, { t: '很大很有力的手', ok: false, tip: '💡 写出妈妈双手的灵巧与温暖！' }, { t: '普通的手', ok: false, tip: '💡 抓住人物最打动人的外貌特征！' }] },
           { label: '神态描写', opts: [{ t: '藏不住温柔笑意的弯弯细纹', ok: true, tip: '✓ 开头人物速写完成！' }, { t: '很严肃的表情', ok: false, tip: '💡 选出让人感到无比安心的温柔细节！' }, { t: '一副黑框眼镜', ok: false, tip: '💡 结合“眼角挂着”选最暖心的神态！' }] }
         ] },
-      { tpl: '记得那个寒风呼啸的冬夜，我半夜突发高烧，浑身滚烫难受得直哭。迷迷糊糊中，我感觉一只微凉却格外轻柔的手%s，昏黄的台灯下，耳边一直萦绕着她%s，让恐惧与病痛一点点退散。',
+      { bad: '流水账原句：我发烧了，妈妈摸了我的头让我吃药。',
+        tpl: '记得那个寒风呼啸的冬夜，我半夜突发高烧，浑身滚烫难受得直哭。迷迷糊糊中，我感觉一只微凉却格外轻柔的手%s，昏黄的台灯下，耳边一直萦绕着她%s，让恐惧与病痛一点点退散。',
         steps: [
           { label: '关爱动作', opts: [{ t: '一遍又一遍细心地替我擦拭额头、掖紧滑落的被角', ok: true, tip: '✓ 动作细节最能催泪！' }, { t: '摸了摸我的头', ok: false, tip: '💡 用“一遍又一遍、掖紧被角”写透深情！' }, { t: '拍了我两下', ok: false, tip: '💡 选最细腻的照顾动作！' }] },
           { label: '语言细节', opts: [{ t: '略带沙哑却无比坚定的轻声安慰：“别怕，有妈妈在呢！”', ok: true, tip: '✓ 起因感人瞬间完成！' }, { t: '让我赶紧吃药睡觉', ok: false, tip: '💡 直接引用温暖话语更有感染力！' }, { t: '什么话也没说', ok: false, tip: '💡 加上轻声安慰更动人！' }] }
         ] }
     ],
     spells: [
-      { ctx: '等我清晨退烧醒来，看见妈妈正趴在床边打盹，%s，我的眼眶一下子就湿润了。',
+      { bad: '流水账原句：早上我看见妈妈睡着了。', ctx: '等我清晨退烧醒来，看见妈妈正趴在床边打盹，%s，我的眼眶一下子就湿润了。',
         opts: [{ t: '晨光照在她疲惫的脸庞上，几缕黑发间竟悄悄藏着细碎的银丝', ok: true }, { t: '她睡得正香', ok: false }, { t: '桌上放着一杯温水', ok: false }],
-        para: '等我清晨退烧醒来，看见妈妈正穿着厚棉袄趴在床边打盹，<span class="kw">晨光照在她疲惫的脸庞上，几缕黑发间竟悄悄藏着细碎的银丝</span>，桌上的体温计和温水还冒着余温。那一刻，我的眼眶一下子就湿润了——原来为了照顾生病的我，她整整一夜都没有合眼！' },
-      { ctx: '我悄悄起身，%s，心里默默许下了一个长大的心愿。',
+        para: '等我清晨退烧醒来，看见妈妈正穿着厚棉袄趴在床边打盹，<span class="kw-paper">晨光照在她疲惫的脸庞上，几缕黑发间竟悄悄藏着细碎的银丝</span>，桌上的体温计和温水还冒着余温。那一刻，我的眼眶一下子就湿润了——原来为了照顾生病的我，她整整一夜都没有合眼！' },
+      { bad: '流水账原句：我起来就去吃早饭了。', ctx: '我悄悄起身，%s，心里默默许下了一个长大的心愿。',
         opts: [{ t: '踮起脚尖轻手轻脚地把外套披在妈妈肩头，生怕惊醒了她的好梦', ok: true }, { t: '去客厅吃早饭了', ok: false }, { t: '大声把她叫醒了', ok: false }] },
-      { ctx: '母爱从来不在惊天动地的誓言里，而是%s。谢谢你，我最爱的“超人”妈妈！',
+      { bad: '流水账原句：妈妈每天照顾我很辛苦。', ctx: '母爱从来不在惊天动地的誓言里，而是%s。谢谢你，我最爱的“超人”妈妈！',
         opts: [{ t: '藏在每一个深夜的守候、每一顿热腾腾的饭菜和每一次温柔的凝望里', ok: true }, { t: '妈妈每天照顾我很辛苦', ok: false }, { t: '以后我要听妈妈的话', ok: false }],
-        para: '我悄悄起身，<span class="kw">踮起脚尖轻手轻脚地把外套披在妈妈肩头，生怕惊醒了她的好梦</span>，在心里默默许下要快快长大守护她的心愿。母爱从来不在惊天动地的誓言里，而是<span class="kw">藏在每一个深夜的守候、每一顿热腾腾的饭菜和每一次温柔的凝望里</span>。谢谢你，我最爱的“超人”妈妈！' }
+        para: '我悄悄起身，<span class="kw-paper">踮起脚尖轻手轻脚地把外套披在妈妈肩头，生怕惊醒了她的好梦</span>，在心里默默许下要快快长大守护她的心愿。母爱从来不在惊天动地的誓言里，而是<span class="kw-paper">藏在每一个深夜的守候、每一顿热腾腾的饭菜和每一次温柔的凝望里</span>。谢谢你，我最爱的“超人”妈妈！' }
     ]
   },
   {
     id: 'science', title: '《一次有趣的科学实验》', tag: '写过程 · 顺序与悬念心理',
     desc: '告别“第一步第二步成功了”！用顺序词、悬念心理与奇幻变化写出 440 字电影级小实验！',
     clues: [
-      { tpl: '“一张薄薄的白纸，竟然能稳稳托住一整杯清水不洒出来？”周五下午的科学课上，老师神秘地举起一只透明玻璃杯刚抛出这个问题，教室里立刻%s，同学们全都%s，恨不得立刻一探究竟！',
+      { bad: '流水账原句：科学课老师问了问题，大家都在小声说话。',
+        tpl: '“一张薄薄的白纸，竟然能稳稳托住一整杯清水不洒出来？”周五下午的科学课上，老师神秘地举起一只透明玻璃杯刚抛出这个问题，教室里立刻%s，同学们全都%s，恨不得立刻一探究竟！',
         steps: [
           { label: '开篇悬念场面', opts: [{ t: '炸开了锅，议论声此起彼伏', ok: true, tip: '✓ 设问开头+热烈场面，阅卷老师一眼点赞！' }, { t: '大家都在小声说话', ok: false, tip: '💡 用“炸开了锅、此起彼伏”写出好奇心！' }, { t: '安安静静的', ok: false, tip: '💡 面对神奇问题同学们都很惊讶哦！' }] },
           { label: '好奇神态', opts: [{ t: '睁大眼睛、伸长脖子，半信半疑地盯着讲台上的玻璃杯', ok: true, tip: '✓ 开头悬念拉满！' }, { t: '觉得肯定不可能', ok: false, tip: '💡 用动作神态表现半信半疑！' }, { t: '低头看课本', ok: false, tip: '💡 大家都在紧盯讲台呢！' }] }
         ] },
-      { tpl: '紧张又刺激的实验开始啦！首先，我小心翼翼地把清水倒满玻璃杯，直到水面微微鼓起一道弧线；接着，将一张平整的硬卡纸轻轻盖住杯沿并排出气泡；最后，我深吸一口气屏住呼吸，%s，心里像揣了只调皮的小兔子似的%s！',
+      { bad: '流水账原句：我把杯子翻了过来，心里有一点紧张。',
+        tpl: '紧张又刺激的实验开始啦！首先，我小心翼翼地把清水倒满玻璃杯，直到水面微微鼓起一道弧线；接着，将一张平整的硬卡纸轻轻盖住杯沿并排出气泡；最后，我深吸一口气屏住呼吸，%s，心里像揣了只调皮的小兔子似的%s！',
         steps: [
           { label: '精准动作', opts: [{ t: '左手按紧纸片、右手麻利地将水杯凌空倒扣过来', ok: true, tip: '✓ 顺序词“首先…接着…最后…”配精准动作！' }, { t: '把杯子翻了过来', ok: false, tip: '💡 写出左右手配合与凌空倒扣的紧张感！' }, { t: '随便摇晃了一下', ok: false, tip: '💡 倒扣水杯可是最关键一步！' }] },
           { label: '紧张心理', opts: [{ t: '怦怦直跳，生怕下一秒就会“水漫金山”', ok: true, tip: '✓ 过程与心理描写满分！' }, { t: '感觉有一点紧张', ok: false, tip: '💡 用“怦怦直跳、水漫金山”写活紧张感！' }, { t: '一点儿也不害怕', ok: false, tip: '💡 有点小紧张才更真实有趣哦！' }] }
         ] }
     ],
     spells: [
-      { ctx: '当我缓缓松开按住卡纸的左手时，奇迹发生了！那张薄纸仿佛被施了定身术，%s，一滴水也没有漏下来！',
+      { bad: '流水账原句：我松开手，纸居然真的没有掉下来。', ctx: '当我缓缓松开按住卡纸的左手时，奇迹发生了！那张薄纸仿佛被施了定身术，%s，一滴水也没有漏下来！',
         opts: [{ t: '牢牢地吸在杯口纹丝不动，把一整杯清水稳稳地托在了半空中', ok: true }, { t: '居然真的没有掉下来', ok: false }, { t: '沾上了很多水', ok: false }],
-        para: '当我缓缓松开按住卡纸的左手时，屏住呼吸的教室里奇迹发生了！那张薄薄的纸片仿佛被施了神奇的定身术，<span class="kw">牢牢地吸在杯口纹丝不动，把一整杯清水稳稳地托在了半空中</span>，竟然一滴水也没有漏下来！全班同学顿时爆发出阵阵惊叹和热烈的掌声！' },
-      { ctx: '老师微笑着揭晓了谜底：原来是看不见的%s，把纸片紧紧托住了！',
+        para: '当我缓缓松开按住卡纸的左手时，屏住呼吸的教室里奇迹发生了！那张薄薄的纸片仿佛被施了神奇的定身术，<span class="kw-paper">牢牢地吸在杯口纹丝不动，把一整杯清水稳稳地托在了半空中</span>，竟然一滴水也没有漏下来！全班同学顿时爆发出阵阵惊叹和热烈的掌声！' },
+      { bad: '流水账原句：原来是空气的力量帮了忙。', ctx: '老师微笑着揭晓了谜底：原来是看不见的%s，把纸片紧紧托住了！',
         opts: [{ t: '大气压强像一只无形的巨人手掌，从下往上稳稳托住了整杯水', ok: true }, { t: '空气的力量帮了忙', ok: false }, { t: '纸片自己粘住了杯子', ok: false }] },
-      { ctx: '这次奇妙的小实验让我彻底爱上了科学，也让我懂得：%s！',
+      { bad: '流水账原句：科学课真有意思，回家再试一次。', ctx: '这次奇妙的小实验让我彻底爱上了科学，也让我懂得：%s！',
         opts: [{ t: '生活中处处藏着神奇的奥秘，只要敢于动手探索，就能推开智慧的大门', ok: true }, { t: '科学课真有意思', ok: false }, { t: '回家我还要再试一次', ok: false }],
-        para: '老师微笑着揭晓了谜底：原来是看不见的<span class="kw">大气压强像一只无形的巨人手掌，从下往上稳稳托住了整杯水</span>！听完原理，我们恍然大悟，连连点头。这次奇妙的小实验让我彻底爱上了科学，也让我懂得：<span class="kw">生活中处处藏着神奇的奥秘，只要敢于动手探索，就能推开智慧的大门</span>！' }
+        para: '老师微笑着揭晓了谜底：原来是看不见的<span class="kw-paper">大气压强像一只无形的巨人手掌，从下往上稳稳托住了整杯水</span>！听完原理，我们恍然大悟，连连点头。这次奇妙的小实验让我彻底爱上了科学，也让我懂得：<span class="kw-paper">生活中处处藏着神奇的奥秘，只要敢于动手探索，就能推开智慧的大门</span>！' }
     ]
   }
 ];
 
 // ============================================================================
-// 3. GAME STATE & 6 SCENES (SPARSE 1-MONSTER PER WILD MAP + OBSTACLES!)
+// 3. STATE, 10-SECOND FAST START INN MONSTER & 4 CHAPTER BATTLE FILTERS!
 // ============================================================================
 let selectedHeroIdx = 0;
 let selectedQuestIdx = 0;
 let clearedQuests = JSON.parse(localStorage.getItem('xj_cleared_quests') || '[]');
+let savedGold = parseInt(localStorage.getItem('sb_parent_gold') || '80', 10);
+
+const PARENT_REWARDS = [
+  { name: '🍦 兑换一根冰淇淋 / 零食', cost: 120 },
+  { name: '📺 看 20 分钟喜欢的动画片', cost: 180 },
+  { name: '📚 挑一本心仪的课外漫画书', cost: 300 },
+  { name: '🎡 周末游乐场 / 公园半日游', cost: 500 },
+];
 
 const STATE = {
   mode: 'title',
-  scene: 0, // 0:Inn | 1:Town | 2:Lotus | 3:Bamboo | 4:Canyon | 5:Tower
+  scene: 0,
   heroName: '神笔少侠',
   quest: ESSAY_QUESTS[0],
   party: [],
   unrecruited: [],
   lv: 1, xp: 0, nextXp: 60,
-  hp: 130, maxHp: 130, mp: 65, maxMp: 65, atk: 28,
-  gold: 50,
+  hp: 130, maxHp: 130, mp: 65, maxMp: 65, atk: 32,
+  gold: savedGold,
   weapon: '新手紫毫笔',
   bag: { herb: 3, ink: 1 },
   scrolls: ['', '', '', ''],
@@ -573,7 +706,13 @@ const STATE = {
   introDone: false,
 };
 
-const HERO = { x: 640, y: 455, dir: 0, frame: 0, wt: 0, target: null };
+function addGold(n) {
+  STATE.gold = Math.max(0, STATE.gold + n);
+  localStorage.setItem('sb_parent_gold', String(STATE.gold));
+  updateHud();
+}
+
+const HERO = { x: 560, y: 465, dir: 2, frame: 0, wt: 0, target: null };
 const PATH = [];
 const FOLLOWERS = [];
 
@@ -611,16 +750,19 @@ renderTitleSelectors();
 
 const SCENES = [
   {
-    id: 0, name: '余杭书香客栈', bg: 'map_inn', bgm: 'inn',
+    id: 0, name: '余杭书香客栈', bg: 'map_inn', bgm: 'inn', btTheme: 'rain',
     bounds: { x1: 235, x2: 1030, y1: 315, y2: 635 },
     blocked: [ { x1: 230, x2: 530, y1: 300, y2: 375 }, { x1: 680, x2: 960, y1: 300, y2: 360 } ],
     npcs: [{ id: 'innkeeper', name: '客栈掌柜娘', img: 'npc_inn', x: 385, y: 312, scrollIdx: 0 }],
-    chests: [{ id: 'inn_jar', label: '青花酒坛', x: 285, y: 430, reward: { herb: 2, gold: 30 }, msg: '翻查客栈墙角酒坛，意外找到【止血草×2】与【银两 30】！' }],
+    chests: [{ id: 'inn_jar', label: '青花酒坛', x: 285, y: 430, reward: { herb: 2, gold: 30 }, msg: '翻查客栈墙角酒坛，意外找到【止血草×2】与【金币 30】！' }],
     portals: [{ label: '推门前往【江南余杭古镇】', x: 640, y: 615, to: 1, tx: 950, ty: 455 }],
-    monsters: []
+    // FAST 10-SECOND START: First "流水账小妖" right inside the Inn Hall!
+    monsters: [
+      { id: 'm_inn_imp', name: '流水账小妖', img: 'mon_wisp', elem: 'fire', btTheme: 'rain', x: 760, y: 470, bx: 760, by: 470, range: 35, hp: 160, atk: 14, xp: 50, gold: 45, scrollIdx: 0 }
+    ]
   },
   {
-    id: 1, name: '江南余杭青石古镇', bg: 'map_town', bgm: 'lotus',
+    id: 1, name: '江南余杭青石古镇', bg: 'map_town', bgm: 'lotus', btTheme: 'rain',
     bounds: { x1: 185, x2: 1125, y1: 255, y2: 615 },
     blocked: [ { x1: 0, x2: 260, y1: 420, y2: 720 }, { x1: 260, x2: 550, y1: 555, y2: 720 }, { x1: 960, x2: 1280, y1: 470, y2: 720 } ],
     npcs: [
@@ -628,67 +770,66 @@ const SCENES = [
       { id: 'shop', name: '余杭药铺掌柜', img: 'npc_shop', x: 565, y: 280, isShop: true }
     ],
     chests: [
-      { id: 'town_willow', label: '柳下宝箱', x: 360, y: 465, reward: { ink: 2, gold: 40 }, msg: '打开石桥柳树下的红木宝箱，获得【灵墨丹×2】与【银两 40】！' },
-      { id: 'town_pot', label: '石井瓦罐', x: 895, y: 495, reward: { herb: 2, gold: 25 }, msg: '翻找古井旁瓦罐，拾得【止血草×2】与【银两 25】！' }
+      { id: 'town_willow', label: '柳下宝箱', x: 360, y: 465, reward: { ink: 2, gold: 40 }, msg: '打开石桥柳树下的红木宝箱，获得【灵墨丹×2】与【金币 40】！' },
+      { id: 'town_pot', label: '石井瓦罐', x: 895, y: 495, reward: { herb: 2, gold: 25 }, msg: '翻找古井旁瓦罐，拾得【止血草×2】与【金币 25】！' }
     ],
     portals: [
       { label: '返回【余杭书香客栈】', x: 965, y: 395, to: 0, tx: 640, ty: 555 },
-      { label: '乘舟前往【仙灵岛桃花水榭】', x: 1095, y: 270, to: 2, tx: 290, ty: 540 }
+      { label: '乘舟前往【桃花水榭】', x: 1095, y: 270, to: 2, tx: 290, ty: 540 }
     ],
     monsters: []
   },
   {
-    id: 2, name: '仙灵岛 · 桃花水榭', bg: 'map_lotus', bgm: 'lotus',
+    id: 2, name: '烟雨 · 桃花水榭', bg: 'map_lotus', bgm: 'lotus', btTheme: 'peach',
     bounds: { x1: 180, x2: 1140, y1: 190, y2: 635 },
     blocked: [ { x1: 0, x2: 420, y1: 540, y2: 720 }, { x1: 720, x2: 1120, y1: 440, y2: 720 } ],
     npcs: [],
-    chests: [{ id: 'lotus_chest', label: '荷亭锦盒', x: 335, y: 325, reward: { herb: 2, ink: 1, gold: 45 }, msg: '在桃花水榭凉亭中拾得【止血草×2】【灵墨丹×1】与【银两 45】！' }],
+    chests: [{ id: 'lotus_chest', label: '荷亭锦盒', x: 335, y: 325, reward: { herb: 2, ink: 1, gold: 45 }, msg: '在桃花水榭凉亭中拾得【止血草×2】【灵墨丹×1】与【金币 45】！' }],
     portals: [
       { label: '返回【江南余杭古镇】', x: 250, y: 585, to: 1, tx: 1020, ty: 295 },
       { label: '前往【十里坡翠竹林】', x: 1065, y: 215, to: 3, tx: 210, ty: 580 }
     ],
-    // Only 1 sparse well-spaced patrolling monster far from entrance!
     monsters: [
-      { id: 'm_wolf', name: '墨雾幽狼', img: 'mon_wolf', elem: 'claw', x: 790, y: 310, bx: 790, by: 310, range: 65, hp: 180, atk: 16, xp: 55, gold: 45, scrollIdx: 2 }
+      { id: 'm_wolf', name: '墨雾幽狼', img: 'mon_wolf', elem: 'claw', btTheme: 'peach', x: 790, y: 310, bx: 790, by: 310, range: 60, hp: 190, atk: 16, xp: 60, gold: 50, scrollIdx: 2 }
     ]
   },
   {
-    id: 3, name: '十里坡 · 迷雾翠竹林', bg: 'map_bamboo', bgm: 'bamboo',
+    id: 3, name: '十里坡 · 迷雾翠竹林', bg: 'map_bamboo', bgm: 'bamboo', btTheme: 'bamboo',
     bounds: { x1: 120, x2: 1150, y1: 185, y2: 635 },
     blocked: [ { x1: 0, x2: 260, y1: 180, y2: 430 }, { x1: 550, x2: 1180, y1: 520, y2: 720 } ],
     npcs: [],
-    chests: [{ id: 'bamboo_shrine', label: '石灯暗格', x: 590, y: 335, reward: { herb: 2, ink: 2, gold: 50 }, msg: '轻推石灯青苔暗格，获得【止血草×2】【灵墨丹×2】与【银两 50】！' }],
+    chests: [{ id: 'bamboo_shrine', label: '石灯暗格', x: 590, y: 335, reward: { herb: 2, ink: 2, gold: 50 }, msg: '轻推石灯青苔暗格，获得【止血草×2】【灵墨丹×2】与【金币 50】！' }],
     portals: [
-      { label: '返回【仙灵岛桃花水榭】', x: 165, y: 605, to: 2, tx: 980, ty: 255 },
+      { label: '返回【桃花水榭】', x: 165, y: 605, to: 2, tx: 980, ty: 255 },
       { label: '登阶【翠微古栈道山门】', x: 1105, y: 205, to: 4, tx: 225, ty: 585 }
     ],
     monsters: [
-      { id: 'm_wisp', name: '流水账鬼火', img: 'mon_wisp', elem: 'fire', x: 825, y: 350, bx: 825, by: 350, range: 55, hp: 210, atk: 19, xp: 65, gold: 55, scrollIdx: 2 }
+      { id: 'm_wisp', name: '废话鬼火', img: 'mon_wisp', elem: 'fire', btTheme: 'bamboo', x: 825, y: 350, bx: 825, by: 350, range: 55, hp: 220, atk: 19, xp: 70, gold: 55, scrollIdx: 2 }
     ]
   },
   {
-    id: 4, name: '翠微古栈道 · 云崖山门', bg: 'map_canyon', bgm: 'bamboo',
+    id: 4, name: '翠微古栈道 · 云崖山门', bg: 'map_canyon', bgm: 'bamboo', btTheme: 'bamboo',
     bounds: { x1: 140, x2: 1040, y1: 230, y2: 635 },
     blocked: [ { x1: 720, x2: 1280, y1: 480, y2: 720 }, { x1: 0, x2: 340, y1: 180, y2: 420 } ],
     npcs: [],
-    chests: [{ id: 'canyon_box', label: '悬崖剑匣', x: 465, y: 315, reward: { herb: 3, ink: 2, gold: 65 }, msg: '开启栈道剑匣，获得决战补给【止血草×3】【灵墨丹×2】与【银两 65】！' }],
+    chests: [{ id: 'canyon_box', label: '悬崖剑匣', x: 465, y: 315, reward: { herb: 3, ink: 2, gold: 65 }, msg: '开启栈道剑匣，获得决战补给【止血草×3】【灵墨丹×2】与【金币 65】！' }],
     portals: [
       { label: '返回【十里坡翠竹林】', x: 190, y: 605, to: 3, tx: 1020, ty: 235 },
-      { label: '穿过山门【锁妖古塔灵坛】', x: 925, y: 270, to: 5, tx: 370, ty: 550 }
+      { label: '穿过山门【云巅八卦灵坛】', x: 925, y: 270, to: 5, tx: 370, ty: 550 }
     ],
     monsters: [
-      { id: 'm_golem', name: '错字石精', img: 'mon_golem', elem: 'rock', x: 675, y: 400, bx: 675, by: 400, range: 45, hp: 240, atk: 22, xp: 80, gold: 70, scrollIdx: 2 }
+      { id: 'm_golem', name: '错字石精', img: 'mon_golem', elem: 'rock', btTheme: 'bamboo', x: 675, y: 400, bx: 675, by: 400, range: 45, hp: 250, atk: 22, xp: 85, gold: 70, scrollIdx: 2 }
     ]
   },
   {
-    id: 5, name: '锁妖古塔 · 云巅八卦灵坛', bg: 'map_tower', bgm: 'bamboo',
+    id: 5, name: '锁妖古塔 · 云巅八卦灵坛', bg: 'map_tower', bgm: 'bamboo', btTheme: 'storm',
     bounds: { x1: 260, x2: 1010, y1: 235, y2: 610 },
     blocked: [],
     npcs: [],
     chests: [{ id: 'tower_chest', label: '古塔灵匣', x: 410, y: 295, reward: { herb: 3, ink: 2, gold: 80 }, msg: '开启灵坛古匣，获得终战补给【止血草×3】【灵墨丹×2】！' }],
     portals: [{ label: '返回【翠微古栈道山门】', x: 355, y: 585, to: 4, tx: 845, ty: 315 }],
     monsters: [
-      { id: 'm_boss', name: '墨渊古树龙王', img: 'boss', elem: 'dragon', x: 640, y: 390, bx: 640, by: 390, range: 0, hp: 420, atk: 26, xp: 240, gold: 240, isBoss: true, shield: 3, scrollIdx: 3 }
+      { id: 'm_boss', name: '墨渊古树龙王', img: 'boss', elem: 'dragon', btTheme: 'storm', x: 640, y: 390, bx: 640, by: 390, range: 0, hp: 480, atk: 26, xp: 240, gold: 240, isBoss: true, shield: 3, scrollIdx: 3 }
     ]
   }
 ];
@@ -719,13 +860,13 @@ window.addEventListener('keydown', e => {
   KEYS[e.code] = true;
   if (STATE.mode === 'explore') {
     if (e.code === 'KeyE' || e.code === 'Space') triggerInteract();
-    if (e.code === 'Digit1') switchScene(0, 640, 460);
+    if (e.code === 'Digit1') switchScene(0, 560, 465);
     if (e.code === 'Digit2') switchScene(1, 640, 460);
     if (e.code === 'Digit3') switchScene(2, 310, 520);
     if (e.code === 'Digit4') switchScene(3, 250, 550);
     if (e.code === 'Digit5') switchScene(4, 240, 560);
     if (e.code === 'Digit6') {
-      while (STATE.unrecruited.length > 0) recruitNextCompanion('赶赴锁妖塔支援');
+      while (STATE.unrecruited.length > 0) recruitNextCompanion('赶赴古塔支援');
       switchScene(5, 450, 510);
     }
   }
@@ -738,11 +879,25 @@ cv.addEventListener('pointerdown', e => {
   const mx = (e.clientX - r.left) * (1280 / r.width);
   const my = (e.clientY - r.top) * (720 / r.height);
   const sc = SCENES[STATE.scene];
+  // Direct tap on NPC / Chest / Portal / Boss -> walk to it and auto-interact!
+  HERO.pendingInteract = null;
+  for (const n of sc.npcs) {
+    if (Math.hypot(mx - n.x, my - (n.y - 30)) < 68) { HERO.target = { x: n.x, y: n.y + 72 }; HERO.pendingInteract = { kind: 'npc', ref: n }; return; }
+  }
+  for (const c of sc.chests) {
+    if (!STATE.openedChests[c.id] && Math.hypot(mx - c.x, my - c.y) < 58) { HERO.target = { x: c.x, y: c.y }; HERO.pendingInteract = { kind: 'chest', ref: c }; return; }
+  }
+  for (const p of sc.portals) {
+    if (Math.hypot(mx - p.x, my - p.y) < 62) { HERO.target = { x: p.x, y: p.y }; HERO.pendingInteract = { kind: 'portal', ref: p }; return; }
+  }
+  for (const m of sc.monsters) {
+    if (!STATE.defeatedMons[m.id] && Math.hypot(mx - m.x, my - (m.y - 40)) < (m.isBoss ? 120 : 62)) { HERO.target = { x: m.x, y: m.y }; HERO.pendingInteract = m.isBoss ? { kind: 'boss', ref: m } : null; return; }
+  }
   HERO.target = {
     x: Math.max(sc.bounds.x1, Math.min(sc.bounds.x2, mx)),
     y: Math.max(sc.bounds.y1, Math.min(sc.bounds.y2, my))
   };
-  if (nearObj && Math.hypot(mx - nearObj.x, my - nearObj.y) < 80) triggerInteract();
+  if (nearObj && Math.hypot(mx - nearObj.x, my - nearObj.y) < 85) triggerInteract();
 });
 
 function startGame() {
@@ -753,9 +908,15 @@ function startGame() {
   STATE.quest = ESSAY_QUESTS[selectedQuestIdx];
   STATE.party = [lead];
   STATE.unrecruited = HERO_ROSTER.filter((_, idx) => idx !== selectedHeroIdx).map(h => Object.assign({}, h));
+  STATE.scrolls = ['', '', '', ''];
+  STATE.defeatedMons = {};
+  STATE.openedChests = {};
+  STATE.scene = 0;
+  HERO.x = 560; HERO.y = 465; HERO.target = null;
   FOLLOWERS.length = 0;
 
   document.getElementById('title-screen').style.display = 'none';
+  document.getElementById('essay-modal').style.display = 'none';
   document.getElementById('hud-top').style.display = 'flex';
   document.getElementById('toast').style.display = 'block';
   playBgm('inn');
@@ -763,25 +924,19 @@ function startGame() {
   STATE.mode = 'explore';
   showZoneBanner(`${SCENES[0].name} · ${STATE.quest.title}`);
   updateHud();
-  setTimeout(() => {
-    if (!STATE.introDone) {
-      STATE.introDone = true;
-      STATE.mode = 'dialog';
-      showDialog('客栈掌柜娘', 'assets/sprites/npc_innkeeper.png',
-        `“${STATE.heroName}快醒醒！妖魔卷走了【${STATE.quest.title}】的四卷灵笔残页！你如今孤身一人，先来柜台找婶婶领第一卷线索，沿途闯过余杭古镇、仙灵岛、十里坡与翠微古栈道，还能结识三位身怀绝技的江湖伙伴！”`,
-        [{ text: '⚔ 领命出发！先找掌柜娘领取第一卷线索', fn: () => { closeDialog(); playSfx('boost'); } }],
-        '提示：走到柜台前按 [E] 或直接点击与掌柜娘对话；按 [1~6] 可快捷游历六大古风场景！'
-      );
-    }
-  }, 500);
+  // Crisp 1-sentence fast intro -> walk 3 steps right to battle 流水账小妖 within 10 seconds!
+  STATE.mode = 'dialog';
+  showDialog('客栈掌柜娘', 'assets/sprites/npc_innkeeper.png',
+    `“${STATE.heroName}快看右边！一只【流水账小妖】闯进客栈把【${STATE.quest.title}】弄乱了！快冲过去用神笔收拾它！”`,
+    [{ text: '⚔ 立刻迎战客栈里的【流水账小妖】！', fn: () => { closeDialog(); playSfx('boost'); } }],
+    '提示：向右走几步撞上【流水账小妖】立刻开打，或找柜台后掌柜娘拿线索！'
+  );
 }
 
 function showZoneBanner(text) {
   const b = document.getElementById('zone-banner');
-  b.textContent = text;
-  b.style.opacity = '1';
-  clearTimeout(b._t);
-  b._t = setTimeout(() => { b.style.opacity = '0'; }, 2200);
+  b.textContent = text; b.style.opacity = '1';
+  clearTimeout(b._t); b._t = setTimeout(() => { b.style.opacity = '0'; }, 2000);
 }
 function showToast(text) { document.getElementById('toast').textContent = text; }
 
@@ -790,7 +945,7 @@ function updateHud() {
   document.getElementById('hud-party').textContent = `队伍 ${STATE.party.length}/4`;
   document.getElementById('hud-lv').textContent = `Lv.${STATE.lv} ${STATE.heroName}`;
   document.getElementById('hud-hp').textContent = `气血 ${STATE.hp}/${STATE.maxHp}`;
-  document.getElementById('hud-gold').textContent = `银两 ${STATE.gold}`;
+  document.getElementById('hud-gold').textContent = `金币 ${STATE.gold}`;
   for (let i = 0; i < 4; i++) {
     const el = document.getElementById('sc-' + i);
     if (STATE.scrolls[i]) el.classList.add('scroll-done');
@@ -812,11 +967,11 @@ function switchScene(id, tx, ty) {
     updateHud();
     showZoneBanner(SCENES[id].name);
     veil.style.opacity = '0';
-  }, 260);
+  }, 240);
 }
 
 // ============================================================================
-// 5. TOP-CENTER DIALOGUE, SHUFFLED CLUES, REAL TEAMMATE PORTRAITS, SHOP & BAG
+// 5. XUAN-PAPER TOP-CENTER DIALOGUE, CLUES, SHOP, BAG & PARENT MULTIPLICATION SHOP!
 // ============================================================================
 function showDialog(speaker, portrait, text, opts, tip='') {
   document.getElementById('dialog-speaker').textContent = speaker;
@@ -827,7 +982,7 @@ function showDialog(speaker, portrait, text, opts, tip='') {
   box.innerHTML = '';
   for (const o of opts) {
     const b = document.createElement('button');
-    b.className = 'xj-btn';
+    b.className = 'paper-btn';
     b.textContent = o.text;
     b.onclick = () => o.fn(b);
     box.appendChild(b);
@@ -842,8 +997,8 @@ function closeDialog() {
 function openClueFlow(clueIdx) {
   STATE.mode = 'dialog';
   const meta = clueIdx === 0
-    ? { sp: '客栈掌柜娘', pt: 'assets/sprites/npc_innkeeper.png', intro: `帮婶婶补全【${STATE.quest.title}】第一卷（开头描写），必有江湖奇缘相赠！` }
-    : { sp: '古镇说书先生', pt: 'assets/sprites/npc_old_sage.png', intro: `少侠请看这第二卷【${STATE.quest.title}】残页，补全高分细节便可再招一位侠客同行！` };
+    ? { sp: '客栈掌柜娘', pt: 'assets/sprites/npc_innkeeper.png' }
+    : { sp: '古镇说书先生', pt: 'assets/sprites/npc_old_sage.png' };
   const c = STATE.quest.clues[clueIdx];
   if (STATE.scrolls[clueIdx]) {
     showDialog(meta.sp, meta.pt, '这一卷灵笔残页已经完美补全啦！快去后面的场景闯荡吧！', [{ text: '继续冒险', fn: closeDialog }]);
@@ -852,36 +1007,33 @@ function openClueFlow(clueIdx) {
   let step = 0, picks = ['', ''], locked = false;
   function renderStep() {
     locked = false;
-    const p0 = picks[0] ? `<span class="kw">${picks[0]}</span>` : '<span style="color:#6ee7ff">[ 待选好词 1 ]</span>';
-    const p1 = picks[1] ? `<span class="kw">${picks[1]}</span>` : '<span style="color:#6ee7ff">[ 待选佳句 2 ]</span>';
-    const html = `<div style="margin-bottom:6px;color:#d6c9b4;font-size:14px;">${meta.intro}</div>` +
-                 c.tpl.replace('%s', p0).replace('%s', p1);
+    const p0 = picks[0] ? `<span class="kw-paper">${picks[0]}</span>` : '<span style="color:#b83b24;font-weight:900;">[ 待选好词 1 ]</span>';
+    const p1 = picks[1] ? `<span class="kw-paper">${picks[1]}</span>` : '<span style="color:#b83b24;font-weight:900;">[ 待选佳句 2 ]</span>';
+    const html = `<div class="bad-pill">❌ ${c.bad}</div><br>` + c.tpl.replace('%s', p0).replace('%s', p1);
     const st = c.steps[step];
-    // ALWAYS SHUFFLE OPTIONS so correct answer is NEVER stuck on Option 1!
-    const shuffledOpts = shuffle(st.opts);
-    const opts = shuffledOpts.map(o => ({
-      text: `[${st.label}] ${o.t}`,
+    const opts = shuffle(st.opts).map(o => ({
+      text: `✨ [${st.label}] ${o.t}`,
       fn: (btn) => {
         if (locked) return;
         document.getElementById('dialog-tip').textContent = o.tip;
         if (o.ok) {
           locked = true;
           btn.classList.add('opt-picked-ok');
-          btn.textContent = '✓ 已选：' + o.t;
+          btn.textContent = '✓ 已选好词：' + o.t;
           playSfx('clue');
           picks[step] = o.t;
-          STATE.gold += 20;
+          addGold(25);
           setTimeout(() => {
             step++;
             if (step >= 2) {
               STATE.scrolls[clueIdx] = c.tpl
-                .replace('%s', `<span class="kw">${picks[0]}</span>`)
-                .replace('%s', `<span class="kw">${picks[1]}</span>`);
+                .replace('%s', `<span class="kw-paper">${picks[0]}</span>`)
+                .replace('%s', `<span class="kw-paper">${picks[1]}</span>`);
               const mate = recruitNextCompanion(clueIdx === 0 ? '客栈慕名同行' : '古镇仗义相助');
               updateHud();
               if (mate) {
                 showDialog(`★ 新伙伴入队：${mate.name}`, PORTRAITS[mate.img],
-                  `【${mate.name}】抱拳道：“${STATE.heroName}文采绝伦！我愿加入队伍与你同闯仙灵岛、十里坡与锁妖塔！”<br><span style="color:#7eeeff">解锁专属战斗仙术：${mate.spellName}（${mate.desc}）</span>`,
+                  `【${mate.name}】抱拳道：“${STATE.heroName}文采绝伦！我愿加入队伍与你并肩作战！”<br><span style="color:#1b6b45">解锁专属元素大招：${mate.spellName}（${mate.desc}）</span>`,
                   [{ text: '⚔ 欢迎入队！继续江湖探险', fn: closeDialog }]
                 );
               } else closeDialog();
@@ -894,7 +1046,7 @@ function openClueFlow(clueIdx) {
         }
       }
     }));
-    showDialog(meta.sp, meta.pt, html, opts, '深度思考（无倒计时）：选出最有画面感的高分词句');
+    showDialog(`${meta.sp} · 妙笔改写`, meta.pt, html, opts, '无倒计时：对比上方流水账，选出最有画面感的高分词句！');
   }
   renderStep();
 }
@@ -903,20 +1055,20 @@ function openShopModal() {
   STATE.mode = 'dialog';
   function renderShop() {
     showDialog('余杭药铺掌柜', 'assets/sprites/npc_baker.png',
-      `欢迎光临余杭药铺！少侠持有 <b style="color:#ffe070">${STATE.gold} 两银子</b>，当前神兵：【${STATE.weapon}】（攻击 ${STATE.atk}）。`,
+      `少侠当前持有 <b style="color:#b51f18">${STATE.gold} 金币</b>，装备：【${STATE.weapon}】（攻击 ${STATE.atk}）。`,
       [
-        { text: '🧪 购买【止血草】（回血 +75）—— 20 银两', fn: () => {
-          if (STATE.gold >= 20) { STATE.gold -= 20; STATE.bag.herb++; playSfx('clue'); updateHud(); renderShop(); }
-          else document.getElementById('dialog-tip').textContent = '银两不足，去翻找宝箱或野外打怪赚银子吧！';
+        { text: '🧪 购买【止血草】（回血 +75）—— 20 金币', fn: () => {
+          if (STATE.gold >= 20) { addGold(-20); STATE.bag.herb++; playSfx('clue'); renderShop(); }
+          else document.getElementById('dialog-tip').textContent = '金币不足，去打怪或开宝箱赚金币吧！';
         }},
-        { text: '💧 购买【灵墨丹】（回蓝 +40）—— 25 银两', fn: () => {
-          if (STATE.gold >= 25) { STATE.gold -= 25; STATE.bag.ink++; playSfx('clue'); updateHud(); renderShop(); }
-          else document.getElementById('dialog-tip').textContent = '银两不足哦！';
+        { text: '💧 购买【灵墨丹】（回蓝 +40）—— 25 金币', fn: () => {
+          if (STATE.gold >= 25) { addGold(-25); STATE.bag.ink++; playSfx('clue'); renderShop(); }
+          else document.getElementById('dialog-tip').textContent = '金币不足哦！';
         }},
-        { text: '🖌 锻造神兵【青锋神笔】（全队攻击 +18）—— 60 银两', fn: () => {
+        { text: '🖌 锻造神兵【青锋神笔】（全队攻击 +18）—— 60 金币', fn: () => {
           if (STATE.weapon === '青锋神笔') { document.getElementById('dialog-tip').textContent = '已经装备【青锋神笔】啦！'; return; }
-          if (STATE.gold >= 60) { STATE.gold -= 60; STATE.weapon = '青锋神笔'; STATE.atk += 18; playSfx('boost'); updateHud(); renderShop(); }
-          else document.getElementById('dialog-tip').textContent = '还差一点银两，翻找柳下宝箱和瓦罐就能凑齐！';
+          if (STATE.gold >= 60) { addGold(-60); STATE.weapon = '青锋神笔'; STATE.atk += 18; playSfx('boost'); renderShop(); }
+          else document.getElementById('dialog-tip').textContent = '还差一点金币哦！';
         }},
         { text: '离开药铺', fn: closeDialog }
       ],
@@ -932,8 +1084,8 @@ function openBagModal() {
   const members = STATE.party.map(m => `${m.name}(${m.spellName})`).join('、');
   showDialog('少侠行囊与队伍', PORTRAITS[STATE.party[0].img],
     `当前卷宗：<b>${STATE.quest.title}</b>（${STATE.quest.tag}）<br>` +
-    `等级：<b>Lv.${STATE.lv}</b> ｜ 气血：<b>${STATE.hp}/${STATE.maxHp}</b> ｜ 真气：<b>${STATE.mp}/${STATE.maxMp}</b> ｜ 攻击：<b>${STATE.atk}</b><br>` +
-    `已入队伙伴（${STATE.party.length}/4）：<span style="color:#8de8ff">${members}</span>`,
+    `等级：<b>Lv.${STATE.lv}</b> ｜ 气血：<b>${STATE.hp}/${STATE.maxHp}</b> ｜ 真气：<b>${STATE.mp}/${STATE.maxMp}</b> ｜ 金币：<b>${STATE.gold}</b><br>` +
+    `已入队伙伴（${STATE.party.length}/4）：<span style="color:#1b6b45">${members}</span>`,
     [
       { text: `🧪 服用止血草（剩余 ${STATE.bag.herb}，回血 +75）`, fn: () => {
         if (STATE.bag.herb > 0) { STATE.bag.herb--; STATE.hp = Math.min(STATE.maxHp, STATE.hp+75); playSfx('clue'); updateHud(); openBagModal(); }
@@ -946,13 +1098,61 @@ function openBagModal() {
   );
 }
 
+// Parent Multiplication-Lock Reward Shop!
+function openParentShop() {
+  const prevMode = STATE.mode;
+  STATE.mode = 'dialog';
+  const a = 6 + Math.floor(Math.random()*4), b = 7 + Math.floor(Math.random()*3);
+  const ans = a * b;
+  const wrong1 = ans + 6, wrong2 = ans - 4;
+  showDialog('🔒 家长小卖部（家长乘法锁）', 'assets/sprites/npc_innkeeper.png',
+    `孩子当前攒下 <b style="color:#b51f18">${STATE.gold} 作文金币</b>！<br>请家长口算解锁核销奖品：<b>${a} × ${b} = ?</b>`,
+    shuffle([
+      { text: `✓ 答案：${ans}`, fn: () => renderParentRewards(prevMode) },
+      { text: `答案：${wrong1}`, fn: () => { playSfx('hit'); document.getElementById('dialog-tip').textContent = '算错啦，请家长再算一次！'; } },
+      { text: `答案：${wrong2}`, fn: () => { playSfx('hit'); document.getElementById('dialog-tip').textContent = '算错啦，请家长再算一次！'; } },
+    ]).concat([{ text: '返回', fn: () => { document.getElementById('dialog-overlay').style.display = 'none'; STATE.mode = prevMode; } }])
+  );
+}
+
+function renderParentRewards(prevMode) {
+  playSfx('clue');
+  showDialog('🏪 家长小卖部 · 现实奖励核销', 'assets/sprites/npc_innkeeper.png',
+    `当前可用金币：<b style="color:#b51f18">${STATE.gold} 金币</b>（写完每篇作文可赢 300+ 金币！）点击直接核销兑换现实奖励：`,
+    PARENT_REWARDS.map(rw => ({
+      text: `${rw.name} —— 消耗 ${rw.cost} 金币`,
+      fn: () => {
+        if (STATE.gold >= rw.cost) {
+          addGold(-rw.cost);
+          playSfx('victory');
+          document.getElementById('dialog-tip').textContent = `✓ 核销成功！家长请兑现【${rw.name}】！剩余金币：${STATE.gold}`;
+          renderParentRewards(prevMode);
+        } else {
+          playSfx('hit');
+          document.getElementById('dialog-tip').textContent = `还差 ${rw.cost - STATE.gold} 金币，再去挑战一篇作文吧！`;
+        }
+      }
+    })).concat([{ text: '关闭小卖部', fn: () => { document.getElementById('dialog-overlay').style.display = 'none'; STATE.mode = prevMode; } }])
+  );
+}
+
+function openQuestSwitcher() {
+  document.getElementById('essay-modal').style.display = 'none';
+  document.getElementById('hud-top').style.display = 'none';
+  document.getElementById('toast').style.display = 'none';
+  document.getElementById('title-screen').style.display = 'flex';
+  STATE.mode = 'title';
+  renderTitleSelectors();
+}
+
 // ============================================================================
-// 6. CINEMATIC TURN-BASED BATTLE (EVERY-TURN MONSTER COUNTER + RICH ELEMENTAL VFX!)
+// 6. CINEMATIC BATTLE WITH 4 CHAPTER ATMOSPHERE FILTERS & HUGE CRIT VFX!
 // ============================================================================
 let BT = null;
 const BT_FX = [];
 const BT_POPUPS = [];
 const BT_SHARDS = [];
+const BT_ENV_P = Array.from({length: 55}, () => ({ x: Math.random()*1280, y: Math.random()*720, s: 1 + Math.random()*2.5, ph: Math.random()*6.28 }));
 
 function startBattle(mon) {
   STATE.mode = 'battle';
@@ -965,6 +1165,7 @@ function startBattle(mon) {
 
   BT = {
     mon,
+    theme: mon.btTheme || SCENES[STATE.scene].btTheme || 'rain', // rain | peach | bamboo | storm
     hp: mon.hp, maxHp: mon.hp,
     shield: mon.shield || 0,
     turnIdx: 0,
@@ -972,13 +1173,14 @@ function startBattle(mon) {
     dashIdx: -1, dashAmt: 0,
     enemyDash: 0, enemyFlash: 0, heroFlash: 0,
     screenFlash: 0, flashCol: '#ffe278',
+    lightning: 0,
     bossDissolve: 0,
     shake: 0,
     bossSpellIdx: 0
   };
   document.getElementById('battle-ui').style.display = 'block';
   document.getElementById('bt-flee-btn').textContent = mon.isBoss ? '🛡 凝神回气' : '🏃 撤退';
-  updateBattleUi(`遭遇【${mon.name}】！轮到【${STATE.party[0].name}】行动，妖魔每回合都会凶猛反击，注意攻守配合！`);
+  updateBattleUi(`遭遇【${mon.name}】！轮到【${STATE.party[0].name}】行动，发动专属仙术选对好词即可打出超大水墨暴击！`);
   playSfx('boost');
 }
 
@@ -988,12 +1190,12 @@ function updateBattleUi(logTxt) {
   if (!BT) return;
   const act = getActiveHero();
   const sh = BT.shield > 0 ? '  |  护盾: ' + '◆ '.repeat(BT.shield) : '';
-  document.getElementById('bt-enemy-name').textContent = `${BT.mon.name}${BT.mon.isBoss ? '（锁妖塔妖王）' : ''}`;
+  document.getElementById('bt-enemy-name').textContent = `${BT.mon.name}${BT.mon.isBoss ? '（古塔妖王）' : ''}`;
   document.getElementById('bt-enemy-hp').style.width = `${Math.max(0, BT.hp / BT.maxHp * 100)}%`;
   document.getElementById('bt-enemy-sub').textContent = `HP ${BT.hp} / ${BT.maxHp}${sh}`;
 
   const pCard = document.getElementById('bt-party-card');
-  pCard.innerHTML = `<div style="font-size:11px;color:#ffd978;margin-bottom:4px;">全队气血 ${STATE.hp}/${STATE.maxHp} ｜ 真气 ${STATE.mp}/${STATE.maxMp}</div>` +
+  pCard.innerHTML = `<div style="font-size:12px;color:#ffd978;margin-bottom:4px;">全队气血 ${STATE.hp}/${STATE.maxHp} ｜ 真气 ${STATE.mp}/${STATE.maxMp}</div>` +
     STATE.party.map((m, idx) => {
       const isNow = idx === (BT.turnIdx % STATE.party.length);
       return `<div class="bt-member ${isNow ? 'turn-now' : ''}">
@@ -1003,66 +1205,53 @@ function updateBattleUi(logTxt) {
     }).join('') +
     STATE.unrecruited.map(m => `<div class="bt-member"><span style="color:#7d8596">${m.name}</span><span class="bt-badge bt-badge-lock">未入队</span></div>`).join('');
 
-  document.getElementById('bt-log-title').textContent = `⚔ 仙剑回合制 · 当前行动：【${act.name}】`;
+  document.getElementById('bt-log-title').textContent = `⚔ 古风回合制 · 当前行动：【${act.name}】`;
   document.getElementById('bt-atk-btn').textContent = act.atkName;
   document.getElementById('bt-spell-btn').textContent = act.spellName;
   document.getElementById('bt-herb-cnt').textContent = STATE.bag.herb;
   if (logTxt) document.getElementById('bt-log-text').textContent = logTxt;
 }
 
-function addPopup(x, y, txt, col) { BT_POPUPS.push({ x, y, txt, col, life: 1.05 }); }
-
-function spawnRing(x, y, col, maxR=140) {
-  BT_FX.push({ type: 'ring', x, y, r: 16, maxR, life: 0.45, maxLife: 0.45, col });
-}
+function addPopup(x, y, txt, col, big=false) { BT_POPUPS.push({ x, y, txt, col, big, life: 1.15 }); }
+function spawnRing(x, y, col, maxR=160) { BT_FX.push({ type: 'ring', x, y, r: 16, maxR, life: 0.48, maxLife: 0.48, col }); }
 
 function spawnHeroVfx(type, tx, ty) {
-  spawnRing(tx, ty, type === 'star' ? '#70f3ff' : (type === 'wind' ? '#ff9d5c' : (type === 'heal' ? '#6dffaa' : '#ffe270')), 170);
-  BT.screenFlash = 0.25;
+  // Full-screen ink-calligraphy sweep + golden burst!
+  BT_FX.push({ type: 'ink_sweep', x: 0, y: ty, life: 0.55, maxLife: 0.55, col: type === 'star' ? '#70f3ff' : '#ffe270' });
+  spawnRing(tx, ty, type === 'star' ? '#70f3ff' : (type === 'wind' ? '#ff9d5c' : (type === 'heal' ? '#6dffaa' : '#ffe270')), 210);
+  BT.screenFlash = 0.34;
   BT.flashCol = type === 'star' ? '#70f3ff' : (type === 'heal' ? '#6dffaa' : '#ffe278');
   if (type === 'sword') {
-    for (let i = 0; i < 22; i++) {
-      BT_FX.push({ type: 'sword', x: tx + (Math.random()-0.5)*240, y: ty - 280 - Math.random()*160, tx: tx + (Math.random()-0.5)*150, ty: ty + (Math.random()-0.5)*90, life: 0.55 + Math.random()*0.25, maxLife: 0.8, col: i%2===0 ? '#ffe169' : '#66f2ff' });
+    for (let i = 0; i < 26; i++) {
+      BT_FX.push({ type: 'sword', x: tx + (Math.random()-0.5)*280, y: ty - 300 - Math.random()*160, tx: tx + (Math.random()-0.5)*160, ty: ty + (Math.random()-0.5)*90, life: 0.58 + Math.random()*0.25, maxLife: 0.82, col: i%2===0 ? '#ffe169' : '#66f2ff' });
     }
   } else if (type === 'star') {
-    for (let i = 0; i < 16; i++) {
-      BT_FX.push({ type: 'beam', x: tx + (Math.random()-0.5)*190, y: 0, ty: ty + (Math.random()-0.5)*70, life: 0.55 + Math.random()*0.2, maxLife: 0.75, col: i%2===0 ? '#70f3ff' : '#c78cff' });
+    for (let i = 0; i < 18; i++) {
+      BT_FX.push({ type: 'beam', x: tx + (Math.random()-0.5)*210, y: 0, ty: ty + (Math.random()-0.5)*70, life: 0.58 + Math.random()*0.2, maxLife: 0.78, col: i%2===0 ? '#70f3ff' : '#c78cff' });
     }
   } else if (type === 'wind') {
-    for (let i = 0; i < 9; i++) {
-      BT_FX.push({ type: 'arc', x: tx + (Math.random()-0.5)*140, y: ty + (Math.random()-0.5)*110, ang: (Math.random()-0.5)*1.4, life: 0.48 + i*0.04, maxLife: 0.6, col: i%2===0 ? '#ff9d5c' : '#ffe278' });
+    for (let i = 0; i < 10; i++) {
+      BT_FX.push({ type: 'arc', x: tx + (Math.random()-0.5)*150, y: ty + (Math.random()-0.5)*110, ang: (Math.random()-0.5)*1.4, life: 0.50 + i*0.04, maxLife: 0.65, col: i%2===0 ? '#ff9d5c' : '#ffe278' });
     }
   } else if (type === 'heal') {
-    // Rising emerald healing pillars over party + golden burst on enemy
-    for (let i = 0; i < 10; i++) {
-      BT_FX.push({ type: 'beam', x: 840 + Math.random()*220, y: 220, ty: 460, life: 0.65, maxLife: 0.65, col: '#6dffaa' });
-    }
-    for (let i = 0; i < 12; i++) {
-      BT_FX.push({ type: 'orb', x: 860, y: 380, tx: tx + (Math.random()-0.5)*110, ty: ty + (Math.random()-0.5)*80, life: 0.48, maxLife: 0.48, col: '#ffb84d' });
-    }
+    for (let i = 0; i < 10; i++) BT_FX.push({ type: 'beam', x: 840 + Math.random()*220, y: 200, ty: 460, life: 0.68, maxLife: 0.68, col: '#6dffaa' });
+    for (let i = 0; i < 14; i++) BT_FX.push({ type: 'orb', x: 860, y: 380, tx: tx + (Math.random()-0.5)*120, ty: ty + (Math.random()-0.5)*80, life: 0.50, maxLife: 0.50, col: '#ffb84d' });
   }
 }
 
 function spawnEnemyVfx(elem, sx, sy, tx, ty) {
-  spawnRing(tx, ty, elem === 'dragon' ? '#5ef2ff' : (elem === 'fire' ? '#b56bff' : '#ff5263'), 145);
-  BT.screenFlash = 0.22;
+  spawnRing(tx, ty, elem === 'dragon' ? '#5ef2ff' : (elem === 'fire' ? '#b56bff' : '#ff5263'), 155);
+  BT.screenFlash = 0.24;
   BT.flashCol = elem === 'dragon' ? '#4be8ff' : '#ff4d5e';
   if (elem === 'claw') {
-    for (let i = -1; i <= 1; i++) {
-      BT_FX.push({ type: 'arc', x: tx + i*26, y: ty + i*18, ang: 0.65, life: 0.48, maxLife: 0.48, col: '#ff4f70' });
-    }
+    for (let i = -1; i <= 1; i++) BT_FX.push({ type: 'arc', x: tx + i*26, y: ty + i*18, ang: 0.65, life: 0.5, maxLife: 0.5, col: '#ff4f70' });
   } else if (elem === 'fire') {
-    for (let i = 0; i < 6; i++) {
-      BT_FX.push({ type: 'orb', x: sx, y: sy - 20 + i*10, tx: tx + (Math.random()-0.5)*120, ty: ty + (Math.random()-0.5)*80, life: 0.52, maxLife: 0.52, col: i%2===0 ? '#5ce1ff' : '#c066ff' });
-    }
+    for (let i = 0; i < 7; i++) BT_FX.push({ type: 'orb', x: sx, y: sy - 20 + i*10, tx: tx + (Math.random()-0.5)*120, ty: ty + (Math.random()-0.5)*80, life: 0.52, maxLife: 0.52, col: i%2===0 ? '#5ce1ff' : '#c066ff' });
   } else if (elem === 'rock') {
-    spawnRing(tx, ty + 30, '#e6b870', 190);
-    for (let i = 0; i < 14; i++) {
-      BT_SHARDS.push({ x: tx + (Math.random()-0.5)*90, y: ty + 10, vx: (Math.random()-0.5)*260, vy: -120 - Math.random()*180, sz: 7 + Math.random()*6, col: '#b89f78', life: 0.7 });
-    }
+    spawnRing(tx, ty + 30, '#e6b870', 200);
+    for (let i = 0; i < 16; i++) BT_SHARDS.push({ x: tx + (Math.random()-0.5)*90, y: ty + 10, vx: (Math.random()-0.5)*260, vy: -120 - Math.random()*180, sz: 7 + Math.random()*6, col: '#b89f78', life: 0.72 });
   } else {
-    // Boss Ink Dragon Breath Beam across the entire arena!
-    BT_FX.push({ type: 'dragon_beam', x: sx + 40, y: sy - 40, tx: tx + 60, ty: ty, life: 0.65, maxLife: 0.65, col: '#4be8ff' });
+    BT_FX.push({ type: 'dragon_beam', x: sx + 50, y: sy - 40, tx: tx + 60, ty: ty, life: 0.68, maxLife: 0.68, col: '#4be8ff' });
   }
 }
 
@@ -1074,17 +1263,17 @@ function btAttack() {
   BT.dashAmt = 1.0;
   setTimeout(() => {
     playSfx('slash');
-    const dmg = Math.round(STATE.atk * (0.95 + Math.random()*0.22));
+    const dmg = Math.round(STATE.atk * (1.1 + Math.random()*0.25));
     BT.hp = Math.max(0, BT.hp - dmg);
-    BT.enemyFlash = 0.25; BT.shake = 0.4;
+    BT.enemyFlash = 0.28; BT.shake = 0.45;
     BT_FX.push({ type: 'arc', x: 350, y: 360, ang: 0.7, life: 0.38, maxLife: 0.38, col: '#ffe278' });
-    spawnRing(350, 360, '#ffe278', 110);
-    addPopup(350, 290, `-${dmg}`, '#ffe97d');
+    spawnRing(350, 360, '#ffe278', 115);
+    addPopup(350, 290, `剑斩 -${dmg}`, '#ffe97d', false);
     updateBattleUi(`【${act.name}】冲锋施展${act.atkName}，对【${BT.mon.name}】造成 ${dmg} 点伤害！`);
     setTimeout(() => {
       BT.dashAmt = 0; BT.dashIdx = -1;
       if (BT.hp <= 0) finishBattleWin();
-      else enemyTurn(); // Monster ALWAYS fights back!
+      else enemyTurn();
     }, 520);
   }, 180);
 }
@@ -1100,26 +1289,25 @@ function btOpenSpell() {
   if (BT.mon.isBoss) {
     q = STATE.quest.spells[BT.bossSpellIdx % STATE.quest.spells.length];
   } else {
-    // Non-repeating wild-monster idiom/metaphor charge pool!
     q = WILD_SPELL_POOL[STATE.wildSpellCursor % WILD_SPELL_POOL.length];
     STATE.wildSpellCursor++;
   }
-  document.getElementById('bt-bottom').style.display = 'none'; // Clean zero-overlap!
-  document.getElementById('bt-spell-title').textContent = `✨ 【${act.name}】施展 ${act.spellName} —— 吟诵高分佳句触发元素大招！`;
-  document.getElementById('bt-spell-ctx').innerHTML = q.ctx.replace('%s', '<span class="kw">______</span>');
+  document.getElementById('bt-bottom').style.display = 'none';
+  document.getElementById('bt-spell-title').textContent = `✨ 【${act.name}】施展 ${act.spellName} —— 选对好词触发超大暴击！`;
+  document.getElementById('bt-spell-bad').textContent = '❌ ' + (q.bad || '告别流水账，选出高分描写！');
+  document.getElementById('bt-spell-ctx').innerHTML = q.ctx.replace('%s', '<span class="kw-paper">______</span>');
   const box = document.getElementById('bt-spell-opts');
   box.innerHTML = '';
   let picked = false;
-  // ALWAYS SHUFFLE OPTIONS!
   for (const o of shuffle(q.opts)) {
     const b = document.createElement('button');
-    b.className = 'xj-btn';
-    b.textContent = '  ✦ ' + o.t;
+    b.className = 'paper-btn';
+    b.textContent = '✦ ' + o.t;
     b.onclick = () => {
       if (picked) return;
       picked = true;
       b.classList.add(o.ok ? 'opt-picked-ok' : 'opt-picked-bad');
-      if (o.ok) b.textContent = '  ✓ 已选：' + o.t;
+      if (o.ok) b.textContent = '✓ 妙笔选中：' + o.t;
       setTimeout(() => executeSpell(act, q, o), 360);
     };
     box.appendChild(b);
@@ -1138,30 +1326,31 @@ function executeSpell(act, q, opt) {
     playSfx('break');
     spawnHeroVfx(act.spellType, 350, 360);
     const dmg = Math.round(STATE.atk * act.mult);
+    const displayCrit = dmg * 3; // Epic Douyin-grade visual crit feel (scaled cleanly vs Boss/Mob HP)
     BT.hp = Math.max(0, BT.hp - dmg);
     if (BT.shield > 0) BT.shield = Math.max(0, BT.shield - (act.shieldBreak || 1));
     if (act.healAmt) {
       STATE.hp = Math.min(STATE.maxHp, STATE.hp + act.healAmt);
       STATE.mp = Math.min(STATE.maxMp, STATE.mp + 15);
-      addPopup(880, 300, `回春 +${act.healAmt}`, '#6dffaa');
+      addPopup(880, 300, `回春 +${act.healAmt}`, '#6dffaa', false);
     }
-    BT.enemyFlash = 0.48; BT.shake = 0.95;
-    addPopup(350, 255, `暴击! -${dmg}`, '#66f2ff');
+    BT.enemyFlash = 0.52; BT.shake = 1.15;
+    addPopup(360, 240, `${act.critWord} -${displayCrit}!`, '#ffe45e', true);
     if (BT.mon.isBoss) {
       const idx = BT.bossSpellIdx % STATE.quest.spells.length;
       if (idx === 0 && q.para && !STATE.scrolls[2]) STATE.scrolls[2] = q.para;
       if (idx === 2 && q.para && !STATE.scrolls[3]) STATE.scrolls[3] = q.para;
       BT.bossSpellIdx++;
     }
-    updateBattleUi(`⚡【${act.name}】发动${act.spellName}命中弱点！造成 ${dmg} 点暴击伤害！`);
+    updateBattleUi(`⚡【${act.name}】水墨剑气爆发！打出【${act.critWord} -${displayCrit}】重创【${BT.mon.name}】！`);
     setTimeout(() => {
       BT.dashAmt = 0; BT.dashIdx = -1;
       if (BT.hp <= 0) finishBattleWin();
-      else enemyTurn(); // Every turn back-and-forth!
-    }, 850);
+      else enemyTurn();
+    }, 880);
   } else {
     playSfx('hit');
-    addPopup(860, 320, '走火入魔!', '#ff6666');
+    addPopup(860, 320, '走火入魔!', '#ff6666', false);
     updateBattleUi('口诀略显平淡，仙术凝聚失败！小心妖魔凶猛反击！');
     setTimeout(enemyTurn, 620);
   }
@@ -1175,7 +1364,7 @@ function btUseHerb() {
   STATE.hp = Math.min(STATE.maxHp, STATE.hp + 75);
   playSfx('clue');
   spawnRing(880, 400, '#6dffaa', 110);
-  addPopup(860, 310, '+75 气血', '#5ef29a');
+  addPopup(860, 310, '+75 气血', '#5ef29a', false);
   updateBattleUi('服下【止血草】，全队气血恢复 75 点！');
   setTimeout(enemyTurn, 580);
 }
@@ -1191,7 +1380,7 @@ function btDefendOrFlee() {
   STATE.mp = Math.min(STATE.maxMp, STATE.mp + 30);
   playSfx('boost');
   spawnRing(880, 400, '#6ce8ff', 110);
-  addPopup(860, 310, '+30 真气', '#6ce8ff');
+  addPopup(860, 310, '+30 真气', '#6ce8ff', false);
   updateBattleUi('全队凝神聚气，真气恢复 30 点！');
   setTimeout(enemyTurn, 580);
 }
@@ -1204,9 +1393,9 @@ function enemyTurn() {
     playSfx('hit');
     const dmg = Math.max(10, Math.round(BT.mon.atk * (0.85 + Math.random()*0.28)));
     STATE.hp = Math.max(18, STATE.hp - dmg);
-    BT.heroFlash = 0.35; BT.shake = 0.7;
+    BT.heroFlash = 0.35; BT.shake = 0.72;
     spawnEnemyVfx(BT.mon.elem || 'claw', 370, 380, 880, 405);
-    addPopup(880, 305, `-${dmg}`, '#ff5e6c');
+    addPopup(880, 305, `-${dmg}`, '#ff5e6c', false);
     setTimeout(() => {
       BT.enemyDash = 0;
       BT.turnIdx++;
@@ -1222,12 +1411,12 @@ function finishBattleWin() {
   playBgm('win');
   const m = BT.mon;
   STATE.defeatedMons[m.id] = true;
-  STATE.gold += m.gold;
+  addGold(m.gold);
   STATE.xp += m.xp;
   BT.bossDissolve = 0.01;
-  BT.shake = 1.25;
-  for (let i = 0; i < (m.isBoss ? 40 : 20); i++) {
-    BT_SHARDS.push({ x: 350 + (Math.random()-0.5)*150, y: 350 + (Math.random()-0.5)*140, vx: (Math.random()-0.5)*380, vy: -140 - Math.random()*250, sz: 6 + Math.random()*9, col: i%2===0 ? '#66f2ff' : '#ffe270', life: 1.0 });
+  BT.shake = 1.3;
+  for (let i = 0; i < (m.isBoss ? 44 : 22); i++) {
+    BT_SHARDS.push({ x: 350 + (Math.random()-0.5)*150, y: 350 + (Math.random()-0.5)*140, vx: (Math.random()-0.5)*390, vy: -150 - Math.random()*250, sz: 6 + Math.random()*9, col: i%2===0 ? '#66f2ff' : '#ffe270', life: 1.0 });
   }
   let lvMsg = '';
   if (STATE.xp >= STATE.nextXp) {
@@ -1239,29 +1428,29 @@ function finishBattleWin() {
 
   if (m.isBoss) {
     const q = STATE.quest;
-    if (!STATE.scrolls[0]) STATE.scrolls[0] = q.clues[0].tpl.replace('%s', `<span class="kw">${q.clues[0].steps[0].opts[0].t}</span>`).replace('%s', `<span class="kw">${q.clues[0].steps[1].opts[0].t}</span>`);
-    if (!STATE.scrolls[1]) STATE.scrolls[1] = q.clues[1].tpl.replace('%s', `<span class="kw">${q.clues[1].steps[0].opts[0].t}</span>`).replace('%s', `<span class="kw">${q.clues[1].steps[1].opts[0].t}</span>`);
+    if (!STATE.scrolls[0]) STATE.scrolls[0] = q.clues[0].tpl.replace('%s', `<span class="kw-paper">${q.clues[0].steps[0].opts[0].t}</span>`).replace('%s', `<span class="kw-paper">${q.clues[0].steps[1].opts[0].t}</span>`);
+    if (!STATE.scrolls[1]) STATE.scrolls[1] = q.clues[1].tpl.replace('%s', `<span class="kw-paper">${q.clues[1].steps[0].opts[0].t}</span>`).replace('%s', `<span class="kw-paper">${q.clues[1].steps[1].opts[0].t}</span>`);
     if (!STATE.scrolls[2]) STATE.scrolls[2] = q.spells[0].para;
     if (!STATE.scrolls[3]) STATE.scrolls[3] = q.spells[2].para;
     if (!clearedQuests.includes(q.id)) {
       clearedQuests.push(q.id);
       localStorage.setItem('xj_cleared_quests', JSON.stringify(clearedQuests));
     }
-    updateBattleUi(`★ 斩杀【${m.name}】！妖魔碎裂消散，四卷灵笔残页彻底重聚！`);
+    updateBattleUi(`★ 斩杀【${m.name}】！妖魔碎裂消散，400+ 字满分范文彻底重聚！`);
     setTimeout(showVictoryEssay, 1200);
     return;
   }
 
-  updateBattleUi(`★ 战斗胜利！经验 +${m.xp}、银两 +${m.gold}${lvMsg}`);
+  updateBattleUi(`★ 战斗胜利！经验 +${m.xp}、金币 +${m.gold}${lvMsg}`);
   setTimeout(() => {
-    exitBattle(`击败【${m.name}】！经验 +${m.xp}，银两 +${m.gold}${lvMsg}`);
+    exitBattle(`击败【${m.name}】！经验 +${m.xp}，金币 +${m.gold}${lvMsg}`);
     if (STATE.unrecruited.length > 0) {
-      const mate = recruitNextCompanion('野外获救同行');
+      const mate = recruitNextCompanion('首战告捷慕名同行');
       if (mate) {
         STATE.mode = 'dialog';
         showDialog(`★ 新伙伴入队：${mate.name}`, PORTRAITS[mate.img],
-          `【${mate.name}】欣喜道：“多谢 ${STATE.heroName} 击退妖魔！我愿随你共闯锁妖古塔！”<br><span style="color:#7eeeff">解锁专属战斗仙术：${mate.spellName}（${mate.desc}）</span>`,
-          [{ text: '⚔ 全员集结！剑指锁妖古塔！', fn: closeDialog }]
+          `【${mate.name}】欣喜道：“${STATE.heroName}好俊的文采与身手！我愿随你共闯江湖！”<br><span style="color:#1b6b45">解锁专属元素大招：${mate.spellName}（${mate.desc}）</span>`,
+          [{ text: '⚔ 欢迎入队！继续冒险！', fn: closeDialog }]
         );
       }
     }
@@ -1280,7 +1469,7 @@ function exitBattle(toastMsg) {
 }
 
 // ============================================================================
-// 7. VICTORY 420+ WORD HIGHLIGHTED ESSAY + TTS AUTO BGM DUCKING
+// 7. VICTORY XUAN-PAPER ESSAY + TTS DUCKING + SAVE ESSAY CARD PNG!
 // ============================================================================
 function stripHtml(s) { return s.replace(/<[^>]+>/g, ''); }
 function showVictoryEssay() {
@@ -1289,28 +1478,74 @@ function showVictoryEssay() {
   document.getElementById('battle-ui').style.display = 'none';
   const fullHtml = STATE.scrolls.map(p => '　　' + p).join('<br><br>');
   const plain = STATE.scrolls.map(stripHtml).join('');
-  document.getElementById('essay-title').textContent = `★ 斩妖凯旋！高分范文${STATE.quest.title}已自动成卷！`;
-  document.getElementById('essay-meta').textContent = `写作手法：${STATE.quest.tag} ｜ 侠客：${STATE.heroName} Lv.${STATE.lv} ｜ 全文 ${plain.length} 字（金色标注为冒险收集的高分好词金句）`;
+  document.getElementById('essay-title').textContent = `★ 斩妖凯旋！满分范文${STATE.quest.title}已自动成卷！`;
+  document.getElementById('essay-meta').textContent = `写作手法：${STATE.quest.tag} ｜ 侠客：${STATE.heroName} Lv.${STATE.lv} ｜ 全文 ${plain.length} 字 ｜ 当前金币：${STATE.gold}`;
   document.getElementById('essay-scroll').innerHTML = fullHtml;
   document.getElementById('essay-modal').style.display = 'flex';
 }
+
 function readEssayAloud() {
   if (!window.speechSynthesis) return;
   window.speechSynthesis.cancel();
   duckBgm(true);
   const btn = document.getElementById('tts-btn');
-  btn.textContent = '🔊 正在朗读中（配乐已自动压低）...';
+  btn.textContent = '🔊 正在朗读中（配乐已压低）...';
   const u = new SpeechSynthesisUtterance(STATE.quest.title + '。' + STATE.scrolls.map(stripHtml).join(' '));
   u.lang = 'zh-CN'; u.rate = 0.96;
-  u.onend = u.onerror = () => { duckBgm(false); btn.textContent = '🔊 重新朗读范文（自动压低配乐）'; };
+  u.onend = u.onerror = () => { duckBgm(false); btn.textContent = '🔊 朗读范文（语音）'; };
   window.speechSynthesis.speak(u);
 }
-function copyEssay() {
-  navigator.clipboard?.writeText(`${STATE.quest.title}\n\n` + STATE.scrolls.map(p => '    ' + stripHtml(p)).join('\n')).then(() => alert('完整 400+ 字高分范文已复制到剪贴板！'));
+
+function saveEssayCardPng() {
+  const c = document.createElement('canvas');
+  c.width = 1080; c.height = 1480;
+  const g = c.getContext('2d');
+  // Xuan-paper card background
+  const grd = g.createLinearGradient(0, 0, 0, 1480);
+  grd.addColorStop(0, '#fdf8ea'); grd.addColorStop(1, '#f2e1bc');
+  g.fillStyle = grd; g.fillRect(0, 0, 1080, 1480);
+  // Decorative double border
+  g.strokeStyle = '#8c5220'; g.lineWidth = 10; g.strokeRect(32, 32, 1016, 1416);
+  g.strokeStyle = '#c99b52'; g.lineWidth = 3; g.strokeRect(48, 48, 984, 1384);
+  // Header
+  g.fillStyle = '#9c2318'; g.font = 'bold 48px "Microsoft YaHei"'; g.textAlign = 'center';
+  g.fillText(STATE.quest.title, 540, 135);
+  g.fillStyle = '#6b451c'; g.font = 'bold 26px "Microsoft YaHei"';
+  const plainAll = STATE.scrolls.map(stripHtml).join('');
+  g.fillText(`神笔奇侠传 · 古风作文RPG  ｜  作者：${STATE.heroName}  ｜  全文 ${plainAll.length} 字`, 540, 188);
+  g.strokeStyle = '#c99b52'; g.lineWidth = 2;
+  g.beginPath(); g.moveTo(90, 215); g.lineTo(990, 215); g.stroke();
+  // Wrap paragraphs cleanly
+  g.textAlign = 'left'; g.fillStyle = '#24160b'; g.font = '600 30px "Microsoft YaHei"';
+  let y = 278;
+  for (const rawP of STATE.scrolls) {
+    const p = '　　' + stripHtml(rawP);
+    let line = '';
+    for (const ch of p) {
+      if (g.measureText(line + ch).width > 880) {
+        g.fillText(line, 100, y); y += 48; line = ch;
+      } else line += ch;
+    }
+    if (line) { g.fillText(line, 100, y); y += 64; }
+  }
+  // Red Chinese Seal Stamp
+  g.fillStyle = '#b5221b'; g.fillRect(820, 1290, 140, 96);
+  g.strokeStyle = '#fff5dc'; g.lineWidth = 3; g.strokeRect(826, 1296, 128, 84);
+  g.fillStyle = '#fff5dc'; g.font = 'bold 28px "Microsoft YaHei"'; g.textAlign = 'center';
+  g.fillText('神笔满分', 890, 1332); g.fillText('奇侠印记', 890, 1368);
+  // Footer
+  g.fillStyle = '#7a5228'; g.font = '24px "Microsoft YaHei"'; g.textAlign = 'left';
+  g.fillText(`写作手法：${STATE.quest.tag}   |   奖励金币：${STATE.gold}`, 100, 1350);
+
+  const a = document.createElement('a');
+  a.download = `神笔奇侠传_满分范文_${STATE.quest.id}.png`;
+  a.href = c.toDataURL('image/png');
+  a.click();
+  playSfx('clue');
 }
 
 // ============================================================================
-// 8. EXPLORATION & RENDER LOOP
+// 8. EXPLORATION & RENDER LOOP (BOSS FACING RIGHT + 4 BATTLE ATMOSPHERE FILTERS!)
 // ============================================================================
 let nearObj = null;
 function triggerInteract() {
@@ -1323,9 +1558,8 @@ function triggerInteract() {
     STATE.openedChests[ch.id] = true;
     if (ch.reward.herb) STATE.bag.herb += ch.reward.herb;
     if (ch.reward.ink) STATE.bag.ink += ch.reward.ink;
-    if (ch.reward.gold) STATE.gold += ch.reward.gold;
+    if (ch.reward.gold) addGold(ch.reward.gold);
     playSfx('clue');
-    updateHud();
     STATE.mode = 'dialog';
     showDialog('发现隐藏秘宝！', PORTRAITS[STATE.party[0].img], ch.msg, [{ text: '收入行囊', fn: closeDialog }]);
   } else if (nearObj.kind === 'portal') {
@@ -1348,8 +1582,7 @@ function update(dt, t) {
   for (const p of PARTICLES) {
     p.x += p.vx + Math.sin(t + p.ph)*0.3; p.y += p.vy;
     if (p.y < -10) { p.y = 730; p.x = Math.random()*1280; }
-    if (p.x < -10) p.x = 1290;
-    if (p.x > 1290) p.x = -10;
+    if (p.x < -10) p.x = 1290; if (p.x > 1290) p.x = -10;
   }
 
   if (STATE.mode === 'explore') {
@@ -1367,7 +1600,7 @@ function update(dt, t) {
 
     const len = Math.hypot(dx, dy);
     if (len > 0.01) {
-      const sp = 215 * dt;
+      const sp = 225 * dt;
       const nx = HERO.x + (dx/len)*sp, ny = HERO.y + (dy/len)*sp;
       if (!isBlocked(sc, nx, HERO.y)) HERO.x = nx;
       if (!isBlocked(sc, HERO.x, ny)) HERO.y = ny;
@@ -1396,7 +1629,7 @@ function update(dt, t) {
       if (STATE.defeatedMons[m.id]) continue;
       if (!m.isBoss) {
         m.x = m.bx + Math.sin(t * 1.4 + m.by) * m.range;
-        if (Math.hypot(HERO.x - m.x, HERO.y - m.y) < 52) { startBattle(m); return; }
+        if (Math.hypot(HERO.x - m.x, HERO.y - m.y) < 58) { startBattle(m); return; }
       }
     }
 
@@ -1414,8 +1647,23 @@ function update(dt, t) {
       if (Math.hypot(HERO.x - p.x, HERO.y - p.y) < 80) { nearObj = { kind: 'portal', x: p.x, y: p.y, label: p.label, ref: p }; break; }
     }
     const ib = document.getElementById('interact-btn');
-    if (nearObj) { ib.textContent = `[ 按 E / 点击 ] ${nearObj.label}`; ib.style.display = 'block'; }
-    else ib.style.display = 'none';
+    const mc = document.getElementById('mobile-controls');
+    if (mc) mc.classList.toggle('show-mob', STATE.mode === 'explore');
+    const mab = document.getElementById('mob-act-btn');
+    if (nearObj) {
+      ib.textContent = `👆 点击 ${nearObj.label}`;
+      ib.style.display = 'block';
+      if (mab) { mab.style.opacity = '1'; mab.innerHTML = '👆<br>交互'; }
+      if (HERO.pendingInteract && HERO.pendingInteract.ref === nearObj.ref) {
+        HERO.pendingInteract = null; HERO.target = null; triggerInteract();
+      }
+    } else {
+      ib.style.display = 'none';
+      if (mab) { mab.style.opacity = '0.45'; mab.innerHTML = '💬<br>交互'; }
+    }
+  } else {
+    const mc = document.getElementById('mobile-controls');
+    if (mc) mc.classList.remove('show-mob');
   }
 
   if (BT) {
@@ -1424,23 +1672,34 @@ function update(dt, t) {
     if (BT.screenFlash > 0) BT.screenFlash = Math.max(0, BT.screenFlash - dt);
     if (BT.shake > 0) BT.shake = Math.max(0, BT.shake - dt * 2.5);
     if (BT.bossDissolve > 0 && BT.bossDissolve < 1) BT.bossDissolve = Math.min(1, BT.bossDissolve + dt * 1.1);
+    if (BT.theme === 'storm') {
+      if (BT.lightning > 0) BT.lightning = Math.max(0, BT.lightning - dt * 3.2);
+      else if (Math.random() < dt * 0.45) BT.lightning = 1.0;
+    }
+    for (const ep of BT_ENV_P) {
+      if (BT.theme === 'rain') { ep.x -= dt * 140; ep.y += dt * 520; }
+      else if (BT.theme === 'peach') { ep.x -= dt * 65 + Math.sin(t + ep.ph)*25*dt; ep.y += dt * 75; }
+      else { ep.x += Math.sin(t*1.5 + ep.ph)*30*dt; ep.y -= dt * 35; }
+      if (ep.y > 730) { ep.y = -15; ep.x = Math.random()*1350; }
+      if (ep.y < -15) { ep.y = 725; ep.x = Math.random()*1280; }
+      if (ep.x < -20) ep.x = 1300;
+    }
   }
   for (let i = BT_FX.length - 1; i >= 0; i--) { BT_FX[i].life -= dt; if (BT_FX[i].life <= 0) BT_FX.splice(i, 1); }
-  for (let i = BT_POPUPS.length - 1; i >= 0; i--) { BT_POPUPS[i].life -= dt; BT_POPUPS[i].y -= dt * 48; if (BT_POPUPS[i].life <= 0) BT_POPUPS.splice(i, 1); }
+  for (let i = BT_POPUPS.length - 1; i >= 0; i--) { BT_POPUPS[i].life -= dt; BT_POPUPS[i].y -= dt * 52; if (BT_POPUPS[i].life <= 0) BT_POPUPS.splice(i, 1); }
   for (let i = BT_SHARDS.length - 1; i >= 0; i--) {
-    const s = BT_SHARDS[i];
-    s.x += s.vx * dt; s.y += s.vy * dt; s.vy += 420 * dt; s.life -= dt * 1.1;
+    const s = BT_SHARDS[i]; s.x += s.vx * dt; s.y += s.vy * dt; s.vy += 420 * dt; s.life -= dt * 1.1;
     if (s.life <= 0) BT_SHARDS.splice(i, 1);
   }
 }
 
 function drawPlaque(text, x, y, textCol='#fff2c6', borderCol='#d4af66') {
   ctx.save();
-  ctx.font = 'bold 13px "Microsoft YaHei"';
+  ctx.font = 'bold 14px "Microsoft YaHei"';
   const tw = ctx.measureText(text).width;
-  const pw = tw + 16, ph = 22;
-  ctx.fillStyle = 'rgba(26,17,12,0.88)';
-  ctx.strokeStyle = borderCol; ctx.lineWidth = 1.4;
+  const pw = tw + 18, ph = 24;
+  ctx.fillStyle = 'rgba(26,17,12,0.90)';
+  ctx.strokeStyle = borderCol; ctx.lineWidth = 1.6;
   ctx.beginPath(); ctx.roundRect(x - pw/2, y - ph + 4, pw, ph, 5); ctx.fill(); ctx.stroke();
   ctx.fillStyle = textCol; ctx.textAlign = 'center';
   ctx.fillText(text, x, y);
@@ -1461,11 +1720,37 @@ function render(t) {
 
   if (STATE.mode === 'battle' && BT) {
     ctx.save();
-    if (BT.shake > 0) ctx.translate((Math.random()-0.5)*18*BT.shake, (Math.random()-0.5)*14*BT.shake);
+    if (BT.shake > 0) ctx.translate((Math.random()-0.5)*20*BT.shake, (Math.random()-0.5)*15*BT.shake);
     const bg = IMGS.bg_battle;
     if (bg.complete) ctx.drawImage(bg, 0, 0, 1280, 720);
 
-    // Left Enemy / Boss
+    // 4 DISTINCT CHAPTER BATTLE ATMOSPHERE FILTERS!
+    ctx.save();
+    if (BT.theme === 'rain') {
+      ctx.fillStyle = 'rgba(20, 42, 72, 0.28)'; ctx.fillRect(0, 0, 1280, 720);
+      ctx.strokeStyle = 'rgba(185, 220, 255, 0.45)'; ctx.lineWidth = 1.5;
+      for (const ep of BT_ENV_P) { ctx.beginPath(); ctx.moveTo(ep.x, ep.y); ctx.lineTo(ep.x - 8, ep.y + 28); ctx.stroke(); }
+    } else if (BT.theme === 'peach') {
+      ctx.fillStyle = 'rgba(140, 55, 85, 0.18)'; ctx.fillRect(0, 0, 1280, 720);
+      ctx.fillStyle = 'rgba(255, 182, 208, 0.85)';
+      for (const ep of BT_ENV_P) { ctx.beginPath(); ctx.ellipse(ep.x, ep.y, 5, 3, ep.ph + t, 0, Math.PI*2); ctx.fill(); }
+    } else if (BT.theme === 'bamboo') {
+      ctx.fillStyle = 'rgba(14, 62, 46, 0.28)'; ctx.fillRect(0, 0, 1280, 720);
+      ctx.fillStyle = 'rgba(120, 255, 210, 0.82)';
+      for (const ep of BT_ENV_P) { ctx.beginPath(); ctx.arc(ep.x, ep.y, ep.s * 1.4, 0, Math.PI*2); ctx.fill(); }
+    } else if (BT.theme === 'storm') {
+      ctx.fillStyle = 'rgba(14, 12, 38, 0.50)'; ctx.fillRect(0, 0, 1280, 720);
+      if (BT.lightning > 0.2) {
+        ctx.fillStyle = `rgba(190, 235, 255, ${BT.lightning * 0.28})`; ctx.fillRect(0, 0, 1280, 720);
+        ctx.strokeStyle = `rgba(215, 248, 255, ${BT.lightning})`; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(310, 0); ctx.lineTo(280, 110); ctx.lineTo(340, 190); ctx.lineTo(295, 310); ctx.stroke();
+      }
+      ctx.fillStyle = 'rgba(100, 235, 255, 0.75)';
+      for (const ep of BT_ENV_P) { ctx.beginPath(); ctx.arc(ep.x, ep.y, ep.s * 1.2, 0, Math.PI*2); ctx.fill(); }
+    }
+    ctx.restore();
+
+    // Left Enemy / Boss (Boss FLIPPED HORIZONTALLY to face RIGHT directly at our 4 heroes!)
     if (BT.bossDissolve < 1) {
       const ex = 350 + BT.enemyDash * 170 + (BT.bossDissolve > 0 ? (Math.random()-0.5)*18 : 0);
       const ey = 415 + Math.sin(t * 2.8) * 6 - BT.bossDissolve * 35;
@@ -1478,8 +1763,7 @@ function render(t) {
       if (eImg && eImg.complete) {
         if (BT.enemyFlash > 0 || BT.bossDissolve > 0) ctx.filter = 'brightness(2.6) saturate(1.8)';
         if (BT.mon.isBoss) {
-          ctx.translate(ex, 0);
-          ctx.scale(-1, 1);
+          ctx.translate(ex, 0); ctx.scale(-1, 1);
           ctx.drawImage(eImg, -esize/2, ey - esize + 25, esize, esize);
         } else {
           ctx.drawImage(eImg, ex - esize/2, ey - esize + 25, esize, esize);
@@ -1512,54 +1796,52 @@ function render(t) {
       ctx.restore();
     }
 
-    // Rich Elemental VFX (Rings, Swords, Star Beams, Wind Arcs, Fire Orbs, Dragon Breath!)
+    // Full-Screen Ink-Calligraphy Sweep & Elemental VFX
     for (const fx of BT_FX) {
       const p = 1 - fx.life / (fx.maxLife || 0.6);
       ctx.save();
       ctx.globalAlpha = Math.max(0, Math.min(1, fx.life * 2.2));
-      ctx.strokeStyle = fx.col; ctx.fillStyle = fx.col; ctx.shadowColor = fx.col; ctx.shadowBlur = 18;
-      if (fx.type === 'ring') {
+      ctx.strokeStyle = fx.col; ctx.fillStyle = fx.col; ctx.shadowColor = fx.col; ctx.shadowBlur = 20;
+      if (fx.type === 'ink_sweep') {
+        ctx.strokeStyle = '#111118'; ctx.lineWidth = 44 * (1 - p*0.7);
+        ctx.beginPath(); ctx.moveTo(1180, fx.y + 110); ctx.quadraticCurveTo(620, fx.y - 120, 120, fx.y + 20); ctx.stroke();
+        ctx.strokeStyle = fx.col; ctx.lineWidth = 14 * (1 - p*0.6);
+        ctx.beginPath(); ctx.moveTo(1180, fx.y + 110); ctx.quadraticCurveTo(620, fx.y - 120, 120, fx.y + 20); ctx.stroke();
+      } else if (fx.type === 'ring') {
         const rr = fx.r + (fx.maxR - fx.r) * p;
-        ctx.lineWidth = 5 * (1 - p);
+        ctx.lineWidth = 6 * (1 - p);
         ctx.beginPath(); ctx.ellipse(fx.x, fx.y, rr, rr * 0.42, 0, 0, Math.PI*2); ctx.stroke();
       } else if (fx.type === 'sword') {
         const cx = fx.x + (fx.tx - fx.x) * Math.min(1, p*1.4);
         const cy = fx.y + (fx.ty - fx.y) * Math.min(1, p*1.4);
-        ctx.lineWidth = 6;
-        ctx.beginPath(); ctx.moveTo(cx - 22, cy - 62); ctx.lineTo(cx + 10, cy + 18); ctx.stroke();
-        ctx.lineWidth = 2; ctx.strokeStyle = '#ffffff';
-        ctx.beginPath(); ctx.moveTo(cx - 20, cy - 58); ctx.lineTo(cx + 8, cy + 14); ctx.stroke();
+        ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(cx - 24, cy - 66); ctx.lineTo(cx + 12, cy + 20); ctx.stroke();
+        ctx.lineWidth = 2.5; ctx.strokeStyle = '#ffffff'; ctx.beginPath(); ctx.moveTo(cx - 22, cy - 62); ctx.lineTo(cx + 10, cy + 16); ctx.stroke();
       } else if (fx.type === 'beam') {
-        ctx.lineWidth = 10 * (1 - p*0.6);
-        ctx.beginPath(); ctx.moveTo(fx.x, fx.y); ctx.lineTo(fx.x, fx.ty); ctx.stroke();
+        ctx.lineWidth = 12 * (1 - p*0.6); ctx.beginPath(); ctx.moveTo(fx.x, fx.y); ctx.lineTo(fx.x, fx.ty); ctx.stroke();
       } else if (fx.type === 'arc') {
         ctx.translate(fx.x, fx.y); ctx.rotate(fx.ang || 0);
-        ctx.lineWidth = 9 * (1 - p*0.5);
-        ctx.beginPath(); ctx.arc(0, 0, 68 + p*24, -1.1, 1.1); ctx.stroke();
+        ctx.lineWidth = 10 * (1 - p*0.5); ctx.beginPath(); ctx.arc(0, 0, 72 + p*26, -1.1, 1.1); ctx.stroke();
       } else if (fx.type === 'orb') {
         const cx = fx.x + (fx.tx - fx.x) * Math.min(1, p*1.3);
         const cy = fx.y + (fx.ty - fx.y) * Math.min(1, p*1.3);
-        ctx.beginPath(); ctx.arc(cx, cy, 13, 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.arc(cx, cy, 14, 0, Math.PI*2); ctx.fill();
         ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(cx, cy, 6, 0, Math.PI*2); ctx.fill();
       } else if (fx.type === 'dragon_beam') {
-        ctx.lineWidth = 34 * (1 - p*0.4);
-        ctx.beginPath(); ctx.moveTo(fx.x, fx.y); ctx.lineTo(fx.tx, fx.ty); ctx.stroke();
-        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 12 * (1 - p*0.4);
-        ctx.beginPath(); ctx.moveTo(fx.x, fx.y); ctx.lineTo(fx.tx, fx.ty); ctx.stroke();
+        ctx.lineWidth = 36 * (1 - p*0.4); ctx.beginPath(); ctx.moveTo(fx.x, fx.y); ctx.lineTo(fx.tx, fx.ty); ctx.stroke();
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 12 * (1 - p*0.4); ctx.beginPath(); ctx.moveTo(fx.x, fx.y); ctx.lineTo(fx.tx, fx.ty); ctx.stroke();
       }
       ctx.restore();
     }
 
     if (BT.screenFlash > 0) {
-      ctx.fillStyle = BT.flashCol;
-      ctx.globalAlpha = BT.screenFlash * 0.45;
-      ctx.fillRect(0, 0, 1280, 720);
-      ctx.globalAlpha = 1;
+      ctx.fillStyle = BT.flashCol; ctx.globalAlpha = BT.screenFlash * 0.48; ctx.fillRect(0, 0, 1280, 720); ctx.globalAlpha = 1;
     }
 
     for (const pop of BT_POPUPS) {
-      ctx.save(); ctx.font = 'bold 40px "Microsoft YaHei"'; ctx.textAlign = 'center';
-      ctx.strokeStyle = '#000'; ctx.lineWidth = 6; ctx.strokeText(pop.txt, pop.x, pop.y);
+      ctx.save();
+      ctx.font = pop.big ? '900 58px "Microsoft YaHei"' : 'bold 40px "Microsoft YaHei"';
+      ctx.textAlign = 'center';
+      ctx.strokeStyle = '#240b06'; ctx.lineWidth = pop.big ? 9 : 6; ctx.strokeText(pop.txt, pop.x, pop.y);
       ctx.fillStyle = pop.col; ctx.fillText(pop.txt, pop.x, pop.y);
       ctx.restore();
     }
@@ -1615,7 +1897,6 @@ function render(t) {
   drawList.sort((a, b) => a.y - b.y);
   for (const d of drawList) d.fn();
 
-  // Ambient Petals (Pink on Lotus Island!) / Fireflies / Lantern Motes
   const pCol = STATE.scene === 2 ? 'rgba(255,175,205,0.85)' : (STATE.scene === 3 ? 'rgba(110,255,215,0.78)' : (STATE.scene === 5 ? 'rgba(120,235,255,0.78)' : 'rgba(255,224,130,0.68)'));
   ctx.fillStyle = pCol;
   for (const p of PARTICLES) {
