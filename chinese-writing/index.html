@@ -829,7 +829,7 @@ const SCENES = [
     chests: [{ id: 'tower_chest', label: '古塔灵匣', x: 410, y: 295, reward: { herb: 3, ink: 2, gold: 80 }, msg: '开启灵坛古匣，获得终战补给【止血草×3】【灵墨丹×2】！' }],
     portals: [{ label: '返回【翠微古栈道山门】', x: 355, y: 585, to: 4, tx: 845, ty: 315 }],
     monsters: [
-      { id: 'm_boss', name: '墨渊古树龙王', img: 'boss', elem: 'dragon', btTheme: 'storm', x: 640, y: 390, bx: 640, by: 390, range: 0, hp: 480, atk: 26, xp: 240, gold: 240, isBoss: true, shield: 3, scrollIdx: 3 }
+      { id: 'm_boss', name: '墨渊古树龙王', img: 'boss', elem: 'dragon', btTheme: 'storm', x: 640, y: 390, bx: 640, by: 390, range: 0, hp: 1800, atk: 32, xp: 240, gold: 240, isBoss: true, shield: 4, scrollIdx: 3 }
     ]
   }
 ];
@@ -1175,6 +1175,7 @@ function startBattle(mon) {
     screenFlash: 0, flashCol: '#ffe278',
     lightning: 0,
     bossDissolve: 0,
+    enraged: false,
     shake: 0,
     bossSpellIdx: 0
   };
@@ -1325,8 +1326,8 @@ function executeSpell(act, q, opt) {
     BT.dashAmt = 1.0;
     playSfx('break');
     spawnHeroVfx(act.spellType, 350, 360);
-    const dmg = Math.round(STATE.atk * act.mult);
-    const displayCrit = dmg * 3; // Epic Douyin-grade visual crit feel (scaled cleanly vs Boss/Mob HP)
+    const rawDmg = Math.round(STATE.atk * act.mult * 1.45);
+    const dmg = (BT.mon.isBoss && BT.shield > 0) ? Math.round(rawDmg * 0.62) : rawDmg;
     BT.hp = Math.max(0, BT.hp - dmg);
     if (BT.shield > 0) BT.shield = Math.max(0, BT.shield - (act.shieldBreak || 1));
     if (act.healAmt) {
@@ -1335,14 +1336,21 @@ function executeSpell(act, q, opt) {
       addPopup(880, 300, `回春 +${act.healAmt}`, '#6dffaa', false);
     }
     BT.enemyFlash = 0.52; BT.shake = 1.15;
-    addPopup(360, 240, `${act.critWord} -${displayCrit}!`, '#ffe45e', true);
+    addPopup(360, 240, `${act.critWord} -${dmg}!`, '#ffe45e', true);
+    let extraLog = '';
+    if (BT.mon.isBoss && !BT.enraged && BT.hp > 0 && BT.hp <= BT.maxHp * 0.5) {
+      BT.enraged = true;
+      BT.shield = Math.min(4, BT.shield + 2);
+      BT.lightning = 1.0;
+      extraLog = ' ⚠ 墨渊龙王半血狂暴，重凝 2 层符文护盾！';
+    }
     if (BT.mon.isBoss) {
       const idx = BT.bossSpellIdx % STATE.quest.spells.length;
       if (idx === 0 && q.para && !STATE.scrolls[2]) STATE.scrolls[2] = q.para;
       if (idx === 2 && q.para && !STATE.scrolls[3]) STATE.scrolls[3] = q.para;
       BT.bossSpellIdx++;
     }
-    updateBattleUi(`⚡【${act.name}】水墨剑气爆发！打出【${act.critWord} -${displayCrit}】重创【${BT.mon.name}】！`);
+    updateBattleUi(`⚡【${act.name}】水墨剑气爆发！打出【${act.critWord} -${dmg}】重创【${BT.mon.name}】！${extraLog}`);
     setTimeout(() => {
       BT.dashAmt = 0; BT.dashIdx = -1;
       if (BT.hp <= 0) finishBattleWin();
@@ -1391,7 +1399,7 @@ function enemyTurn() {
   const skillLabel = BT.mon.elem === 'dragon' ? '【墨渊龙息】' : (BT.mon.elem === 'fire' ? '【鬼火连弹】' : (BT.mon.elem === 'rock' ? '【碎岩重击】' : '【幽冥三连爪】'));
   setTimeout(() => {
     playSfx('hit');
-    const dmg = Math.max(10, Math.round(BT.mon.atk * (0.85 + Math.random()*0.28)));
+    const dmg = Math.max(12, Math.round(BT.mon.atk * (BT.enraged ? 1.3 : 1.0) * (0.88 + Math.random()*0.26)));
     STATE.hp = Math.max(18, STATE.hp - dmg);
     BT.heroFlash = 0.35; BT.shake = 0.72;
     spawnEnemyVfx(BT.mon.elem || 'claw', 370, 380, 880, 405);
