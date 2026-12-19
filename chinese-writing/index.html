@@ -7,8 +7,8 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
   html, body { width: 100%; height: 100%; overflow: hidden; background: #09080c; font-family: "Microsoft YaHei", "PingFang SC", "STKaiti", serif; color: #f6ecd6; }
-  #stage-wrap { position: relative; width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; background: #07060a; }
-  #game-container { position: relative; width: 100%; max-width: 177.78vh; aspect-ratio: 16 / 9; overflow: hidden; box-shadow: 0 0 60px rgba(0,0,0,0.9); background: #000; }
+  #stage-wrap { position: relative; width: 100vw; height: 100vh; height: 100dvh; display: flex; align-items: center; justify-content: center; background: #07060a; overflow: hidden; }
+  #game-container { position: relative; width: 100%; max-width: 177.78vh; max-width: 177.78dvh; aspect-ratio: 16 / 9; overflow: hidden; box-shadow: 0 0 60px rgba(0,0,0,0.9); background: #000; }
   canvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
 
   /* Dark Lacquer HUD Panels (for compact corner HUD) */
@@ -166,34 +166,131 @@
   }
   #mob-act-btn:active { transform: scale(0.93); }
 
-  /* Mobile Portrait & Landscape Responsive Rules (Zero Clipping on iPhone!) */
+  /* Mobile Portrait & Landscape Responsive Rules (Zero Clipping on iPhone & WeChat!) */
   @media (max-width: 960px), (pointer: coarse) {
     #mobile-controls.show-mob { display: flex; }
     #title-screen, #dialog-overlay, #essay-modal { position: fixed; inset: 0; }
-    #title-screen { justify-content: flex-start; padding: 14px 12px 24px; }
-    #hero-grid { grid-template-columns: repeat(2, 1fr); }
-    #quest-grid { grid-template-columns: repeat(2, 1fr); }
-    #dialog-overlay { padding: 14px 10px; align-items: center; }
-    #dialog-box { width: 98%; padding: 14px 16px; gap: 12px; max-height: 92dvh; }
-    #dialog-portrait { width: 64px; height: 64px; }
-    #dialog-speaker { font-size: 18px; }
-    #dialog-text { font-size: 17px; }
-    .paper-btn { font-size: 16px; padding: 10px 14px; }
-    #bt-spell-modal { position: fixed; top: 12px; width: 96%; padding: 14px 16px; max-height: 92dvh; }
-    #bt-spell-title { font-size: 17px; }
-    #bt-spell-ctx { font-size: 17px; }
-    #bt-bottom { flex-direction: column; align-items: stretch; }
-    #bt-cmd-box { width: 100%; }
-    #bt-log-box { min-height: 64px; padding: 8px 12px; }
-    #bt-log-text { font-size: 14px; }
-    #essay-card { width: 98%; max-height: 95dvh; padding: 14px 16px; }
-    #essay-title { font-size: 18px; }
-    #essay-scroll { font-size: 17px; padding: 12px 14px; }
+    #title-screen { justify-content: flex-start; padding: 10px 10px calc(16px + env(safe-area-inset-bottom)); }
+    #title-logo { font-size: clamp(20px, 5.2vw, 30px); letter-spacing: 2px; text-align: center; }
+    #title-sub { font-size: 11px; letter-spacing: 0.5px; text-align: center; margin: 2px 0 8px; }
+    .setup-wrap { gap: 7px; max-width: 100%; }
+    .setup-sec { padding: 8px 10px; }
+    .sec-hd { font-size: 12px; margin-bottom: 5px; gap: 6px; flex-wrap: wrap; }
+    #hero-grid { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .hero-card { padding: 5px 7px; gap: 6px; }
+    .hero-thumb { width: 34px; height: 34px; }
+    .hero-meta b { font-size: 12px; }
+    .hero-meta span { font-size: 10px; }
+    #quest-grid { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .quest-card { padding: 6px 8px; }
+    .quest-card b { font-size: 12px; }
+    .quest-card p { font-size: 10px; line-height: 1.25; }
+    .title-footer {
+      position: sticky; bottom: 0; background: rgba(12,9,18,0.94);
+      padding: 8px 6px; margin-top: 4px; border-radius: 8px; border: 1px solid rgba(212,175,102,0.45);
+      gap: 8px; z-index: 5; width: 100%;
+    }
+    #name-input { width: 116px; padding: 6px 8px; font-size: 13px; }
+    #start-btn { font-size: 14px; padding: 7px 16px; letter-spacing: 1px; }
+    .title-footer .xj-btn { font-size: 13px; padding: 7px 11px; }
+
+    /* Compact Mobile Top HUD */
+    #hud-top { position: fixed; top: calc(6px + env(safe-area-inset-top)); left: 8px; right: 8px; gap: 6px; align-items: flex-start; }
+    #hud-left { padding: 4px 8px; }
+    #loc-name { font-size: 12px; margin-bottom: 2px; }
+    #scroll-bar { gap: 6px; font-size: 10px; flex-wrap: wrap; }
+    #hud-right { padding: 4px 7px; gap: 4px; font-size: 10px; justify-content: flex-end; }
+    .hud-pill, .hud-btn { font-size: 10px; padding: 2px 6px; }
+
+    /* Compact Dialogue Modal */
+    #dialog-overlay { padding: 8px 10px; align-items: center; }
+    #dialog-box { width: 96vw; max-width: 720px; padding: 10px 14px; gap: 10px; max-height: 86dvh; overflow-y: auto; }
+    #dialog-portrait { width: 54px; height: 54px; border-width: 2px; }
+    #dialog-speaker { font-size: 15px; margin-bottom: 3px; }
+    #dialog-text { font-size: 14px; line-height: 1.4; margin-bottom: 8px; }
+    #dialog-opts { gap: 6px; }
+    #dialog-tip { font-size: 12px; margin-top: 6px; min-height: 16px; }
+    .paper-btn { font-size: 13px; padding: 8px 12px; line-height: 1.3; border-width: 1.5px; }
+
+    /* Compact Battle UI */
+    #battle-ui { position: fixed; inset: 0; }
+    #bt-top { position: fixed; top: calc(6px + env(safe-area-inset-top)); left: 8px; right: 8px; gap: 6px; }
+    #bt-enemy-card { min-width: 0; flex: 1; max-width: 220px; padding: 5px 9px; }
+    #bt-enemy-name { font-size: 13px; margin-bottom: 2px; }
+    #bt-enemy-sub { font-size: 10px !important; }
+    .hp-track { height: 7px; margin: 2px 0; }
+    #bt-party-card { width: auto; min-width: 150px; max-width: 220px; padding: 4px 8px; font-size: 10px; }
+    .bt-member { padding: 2px 4px; margin-bottom: 1px; }
+    .bt-badge { font-size: 9px; padding: 1px 4px; }
+
+    /* Spell Quiz Modal — Always Fully Visible Inside Viewport! */
+    #bt-spell-modal {
+      position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 94vw; max-width: 720px; padding: 10px 14px; max-height: 86dvh; overflow-y: auto;
+      z-index: 35;
+    }
+    #bt-spell-title { font-size: 14px; margin-bottom: 3px; }
+    #bt-spell-bad { font-size: 12px; padding: 2px 7px; margin-bottom: 4px; }
+    #bt-spell-ctx { font-size: 14px; line-height: 1.38; margin-bottom: 7px; }
+    #bt-spell-opts { gap: 6px; }
+
+    #bt-bottom { position: fixed; bottom: calc(6px + env(safe-area-inset-bottom)); left: 8px; right: 8px; gap: 6px; align-items: stretch; }
+    #bt-log-box { min-height: 48px; padding: 6px 10px; }
+    #bt-log-title { font-size: 11px; margin-bottom: 2px; }
+    #bt-log-text { font-size: 12px; line-height: 1.35; }
+    #bt-cmd-box { width: 280px; padding: 6px; gap: 5px; }
+    #bt-cmd-box .xj-btn { font-size: 12px; padding: 6px 8px; text-align: center; }
+
+    /* Essay Victory Modal */
+    #essay-card { width: 96vw; max-height: 92dvh; padding: 10px 14px; }
+    #essay-title { font-size: 16px; }
+    #essay-meta { font-size: 12px; }
+    #essay-scroll { font-size: 14px; line-height: 1.55; padding: 10px 12px; margin: 6px 0; }
+    #essay-actions .paper-btn { font-size: 12px; padding: 7px 10px; }
     #toast { display: none !important; }
+    #interact-btn { display: none !important; }
   }
-  @media (max-width: 560px) {
+
+  /* Phone Portrait Narrow Screens */
+  @media (max-width: 600px) and (orientation: portrait) {
     #quest-grid { grid-template-columns: 1fr; }
-    #hud-top { flex-direction: column; gap: 6px; }
+    #hud-top { flex-direction: column; gap: 4px; align-items: stretch; }
+    #hud-right { justify-content: flex-start; }
+    #bt-top { flex-direction: column; align-items: stretch; gap: 4px; }
+    #bt-enemy-card, #bt-party-card { max-width: 100%; width: 100%; }
+    #bt-bottom { flex-direction: column; }
+    #bt-cmd-box { width: 100%; }
+  }
+
+  /* Phone Landscape (Short Height — WeChat / iOS Safari!) */
+  @media (max-height: 520px) and (pointer: coarse) {
+    #title-screen { padding: 6px 12px; }
+    #title-logo { font-size: 20px; }
+    #title-sub { display: none; }
+    #hero-grid { grid-template-columns: repeat(4, 1fr); gap: 5px; }
+    #quest-grid { grid-template-columns: repeat(3, 1fr); gap: 5px; }
+    .quest-card p { display: none; }
+    .setup-sec { padding: 5px 9px; }
+    .title-footer { padding: 5px 10px; }
+
+    #mobile-controls { bottom: 8px; left: 12px; right: 12px; }
+    .dpad { width: 108px; height: 108px; }
+    .dpad-btn { width: 36px; height: 36px; font-size: 15px; }
+    .dp-up { left: 36px; } .dp-dn { left: 36px; } .dp-lt { top: 36px; } .dp-rt { top: 36px; }
+    #mob-act-btn { width: 68px; height: 68px; font-size: 13px; }
+
+    #bt-spell-modal { padding: 8px 12px; max-height: 92dvh; }
+    #bt-spell-title { font-size: 12px; }
+    #bt-spell-bad { font-size: 11px; margin-bottom: 3px; }
+    #bt-spell-ctx { font-size: 13px; line-height: 1.3; margin-bottom: 5px; }
+    #bt-spell-opts { gap: 4px; }
+    #bt-spell-modal .paper-btn { font-size: 12px; padding: 6px 10px; }
+
+    #dialog-box { padding: 8px 12px; max-height: 90dvh; }
+    #dialog-portrait { width: 46px; height: 46px; }
+    #dialog-speaker { font-size: 13px; }
+    #dialog-text { font-size: 13px; line-height: 1.35; margin-bottom: 5px; }
+    #dialog-box .paper-btn { font-size: 12px; padding: 6px 10px; }
   }
 
   /* TOP-CENTER XUAN-PAPER DIALOGUE MODAL (1.9x Font Size, Ultra High Contrast!) */
