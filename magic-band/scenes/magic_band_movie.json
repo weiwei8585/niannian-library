@@ -1,0 +1,134 @@
+{
+    "title":  "The magic band",
+    "cn":  "魔法手环",
+    "edition":  "Story time  ·  p. 4–5",
+    "director":  "AI实作室",
+    "movie":  "assets/video/magic_band_full.mp4",
+    "poster":  "assets/magic_band_poster.webp",
+    "totalDuration":  70.583,
+    "roles":  {
+                  "nana":  "娜娜",
+                  "crowd":  "老师和同学",
+                  "all":  "全角色挑战",
+                  "mum":  "妈妈"
+              },
+    "lines":  [
+                  {
+                      "idx":  0,
+                      "role":  "mum",
+                      "en":  "What\u0027s up, Nana?",
+                      "zh":  "怎么了，娜娜？",
+                      "start":  0,
+                      "end":  3.167,
+                      "duration":  3.167
+                  },
+                  {
+                      "idx":  1,
+                      "role":  "nana",
+                      "en":  "It\u0027s Sports Day next week. I can\u0027t run very fast.",
+                      "zh":  "下周是运动会，我跑不快。",
+                      "start":  3.167,
+                      "end":  9.167,
+                      "duration":  6
+                  },
+                  {
+                      "idx":  2,
+                      "role":  "mum",
+                      "en":  "Put on this magic band, and you can run fast.",
+                      "zh":  "戴上这个魔法手环，你就能跑得快。",
+                      "start":  9.167,
+                      "end":  14.125,
+                      "duration":  4.958
+                  },
+                  {
+                      "idx":  3,
+                      "role":  "nana",
+                      "en":  "Are you sure?",
+                      "zh":  "你确定吗？",
+                      "start":  14.125,
+                      "end":  16.167,
+                      "duration":  2.042
+                  },
+                  {
+                      "idx":  4,
+                      "role":  "mum",
+                      "en":  "Yes, I\u0027m sure.",
+                      "zh":  "是的，我确定。",
+                      "start":  16.167,
+                      "end":  21.292,
+                      "duration":  5.125
+                  },
+                  {
+                      "idx":  5,
+                      "role":  "nana",
+                      "en":  "I\u0027m tired and my legs hurt. But I\u0027ve got a magic band. I can run fast!",
+                      "zh":  "我累了腿也疼，但我有魔法手环，我能跑快！",
+                      "start":  21.292,
+                      "end":  28.917,
+                      "duration":  7.625
+                  },
+                  {
+                      "idx":  6,
+                      "role":  "mum",
+                      "en":  "Nana, it\u0027s windy today. Don\u0027t go out.",
+                      "zh":  "娜娜，今天刮风，别出去了。",
+                      "start":  28.917,
+                      "end":  35.125,
+                      "duration":  6.208
+                  },
+                  {
+                      "idx":  7,
+                      "role":  "nana",
+                      "en":  "It\u0027s OK. I\u0027ve got my band.",
+                      "zh":  "没关系，我有我的手环。",
+                      "start":  35.125,
+                      "end":  39.625,
+                      "duration":  4.5
+                  },
+                  {
+                      "idx":  8,
+                      "role":  "nana",
+                      "en":  "I can do it!",
+                      "zh":  "我能做到！",
+                      "start":  39.625,
+                      "end":  44.458,
+                      "duration":  4.833
+                  },
+                  {
+                      "idx":  9,
+                      "role":  "nana",
+                      "en":  "Linlin can run very fast! But I\u0027ve got my band.",
+                      "zh":  "琳琳跑得很快，但我有我的手环！",
+                      "start":  44.458,
+                      "end":  50.958,
+                      "duration":  6.5
+                  },
+                  {
+                      "idx":  10,
+                      "role":  "crowd",
+                      "en":  "Hooray! Great! Well done!",
+                      "zh":  "万岁！太棒了！干得好！",
+                      "start":  50.958,
+                      "end":  56.958,
+                      "duration":  6
+                  },
+                  {
+                      "idx":  11,
+                      "role":  "nana",
+                      "en":  "Look, Mum! Thank you for the magic band!",
+                      "zh":  "妈妈你看！谢谢你的魔法手环！",
+                      "start":  56.958,
+                      "end":  62.583,
+                      "duration":  5.625
+                  },
+                  {
+                      "idx":  12,
+                      "role":  "mum",
+                      "en":  "Well done, Nana! It\u0027s not magic. It\u0027s YOU! Try your best! You can make it!",
+                      "zh":  "干得好，娜娜！这不是魔法，是你自己！尽最大努力，你一定能做到！",
+                      "start":  62.583,
+                      "end":  70.583,
+                      "duration":  8
+                  }
+              ]
+}
