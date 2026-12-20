@@ -62,7 +62,7 @@ h1 i{color:#ffe09f;font-style:italic}
 #film{background:#0d0906}
 #stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#0d0906}
 #frameBox{position:relative;width:100%;height:100%;background:#000 url("assets/mb_01_mum_band.webp") center/cover no-repeat}
-.ch{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;opacity:0;pointer-events:none;transition:opacity 180ms ease}
+.ch{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:transparent;opacity:0;pointer-events:none;transition:opacity 160ms ease}
 .ch.active{opacity:1;z-index:2}
 #film:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#00000075,transparent 18%,transparent 62%,#0d0804cc 88%,#0d0804f2)}
 #film .top{z-index:6}
@@ -234,8 +234,8 @@ dialog .buttons{justify-content:center}
  <div id="stage">
   <div id="frameBox">
    <video id="ch0" class="ch active" poster="assets/mb_01_mum_band.webp" playsinline webkit-playsinline preload="auto"></video>
-   <video id="ch1" class="ch" poster="assets/mb_05_windy_door.webp" playsinline webkit-playsinline preload="metadata"></video>
-   <video id="ch2" class="ch" poster="assets/magic_band_poster.webp" playsinline webkit-playsinline preload="none"></video>
+   <video id="ch1" class="ch" poster="assets/mb_05_windy_door.webp" playsinline webkit-playsinline preload="auto"></video>
+   <video id="ch2" class="ch" poster="assets/magic_band_poster.webp" playsinline webkit-playsinline preload="auto"></video>
   </div>
  </div>
  <div class="top">
@@ -348,7 +348,10 @@ const scriptReady=(async()=>{
    }catch{}
  }
  CHAPTERS.forEach((chapter,i)=>{
-   const v=chapter.el=vids[i];v.muted=true;v.poster=chapter.poster;v.src=chapter.src;
+   const v=chapter.el=vids[i];v.muted=true;v.preload='auto';v.poster=chapter.poster;v.src=chapter.src;
+   v.addEventListener('canplay',()=>{
+     if(v===activeVideo()&&!paused&&!waiting&&!demo&&v.paused&&!$('film').hidden)v.play().catch(()=>{});
+   });
  });
 })();
 function activeVideo() { return CHAPTERS[curCh].el; }
@@ -388,13 +391,26 @@ function setChapter(c, localTime = 0, playNow = false) {
 function audioSession(type){
  try{if(navigator.audioSession)navigator.audioSession.type=type}catch{}
 }
+let unlockedVideos=false;
 function unlockVideosOnGesture(){
  if(!ctx){
    const AC=window.AudioContext||window.webkitAudioContext;
-   if(!AC)return;
-   ctx=new AC();bus=ctx.createGain();bus.connect(ctx.destination);
+   if(AC){ctx=new AC();bus=ctx.createGain();bus.connect(ctx.destination);}
  }
- if(ctx.state!=='running')ctx.resume().catch(()=>{});
+ if(ctx&&ctx.state!=='running')ctx.resume().catch(()=>{});
+ audioSession('playback');
+ if(!unlockedVideos){
+   unlockedVideos=true;
+   vids.forEach((v,i)=>{
+     v.volume=1;
+     if(i!==curCh){
+       v.muted=true;
+       v.preload='auto';
+       const p=v.play();
+       if(p?.then)p.then(()=>{if(i!==curCh){v.pause();try{v.currentTime=0}catch{}}}).catch(()=>{});
+     }
+   });
+ }
 }
 function stopTakeAudio(){
  if(takeSource){try{takeSource.stop()}catch{}takeSource.disconnect();takeSource=null}
