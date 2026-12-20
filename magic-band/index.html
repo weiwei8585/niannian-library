@@ -73,18 +73,8 @@ h1 i{color:#ffe09f;font-style:italic}
 #soundHint{position:absolute;top:max(62px,calc(env(safe-area-inset-top) + 52px));left:50%;transform:translateX(-50%);z-index:6;border-radius:999px;padding:6px 14px;font-size:12px;color:#ffe6b5}
 
 #subtitles{position:absolute;z-index:6;left:50%;transform:translateX(-50%);bottom:calc(var(--bottom) + 52px);width:min(94%,980px);text-align:center;text-shadow:0 2px 6px #000,0 1px 16px #000}
-#who{color:var(--gold);font-size:13px;font-weight:650;letter-spacing:.08em}
 #en{font:600 clamp(20px,2.5vw,36px)/1.22 Georgia,serif;margin:4px auto 3px;text-wrap:balance}
 #zh{font-size:clamp(13px,1.25vw,18px);color:#f3e7d4}
-
-#film.waiting #subtitles{bottom:var(--bottom);padding:16px 20px;border-radius:18px;border:var(--edge);background:#1b130ce6;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);text-shadow:none;width:min(94%,760px)}
-#speakTools .buttons{justify-content:center;margin-top:12px}
-#mic{min-width:210px;font-size:16px}
-#mic.recording{background:linear-gradient(115deg,#ffd57a,#eb7a54);color:#2b1106}
-#takeInfo{margin-top:8px;font-size:12px;color:#ffe2a8;min-height:17px;overflow-wrap:anywhere}
-#dot{width:8px;height:8px;border-radius:50%;background:#7c1900;display:inline-block}
-#mic.recording #dot{background:#b60000;animation:pulse .8s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
 
 #bar{position:absolute;left:4%;right:4%;bottom:var(--bottom);display:flex;align-items:center;gap:12px;z-index:6}
 #pause{width:34px;height:34px;font-size:16px}
@@ -93,16 +83,54 @@ h1 i{color:#ffe09f;font-style:italic}
 #time{font:13px/1 Georgia;font-variant-numeric:tabular-nums;white-space:nowrap}
 #next{font-size:12px;color:var(--gold);white-space:nowrap}
 
-#credits{background:radial-gradient(ellipse at top,#3f2f1f,#120d09 78%);display:grid;place-items:center;padding:20px;z-index:10}
-#creditCard{width:min(94vw,600px);border-radius:24px;padding:clamp(28px,5dvh,48px) 22px;text-align:center}
-.num{font:600 12px/1 Georgia,serif;letter-spacing:.22em;color:var(--gold)}
-#creditTitle{font:italic 600 clamp(32px,6vw,50px)/1.15 Georgia,serif;color:#ffe2a0;margin:10px 0 8px}
-#star{font-size:clamp(20px,3.5vw,28px);font-weight:700}
-#director{color:#e6d5ba;font-size:14px;margin-top:4px}
-#quote{font:italic 16px/1.4 Georgia,serif;color:#f7d58e;margin:16px 0 8px}
-#foot{font-size:13px;color:#e0d1bc;margin-bottom:20px}
-#creditCard .buttons{justify-content:center}
-
+#speakTools{margin:16px auto 0;border-top:1px solid #f7d58e38;padding-top:14px;display:flex;align-items:center;gap:10px}
+#speakTools button{min-height:42px;padding:0 18px;font-size:14px}
+#turn{font-size:15px;font-weight:600;color:var(--gold);margin-right:auto}
+#meter{display:flex;align-items:center;justify-content:center;gap:3px;height:32px;width:52px}
+#meter i{background:#ffdc95;width:4px;height:5px;border-radius:8px;transition:height .07s}
+#turnNote{display:block;font-size:12px;font-weight:400;color:#f6e8d4}
+#film.waiting #subtitles{bottom:var(--bottom);border-radius:18px;border:var(--edge);background:#19130ce8;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:14px 20px;width:min(94%,820px)}
+#film.waiting #en{font-size:clamp(19px,2.4vw,32px)}
+#film.waiting #stage{bottom:clamp(174px,31dvh,212px)}
+#film.waiting #frameBox{background:#0d0906!important}
+#film.waiting:after{background:linear-gradient(#0d09066b,transparent 16%)}
+#film.waiting .top{pointer-events:none}
+#film.waiting .top button{pointer-events:auto}
+#film.saving #track{cursor:default}
+#film.saving #fill{background:#ffda92}
+#credits{display:flex;overflow:auto;background:radial-gradient(ellipse at 30% 15%,#483322,#140f0b 74%);padding:max(16px,env(safe-area-inset-top)) 4% var(--bottom);z-index:10}
+#ending{margin:auto;width:min(100%,1000px);display:grid;grid-template-columns: .93fr 1.07fr;gap:18px}
+#creditCard,#report{border-radius:22px;overflow:hidden;border:var(--edge);background:#211912;box-shadow:0 16px 40px #0003}
+#creditCard{display:flex;flex-direction:column;text-align:center}
+#finalStill{background:linear-gradient(transparent 27%,#21191255 54%,#211912 100%),url(assets/mb_04_trophy_mum.webp) center 24%/cover;display:flex;align-items:end;justify-content:center;min-height:clamp(140px,29dvh,265px);flex:1}
+#creditTitle{font:italic 600 clamp(27px,4.1vw,44px)/1.2 Georgia,serif;color:#ffdfa4;text-shadow:0 2px 8px #000}
+#star{font:600 21px/1.45 var(--serif);margin-top:6px}
+#director{font-size:13px;color:#e4cfae;margin-top:4px}
+#quote{font:italic 16px Georgia;color:#f8d89e;margin:12px 0 16px}
+#creditCard .buttons{justify-content:center;padding:0 16px 18px;gap:9px}
+#creditCard .buttons>*{width:100%;min-height:42px;font-size:14px}
+#creditCard #another{min-height:28px;color:#e5cdab}
+#report{padding:clamp(16px,2.5vw,28px);display:flex;flex-direction:column;background:linear-gradient(145deg,#38291c,#211912 70%)}
+#report header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#report h2{font:600 clamp(20px,2.55vw,28px) var(--serif);letter-spacing:.035em}
+#expand{font-size:12px;color:#eed4a9;min-height:34px}
+#summary{margin:10px 0;color:#f9deb2;font-size:15px}
+#summary b{color:#ffe1a6;font:italic 600 25px Georgia}
+#missed{flex:1 1 auto;overflow:auto;max-height:42dvh}
+#missed article{border-top:1px solid #f7d58e33;padding:14px 0;display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px}
+#missed p{font:19px/1.38 Georgia,serif}
+#missed small{display:block;font:12px/1.5 sans-serif;color:#cfbba0;margin-bottom:5px}
+#missed mark{color:#ffac56;background:none;border-bottom:2px solid #f5a35077}
+#missed button{display:flex;border-radius:20px;font-size:13px;padding:0 12px;min-width:92px;min-height:36px}
+#missed button+button{margin-top:6px}
+#redo{width:100%;font-size:14px;min-height:44px;margin-top:12px}
+#note{font-size:12px;color:#cfbda8;text-align:center;margin-top:12px}
+#credits.expanded #creditCard{display:none}
+#credits.expanded #ending{display:block;max-width:740px}
+#credits.expanded #missed{max-height:58dvh}
+#credits.expanded #report{padding:clamp(18px,4vw,36px)}
+#credits.expanded #missed p{font-size:22px}
+#download{color:var(--gold);text-decoration:none;display:flex;align-items:center;justify-content:center}
 #toast{position:fixed;top:max(66px,calc(env(safe-area-inset-top) + 54px));left:50%;transform:translateX(-50%);z-index:30;border-radius:999px;padding:9px 18px;font-size:13px;color:#fff3d6;max-width:90vw;text-align:center}
 dialog{border:var(--edge);border-radius:20px;background:#1e160ff5;color:var(--milk);padding:22px 20px;max-width:min(90vw,380px);text-align:center;box-shadow:0 20px 60px #000}
 dialog::backdrop{background:#00000099;backdrop-filter:blur(4px)}
@@ -122,18 +150,50 @@ dialog .buttons{justify-content:center}
  #nameForm{flex-direction:column}
  #nameForm label,#nameForm button{width:100%}
  #nickname{flex:1}
- #stage{align-items:center;padding-top:max(58px,calc(env(safe-area-inset-top) + 46px));padding-bottom:180px}
+ #film{background:radial-gradient(ellipse at top,#35251b,#140f0b 76%);display:flex;flex-direction:column;padding-top:max(64px,calc(env(safe-area-inset-top) + 56px))}
+ #film:after,#film.waiting:after{display:none}
+ #stage,#film.waiting #stage{position:relative;inset:auto;width:100%;flex:0 0 auto}
  #frameBox{height:auto;aspect-ratio:16/9;width:100%}
- .ch{object-fit:cover}
- #film:after{background:linear-gradient(180deg,#00000070,transparent 14%,transparent 52%,#0d0804 74%)}
- #subtitles{bottom:calc(var(--bottom) + 58px);width:92%}
- #en{font-size:clamp(19px,5.1vw,25px)}
- #zh{font-size:14px}
- #film.waiting #stage{padding-bottom:235px}
- #speakTools .buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
- #mic{grid-column:1/-1;grid-row:1;width:100%}
- #creditCard .buttons{flex-direction:column}
- #creditCard .buttons button{width:100%}
+ #subtitles,#film.waiting #subtitles{position:relative;transform:none;inset:auto;margin:auto;width:100%;padding:14px 5%;border:none;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;overflow:auto}
+ #film:not(.waiting) #subtitles{margin-bottom:auto}
+ #bar{position:relative;inset:auto;margin:0 4% var(--bottom)}
+ #film.waiting #subtitles{display:flex;flex-direction:column;justify-content:safe center;padding-bottom:var(--bottom);flex:1}
+ #en,#film.waiting #en{font-size:clamp(19px,5.5vw,29px);line-height:1.28;margin:0 auto 12px}
+ #zh{font-size:clamp(14px,3.5vw,18px);line-height:1.55;color:#e5d7c2}
+ #speakTools{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:clamp(16px,4dvh,42px) auto 0;padding-top:18px}
+ #meter{width:100%;gap:5px;grid-column:1/-1}
+ #meter i{width:5px}
+ #turn{grid-column:1/-1;margin:0 0 8px;font-size:18px}
+ #turnNote{font-size:14px;margin-top:5px}
+ #speakTools button{min-height:46px}
+ #ending{grid-template-columns:1fr;gap:14px;max-width:540px}
+ #finalStill{min-height:clamp(145px,22dvh,240px);background-position:center,center 27%}
+ #creditTitle{font-size:33px}
+ #creditCard .buttons{display:grid;grid-template-columns:1fr 1fr}
+ #creditCard .buttons>*{padding:0 8px;font-size:13px}
+ #creditCard #another,#download{grid-column:1/-1}
+ #report{padding:20px}
+ #missed{max-height:none}
+}
+@media(orientation:portrait) and (max-height:710px){
+ #speakTools{margin-top:12px;gap:5px;padding-top:6px}
+ #turn{font-size:16px;margin:0}
+ #en,#film.waiting #en{font-size:18px;margin-bottom:6px}
+ #zh{font-size:13px}
+ #report{padding:14px}
+ #creditCard .buttons{grid-template-columns:1fr}
+}
+@media(orientation:landscape) and (max-height:540px){
+ #film.waiting #stage{bottom:156px}
+ #film.waiting #subtitles{padding:8px 16px;bottom:8px}
+ #speakTools{margin-top:6px;padding-top:6px}
+ #speakTools button{min-height:36px}
+ #film.waiting #en{font-size:18px}
+ #film.waiting #zh{font-size:13px}
+ #credits{padding:12px 3%}
+ #creditCard .buttons>*{min-height:38px}
+ #finalStill{min-height:146px}
+ #missed{max-height:40dvh}
 }
 </style>
 </head>
@@ -166,16 +226,16 @@ dialog .buttons{justify-content:center}
    <label>主演昵称<input id="nickname" maxlength="12" placeholder="小小主演" autocomplete="off"></label>
    <button class="major" type="submit" id="action">开拍我的电影 →</button>
   </form>
-  <p id="privacy">录音只留在当前页面内存中，不上传服务器；刷新或重选角色后清空。</p>
+  <p id="privacy">听到叮声就开口，说完自动切镜。录音仅留在本页，刷新或重选后清空。<br>浏览器的语音识别可能联网，无法识别时仍可配音。</p>
  </div>
 </section>
 
 <section id="film" class="page" hidden>
  <div id="stage">
   <div id="frameBox">
-   <video id="ch0" class="ch active" src="assets/video/mb_v2_p1.mp4" poster="assets/mb_01_mum_band.webp" playsinline webkit-playsinline preload="auto"></video>
-   <video id="ch1" class="ch" src="assets/video/mb_v2_p2.mp4" poster="assets/mb_05_windy_door.webp" playsinline webkit-playsinline preload="metadata"></video>
-   <video id="ch2" class="ch" src="assets/video/mb_v2_p3.mp4" poster="assets/magic_band_poster.webp" playsinline webkit-playsinline preload="none"></video>
+   <video id="ch0" class="ch active" poster="assets/mb_01_mum_band.webp" playsinline webkit-playsinline preload="auto"></video>
+   <video id="ch1" class="ch" poster="assets/mb_05_windy_door.webp" playsinline webkit-playsinline preload="metadata"></video>
+   <video id="ch2" class="ch" poster="assets/magic_band_poster.webp" playsinline webkit-playsinline preload="none"></video>
   </div>
  </div>
  <div class="top">
@@ -187,16 +247,13 @@ dialog .buttons{justify-content:center}
  </div>
  <button id="soundHint" class="glass" hidden>🔇 点这里开启声音</button>
  <div id="subtitles">
-  <div id="who"></div>
+  
   <p id="en" lang="en"></p>
   <p id="zh"></p>
   <div id="speakTools" hidden>
-   <div class="buttons">
-    <button id="demo" class="minor" type="button">听原声</button>
-    <button id="mic" class="major" type="button"><span id="dot" hidden></span><span id="micLabel">🎤 点击开麦演这句</span></button>
-    <button id="skip" class="minor" type="button">跳过这句</button>
-   </div>
-   <div id="takeInfo" aria-live="polite"></div>
+   <div id="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   <div id="turn">轮到你了<span id="turnNote" role="status"></span></div>
+   <button class="minor" id="hold">暂停</button><button class="minor" id="skip">跳过这句</button>
   </div>
  </div>
  <div id="bar">
@@ -208,17 +265,26 @@ dialog .buttons{justify-content:center}
 </section>
 
 <section id="credits" class="page" hidden>
- <div class="glass" id="creditCard">
-  <div class="num">✦　 THE END 　✦</div>
-  <h2 id="creditTitle">The magic band</h2>
-  <div id="star">主演：小小主演</div>
-  <div id="director">导演：AI实作室</div>
-  <p id="quote">“It's not magic. It's YOU!”</p>
-  <p id="foot"></p>
-  <div class="buttons">
-   <button id="again" class="major"><i class="tri"></i>重看我的电影</button>
-   <button id="another" class="minor">再演另一个角色</button>
+ <div id="ending">
+  <div id="creditCard">
+   <div id="finalStill"><h2 id="creditTitle">The magic band</h2></div>
+   <div id="star">主演：小小主演</div>
+   <div id="director">导演：AI实作室</div>
+   <p id="quote">“It's not magic. It's YOU!”</p>
+   <div class="buttons">
+    <button id="again" class="major"><i class="tri"></i>重看我的电影</button>
+    <button id="save" class="minor" hidden>保存我的配音电影</button>
+    <a id="download" hidden>电影已生成，点此下载</a>
+    <button id="another">再演另一个角色 →</button>
+   </div>
   </div>
+  <section id="report">
+   <header><h2>本集口语成绩单</h2><button id="expand">展开成绩单 ↗</button></header>
+   <p id="summary"></p>
+   <div id="missed"></div>
+   <button class="major" id="redo">只重演没读清的句子</button>
+   <p id="note">语音识别对小朋友的发音不一定准，仅供参考</p>
+  </section>
  </div>
 </section>
 
@@ -237,43 +303,54 @@ const vids = [$('ch0'), $('ch1'), $('ch2')];
 const takeAudio = $('takeAudio');
 const isWeChat = /MicroMessenger/i.test(navigator.userAgent);
 
-const CHAPTERS = [
-  { start: 0,     end: 29.03, el: vids[0], poster: 'assets/mb_01_mum_band.webp' },
-  { start: 29.03, end: 61.03, el: vids[1], poster: 'assets/mb_05_windy_door.webp' },
-  { start: 61.03, end: 85.03, el: vids[2], poster: 'assets/magic_band_poster.webp' }
-];
-const TOTAL = 85.03;
-const ROLES = { nana: '娜娜', mum: '妈妈', crowd: '老师和同学', all: '全角色挑战' };
-const LINES = [
-  { ch:0, role:'mum',   en:"What's up, Nana?", zh:"怎么了，娜娜？", start:0, end:2.50 },
-  { ch:0, role:'nana',  en:"It's Sports Day next week. I can't run very fast.", zh:"下周是运动会，我跑不快。", start:2.50, end:10.30 },
-  { ch:0, role:'mum',   en:"Put on this magic band, and you can run fast.", zh:"戴上这个魔法手环，你就能跑得快。", start:10.30, end:14.90 },
-  { ch:0, role:'nana',  en:"Are you sure?", zh:"你确定吗？", start:14.90, end:16.28 },
-  { ch:0, role:'mum',   en:"Yes, I'm sure.", zh:"是的，我确定。", start:16.28, end:21.03 },
-  { ch:0, role:'nana',  en:"I'm tired and my legs hurt. But I've got a magic band. I can run fast!", zh:"我累了腿也疼，但我有魔法手环，我能跑快！", start:21.03, end:29.03 },
-  { ch:1, role:'mum',   en:"Nana, it's windy today. Don't go out.", zh:"娜娜，今天刮风，别出去了。", start:29.03, end:37.03 },
-  { ch:1, role:'nana',  en:"It's OK. I've got my band.", zh:"没关系，我有我的手环。", start:37.03, end:45.03 },
-  { ch:1, role:'nana',  en:"I can do it!", zh:"我能做到！", start:45.03, end:53.03 },
-  { ch:1, role:'nana',  en:"Linlin can run very fast! But I've got my band.", zh:"琳琳跑得很快，但我有我的手环！", start:53.03, end:61.03 },
-  { ch:2, role:'crowd', en:"Hooray! Great! Well done!", zh:"万岁！太棒了！干得好！", start:61.03, end:69.03 },
-  { ch:2, role:'nana',  en:"Look, Mum! Thank you for the magic band!", zh:"妈妈你看！谢谢你的魔法手环！", start:69.03, end:77.03 },
-  { ch:2, role:'mum',   en:"Well done, Nana! It's not magic. It's YOU! Try your best! You can make it!", zh:"干得好，娜娜！这不是魔法，是你自己！尽最大努力，你一定能做到！", start:77.03, end:85.03 }
-];
-
-let mode = 'home';
-let role = 'nana';
-let nickname = '小小主演';
-let showCN = true;
-let idx = 0;
-let curCh = 0;
-let waiting = false;
-let demoPlaying = false;
-let takes = new Map();
-let activeTakeIdx = -1;
-let recorder = null, recStream = null, recChunks = [], recTimer = null;
-let toastTimer = null;
-let unlockedAll = false;
-
+const fallback={
+  "title": "The magic band",
+  "cn": "魔法手环",
+  "edition": "Story time · p. 4–5",
+  "director": "AI实作室",
+  "totalDuration": 84.4,
+  "chapters": [
+    { "src": "assets/video/mb_v3_p1.mp4", "start": 0, "end": 28.6, "poster": "assets/mb_01_mum_band.webp" },
+    { "src": "assets/video/mb_v3_p2.mp4", "start": 28.6, "end": 60.4, "poster": "assets/mb_05_windy_door.webp" },
+    { "src": "assets/video/mb_v3_p3.mp4", "start": 60.4, "end": 84.4, "poster": "assets/magic_band_poster.webp" }
+  ],
+  "roles": { "nana": "娜娜", "mum": "妈妈", "crowd": "老师和同学", "all": "全角色挑战" },
+  "lines": [
+    { "idx": 0,  "ch": 0, "role": "mum",   "start": 0,     "end": 2.5,  "en": "What's up, Nana?", "zh": "怎么了，娜娜？" },
+    { "idx": 1,  "ch": 0, "role": "nana",  "start": 2.5,   "end": 10.25, "en": "It's Sports Day next week. I can't run very fast.", "zh": "下周是运动会，我跑不快。" },
+    { "idx": 2,  "ch": 0, "role": "mum",   "start": 10.25, "end": 14.8, "en": "Put on this magic band, and you can run fast.", "zh": "戴上这个魔法手环，你就能跑得快。" },
+    { "idx": 3,  "ch": 0, "role": "nana",  "start": 14.8,  "end": 16.12, "en": "Are you sure?", "zh": "你确定吗？" },
+    { "idx": 4,  "ch": 0, "role": "mum",   "start": 16.12, "end": 20.8, "en": "Yes, I'm sure.", "zh": "是的，我确定。" },
+    { "idx": 5,  "ch": 0, "role": "nana",  "start": 20.8,  "end": 28.6, "en": "I'm tired and my legs hurt. But I've got a magic band. I can run fast!", "zh": "我累了腿也疼，但我有魔法手环，我能跑快！" },
+    { "idx": 6,  "ch": 1, "role": "mum",   "start": 28.6,  "end": 36.6, "en": "Nana, it's windy today. Don't go out.", "zh": "娜娜，今天刮风，别出去了。" },
+    { "idx": 7,  "ch": 1, "role": "nana",  "start": 36.6,  "end": 44.6, "en": "It's OK. I've got my band.", "zh": "没关系，我有我的手环。" },
+    { "idx": 8,  "ch": 1, "role": "nana",  "start": 44.6,  "end": 52.6, "en": "I can do it!", "zh": "我能做到！" },
+    { "idx": 9,  "ch": 1, "role": "nana",  "start": 52.6,  "end": 60.4, "en": "Linlin can run very fast! But I've got my band.", "zh": "琳琳跑得很快，但我有我的手环！" },
+    { "idx": 10, "ch": 2, "role": "crowd", "start": 60.4,  "end": 68.4, "en": "Hooray! Great! Well done!", "zh": "万岁！太棒了！干得好！" },
+    { "idx": 11, "ch": 2, "role": "nana",  "start": 68.4,  "end": 76.4, "en": "Look, Mum! Thank you for the magic band!", "zh": "妈妈你看！谢谢你的魔法手环！" },
+    { "idx": 12, "ch": 2, "role": "mum",   "start": 76.4,  "end": 84.4, "en": "Well done, Nana! It's not magic. It's YOU! Try your best! You can make it!", "zh": "干得好，娜娜！这不是魔法，是你自己！尽最大努力，你一定能做到！" }
+  ]
+};
+let {chapters:CHAPTERS,lines:LINES,totalDuration:TOTAL}=fallback;
+let mode='home', role='nana', nickname='小小主演', showCN=true, idx=0, curCh=0;
+let waiting=false, paused=false, toastTimer, demo=null, retryQueue=null;
+let ctx,bus,recStream,micSource,analyser,turn=null,epoch=0,opening=false;
+let takeSource=null,activeTakeIdx=-1,exportJob=null,downloadUrl=null;
+const takes=new Map(), sources=new Map();
+const scriptReady=(async()=>{
+ if(location.protocol!=='file:'){
+   try{
+     const res=await fetch('scenes/magic_band_movie.json',{cache:'no-cache',signal:AbortSignal.timeout(5000)});
+     const s=await res.json();
+     if(res.ok&&s.chapters.length===vids.length&&s.lines.length&&s.lines.every(l=>s.chapters[l.ch]&&l.end>l.start)){
+       CHAPTERS=s.chapters;LINES=s.lines;TOTAL=s.chapters.at(-1).end;
+     }
+   }catch{}
+ }
+ CHAPTERS.forEach((chapter,i)=>{
+   const v=chapter.el=vids[i];v.muted=true;v.poster=chapter.poster;v.src=chapter.src;
+ });
+})();
 function activeVideo() { return CHAPTERS[curCh].el; }
 function fmt(sec) {
   const s = Math.max(0, Math.floor(sec || 0));
@@ -303,211 +380,404 @@ function setChapter(c, localTime = 0, playNow = false) {
   if (c + 1 < CHAPTERS.length) vids[c + 1].preload = 'auto';
   const v = vids[c];
   try {
-    if (localTime <= 0.02 || v.readyState >= 1) v.currentTime = localTime;
+    v.currentTime = Math.max(0,localTime);
   } catch {}
   if (playNow) safePlay(v);
 }
 
-function unlockVideosOnGesture() {
-  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}
-  if (unlockedAll) return;
-  unlockedAll = true;
-  vids.forEach((v, i) => {
-    v.volume = 1;
-    if (i > 0) {
-      v.muted = true;
-      const p = v.play();
-      if (p?.then) p.then(() => { v.pause(); try { v.currentTime = 0; } catch {} }).catch(() => {});
-    }
-  });
+function audioSession(type){
+ try{if(navigator.audioSession)navigator.audioSession.type=type}catch{}
 }
-function safePlay(v) {
-  const p = v.play();
-  if (p?.catch) p.catch(() => { $('soundHint').hidden = false; });
+function unlockVideosOnGesture(){
+ if(!ctx){
+   const AC=window.AudioContext||window.webkitAudioContext;
+   if(!AC)return;
+   ctx=new AC();bus=ctx.createGain();bus.connect(ctx.destination);
+ }
+ if(ctx.state!=='running')ctx.resume().catch(()=>{});
 }
-function stopTakeAudio() {
-  try { takeAudio.pause(); takeAudio.removeAttribute('src'); } catch {}
-  activeTakeIdx = -1;
+function stopTakeAudio(){
+ if(takeSource){try{takeSource.stop()}catch{}takeSource.disconnect();takeSource=null}
+ takeAudio.pause();takeAudio.removeAttribute('src');activeTakeIdx=-1;
 }
-function clearTakes() {
-  stopTakeAudio();
-  for (const t of takes.values()) { try { URL.revokeObjectURL(t.url); } catch {} }
-  takes.clear();
+function quiet(){
+ window.speechSynthesis?.cancel();
+ vids.forEach(v=>{v.muted=true;v.pause()});stopTakeAudio();
+ if(demo?.button)demo.button.textContent='听原声';
+ demo=null;$('soundHint').hidden=true;
 }
-function stopRecording(discard = false) {
-  clearTimeout(recTimer);
-  if (recorder && recorder.state === 'recording') {
-    if (discard) recorder.ondataavailable = null;
-    try { recorder.stop(); } catch {}
-  }
-  if (recStream) { recStream.getTracks().forEach(t => t.stop()); recStream = null; }
-  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}
-  recorder = null;
-  $('mic').classList.remove('recording');
-  $('dot').hidden = true;
-  $('micLabel').textContent = '🎤 点击开麦演这句';
-  $('demo').disabled = false;
-  $('skip').disabled = false;
+function clearDownload(){
+ if(downloadUrl)URL.revokeObjectURL(downloadUrl);
+ downloadUrl=null;$('download').hidden=true;$('download').removeAttribute('href');
 }
-function haltAll() {
-  stopRecording(true);
-  stopTakeAudio();
-  demoPlaying = false;
-  $('demo').textContent = '听原声';
-  vids.forEach(v => v.pause());
-  $('soundHint').hidden = true;
+function clearTakes(){
+ stopTakeAudio();clearDownload();
+ for(const t of takes.values())URL.revokeObjectURL(t.url);
+ takes.clear();
 }
-
-function renderSubtitle(i) {
-  const l = LINES[i]; if (!l) return;
-  const tag = waiting ? ' · 轮到你了' : (mode === 'replay' && takes.has(i) ? ' · ' + nickname + ' 配音' : '');
-  $('who').textContent = (ROLES[l.role] || l.role) + tag;
-  $('en').textContent = l.en;
-  $('zh').textContent = l.zh;
-  $('zh').hidden = !showCN;
-  $('stepInfo').textContent = (i + 1) + ' / ' + LINES.length;
-  $('mode').textContent = mode === 'watch' ? '微电影' : (mode === 'replay' ? nickname + ' 的电影' : '拍摄中');
-  $('next').textContent = mode === 'watch' ? '去选角 →' : (mode === 'replay' ? '看落幕卡 →' : '跳过这句 →');
-  $('film').classList.toggle('waiting', waiting);
-  $('bar').hidden = waiting;
-  $('speakTools').hidden = !waiting;
-  $('pause').textContent = activeVideo().paused ? '▶' : 'Ⅱ';
+function releaseMic(){
+ micSource?.disconnect();analyser?.disconnect();micSource=analyser=null;
+ recStream?.getTracks().forEach(t=>t.stop());recStream=null;audioSession('playback');
 }
-function updateTimeline() {
-  const t = globalTime();
-  $('fill').style.width = Math.min(100, (t / TOTAL) * 100) + '%';
-  $('time').textContent = fmt(t) + ' / ' + fmt(TOTAL);
-  $('pause').textContent = activeVideo().paused ? '▶' : 'Ⅱ';
+function discardTurn(){
+ const t=turn;turn=null;
+ if(t){
+   clearInterval(t.timer);clearTimeout(t.delay);
+   try{t.cue?.stop()}catch{}
+   try{t.sr?.abort()}catch{}
+   if(t.rec?.state==='recording')t.rec.stop();
+ }
+ meter(0);
 }
-function findLine(t) {
-  for (let i = 0; i < LINES.length; i++) if (t < LINES[i].end - 0.04) return i;
-  return LINES.length - 1;
+function haltAll(){
+ ++epoch;opening=false;discardTurn();quiet();releaseMic();finishExport(false);
+ waiting=paused=false;retryQueue=null;
+ $('film').classList.remove('saving');$('action').disabled=false;
 }
-
-function enterWaiting(i) {
-  idx = i; waiting = true; demoPlaying = false; stopTakeAudio();
-  const l = LINES[i];
-  setChapter(l.ch, Math.max(0, l.start - CHAPTERS[l.ch].start), false);
-  const v = activeVideo();
-  v.pause(); v.muted = true;
-  if (v.readyState >= 2) {
-    try { v.currentTime = Math.max(0, Math.min(l.end - CHAPTERS[l.ch].start - 0.25, l.start - CHAPTERS[l.ch].start + 0.55)); } catch {}
-  }
-  $('takeInfo').textContent = takes.has(i) ? '已录好这句，可重录或跳过' : '';
-  renderSubtitle(i);
+async function acquireMic(){
+ if(recStream?.active)return true;
+ if(isWeChat){$('wechat').showModal();return false}
+ if(!ctx||!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){
+   notify('请在 Safari 或 Chrome 中通过 HTTPS 打开并允许麦克风');return false;
+ }
+ const token=epoch;
+ audioSession('play-and-record');
+ try{
+   const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:false}});
+   if(token!==epoch||document.hidden){stream.getTracks().forEach(t=>t.stop());return false}
+   recStream=stream;micSource=ctx.createMediaStreamSource(stream);analyser=ctx.createAnalyser();
+   analyser.fftSize=1024;micSource.connect(analyser); // Input terminates here, never monitored.
+   stream.getAudioTracks()[0].onended=()=>{if(recStream===stream){pauseFilm();releaseMic();notify('麦克风已断开，点继续重新连接')}};
+   if(ctx.state!=='running')await ctx.resume();
+   return token===epoch;
+ }catch{
+   if(token===epoch){releaseMic();notify('麦克风未开启，请允许当前网页使用麦克风后再试')}
+   return false;
+ }
 }
-
-function advanceAfterLine(i) {
-  waiting = false;
-  stopRecording(true);
-  stopTakeAudio();
-  if (i + 1 >= LINES.length) {
-    if (mode === 'watch') openCasting();
-    else if (mode === 'act') startMovie('replay');
-    else openCredits();
-    return;
-  }
-  const next = LINES[i + 1];
-  idx = i + 1;
-  if (mode === 'act' && isMine(next)) { enterWaiting(idx); return; }
-  setChapter(next.ch, Math.max(0, next.start - CHAPTERS[next.ch].start + 0.02), false);
-  activeVideo().muted = (mode === 'replay' && takes.has(idx));
-  renderSubtitle(idx);
-  safePlay(activeVideo());
+function meter(volume){
+ const bars=$('meter').children;
+ for(let j=0;j<bars.length;j++)bars[j].style.height=4+Math.min(28,volume*250*(1-Math.abs(4-j)*.16)*(1+.22*Math.sin(performance.now()/65+j*2)))+'px';
 }
-
-vids.forEach((v, c) => {
-  v.addEventListener('ended', () => {
-    if (c !== curCh || $('film').hidden || waiting || demoPlaying) return;
-    if (c + 1 < CHAPTERS.length) {
-      const nextLineIdx = LINES.findIndex(l => l.ch === c + 1);
-      if (mode === 'act' && isMine(LINES[nextLineIdx])) { enterWaiting(nextLineIdx); return; }
-      idx = nextLineIdx;
-      setChapter(c + 1, 0, false);
-      activeVideo().muted = (mode === 'replay' && takes.has(idx));
-      if (mode === 'replay' && takes.has(idx)) {
-        activeTakeIdx = idx;
-        takeAudio.src = takes.get(idx).url;
-        takeAudio.play().catch(() => {});
-      }
-      renderSubtitle(idx);
-      safePlay(activeVideo());
-    } else {
-      if (mode === 'watch') openCasting();
-      else if (mode === 'act') startMovie('replay');
-      else openCredits();
-    }
-  });
-});
-
-function loop() {
-  if (!$('film').hidden) {
-    const v = activeVideo();
-    const t = globalTime();
-    updateTimeline();
-    if (demoPlaying) {
-      const l = LINES[idx];
-      if (t >= l.end - 0.06 || v.ended) {
-        demoPlaying = false; v.pause(); v.muted = true;
-        try { v.currentTime = Math.max(0, l.start - CHAPTERS[l.ch].start + 0.55); } catch {}
-        $('demo').textContent = '听原声';
-      }
-    } else if (!waiting && !v.paused) {
-      const cur = findLine(t);
-      if (mode === 'act') {
-        const l = LINES[cur];
-        if (cur !== idx) idx = cur;
-        if (isMine(l) && t >= l.start + 0.02) { enterWaiting(cur); }
-        else { v.muted = false; renderSubtitle(cur); }
-      } else if (mode === 'replay') {
-        if (cur !== idx || activeTakeIdx !== cur) {
-          idx = cur;
-          if (takes.has(cur)) {
-            v.muted = true;
-            if (activeTakeIdx !== cur) {
-              activeTakeIdx = cur;
-              takeAudio.src = takes.get(cur).url;
-              takeAudio.currentTime = 0;
-              takeAudio.play().catch(() => {});
-            }
-          } else { stopTakeAudio(); v.muted = false; }
-          renderSubtitle(cur);
-        }
-      } else if (mode === 'watch') {
-        v.muted = false;
-        if (cur !== idx) { idx = cur; renderSubtitle(cur); }
-      }
-    }
-  }
-  requestAnimationFrame(loop);
+function recognize(t){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR)return;
+ try{
+   const sr=t.sr=new SR();sr.lang='en-US';sr.interimResults=true;sr.continuous=true;
+   t.done=new Promise(resolve=>{sr.onend=sr.onerror=resolve});
+   sr.onresult=e=>{
+     if(turn!==t)return;
+     const text=Array.from(e.results,r=>r[0]?.transcript||'').join(' ').trim();
+     if(text)t.heard=text;
+   };
+   sr.start(recStream.getAudioTracks()[0]);
+ }catch{t.done=null;t.sr=null}
+}
+function recordLine(t){
+ if(turn!==t)return;
+ const mime=['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(m=>MediaRecorder.isTypeSupported?.(m));
+ try{
+   const r=t.rec=new MediaRecorder(recStream,mime?{mimeType:mime}:{});
+   const chunks=[];
+   r.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+   r.onerror=()=>{if(turn===t){pauseFilm();notify('录音中断，点继续再试')}};
+   r.onstop=async()=>{
+     if(turn!==t||!t.save)return;
+     const blob=new Blob(chunks,{type:r.mimeType||chunks[0]?.type});
+     let buffer=null;
+     try{buffer=await ctx.decodeAudioData(await blob.arrayBuffer())}catch{}
+     if(t.done)await Promise.race([t.done,new Promise(resolve=>setTimeout(resolve,350))]);
+     if(turn!==t)return;
+     if(blob.size){
+       const old=takes.get(t.i);if(old)URL.revokeObjectURL(old.url);
+       const offset=Math.max(0,t.onset-.14),duration=Math.max(.18,Math.min(buffer?.duration||t.length,t.lastVoice+.18)-offset);
+       takes.set(t.i,{blob,url:URL.createObjectURL(blob),buffer,offset,duration,heard:t.heard||'',missing:t.heard?compare(LINES[t.i].en,t.heard):null});
+       clearDownload();
+     }
+     advanceAfterLine(t.i);
+   };
+   r.start();t.started=performance.now();recognize(t);
+ }catch{pauseFilm();notify('无法录音，请检查麦克风权限或跳过这句');return}
+ $('turnNote').textContent='正在听';
+ t.timer=setInterval(()=>{
+   if(turn!==t)return;
+   const now=performance.now(),ms=now-t.started,vol=sample(t);meter(vol);
+   if(vol>t.threshold){
+     t.first??=ms;t.lastVoice=ms/1000;
+     if(ms-t.first>=150&&t.onset==null)t.onset=t.first/1000;
+   }else t.first=null;
+   if(t.onset!=null&&(ms-t.lastVoice*1000>=800||ms>=12000)){
+     clearInterval(t.timer);meter(0);t.save=true;t.length=ms/1000;
+     try{t.sr?.stop()}catch{}
+     t.rec.stop();$('turnNote').textContent='正在保存…';
+   }else if(t.onset==null&&ms>=6000){
+     discardTurn();
+     if(t.prompted)advanceAfterLine(t.i);
+     else playOriginal(t.i);
+   }
+ },25);
+}
+function sample(t){
+ analyser.getFloatTimeDomainData(t.samples);
+ let sum=0;for(const a of t.samples)sum+=a*a;
+ return Math.sqrt(sum/t.samples.length);
+}
+function listen(i,prompted){
+ const t=turn={i,prompted,samples:new Float32Array(analyser.fftSize)};
+ const noise=[],start=performance.now();
+ $('turnNote').textContent='听到叮声后开口';
+ t.timer=setInterval(()=>{
+   noise.push(sample(t));
+   if(performance.now()-start<300)return;
+   clearInterval(t.timer);noise.sort((a,b)=>a-b);
+   t.threshold=Math.max(.009,noise[Math.floor(noise.length/2)]*2.7);
+   const cue=t.cue=ctx.createOscillator(),g=ctx.createGain(),now=ctx.currentTime;
+   cue.frequency.value=880;g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(.105,now+.012);
+   g.gain.exponentialRampToValueAtTime(.0001,now+.15);cue.connect(g);g.connect(bus);
+   cue.onended=()=>{g.disconnect();if(turn===t)t.delay=setTimeout(()=>recordLine(t),50)};
+   cue.start();cue.stop(now+.15);
+ },20);
 }
 
-function startMovie(nextMode) {
-  haltAll();
-  unlockVideosOnGesture();
-  mode = nextMode; idx = 0; waiting = false;
-  showPage('film');
-  setChapter(0, 0, false);
-  if (mode === 'act' && isMine(LINES[0])) { enterWaiting(0); return; }
-  activeVideo().muted = (mode === 'replay' && takes.has(0));
-  if (mode === 'replay' && takes.has(0)) {
-    activeTakeIdx = 0;
-    takeAudio.src = takes.get(0).url;
-    takeAudio.play().catch(() => {});
-  }
-  renderSubtitle(0);
-  safePlay(activeVideo());
+function renderSubtitle(i){
+ const l=LINES[i];
+ $('en').textContent=l.en;$('zh').textContent=l.zh;$('zh').hidden=!showCN;
+ $('stepInfo').textContent=(i+1)+' / '+LINES.length;
+ $('mode').textContent=exportJob?'正在生成电影':mode==='watch'?'微电影':mode==='replay'?nickname+' 的电影':retryQueue?'补录中':'拍摄中';
+ $('next').textContent=exportJob?'取消导出':mode==='watch'?'去选角 →':mode==='replay'?'看落幕卡 →':'跳过这句 →';
+ $('film').classList.toggle('waiting',waiting);
+ $('bar').hidden=waiting;$('speakTools').hidden=!waiting;
+ $('hold').textContent=paused?'继续':'暂停';$('skip').disabled=paused;
+ $('pause').hidden=!!exportJob;$('chinese').hidden=!!exportJob;
+ updateTimeline();
 }
-function openCasting() { haltAll(); mode = 'casting'; showPage('casting'); }
-function openHome() { haltAll(); mode = 'home'; showPage('home'); }
-function openCredits() {
-  haltAll(); mode = 'end';
-  $('star').textContent = '主演：' + nickname;
-  const totalMine = LINES.filter(isMine).length;
-  $('foot').textContent = ROLES[role] + ' · ' + (takes.size ? '本人配音 ' + takes.size + ' / ' + totalMine + ' 句' : '本次未录音（原声放映）');
-  showPage('credits');
+function updateTimeline(){
+ const t=globalTime();$('fill').style.width=Math.min(100,t/TOTAL*100)+'%';
+ $('time').textContent=fmt(t)+' / '+fmt(TOTAL);
+ $('pause').textContent=paused?'▶':'Ⅱ';$('pause').setAttribute('aria-label',paused?'继续':'暂停');
+}
+function findLine(t){const i=LINES.findIndex(l=>t<l.end);return i<0?LINES.length-1:i}
+function safePlay(v){
+ v.play().catch(e=>{
+   if(e.name==='AbortError'||v!==activeVideo()||turn||paused)return;
+   if(demo?.button){quiet();notify('原声播放受限，请再点一次');return}
+   if(exportJob){openCredits();notify('导出中断，请再试一次');return}
+   pauseFilm();$('soundHint').hidden=false;
+ });
+}
+function playTake(i,elapsed=0){
+ const t=takes.get(i);if(!t||activeTakeIdx===i)return;
+ activeTakeIdx=i;
+ const rate=Math.max(1,t.duration/Math.max(.1,LINES[i].end-LINES[i].start-.05));
+ const remaining=t.duration-elapsed*rate;
+ if(remaining<=0)return;
+ const offset=t.offset+elapsed*rate;
+ if(t.buffer){
+   const node=takeSource=ctx.createBufferSource();node.buffer=t.buffer;
+   node.playbackRate.value=rate;node.connect(bus);node.start(0,offset,remaining);
+ }else{
+   takeAudio.src=t.url;takeAudio.playbackRate=rate;takeAudio.currentTime=offset;
+   takeAudio.play().catch(()=>{if(activeTakeIdx===i)notify('录音播放受限，请暂停后继续')});
+ }
+}
+function syncLine(i){
+ if(idx!==i){stopTakeAudio();idx=i;renderSubtitle(i)}
+ const v=activeVideo(),replace=mode==='replay'&&takes.has(i);
+ v.muted=replace;
+ if(replace&&!v.paused&&!v.seeking&&v.readyState>=2)playTake(i,Math.max(0,globalTime()-LINES[i].start));
+}
+function enterWaiting(i,prompted=false){
+ discardTurn();quiet();idx=i;waiting=true;paused=false;
+ const l=LINES[i];setChapter(l.ch,Math.min(l.end-.22,l.start+.55)-CHAPTERS[l.ch].start);
+ renderSubtitle(i);listen(i,prompted);
+}
+function playOriginal(i,button=null){
+ unlockVideosOnGesture();quiet();
+ const l=LINES[i];demo={i,button};
+ if(button)button.textContent='停止原声';else $('turnNote').textContent='听一遍原声';
+ setChapter(l.ch,l.start-CHAPTERS[l.ch].start);const v=activeVideo();v.muted=false;safePlay(v);
+}
+function startAt(i,time=LINES[i].start){
+ if(mode==='act'&&isMine(LINES[i])){enterWaiting(i);return}
+ discardTurn();quiet();waiting=paused=false;idx=i;
+ const c=LINES[i].ch;setChapter(c,time-CHAPTERS[c].start);
+ renderSubtitle(i);syncLine(i);safePlay(activeVideo());
+}
+function advanceAfterLine(i){
+ if(retryQueue){
+   if(retryQueue.length)enterWaiting(retryQueue.shift());
+   else openCredits(true);
+ }else if(i+1<LINES.length)startAt(i+1);
+ else if(mode==='watch')openCasting();
+ else if(mode==='act')startMovie('replay');
+ else{finishExport(true);openCredits()}
+}
+function loop(){
+ requestAnimationFrame(loop);
+ if(paused||($('film').hidden&&!demo))return;
+ const v=activeVideo(),t=globalTime();
+ if(demo){
+   if(!v.seeking&&(t>=LINES[demo.i].end-.025||v.ended)){
+     const {button,i}=demo;quiet();if(!button)enterWaiting(i,true);
+   }
+   return;
+ }
+ if(waiting||v.seeking)return;
+ updateTimeline();
+ if(t>=CHAPTERS[curCh].end-.01||v.ended){advanceAfterLine(LINES.findLastIndex(l=>l.ch===curCh));return}
+ if(v.paused)return;
+ const current=findLine(t);
+ if(mode==='act'&&isMine(LINES[current])){enterWaiting(current);return}
+ syncLine(current);
+ if(exportJob)movieFrame();
+}
+async function startMovie(nextMode,queue=null,save=false){
+ if(opening)return;
+ haltAll();unlockVideosOnGesture();const token=epoch;
+ opening=true;$('action').disabled=true;
+ const permission=nextMode==='act'?acquireMic():true;
+ await scriptReady;
+ if(!await permission||token!==epoch){
+   if(token===epoch){opening=false;$('action').disabled=false}
+   return;
+ }
+ opening=false;$('action').disabled=false;
+ retryQueue=queue;mode=nextMode;
+ if(save&&!beginExport()){openCredits();notify('此浏览器暂时无法导出电影');return}
+ showPage('film');startAt(queue?queue.shift():0);
+}
+function pauseFilm(){
+ if(paused||$('film').hidden)return;
+ paused=true;discardTurn();quiet();renderSubtitle(idx);
+ if(waiting)$('turnNote').textContent='已暂停，继续后从这句重来';
+ if(exportJob?.encoder.state==='recording')exportJob.encoder.pause();
+}
+async function resumeFilm(){
+ if(!paused||opening)return;
+ unlockVideosOnGesture();$('soundHint').hidden=true;
+ if(mode==='act'&&!recStream){
+   opening=true;const ok=await acquireMic();opening=false;if(!ok)return;
+ }
+ paused=false;
+ if(waiting){enterWaiting(idx);return}
+ if(exportJob?.encoder.state==='paused')exportJob.encoder.resume();
+ syncLine(idx);safePlay(activeVideo());renderSubtitle(idx);
+}
+function openCasting(){haltAll();clearTakes();mode='casting';showPage('casting')}
+function openHome(){haltAll();clearTakes();mode='home';showPage('home')}
+function openCredits(expanded=false){
+ haltAll();mode='end';$('star').textContent='主演：'+nickname;
+ showPage('credits');showReport(expanded);$('save').hidden=!exportType()||!!downloadUrl;
 }
 
+// Compare expanded words in order. Keep token indices so punctuation stays intact.
+function words(text){
+ const expansions={"i'm":"i am","can't":"can not","cannot":"can not","it's":"it is","what's":"what is","don't":"do not","i've":"i have","you're":"you are","i'll":"i will","okay":"ok"};
+ const items=[];
+ for(const match of text.matchAll(/[a-z]+(?:['’][a-z]+)*/gi)){
+   const key=match[0].toLowerCase().replaceAll('’',"'");
+   for(const word of (expansions[key]||key).split(' '))items.push({word,start:match.index,end:match.index+match[0].length});
+ }
+ return items;
+}
+function compare(text,heard){
+ const a=words(text),b=words(heard);
+ const d=Array.from({length:a.length+1},()=>new Uint16Array(b.length+1));
+ for(let i=a.length-1;i>=0;i--)for(let j=b.length-1;j>=0;j--)
+   d[i][j]=a[i].word===b[j].word?1+d[i+1][j+1]:Math.max(d[i+1][j],d[i][j+1]);
+ const missed=new Map();
+ let i=0,j=0;
+ while(i<a.length){
+   if(a[i].word===b[j]?.word){i++;j++}
+   else if(j<b.length&&d[i][j+1]>d[i+1][j])j++;
+   else{missed.set(a[i].start,a[i]);i++}
+ }
+ return [...missed.values()];
+}
+function showReport(expanded){
+ $('credits').classList.toggle('expanded',expanded);$('credits').scrollTop=0;
+ $('expand').textContent=expanded?'返回落幕卡 ↙':'展开成绩单 ↗';
+ const rows=[...takes].sort(([a],[b])=>a-b),rated=rows.filter(([,t])=>t.missing!==null);
+ const list=rated.filter(([,t])=>t.missing.length);
+ $('summary').innerHTML='本次演了 <b>'+takes.size+'</b> 句'+(rated.length?'，读得很清楚 <b>'+(rated.length-list.length)+'</b> 句':'');
+ $('missed').replaceChildren();
+ $('note').hidden=!rated.length;
+ $('redo').hidden=!list.length;
+ $('redo').onclick=()=>startMovie('act',list.map(([i])=>i));
+ for(const [i,t] of list){
+   const row=document.createElement('article'),text=LINES[i].en;
+   row.innerHTML='<p lang="en"><small>第 '+(i+1)+' 句 · 橙色的词没听清</small></p><div><button class="minor">听原声</button><button class="major">再录一次</button></div>';
+   const p=row.firstChild;let offset=0;
+   for(const word of t.missing){
+     const mark=document.createElement('mark');mark.textContent=text.slice(word.start,word.end);
+     p.append(text.slice(offset,word.start),mark);offset=word.end;
+   }
+   p.append(text.slice(offset));
+   const [hear,redo]=row.querySelectorAll('button');
+   hear.onclick=()=>demo?.button===hear?quiet():playOriginal(i,hear);
+   redo.onclick=()=>startMovie('act',[i]);$('missed').append(row);
+ }
+}
+
+function exportType(){
+ if(location.protocol==='file:'||!ctx?.createMediaStreamDestination||!ctx?.createMediaElementSource||
+ !window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream)return '';
+ try{return ['video/mp4;codecs=avc1.42001E,mp4a.40.2','video/webm;codecs=vp8,opus','video/webm'].find(m=>MediaRecorder.isTypeSupported(m))||''}catch{return ''}
+}
+function beginExport(){
+ const type=exportType();if(!type)return false;
+ const canvas=document.createElement('canvas');canvas.width=854;canvas.height=480;
+ try{
+   for(const el of [...vids,takeAudio]){
+     if(!sources.has(el)){
+       const src=ctx.createMediaElementSource(el);src.connect(bus);sources.set(el,src);
+     }
+   }
+   const dest=ctx.createMediaStreamDestination(),stream=canvas.captureStream(24);
+   const silent=ctx.createConstantSource();silent.offset.value=0;silent.connect(dest);silent.start();
+   bus.connect(dest);stream.addTrack(dest.stream.getAudioTracks()[0]);
+   const job=exportJob={stream,dest,silent,c:canvas.getContext('2d'),last:-1,parts:[],token:epoch};
+   const encoder=job.encoder=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:2450000,audioBitsPerSecond:128000});
+   encoder.ondataavailable=e=>{if(e.data.size)job.parts.push(e.data)};
+   encoder.onerror=()=>{if(job===exportJob){openCredits();notify('电影生成失败，请重试')}};
+   encoder.onstop=()=>{
+     stream.getTracks().forEach(t=>t.stop());
+     if(!job.keep||mode!=='end'||epoch!==job.token+1||!job.parts.length)return;
+     const a=$('download');clearDownload();
+     downloadUrl=URL.createObjectURL(new Blob(job.parts,{type:type.split(';')[0]}));
+     a.href=downloadUrl;a.download='魔法手环_'+nickname.replace(/[\\/:*?"<>|]/g,'')+(type.startsWith('video/mp4')?'.mp4':'.webm');
+     a.hidden=false;$('save').hidden=true;a.click();
+   };
+   $('film').classList.add('saving');return true;
+ }catch{finishExport(false);return false}
+}
+function movieFrame(){
+ const job=exportJob,v=activeVideo(),time=globalTime();
+ if(v.readyState<2||time-job.last<.039)return;
+ job.last=time;
+ const c=job.c,w=854,h=480,l=LINES[idx];
+ c.drawImage(v,0,0,w,h);
+ const shade=c.createLinearGradient(0,280,0,480);
+ shade.addColorStop(0,'#100b0800');shade.addColorStop(1,'#100b08ed');c.fillStyle=shade;c.fillRect(0,280,w,200);
+ c.textAlign='center';c.fillStyle='#fffaf0';c.font='bold 25px Georgia';c.shadowBlur=5;c.shadowColor='#100a05';
+ const rows=[''];
+ for(const word of l.en.split(' ')){
+   if(c.measureText(rows.at(-1)+' '+word).width>790)rows.push('');
+   rows[rows.length-1]+=(rows.at(-1)?' ':'')+word;
+ }
+ rows.forEach((text,n)=>c.fillText(text,427,415-(rows.length-1-n)*31));
+ c.fillStyle='#fff0d2';c.font='18px sans-serif';c.fillText(l.zh,427,450,800);
+ if(time>TOTAL-5){c.fillStyle='#ffdda2';c.textAlign='right';c.font='bold 22px sans-serif';c.fillText('主演：'+nickname,824,44,690)}
+ c.shadowBlur=0;
+ if(job.encoder.state==='inactive')job.encoder.start(1000);
+}
+function finishExport(keep){
+ const j=exportJob;if(!j)return;
+ exportJob=null;j.keep=keep;
+ if(j.encoder&&j.encoder.state!=='inactive')j.encoder.stop();
+ else j.stream.getTracks().forEach(t=>t.stop());
+ j.silent.stop();j.silent.disconnect();bus.disconnect(j.dest);
+}
 $('watch').onclick = () => { clearTakes(); startMovie('watch'); };
 $('cast').onclick = openCasting;
 $('castBack').onclick = openHome;
@@ -525,9 +795,10 @@ $('nameForm').onsubmit = e => {
 $('exit').onclick = () => {
   if (mode === 'watch') openHome();
   else if (mode === 'replay') openCredits();
-  else openCasting();
+  else if(retryQueue)openCredits(true);else openCasting();
 };
 $('next').onclick = () => {
+  if(paused&&mode==='act')return;
   if (mode === 'watch') openCasting();
   else if (mode === 'replay') openCredits();
   else advanceAfterLine(idx);
@@ -539,84 +810,24 @@ $('chinese').onclick = () => {
   $('chinese').textContent = showCN ? '中英字幕' : '英文字幕';
   $('chinese').setAttribute('aria-pressed', String(showCN));
 };
-$('pause').onclick = () => {
-  if (waiting) return;
-  const v = activeVideo();
-  if (v.paused) { unlockVideosOnGesture(); safePlay(v); if (activeTakeIdx >= 0) takeAudio.play().catch(() => {}); }
-  else { v.pause(); takeAudio.pause(); }
-  updateTimeline();
+$('pause').onclick=$('hold').onclick=()=>paused?resumeFilm():pauseFilm();
+$('soundHint').onclick=resumeFilm;
+$('track').onclick=e=>{
+ if(waiting||mode==='act'||exportJob)return;
+ const rect=$('track').getBoundingClientRect(),target=Math.max(0,Math.min(TOTAL-.1,(e.clientX-rect.left)/rect.width*TOTAL));
+ startAt(findLine(target),target);
 };
-$('soundHint').onclick = () => { unlockVideosOnGesture(); $('soundHint').hidden = true; activeVideo().muted = false; safePlay(activeVideo()); };
-$('track').onclick = e => {
-  if (waiting) return;
-  const rect = $('track').getBoundingClientRect();
-  const target = Math.max(0, Math.min(TOTAL - 0.1, ((e.clientX - rect.left) / rect.width) * TOTAL));
-  const c = CHAPTERS.findIndex(ch => target < ch.end);
-  const nextCh = c < 0 ? CHAPTERS.length - 1 : c;
-  stopTakeAudio();
-  setChapter(nextCh, target - CHAPTERS[nextCh].start, true);
-  idx = findLine(target);
-  renderSubtitle(idx);
-};
-
-$('demo').onclick = () => {
-  if (!waiting || recorder) return;
-  const l = LINES[idx];
-  const v = activeVideo();
-  if (demoPlaying) { demoPlaying = false; v.pause(); v.muted = true; $('demo').textContent = '听原声'; return; }
-  unlockVideosOnGesture();
-  v.muted = false;
-  v.currentTime = Math.max(0, l.start - CHAPTERS[l.ch].start);
-  demoPlaying = true; $('demo').textContent = '停止原声';
-  safePlay(v);
-};
-$('skip').onclick = () => { if (!waiting || recorder) return; advanceAfterLine(idx); };
-$('mic').onclick = async () => {
-  if (!waiting) return;
-  if (recorder && recorder.state === 'recording') { stopRecording(false); return; }
-  if (isWeChat) { $('wechat').showModal(); return; }
-  if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
-    notify('当前浏览器不支持录音，请用 Safari 或 Chrome 打开');
-    return;
-  }
-  demoPlaying = false; $('demo').textContent = '听原声';
-  activeVideo().pause(); activeVideo().muted = true;
-  stopTakeAudio();
-  // Critical iOS fix: switch audioSession from 'playback' -> 'play-and-record' BEFORE getUserMedia!
-  try { if (navigator.audioSession) navigator.audioSession.type = 'play-and-record'; } catch {}
-  try {
-    recStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-  } catch (err) {
-    const code = err?.name || 'Error';
-    notify('麦克风打不开 (' + code + ')，可检查系统设置或点跳过');
-    $('takeInfo').textContent = '详情：' + code + (err?.message ? ' · ' + err.message : '');
-    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}
-    return;
-  }
-  const mime = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].find(m => MediaRecorder.isTypeSupported?.(m)) || '';
-  recChunks = [];
-  recorder = mime ? new MediaRecorder(recStream, { mimeType: mime }) : new MediaRecorder(recStream);
-  const currentIdx = idx;
-  recorder.ondataavailable = e => { if (e.data?.size) recChunks.push(e.data); };
-  recorder.onstop = () => {
-    if (recStream) { recStream.getTracks().forEach(t => t.stop()); recStream = null; }
-    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}
-    if (!recChunks.length) return;
-    const blob = new Blob(recChunks, { type: mime || 'audio/mp4' });
-    if (blob.size < 1200) { $('takeInfo').textContent = '声音太轻啦，再试一次或点跳过'; return; }
-    if (takes.has(currentIdx)) { try { URL.revokeObjectURL(takes.get(currentIdx).url); } catch {} }
-    takes.set(currentIdx, { blob, url: URL.createObjectURL(blob) });
-    $('takeInfo').textContent = '录好了！正在切到下一镜…';
-    setTimeout(() => { if (mode === 'act' && idx === currentIdx) advanceAfterLine(currentIdx); }, 420);
-  };
-  recorder.start();
-  $('mic').classList.add('recording');
-  $('dot').hidden = false;
-  $('micLabel').textContent = '说完点这里结束';
-  $('demo').disabled = true; $('skip').disabled = true;
-  $('takeInfo').textContent = '正在录音，大声喊出来吧！';
-  recTimer = setTimeout(() => stopRecording(false), 12000);
-};
+$('skip').onclick=()=>{if(waiting&&!paused)advanceAfterLine(idx)};
+$('expand').onclick=()=>{quiet();showReport(!$('credits').classList.contains('expanded'))};
+$('save').onclick=()=>startMovie('replay',null,true);
+function background(){
+ ++epoch;opening=false;$('action').disabled=false;
+ if(exportJob){openCredits();notify('导出已中断，保存时请保持页面在前台');return}
+ if(!$('film').hidden)pauseFilm();else quiet();
+ releaseMic();
+}
+window.addEventListener('pagehide',background);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)background()});
 $('closeGuide').onclick = () => $('wechat').close();
 $('copy').onclick = async () => {
   const f = $('url'); f.value = location.href;
@@ -624,9 +835,6 @@ $('copy').onclick = async () => {
   catch { f.hidden = false; f.focus(); f.select(); try { document.execCommand('copy'); } catch {} f.hidden = true; }
   $('copy').textContent = '已复制链接';
 };
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden && !$('film').hidden) { haltAll(); updateTimeline(); }
-});
 requestAnimationFrame(loop);
 </script>
 </body>
