@@ -1,79 +1,514 @@
 {
-  "config":{"apiEndpoint":"","trialTurns":10,"budget":5,"price":8,"reward":50,"locale":"en-US","minRounds":6},
-  "brand":"场景英语小镇",
-  "title":"阳光面包咖啡馆",
-  "subtitle":"真实场景口语",
-  "edition":"人教 PEP 四上 · Unit 5",
-  "chapter":"Dinner's ready",
-  "english":"Sunshine Bakery & Café",
-  "level":"第 01 关",
-  "mission":"用 {budget} 枚金币点齐早餐，和老板讲讲价。",
-  "outfits":["阳光潮服","学院制服","英伦风衣"],
-  "shots":{"enter":"shot_enter","idle":"shot_idle","laugh":"shot_laugh","skeptical":"shot_skeptical","serve":"shot_serve"},
-  "assets":{"cover":"bakery_empty","look":"wardrobe_showcase","idle":"baker_idle","laugh":"baker_laugh","skeptical":"baker_skeptical","serve":"baker_serve"},
-  "words":["bread","milk","soup","beef","noodles"],
-  "phrases":[
-    {"text":"What would you like?","speaker":"npc"},
-    {"text":"I'd like some …","match":"\\bi(?:'d| d| would) like some\\b"},
-    {"text":"How much is it?","match":"\\bhow much (?:is it|is that|does it cost|is this)\\b"}
+  "config": {
+    "apiEndpoint": "",
+    "trialTurns": 10,
+    "budget": 5,
+    "price": 8,
+    "reward": 50,
+    "locale": "en-US",
+    "minRounds": 6,
+    "patience": 3
+  },
+  "brand": "场景英语小镇",
+  "title": "阳光面包咖啡馆",
+  "subtitle": "真实场景口语",
+  "edition": "人教 PEP 四上 · Unit 5",
+  "chapter": "Dinner's ready",
+  "english": "Sunshine Bakery & Café",
+  "level": "第 01 关",
+  "mission": "用 {budget} 枚金币点齐早餐，和老板讲讲价。",
+  "outfits": [
+    "阳光潮服",
+    "学院制服",
+    "英伦风衣"
   ],
-  "rules":{
-    "greeting":"\\b(?:hello|hi|good morning|good afternoon|hey)\\b",
-    "praise":"\\b(?:love|great|delicious|amazing|yummy|wonderful|nice|beautiful|smells good|looks good|best|fantastic)\\b",
-    "price":"\\b(?:how much|how many coins|price|cost|how expensive|what do i owe)\\b",
-    "deal":"\\b(?:cheaper|less|discount|too pricey|a better price|a little lower|lower|too much|expensive|only have|deal|bargain|reduce|take less|afford|short on|off|low|too high)\\b",
-    "numbers":["zero","one","two","three","four","five","six","seven","eight","nine","ten"],
-    "currency":"\\b(?:coins?|dollars?|bucks?)\\b",
-    "free":"\\b(?:free|nothing)\\b",
-    "polite":"\\b(?:please|could|would|may|can|thank|thanks|deal|here|take|pay|yes|ok|okay|sure|have|accept|agreed|fine|sounds good|great|perfect|right|all right|alright|of course|that works)\\b",
-    "thanks":"\\b(?:thanks|thank you|cheers|bye|goodbye|have a nice day)\\b",
-    "no":"\\b(?:no|don't|do not|can't|cannot|without|never|won't|not|instead of)\\b",
-    "location":"\\b(?:here|to go|take away|takeaway|eat in|pack|away|stay)\\b",
-    "extra":"\\b(?:yes|no|please|sure|thanks|of course|okay|ok|fine)\\b",
-    "corrections":[
-      {"pattern":"\\b(?:i )?want (?:it )?cheaper\\b","avoid":"\\b(?:could|can|would)\\b","better":"Could you make it a little cheaper, please?","response":"coachDeal"},
-      {"pattern":"\\bgive me (?:some )?({words})\\b","avoid":"\\b(?:could|can|would|please)\\b","better":"I'd like some $1, please.","response":"coachFood"},
-      {"pattern":"\\b(?:i want|i like|i need) (?:some )?({words})\\b","avoid":"\\bplease\\b","better":"I'd like some $1, please.","response":"coachFood"},
-      {"pattern":"\\bhow much (?:it is|money is)\\b","better":"How much is it?","response":"coachPrice"}
+  "shots": {
+    "enter": "shot_enter",
+    "idle": "shot_idle",
+    "laugh": "shot_laugh",
+    "skeptical": "shot_skeptical",
+    "serve": "shot_serve"
+  },
+  "assets": {
+    "cover": "bakery_empty",
+    "look": "wardrobe_showcase",
+    "idle": "baker_idle",
+    "laugh": "baker_laugh",
+    "skeptical": "baker_skeptical",
+    "serve": "baker_serve"
+  },
+  "words": [
+    "bread",
+    "milk",
+    "soup",
+    "beef",
+    "noodles"
+  ],
+  "phrases": [
+    {
+      "text": "What would you like?",
+      "speaker": "practice"
+    },
+    {
+      "text": "I'd like some …",
+      "match": "\\bi(?:'d| d| would) like some\\b"
+    },
+    {
+      "text": "How much is it?",
+      "match": "\\bhow much (?:is it|is that|does it cost|is this)\\b"
+    }
+  ],
+  "rules": {
+    "greeting": "\\b(?:hello|hi|good morning|good afternoon|hey)\\b",
+    "praise": "\\b(?:love|great|delicious|amazing|yummy|wonderful|nice|beautiful|smells good|looks good|best|fantastic)\\b",
+    "price": "\\b(?:how much|how many coins|price|cost|how expensive|what do i owe)\\b",
+    "deal": "\\b(?:cheaper|less|discount|too pricey|a better price|a little lower|lower|too much|expensive|only have|deal|bargain|reduce|take less|afford|short on|off|low|too high)\\b",
+    "numbers": [
+      "zero",
+      "one",
+      "two",
+      "three",
+      "four",
+      "five",
+      "six",
+      "seven",
+      "eight",
+      "nine",
+      "ten"
+    ],
+    "currency": "\\b(?:coins?|dollars?|bucks?)\\b",
+    "free": "\\b(?:free|nothing)\\b",
+    "polite": "\\b(?:please|could|would|may|can|thank|thanks|deal|here|take|pay|yes|ok|okay|sure|have|accept|agreed|fine|sounds good|great|perfect|right|all right|alright|of course|that works)\\b",
+    "thanks": "\\b(?:thanks|thank you|cheers|bye|goodbye|have a nice day)\\b",
+    "no": "\\b(?:no|don't|do not|can't|cannot|without|never|won't|not|instead of)\\b",
+    "location": "\\b(?:here|to go|take away|takeaway|eat in|pack|away|stay)\\b",
+    "extra": "\\b(?:yes|no|please|sure|thanks|of course|okay|ok|fine)\\b",
+    "corrections": [
+      {
+        "pattern": "\\b(?:i )?want (?:it )?cheaper\\b",
+        "avoid": "\\b(?:could|can|would)\\b",
+        "better": "Could you make it a little cheaper, please?",
+        "response": "coachDeal"
+      },
+      {
+        "pattern": "\\bgive me (?:some )?({words})\\b",
+        "avoid": "\\b(?:could|can|would|please)\\b",
+        "better": "I'd like some $1, please.",
+        "response": "coachFood"
+      },
+      {
+        "pattern": "\\b(?:i want|i like|i need) (?:some )?({words})\\b",
+        "avoid": "\\bplease\\b",
+        "better": "I'd like some $1, please.",
+        "response": "coachFood"
+      },
+      {
+        "pattern": "\\bhow much (?:it is|money is)\\b",
+        "better": "How much is it?",
+        "response": "coachPrice"
+      }
     ]
   },
-  "responses":{
-    "greeting":["idle","Hello there! What would you like?","你好呀！今天想吃点什么？"],
-    "praise":["laugh","You've made my morning!","你让我一早就有了好心情！"],
-    "coachFood":["skeptical","Try “{better}”","换个更客气的说法吧。"],
-    "coachDeal":["skeptical","My ears love a polite offer! Try “{better}”","我最爱听客气的还价啦！试试这样说。"],
-    "coachPrice":["skeptical","Almost! Try “{better}”","差一点就对了，注意问句的语序。"],
-    "earlyLow":["skeptical","That won't even buy my apron! Let's order first.","这连我的围裙都买不到！先来点餐吧。"],
-    "low":["skeptical","Even my cat pays more! Could you do {budget} coins?","连我家猫都付得更多！{budget} 枚能成交吗？"],
-    "high":["skeptical","Check your pocket. You only have {budget} coins!","摸摸口袋，你只有 {budget} 枚金币哦！"],
-    "early":["idle","Let's finish your order first.","先点齐早餐再一起算吧。"],
-    "repeat":["idle","I've got that down.","这份我记下啦。"],
-    "retry":["idle","Let's try that again.","再试一次，也可以听下面的示范。"],
-    "serve":["serve","Here's your breakfast. Enjoy!","早餐来啦，祝你吃得开心！"]
+  "responses": {
+    "greeting": [
+      "idle",
+      "Hello there! What would you like?",
+      "你好呀！今天想吃点什么？"
+    ],
+    "praise": [
+      "laugh",
+      "You've made my morning!",
+      "你让我一早就有了好心情！"
+    ],
+    "coachFood": [
+      "skeptical",
+      "Try “{better}”",
+      "换个更客气的说法吧。"
+    ],
+    "coachDeal": [
+      "skeptical",
+      "My ears love a polite offer! Try “{better}”",
+      "我最爱听客气的还价啦！试试这样说。"
+    ],
+    "coachPrice": [
+      "skeptical",
+      "Almost! Try “{better}”",
+      "差一点就对了，注意问句的语序。"
+    ],
+    "earlyLow": [
+      "skeptical",
+      "That won't even buy my apron! Let's order first.",
+      "这连我的围裙都买不到！先来点餐吧。"
+    ],
+    "low": [
+      "skeptical",
+      "Even my cat pays more! Could you do {budget} coins?",
+      "连我家猫都付得更多！{budget} 枚能成交吗？"
+    ],
+    "high": [
+      "skeptical",
+      "Check your pocket. You only have {budget} coins!",
+      "摸摸口袋，你只有 {budget} 枚金币哦！"
+    ],
+    "early": [
+      "idle",
+      "Let's finish your order first.",
+      "先点齐早餐再一起算吧。"
+    ],
+    "repeat": [
+      "idle",
+      "I've got that down.",
+      "这份我记下啦。"
+    ],
+    "retry": [
+      "idle",
+      "Let's try that again.",
+      "再试一次，也可以听下面的示范。"
+    ],
+    "serve": [
+      "serve",
+      "Here's your breakfast. Enjoy!",
+      "早餐来啦，祝你吃得开心！"
+    ]
   },
-  "order":[
-    {"need":["bread"],"task":"先点一份面包","face":"idle","en":"Good morning! What would you like?","zh":"早上好！你想吃点什么？","tips":["I'd like some bread, please.","Some bread, please.","May I have some bread?"]},
-    {"need":["milk"],"task":"再点一杯牛奶","face":"laugh","en":"Fresh from the oven! What would you like to drink?","zh":"刚出炉的！想喝点什么？","tips":["I'd like some milk, please.","Milk, please.","Can I have some milk?"]},
-    {"need":["soup"],"task":"加一碗热汤","face":"idle","en":"How about a bowl of hot soup?","zh":"来碗热汤怎么样？","tips":["Some soup, please.","I'd love some soup.","Yes, hot soup, please."]},
-    {"need":["beef","noodles"],"task":"点一碗牛肉面","face":"idle","en":"What else? Our beef noodles are famous!","zh":"还想吃点什么？我们的牛肉面很有名！","tips":["Beef noodles, please.","I'd like some beef noodles.","Can I try the beef noodles?"]}
+  "order": [
+    {
+      "need": [
+        "bread"
+      ],
+      "task": "先点一份面包",
+      "face": "idle",
+      "en": "What would you like?",
+      "zh": "你想要什么？",
+      "tips": [
+        "I'd like some bread, please.",
+        "Some bread, please.",
+        "May I have some bread?"
+      ],
+      "distractors": [
+        "Some rice, please.",
+        "How much is it?"
+      ],
+      "coach": "先说想吃的面包。"
+    },
+    {
+      "need": [
+        "milk"
+      ],
+      "task": "再点一杯牛奶",
+      "face": "laugh",
+      "en": "What would you like to drink?",
+      "zh": "你想喝什么？",
+      "tips": [
+        "I'd like some milk, please.",
+        "Milk, please.",
+        "Can I have some milk?"
+      ],
+      "distractors": [
+        "Some coffee, please.",
+        "I'm hungry."
+      ],
+      "coach": "试着把 milk 说清楚。"
+    },
+    {
+      "need": [
+        "soup"
+      ],
+      "task": "加一碗热汤",
+      "face": "idle",
+      "en": "And something warm?",
+      "zh": "还想来点热的吗？",
+      "tips": [
+        "Some soup, please.",
+        "I'd love some soup.",
+        "Yes, hot soup, please."
+      ],
+      "distractors": [
+        "A salad, please.",
+        "I like apples."
+      ],
+      "coach": "试试点一碗热汤。"
+    },
+    {
+      "need": [
+        "beef",
+        "noodles"
+      ],
+      "task": "点一碗牛肉面",
+      "face": "idle",
+      "en": "What else would you like?",
+      "zh": "还想吃点什么？",
+      "tips": [
+        "I'd like some beef noodles, please.",
+        "Beef noodles, please.",
+        "Can I try the beef noodles?"
+      ],
+      "distractors": [
+        "Chicken and rice, please.",
+        "Can I pay now?"
+      ],
+      "coach": "把牛肉和面条连起来说。"
+    }
   ],
-  "steps":{
-    "price":{"task":"问问一共多少钱","face":"laugh","en":"That's everything! Anything you'd like to ask?","zh":"都点齐了！想问问总价吗？","tips":["How much is it?","How much is that?","How much does it cost?"]},
-    "deal":{"task":"试着还到 {budget} 枚金币","face":"skeptical","en":"It's {price} coins. What's your best offer?","zh":"一共 {price} 枚金币。你愿意出多少？","tips":["How about {offer} coins?","I only have {offer} coins.","Could you make it cheaper?"]},
-    "confirm":{"task":"礼貌确认成交","face":"laugh","en":"Just for you, {budget} coins! Deal?","zh":"给你的特别价，{budget} 枚！成交吗？","tips":["Deal, thank you!","Yes, please!","Here you are. Thanks!"]},
-    "location":{"task":"选堂食或打包","face":"idle","en":"For here or to go?","zh":"在这儿吃还是打包？","tips":["For here, please.","To go, please.","I'll eat here."]},
-    "extra":{"task":"回应老板的好意","face":"idle","en":"Would you like a napkin?","zh":"需要一张餐巾纸吗？","tips":["Yes, please.","No, thanks.","Sure, thank you."]},
-    "thanks":{"task":"向老板道谢","face":"laugh","en":"It's all ready. Have a lovely day!","zh":"全都准备好了。祝你今天愉快！","tips":["Thank you!","Thanks so much!","Thanks! You too!"]}
+  "steps": {
+    "price": {
+      "task": "问问一共多少钱",
+      "face": "laugh",
+      "en": "Ready to pay?",
+      "zh": "准备好付款了吗？",
+      "tips": [
+        "How much is it?",
+        "How much is that?",
+        "How much does it cost?"
+      ],
+      "distractors": [
+        "What time is it?",
+        "Where is my bag?"
+      ],
+      "coach": "先问价格，how much 放在开头。"
+    },
+    "deal": {
+      "task": "把 {price} 枚还到 {budget} 枚",
+      "face": "skeptical",
+      "en": "It's {price} coins. What's your offer?",
+      "zh": "一共 {price} 枚金币。你愿意出多少？",
+      "tips": [
+        "How about {offer} coins?",
+        "I only have {offer} coins.",
+        "Could you make it cheaper?"
+      ],
+      "distractors": [
+        "Ten coins, please.",
+        "What's your name?"
+      ],
+      "coach": "只有五枚金币，试着报出预算或礼貌地请求便宜一点。"
+    },
+    "confirm": {
+      "task": "确认成交并道谢",
+      "face": "laugh",
+      "en": "Just for you, {budget} coins! Deal?",
+      "zh": "给你特别价，{budget} 枚！成交吗？",
+      "tips": [
+        "Deal, thank you!",
+        "Yes, please!",
+        "Here you are. Thanks!"
+      ],
+      "distractors": [
+        "No, thank you.",
+        "How much is it?"
+      ],
+      "coach": "这次要确认成交并道谢。"
+    },
+    "location": {
+      "task": "选堂食或打包",
+      "face": "idle",
+      "en": "For here or to go?",
+      "zh": "在这儿吃还是带走？",
+      "tips": [
+        "For here, please.",
+        "To go, please.",
+        "I'll eat here."
+      ],
+      "distractors": [
+        "What time is it?",
+        "More soup, please."
+      ],
+      "coach": "告诉老板在这里吃还是带走。"
+    },
+    "extra": {
+      "task": "回应老板的好意",
+      "face": "idle",
+      "en": "Would you like a napkin?",
+      "zh": "要餐巾纸吗？",
+      "tips": [
+        "Yes, please.",
+        "No, thanks.",
+        "Sure, thank you."
+      ],
+      "distractors": [
+        "What's your name?",
+        "How much is it?"
+      ],
+      "coach": "回答要不要餐巾纸。"
+    },
+    "thanks": {
+      "task": "向老板道谢",
+      "face": "laugh",
+      "en": "Have a lovely day!",
+      "zh": "祝你今天愉快！",
+      "tips": [
+        "Thank you!",
+        "Thanks so much!",
+        "Thanks! You too!"
+      ],
+      "distractors": [
+        "Milk, please.",
+        "How much is it?"
+      ],
+      "coach": "最后向老板道谢。"
+    }
   },
-  "ui":{
-    "unmute":"开启咖啡馆环境音","mute":"关闭咖啡馆环境音","skip":"跳过进店","shortMic":"说英语","shortStop":"结束",
-    "shop":"家长小卖部","start":"推门进店","choose":"选择今天的穿搭","back":"返回换装","goBack":"返回换装会结束本次点餐，确定返回吗？","round":"第 {n} 轮","wallet":"预算 {budget} 金币","goals":"本关必考词","speaker":"面包店老板","listen":"听示范","hint":"救命表达","input":"也可以输入英语…","send":"发送","mic":"点击或按住说英语","stop":"点击结束","listening":"正在听…","unavailable":"当前浏览器无法识音，请用表达提示或输入英语。","micError":"没有听清，请再试一次或点提示发送。","permission":"麦克风未获授权，请用提示或文字继续。","silent":"当前设备没有可用的英语朗读，请检查语音设置。","retry":"图片暂未加载，点击重试","loading":"正在准备早餐…","done":"早餐成交","result":"{budget} 枚金币成交 · 获得 {reward} 金币","show":"查看战报","replay":"再玩一次","download":"保存 PNG","close":"关闭","report":"口语达成战报卡","reportTitle":"人教 PEP 四上 Unit 5","spoken":"语音开口","count":"对话句数","wordScore":"必考词","balance":"累计金币","patterns":"核心句型","heard":"听到","used":"已用","practice":"待练","fix":"地道表达练习","example":"示例 · 本局未记录需纠正的表达","original":"原句","better":"推荐","saved":"已生成 PNG，可在下载中查看","temporary":"浏览器存储受限，进度仅本页有效","parent":"家长编辑","lock":"退出编辑","gate":"家长验证 · 16 × 7 = ?","wrong":"答案不对，请重试","add":"新增奖品","edit":"修改","delete":"删除","redeem":"兑换","logs":"兑换记录","empty":"还没有兑换记录","name":"奖品名称","cost":"所需金币（至少 50）","invalid":"请输入有效名称和不少于 50 的整数金币数。","ask":"确定{action}「{name}」吗？","coins":"金币","lack":"差 {n} 币","other":"打开第 002 期","local":"双击版存档可能独立，跨期共享请用同一个预览地址。"
+  "ui": {
+    "unmute": "开启视频原声",
+    "mute": "关闭视频原声",
+    "skip": "跳过进店",
+    "shortMic": "开口说英语",
+    "shortStop": "结束",
+    "shop": "家长小卖部",
+    "start": "推门进店",
+    "choose": "选择今天的穿搭",
+    "back": "返回换装",
+    "goBack": "返回换装会结束本次点餐，确定返回吗？",
+    "round": "第 {n} 轮",
+    "wallet": "预算 {budget} 金币",
+    "goals": "本关必考词",
+    "speaker": "面包店老板",
+    "listen": "重听",
+    "hint": "救命提示",
+    "input": "输入英语…",
+    "send": "发送",
+    "mic": "开口说英语",
+    "stop": "点击结束",
+    "listening": "正在听…",
+    "unavailable": "这个浏览器暂不支持语音识别。试试 Chrome 或 Safari，也可以打字。",
+    "micError": "没听清也没关系，靠近一点再试试。这次不扣心。",
+    "permission": "麦克风权限被拒绝了。请在浏览器的网站设置中允许麦克风，然后再试一次。",
+    "silent": "请先点右上角的声音开关，再点重听。",
+    "retry": "图片暂未加载，点击重试",
+    "loading": "正在准备早餐…",
+    "done": "早餐成交",
+    "result": "{budget} 枚金币成交 · 获得 {reward} 金币",
+    "show": "查看战报",
+    "replay": "再玩一次",
+    "download": "保存 PNG",
+    "close": "关闭",
+    "report": "口语达成战报卡",
+    "reportTitle": "人教 PEP 四上 Unit 5",
+    "spoken": "语音开口",
+    "count": "作答次数",
+    "wordScore": "必考词",
+    "balance": "累计金币",
+    "patterns": "核心句型",
+    "heard": "已练习",
+    "used": "已用",
+    "practice": "待练",
+    "fix": "地道表达练习",
+    "example": "示例 · 本局未记录需纠正的表达",
+    "original": "原句",
+    "better": "推荐",
+    "saved": "已生成 PNG，可在下载中查看",
+    "temporary": "浏览器存储受限，进度仅本页有效",
+    "parent": "家长编辑",
+    "lock": "退出编辑",
+    "gate": "家长验证 · 16 × 7 = ?",
+    "wrong": "答案不对，请重试",
+    "add": "新增奖品",
+    "edit": "修改",
+    "delete": "删除",
+    "redeem": "兑换",
+    "logs": "兑换记录",
+    "empty": "还没有兑换记录",
+    "name": "奖品名称",
+    "cost": "所需金币（至少 50）",
+    "invalid": "请输入有效名称和不少于 50 的整数金币数。",
+    "ask": "确定{action}「{name}」吗？",
+    "coins": "金币",
+    "lack": "差 {n} 币",
+    "other": "打开第 002 期",
+    "local": "双击版存档可能独立，跨期共享请用同一个预览地址。",
+    "noTrack": "当前镜头原声不可用，请检查媒体音量或稍后重试。",
+    "wechat": "微信限制网页麦克风，请点右上角 ··· 选择在默认浏览器 / Safari 中打开即可真开口说话！",
+    "guide": "打开麦克风练口语",
+    "copy": "复制链接",
+    "copied": "链接已复制",
+    "manual": "请长按下方链接手动复制",
+    "hintTitle": "哪一句适合现在说？",
+    "hintSub": "选中就会发送，答错会失去一颗心。",
+    "patience": "老板耐心",
+    "translate": "译",
+    "said": "你说的话",
+    "typed": "你的回答",
+    "model": "试着说",
+    "slow": "0.75× 重听",
+    "closed": "打烊重来",
+    "mastered": "已掌握",
+    "missing": "未掌握",
+    "again": "重新进店",
+    "none": "暂无",
+    "noVoice": "本局使用提示/文字完成，在浏览器开麦可体验语音评分",
+    "voiceScore": "语音回答命中",
+    "native": "老板原声",
+    "closeNote": "今天先练到这里，记住的词都是收获。",
+    "voiceHint": "没关系，再试一次。",
+    "positive": "说对了！",
+    "right": "答对了！",
+    "ready": "正在听… 再点结束",
+    "ended": "早餐到手了",
+    "micBusy": "正在识别…",
+    "tip": "所选表达"
   },
-  "examples":[["Give me bread.","I'd like some bread, please."],["I want cheaper.","Could you make it cheaper, please?"]],
-  "rewards":[
-    {"id":"r1","name":"🍦 兑换一根冰淇淋 / 零食","cost":350},
-    {"id":"r2","name":"🎬 周末看一场动漫电影","cost":800},
-    {"id":"r3","name":"🎨 挑一款二次元文具/贴纸","cost":1200},
-    {"id":"r4","name":"🎁 选一个心仪盲盒/大礼物","cost":2500}
-  ]
+  "examples": [
+    [
+      "Give me bread.",
+      "I'd like some bread, please."
+    ],
+    [
+      "I want cheaper.",
+      "Could you make it cheaper, please?"
+    ]
+  ],
+  "rewards": [
+    {
+      "id": "r1",
+      "name": "🍦 兑换一根冰淇淋 / 零食",
+      "cost": 350
+    },
+    {
+      "id": "r2",
+      "name": "🎬 周末看一场动漫电影",
+      "cost": 800
+    },
+    {
+      "id": "r3",
+      "name": "🎨 挑一款二次元文具/贴纸",
+      "cost": 1200
+    },
+    {
+      "id": "r4",
+      "name": "🎁 选一个心仪盲盒/大礼物",
+      "cost": 2500
+    }
+  ],
+  "lines": {
+    "enter": [
+      "Good morning, Maya! Here are your croissants.",
+      "早上好，玛雅！这是你的可颂。"
+    ],
+    "idle": [
+      "Here are your croissants and your latte. Just the way you like them.",
+      "这是你的可颂和拿铁，按你喜欢的口味做的。"
+    ],
+    "laugh": [
+      "I have something special for you today. Fresh from the oven!",
+      "今天给你准备了特别的东西，刚出炉！"
+    ],
+    "skeptical": [
+      "I suppose I could do that for you.",
+      "我想我可以为你破个例。"
+    ],
+    "serve": [
+      "Here you go, my little friend. Enjoy!",
+      "给你，小朋友。慢慢享用！"
+    ]
+  },
+  "coach": {
+    "garbage": "别着急，先试一句简短的英语。",
+    "off": "换个说法吧。",
+    "negative": "听起来是在拒绝，试着说出你想要的。",
+    "partial": "已经说对一半了，把 beef 和 noodles 连起来试试。",
+    "low": "再多一点吧！试试五枚金币。",
+    "high": "超出预算啦，试试五枚金币。",
+    "polite": "意思对了。更自然的说法是",
+    "missing": "这句话里还没听到目标词。"
+  }
 }
