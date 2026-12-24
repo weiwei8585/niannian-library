@@ -252,10 +252,19 @@
   .dark-band .sec-head h2 { color: #fff; }
   .dark-band .sec-head p { color: #94a3b8; }
   .sku-grid {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
   }
-  @media (max-width: 1020px) { .sku-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 600px) { .sku-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 860px) { .sku-grid { grid-template-columns: 1fr; } }
+  .b2b-banner {
+    margin-top: 20px;
+    background: linear-gradient(135deg, #17233f 0%, #10182b 100%);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 18px; padding: 22px 24px;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px;
+  }
+  .b2b-banner h3 { font-size: 18px; font-weight: 900; color: #fff; margin-top: 4px; }
+  .b2b-banner p { font-size: 13.5px; color: #cbd5e1; margin-top: 6px; max-width: 720px; }
+  .modal video { width: 100%; border-radius: 12px; background: #000; margin: 10px 0 6px; border: 1px solid var(--line); }
   .sku {
     background: var(--dark-card); border: 1px solid rgba(255,255,255,0.1);
     border-radius: 18px; padding: 22px 18px;
@@ -558,7 +567,7 @@
           <span class="p-price-badge">¥9.9 / 全册包</span>
         </div>
         <div class="p-body">
-          <div class="p-meta">外研版四年级上册 · 真人 + 皮克斯 3D</div>
+          <div class="p-meta">外研版四年级上册 · 真人电影 + 影院级 3D 动画</div>
           <div class="p-title">四年级上册 · 6 集课本微电影资料包</div>
           <p class="p-desc">全册 6 个 Story Time 全部拍成双语原声微电影！含免录音点选闯关课件网页 + 6 张 9:16 竖版封面 + 6 套 A4 印刷级高清单词句型卡。</p>
           <div class="p-specs">
@@ -567,7 +576,7 @@
             <span class="p-spec">6 套打印单词卡</span>
           </div>
           <div class="p-foot">
-            <button class="btn btn-outline" onclick="openOverviewModal()">看全册交付样板</button>
+            <button class="btn btn-outline" onclick="openOverviewModal()">▶ 试看 8 秒 & 总览</button>
             <button class="btn btn-amber" onclick="openOrderModal('四年级上册全册6集微电影资料包（¥9.9）')">¥9.9 获取全册</button>
           </div>
         </div>
@@ -590,7 +599,7 @@
             <span class="p-spec">6 套打印单词卡</span>
           </div>
           <div class="p-foot">
-            <button class="btn btn-outline" onclick="openG3BOverviewModal()">看全册交付样板</button>
+            <button class="btn btn-outline" onclick="openG3BOverviewModal()">▶ 试看 8 秒 & 总览</button>
             <button class="btn btn-amber" onclick="openOrderModal('三年级下册全册6集微电影资料包（¥9.9）')">¥9.9 获取全册</button>
           </div>
         </div>
@@ -610,23 +619,23 @@
     </div>
     <div class="sku-grid">
       <div class="sku best">
-        <div class="sku-kicker">🔥 爆款入门 · 虚拟资料包</div>
-        <div class="sku-name">单品解锁 / 单元资料包</div>
-        <div class="sku-price">¥9.9 <small>– ¥39.9</small></div>
+        <div class="sku-kicker">🔥 爆款入门 · 一口价</div>
+        <div class="sku-name">单品解锁 / 单册微电影包</div>
+        <div class="sku-price">¥9.9 <small>/ 一口价</small></div>
         <div class="sku-sub">即买即用 · 1 码支持 2 台设备</div>
         <ul>
           <li><strong>¥9.9</strong> 解锁 3D 大富翁 1–6 年级 59 套全库</li>
-          <li><strong>¥9.9</strong> 领单册 6 集课本微电影 + 打印单词卡</li>
+          <li><strong>¥9.9</strong> 领单册 6 集课本微电影 + 印刷单词卡</li>
           <li>含 2–4 人跨网联机、红笔批改卷与进步曲线</li>
-          <li>同步开放单元包、房间包与 AI 整理模板</li>
+          <li>同步开放单元包与 AI 整理提示词模板</li>
         </ul>
-        <button class="btn btn-primary" style="width:100%;" onclick="openOrderModal('单品解锁 / 虚拟资料包（¥9.9起）')">¥9.9 立即解锁</button>
+        <button class="btn btn-primary" style="width:100%;" onclick="openOrderModal('单品解锁 / 单册微电影包（¥9.9一口价）')">¥9.9 立即解锁</button>
       </div>
 
       <div class="sku">
-        <div class="sku-kicker">ANNUAL PASS · 持续更新</div>
-        <div class="sku-name">全站会员 · 资料库年费</div>
-        <div class="sku-price">¥99 <small>– ¥299 / 年</small></div>
+        <div class="sku-kicker">ANNUAL PASS · 早鸟特惠</div>
+        <div class="sku-name">全站资料库年卡会员</div>
+        <div class="sku-price">¥199 <small>/ 年（原价 ¥299）</small></div>
         <div class="sku-sub">全年每课持续更新，一次加入全站通享</div>
         <ul>
           <li>全年新上线课本游戏与各年级微电影全免费</li>
@@ -634,36 +643,31 @@
           <li>全套可复刻 AI 提示词与制作教程同步开放</li>
           <li>优先投票指定下一期优先开发的年级与课文</li>
         </ul>
-        <button class="btn btn-amber" style="width:100%;" onclick="openOrderModal('全站资料库年费会员（¥99-¥299/年）')">开通年费会员</button>
+        <button class="btn btn-amber" style="width:100%;" onclick="openOrderModal('全站资料库年卡会员（¥199/年早鸟价）')">¥199 开通年卡</button>
       </div>
 
       <div class="sku">
         <div class="sku-kicker">CAMP & BESPOKE · 陪跑/定制</div>
-        <div class="sku-name">家长训练营 / 老师课件营</div>
-        <div class="sku-price">¥299 <small>– ¥1,299</small></div>
-        <div class="sku-sub">手把手学会 AI 做游戏，或 1对1 专属定制</div>
+        <div class="sku-name">家长定制 / 老师课件营</div>
+        <div class="sku-price">¥399 <small>起</small></div>
+        <div class="sku-sub">1对1 专属定制，或手把手学会 AI 做互动课件</div>
         <ul>
           <li><strong>老师课件营</strong>：0 基础做出可投屏希沃白板的课堂互动课件</li>
           <li><strong>家长训练营</strong>：手把手带练，做出自家娃专属课本游戏与微电影</li>
           <li><strong>1对1 专属定制</strong>：错题本 / 校本词库专属开发（¥399 起）</li>
           <li>交付完整 AI 工具链、提示词母版与小班实战答疑</li>
         </ul>
-        <button class="btn btn-outline" style="width:100%;" onclick="openOrderModal('家长训练营 / 老师课件营 / 1对1定制')">咨询入营 / 定制</button>
+        <button class="btn btn-outline" style="width:100%;" onclick="openOrderModal('家长1对1定制 / 老师课件营（¥399起）')">咨询定制 / 入营</button>
       </div>
+    </div>
 
-      <div class="sku">
-        <div class="sku-kicker">ENTERPRISE B2B · 机构赋能</div>
-        <div class="sku-name">B 端教培素材包 & 代做</div>
-        <div class="sku-price">¥3,000 <small>– ¥3万 / 家</small></div>
-        <div class="sku-sub">单元包 / 整学期包 / 月度代做，交付商用资产</div>
-        <ul>
-          <li>单元包（¥3k–5k）：横竖版短片+切片+场景图+单词卡</li>
-          <li>整学期打包（¥2–3万）或月度内容代做（¥8k–1.5万）</li>
-          <li>交付提示词表、剪辑工程、版式模板可反复改字投放</li>
-          <li>支持机构专属 Logo 植入与完整商用授权说明</li>
-        </ul>
-        <button class="btn btn-outline" style="width:100%;" onclick="openOrderModal('B端教培机构素材包 / 代做合作')">获取机构报价单</button>
+    <div class="b2b-banner">
+      <div>
+        <div class="sku-kicker" style="color:#fde047;">ENTERPRISE B2B · 教培机构专属通道</div>
+        <h3>B 端教培机构素材包 & 整学期课件代做（¥3,000 / 单元起）</h3>
+        <p>面向英语/全科教培机构与学校：提供同步课本可视化<strong>单元包（¥3,000–5,000）</strong>、<strong>整学期打包（¥2–3万）</strong>与<strong>月度内容代做</strong>——交付横竖版短片、3–5 条切片、角色场景图、印刷单词卡、工程源文件与专属 Logo 商用授权。</p>
       </div>
+      <button class="btn btn-amber" style="flex-shrink:0;padding:12px 22px;" onclick="openOrderModal('B端教培机构素材包 / 整学期代做合作')">获取机构报价单</button>
     </div>
   </div>
 </section>
@@ -796,24 +800,30 @@ function openPromptModal(key) {
 }
 
 function openOverviewModal() {
-  document.getElementById("modalTitle").textContent = "外研版四年级上册 · 全册 6 集微电影商业交付总览";
+  document.getElementById("modalTitle").textContent = "外研版四年级上册 · 8 秒原声试看 & 全册交付总览";
   document.getElementById("modalBody").innerHTML = `
-    <p>整册包含：6 集双语原声高清微电影 + 免录音点选互动课件 + 6 张 9:16 竖版封面 + 6 套 A4 印刷级高清单词卡：</p>
+    <p><strong>🎬 8 秒实机原声片段试看（Unit 3《托比的职业中心》）：</strong></p>
+    <video controls playsinline autoplay muted src="assets/preview_g4a.mp4"></video>
+    <p style="font-size:12px;color:#64748b;margin-bottom:10px;">💡 点击播放器右下角喇叭图标即可开启纯正英文原声</p>
+    <p><strong>📦 全册完整交付（6 集双语微电影 + 免录音互动课件 + 6 套打印单词卡）：</strong></p>
     <img src="assets/g4a_overview.jpg" alt="四年级上册交付总览板" />
     <div style="margin-top:14px;text-align:center;">
-      <button class="btn btn-amber" onclick="openOrderModal('四年级上册全册6集微电影资料包（¥9.9）')">¥9.9 获取完整资料包</button>
+      <button class="btn btn-amber" onclick="openOrderModal('四年级上册全册6集微电影资料包（¥9.9一口价）')">¥9.9 立即获取全册包</button>
     </div>
   `;
   document.getElementById("modalMask").classList.add("open");
 }
 
 function openG3BOverviewModal() {
-  document.getElementById("modalTitle").textContent = "外研版三年级下册（2024新教材）· 全册 6 集微电影交付总览";
+  document.getElementById("modalTitle").textContent = "外研版三年级下册（2024新教材）· 8 秒原声试看 & 总览";
   document.getElementById("modalBody").innerHTML = `
-    <p>整册包含：6 集双语原声高清微电影（25 幕）+ 免录音点选互动课件 + 6 张 9:16 竖版封面 + 6 套 A4 印刷级高清单词卡：</p>
+    <p><strong>🎬 8 秒实机原声片段试看（Unit 3《皇帝的新装》）：</strong></p>
+    <video controls playsinline autoplay muted src="assets/preview_g3b.mp4"></video>
+    <p style="font-size:12px;color:#64748b;margin-bottom:10px;">💡 点击播放器右下角喇叭图标即可开启纯正英文原声</p>
+    <p><strong>📦 全册完整交付（6 集双语微电影 + 免录音互动课件 + 6 套打印单词卡）：</strong></p>
     <img src="assets/g3b_overview.jpg" alt="三年级下册交付总览板" />
     <div style="margin-top:14px;text-align:center;">
-      <button class="btn btn-amber" onclick="openOrderModal('三年级下册全册6集微电影资料包（¥9.9）')">¥9.9 获取完整资料包</button>
+      <button class="btn btn-amber" onclick="openOrderModal('三年级下册全册6集微电影资料包（¥9.9一口价）')">¥9.9 立即获取全册包</button>
     </div>
   `;
   document.getElementById("modalMask").classList.add("open");
