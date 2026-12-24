@@ -577,20 +577,21 @@
       <article class="p-card" data-tags="english movie">
         <div class="p-img">
           <img src="assets/cover_g3b_movies.jpg" alt="三年级下册全册6集微电影" />
-          <span class="p-tag">2024 新课标 · 收尾中</span>
-          <span class="p-price-badge">¥9.9 预约早鸟</span>
+          <span class="p-tag hot">2024 新教材 · 6 集已齐</span>
+          <span class="p-price-badge">¥9.9 / 全册包</span>
         </div>
         <div class="p-body">
           <div class="p-meta">外研版三年级下册（2024新教材）</div>
           <div class="p-title">三年级下册 · 6 集课本微电影资料包</div>
-          <p class="p-desc">覆盖《生日新游戏》《自行车奖品》《皇帝的新装》《全天候书屋》《娜娜新房间》《中式晚餐》全部 6 个单元，25 幕原声微电影与印刷单词卡即将交付。</p>
+          <p class="p-desc">覆盖《生日新游戏》《自行车奖品》《皇帝的新装》《全天候书屋》《娜娜新房间》《中式晚餐》全部 6 个单元，含 25 幕原声微电影、免录音互动课件与 6 套印刷单词卡。</p>
           <div class="p-specs">
             <span class="p-spec">2024 新教材</span>
-            <span class="p-spec">25 幕原声微电影</span>
-            <span class="p-spec">配套单词卡</span>
+            <span class="p-spec">6 集双语微电影</span>
+            <span class="p-spec">6 套打印单词卡</span>
           </div>
           <div class="p-foot">
-            <button class="btn btn-dark" onclick="openOrderModal('三年级下册全册6集微电影早鸟预约（¥9.9）')">预约早鸟通道</button>
+            <button class="btn btn-outline" onclick="openG3BOverviewModal()">看全册交付样板</button>
+            <button class="btn btn-amber" onclick="openOrderModal('三年级下册全册6集微电影资料包（¥9.9）')">¥9.9 获取全册</button>
           </div>
         </div>
       </article>
@@ -801,6 +802,18 @@ function openOverviewModal() {
     <img src="assets/g4a_overview.jpg" alt="四年级上册交付总览板" />
     <div style="margin-top:14px;text-align:center;">
       <button class="btn btn-amber" onclick="openOrderModal('四年级上册全册6集微电影资料包（¥9.9）')">¥9.9 获取完整资料包</button>
+    </div>
+  `;
+  document.getElementById("modalMask").classList.add("open");
+}
+
+function openG3BOverviewModal() {
+  document.getElementById("modalTitle").textContent = "外研版三年级下册（2024新教材）· 全册 6 集微电影交付总览";
+  document.getElementById("modalBody").innerHTML = `
+    <p>整册包含：6 集双语原声高清微电影（25 幕）+ 免录音点选互动课件 + 6 张 9:16 竖版封面 + 6 套 A4 印刷级高清单词卡：</p>
+    <img src="assets/g3b_overview.jpg" alt="三年级下册交付总览板" />
+    <div style="margin-top:14px;text-align:center;">
+      <button class="btn btn-amber" onclick="openOrderModal('三年级下册全册6集微电影资料包（¥9.9）')">¥9.9 获取完整资料包</button>
     </div>
   `;
   document.getElementById("modalMask").classList.add("open");
