@@ -409,7 +409,7 @@
           <div><span class="check-circle">✓</span>每局直出 A4 红笔批改模拟卷</div>
         </div>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="https://qimo.niannianbot.cn" target="_blank" rel="noopener">▶ 点开免费试玩 3D 大富翁</a>
+          <a class="btn btn-primary" href="https://qimo.niannianbot.cn" target="_blank" rel="noopener">▶ 免费试玩 3D 大富翁（点开即玩·无需加微信）</a>
         </div>
       </div>
 
@@ -717,9 +717,13 @@ let currentProduct = "";
 function openOrderModal(productName) {
   currentProduct = productName;
   const grades = ["一年级","二年级","三年级","四年级","五年级","六年级","小学老师","教培机构"];
-  document.getElementById("modalTitle").textContent = "获取完整版 / 预约专属定制";
+  document.getElementById("modalTitle").textContent = "解锁完整版 / 专属定制（试玩无需加微信）";
   document.getElementById("modalBody").innerHTML = `
-    <p><strong>1. 请选择孩子年级（或机构身份）：</strong></p>
+    <div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;padding:10px 12px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+      <span style="font-size:13px;color:#065f46;font-weight:700;">💡 还没玩过？全站游戏均可直接免费试玩，无需加微信！</span>
+      <a class="btn btn-primary" style="padding:6px 12px;font-size:12.5px;" href="https://qimo.niannianbot.cn" target="_blank" rel="noopener">▶ 先去免费玩</a>
+    </div>
+    <p><strong>1. 已试玩喜欢、准备解锁完整版/定制？请选择孩子年级：</strong></p>
     <div class="grade-select" id="gradeSelect">
       ${grades.map(g => `<button class="g-btn ${g===selectedGrade?'active':''}" onclick="pickGrade('${g}', this)">${g}</button>`).join("")}
     </div>
