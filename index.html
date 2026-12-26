@@ -484,7 +484,7 @@
           </div>
           <div class="p-foot">
             <a class="btn btn-primary" href="https://qimo.niannianbot.cn" target="_blank" rel="noopener">立即免费玩</a>
-            <button class="btn btn-outline" onclick="openOrderModal('3D大富翁 1-6年级完整版（¥9.9）')">解锁完整版</button>
+            <a class="btn btn-amber" href="https://mbd.pub/o/bread/YZaZmZhqaA==" target="_blank" rel="noopener">¥9.9 自助购买</a>
           </div>
         </div>
       </article>
@@ -564,20 +564,20 @@
           <img src="assets/cover_g3b_movies.jpg" alt="小学1-6年级英语课本微电影" style="object-fit:cover;width:100%;height:100%;" />
           <img src="assets/cover_g4a_movies.jpg" alt="小学1-6年级英语课本微电影" style="object-fit:cover;width:100%;height:100%;" />
           <span class="p-tag hot">1–6 年级持续更新 · 已上 12 集</span>
-          <span class="p-price-badge">¥9.9 / 单册全集</span>
+          <span class="p-price-badge">¥9.9 / 3+4年级全12集</span>
         </div>
         <div class="p-body">
-          <div class="p-meta">小学 1–6 年级同步英语 · 现货：三下 + 四上（其余年级持续扩充）</div>
+          <div class="p-meta">小学 1–6 年级同步英语 · 现货：三下 + 四上共 12 集（每册第 1 集免费看）</div>
           <div class="p-title">《小学 1–6 年级 · 英语课本微电影库》</div>
-          <p class="p-desc">把 1–6 年级英语课本 Story Time 全拍成真人+影院级 3D 双语原声微电影！当前已上线<strong>三年级下册（2024新教材）</strong>与<strong>四年级上册</strong>共 12 集，每册均含 6 集微电影 + 免录音点选课件 + 6 套 A4 印刷单词卡，其余年级持续更新中。</p>
+          <p class="p-desc">把英语课本 Story Time 全拍成真人+影院级 3D 双语原声微电影！当前<strong>三年级下册（6集）+ 四年级上册（6集）共 12 集打包一口价 ¥9.9</strong>，含在线免录音点选闯关 + 12 套 A4 印刷单词卡，免下载点开即看。</p>
           <div class="p-specs">
-            <span class="p-spec">1–6 年级统一库</span>
-            <span class="p-spec">三下/四上现货</span>
-            <span class="p-spec">微电影+课件+单词卡</span>
+            <span class="p-spec">3+4年级共12集</span>
+            <span class="p-spec">第1集免费试看</span>
+            <span class="p-spec">12套打印单词卡</span>
           </div>
           <div class="p-foot">
-            <button class="btn btn-outline" onclick="openMoviesModal('g3b')">▶ 试看 8 秒 & 选年级</button>
-            <button class="btn btn-amber" onclick="openOrderModal('小学1-6年级课本微电影资料包（¥9.9/册）')">¥9.9 获取全册</button>
+            <a class="btn btn-primary" href="https://niannian-movies.pages.dev/" target="_blank" rel="noopener">▶ 在线免费试看</a>
+            <button class="btn btn-amber" onclick="openOrderModal('3-4年级课本微电影全套12集+12张单词卡（¥9.9一口价）')">¥9.9 解锁12集</button>
           </div>
         </div>
       </article>
@@ -602,7 +602,7 @@
         <div class="sku-sub">即买即用 · 1 码支持 2 台设备</div>
         <ul>
           <li><strong>¥9.9</strong> 解锁 3D 大富翁 1–6 年级 124 套全库</li>
-          <li><strong>¥9.9</strong> 领单册 6 集课本微电影 + 印刷单词卡</li>
+          <li><strong>¥9.9</strong> 解锁 3–4 年级全部 12 集课本微电影 + 12 套 A4 单词卡</li>
           <li>含 2–4 人跨网联机、红笔批改卷与进步曲线</li>
           <li>同步开放单元包与 AI 整理提示词模板</li>
         </ul>
@@ -717,8 +717,18 @@ let currentProduct = "";
 function openOrderModal(productName) {
   currentProduct = productName;
   const grades = ["一年级","二年级","三年级","四年级","五年级","六年级","小学老师","教培机构"];
+  const isMonopoly = /大富翁|单品解锁|解锁完整版/.test(productName);
   document.getElementById("modalTitle").textContent = "解锁完整版 / 专属定制（试玩无需加微信）";
   document.getElementById("modalBody").innerHTML = `
+    ${isMonopoly ? `
+    <div style="background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1.5px solid #f59e0b;border-radius:12px;padding:12px 14px;margin-bottom:14px;">
+      <div style="font-size:14px;font-weight:900;color:#92400e;margin-bottom:6px;">⚡ 3D 大富翁支持 24 小时自助购买 · 付款秒发激活码</div>
+      <div style="font-size:12.5px;color:#78350f;margin-bottom:10px;">微信/支付宝直付 ¥9.9，1 码绑 2 台设备，立刻解锁 1–6 年级 124 套名校期末真题！</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn btn-amber" style="flex:1 1 160px;padding:9px 12px;font-size:13.5px;" href="https://mbd.pub/o/bread/YZaZmZhqaA==" target="_blank" rel="noopener">🛒 ¥9.9 立即自助购买</a>
+        <a class="btn btn-outline" style="flex:1 1 140px;padding:9px 12px;font-size:13px;" href="https://qimo.niannianbot.cn/claim" target="_blank" rel="noopener">🔑 已付？凭订单号领码</a>
+      </div>
+    </div>` : ''}
     <div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;padding:10px 12px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
       <span style="font-size:13px;color:#065f46;font-weight:700;">💡 还没玩过？全站游戏均可直接免费试玩，无需加微信！</span>
       <a class="btn btn-primary" style="padding:6px 12px;font-size:12.5px;" href="https://qimo.niannianbot.cn" target="_blank" rel="noopener">▶ 先去免费玩</a>
