@@ -364,6 +364,23 @@
   footer {
     text-align: center; color: var(--muted); font-size: 12.5px; padding: 36px 16px 24px;
   }
+  .hero-cta .garden-play {background:linear-gradient(120deg,#087959,#056656);box-shadow:0 8px 20px #04785726}
+  #garden-legion {scroll-margin-top:84px}
+  #garden-legion .p-img {display:block}
+  #garden-legion .p-img img {object-position:center top}
+  #garden-legion .p-img:focus-visible {outline:4px solid #ffcf43;outline-offset:-4px}
+  @media(max-width:560px){
+    .hero h1 {font-size:clamp(18px,5.75vw,26px)}
+    .nav-inner {gap:5px}
+    .nav-right {gap:5px}
+    .nav-right .btn {font-size:clamp(11px,3vw,13px);padding:9px 6px;white-space:nowrap}
+    .nav-bar .brand-sub {display:none}
+    .nav-bar .brand {gap:5px}
+    .nav-bar .brand-name {font-size:clamp(13px,3.85vw,16px)}
+    .hero-cta {gap:8px}
+    .hero-cta .btn {flex:1 1 auto; padding:12px 8px; font-size:clamp(12px,3.45vw,15px)}
+    #catalogGrid {grid-template-columns:minmax(0,1fr)}
+  }
 </style>
 </head>
 <body>
@@ -409,7 +426,8 @@
           <div><span class="check-circle">✓</span>每局直出 A4 红笔批改模拟卷</div>
         </div>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="https://qimo.niannianbot.cn" target="_blank" rel="noopener">▶ 免费试玩 3D 大富翁（点开即玩）</a>
+          <a class="btn btn-primary" href="https://qimo.niannianbot.cn" target="_blank" rel="noopener">▶ 免费试玩 3D 大富翁</a>
+          <a class="btn btn-primary garden-play" href="https://huayuan-legion.pages.dev/" target="_blank" rel="noopener">▶ 免费玩花园军团</a>
         </div>
       </div>
 
@@ -448,8 +466,9 @@
       <span>点击按钮即刻定位今晚就能用的学习工具</span>
     </div>
     <div class="chip-row">
-      <button class="chip active" onclick="filterCatalog('all', this)">全部产品 (5)</button>
+      <button class="chip active" onclick="filterCatalog('all', this)">全部产品 (6)</button>
       <button class="chip" onclick="filterCatalog('all-sub', this)">语数英全科</button>
+      <button class="chip" onclick="filterCatalog('math', this)">小学数学</button>
       <button class="chip" onclick="filterCatalog('english', this)">小学英语</button>
       <button class="chip" onclick="filterCatalog('chinese', this)">小学语文</button>
       <button class="chip" onclick="filterCatalog('movie', this)">课本微电影</button>
@@ -461,13 +480,13 @@
     <div class="sec-head">
       <div>
         <h2>核心在线互动产品（免下载 · 点击即用）</h2>
-        <p>所有产品均已部署国内高速节点，点击蓝色按钮直接进入游戏，无需加好友咨询怎么玩</p>
+        <p>选好游戏，点击「立即免费玩」就能开始。手机、平板和电脑都能打开。</p>
       </div>
     </div>
 
     <div class="catalog" id="catalogGrid">
       <!-- 006 -->
-      <article class="p-card" data-tags="all-sub english chinese">
+      <article class="p-card" data-tags="all-sub english chinese math">
         <div class="p-img">
           <img src="assets/cover_006_monopoly.jpg" alt="全学科期末3D大富翁" />
           <span class="p-tag hot">🔥 17.1w+ 爆款主推</span>
@@ -485,6 +504,25 @@
           <div class="p-foot">
             <a class="btn btn-primary" href="https://qimo.niannianbot.cn" target="_blank" rel="noopener">立即免费玩</a>
             <a class="btn btn-amber" href="https://mbd.pub/o/bread/YZaZmZhqaA==" target="_blank" rel="noopener">¥9.9 自助购买</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="p-card" data-tags="math" id="garden-legion">
+        <a class="p-img" href="https://huayuan-legion.pages.dev/" target="_blank" rel="noopener" aria-label="免费玩花园军团">
+          <img src="assets/cover_garden_legion.webp" alt="花园军团，玩一局游戏刷完30道应用题" loading="lazy" />
+        </a>
+        <div class="p-body">
+          <div class="p-meta">1–6 年级 · 小学数学应用题</div>
+          <div class="p-title">《花园军团》</div>
+          <p class="p-desc">种花攒阳光，答题放大招！可以单人闯关，也能用 6 位房间号约同学对战。两人各选年级，每人 30 题，打完查看自己的成绩和错题。</p>
+          <div class="p-specs">
+            <span class="p-spec">每局 30 题</span>
+            <span class="p-spec">跨年级对战</span>
+            <span class="p-spec">错题复盘</span>
+          </div>
+          <div class="p-foot">
+            <a class="btn btn-primary" href="https://huayuan-legion.pages.dev/" target="_blank" rel="noopener">立即免费玩</a>
           </div>
         </div>
       </article>
@@ -845,7 +883,7 @@ function showToast(msg) {
     if(!el)return;
     const txt=(el.textContent||'')+' '+(el.getAttribute('href')||'')+' '+(el.getAttribute('onclick')||'');
     if(/openOrderModal|购买|获取|年卡|9\.9|199|399|定制|mbd\.pub/i.test(txt))send('buy');
-    else if(/试玩|进入|在线试看|qimo\.niannianbot|niannian-movies|english-chase|chinese-writing|magic-band/i.test(txt))send('trial');
+    else if(/试玩|进入|在线试看|qimo\.niannianbot|huayuan-legion|niannian-movies|english-chase|chinese-writing|magic-band/i.test(txt))send('trial');
   },true);
 })();
 </script>
