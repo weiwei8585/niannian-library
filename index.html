@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>粘粘 AI 实作室 · 小学全科 3D 互动游戏与课本微电影官方平台</title>
-<meta name="description" content="专注小学 1–6 年级语数英游戏化学习与课本可视化微电影：318 套名校期末真题 3D 大富翁、全册英语课本微电影、1对1专属定制与教培机构 B 端解决方案。" />
+<title>粘粘 AI 实作室 · 小学全科互动游戏大厅与课本微电影官方平台</title>
+<meta name="description" content="专注小学 1–6 年级语数英游戏化学习与课本可视化微电影：《花园军团》免费数学应用题对战、《星风港》英语海岛新游预告、318 套名校期末真题 3D 大富翁、全册英语课本微电影与教培机构定制。" />
 <style>
   :root {
     --bg: #f6f8fc;
@@ -16,6 +16,9 @@
     --brand: #2563eb;
     --brand-dark: #1d4ed8;
     --brand-soft: #eff6ff;
+    --emerald: #059669;
+    --emerald-dark: #047857;
+    --emerald-soft: #ecfdf5;
     --accent: #f59e0b;
     --accent-soft: #fffbeb;
     --dark: #0b1120;
@@ -33,6 +36,7 @@
     color: var(--ink);
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
   a { color: inherit; text-decoration: none; }
   button { font-family: inherit; cursor: pointer; }
@@ -41,219 +45,390 @@
   .top-banner {
     background: linear-gradient(90deg, #0f172a 0%, #1e3a8a 50%, #0f172a 100%);
     color: #e2e8f0; font-size: 12.5px; text-align: center;
-    padding: 8px 14px; font-weight: 600;
+    padding: 8px 12px; font-weight: 600; line-height: 1.45;
   }
   .top-banner strong { color: #fde047; }
+  .top-banner .b-free { color: #6ee7b7; font-weight: 800; }
 
   /* Commercial Navbar */
   .nav-bar {
     position: sticky; top: 0; z-index: 40;
-    background: rgba(255, 255, 255, 0.92);
+    background: rgba(255, 255, 255, 0.94);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--line);
   }
   .nav-inner {
     max-width: 1180px; margin: 0 auto; padding: 0 18px; height: 64px;
-    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
   }
-  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    flex-shrink: 0; white-space: nowrap;
+  }
   .brand-logo {
-    width: 36px; height: 36px; border-radius: 10px;
+    width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
     background: linear-gradient(135deg, #2563eb, #4f46e5);
     color: #fff; font-weight: 900; font-size: 15px;
     display: grid; place-items: center;
     box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
   }
-  .brand-name { font-size: 16px; font-weight: 900; color: var(--ink); letter-spacing: -0.2px; }
-  .brand-sub { font-size: 11px; color: var(--muted); font-weight: 600; display: block; margin-top: -2px; }
+  .brand-name {
+    font-size: 16px; font-weight: 900; color: var(--ink);
+    letter-spacing: -0.2px; white-space: nowrap; display: block;
+  }
+  .brand-sub {
+    font-size: 11px; color: var(--muted); font-weight: 600;
+    display: block; margin-top: -2px; white-space: nowrap;
+  }
 
   .nav-menu { display: flex; gap: 24px; align-items: center; }
-  .nav-menu a { font-size: 14px; font-weight: 700; color: var(--ink-2); transition: color 0.15s; }
+  .nav-menu a { font-size: 14px; font-weight: 700; color: var(--ink-2); transition: color 0.15s; white-space: nowrap; }
   .nav-menu a:hover { color: var(--brand); }
-  @media (max-width: 820px) { .nav-menu { display: none; } }
+  @media (max-width: 860px) { .nav-menu { display: none; } }
 
-  .nav-right { display: flex; align-items: center; gap: 10px; }
+  .nav-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
   .btn {
     border: none; border-radius: 10px; font-weight: 800; font-size: 14px;
     padding: 10px 18px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    transition: all 0.18s ease;
+    transition: all 0.18s ease; white-space: nowrap;
   }
   .btn:active { transform: scale(0.98); }
   .btn-primary {
     background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff;
-    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.26);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.24);
   }
   .btn-primary:hover { background: linear-gradient(135deg, #1d4ed8, #1e40af); transform: translateY(-1px); }
+  .btn-emerald {
+    background: linear-gradient(135deg, #059669, #047857); color: #fff;
+    box-shadow: 0 8px 20px rgba(5, 150, 105, 0.26);
+  }
+  .btn-emerald:hover { background: linear-gradient(135deg, #047857, #065f46); transform: translateY(-1px); }
   .btn-amber {
     background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff;
-    box-shadow: 0 8px 20px rgba(245, 158, 11, 0.28);
+    box-shadow: 0 8px 20px rgba(245, 158, 11, 0.26);
   }
   .btn-amber:hover { filter: brightness(1.05); transform: translateY(-1px); }
   .btn-outline {
     background: var(--white); color: var(--ink); border: 1.5px solid var(--line);
   }
   .btn-outline:hover { border-color: var(--brand); color: var(--brand); background: var(--brand-soft); }
-  .btn-dark {
-    background: var(--dark); color: #fff;
-  }
-  .btn-dark:hover { background: #1e293b; }
 
   .wrap { max-width: 1180px; margin: 0 auto; padding: 0 18px; }
 
-  /* Commercial Hero (Clean Bright Trustworthy + High-Contrast Showcase) */
+  /* Hero: Mobile-First Multi-Game Hall */
   .hero-bg {
     background:
-      radial-gradient(circle at 85% 15%, rgba(37, 99, 235, 0.09) 0%, transparent 45%),
-      radial-gradient(circle at 12% 80%, rgba(245, 158, 11, 0.08) 0%, transparent 42%),
+      radial-gradient(circle at 86% 14%, rgba(37, 99, 235, 0.09) 0%, transparent 46%),
+      radial-gradient(circle at 12% 82%, rgba(5, 150, 105, 0.08) 0%, transparent 44%),
       #ffffff;
     border-bottom: 1px solid var(--line);
-    padding: 48px 0 54px;
+    padding: 36px 0 40px;
   }
   .hero-grid {
-    display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center;
+    display: grid; grid-template-columns: 1fr 1.04fr; gap: 32px; align-items: center;
   }
-  @media (max-width: 920px) { .hero-grid { grid-template-columns: 1fr; gap: 30px; } }
+  .hero-grid > * { min-width: 0; }
+  @media (max-width: 960px) { .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
   .hero-badge {
-    display: inline-flex; align-items: center; gap: 8px;
+    display: inline-flex; align-items: center; gap: 7px;
     background: var(--brand-soft); border: 1px solid #bfdbfe; color: var(--brand-dark);
-    font-size: 12.5px; font-weight: 800; padding: 5px 12px; border-radius: 999px; margin-bottom: 16px;
+    font-size: 12.5px; font-weight: 800; padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;
   }
   .hero h1 {
-    font-size: clamp(26px, 3.8vw, 40px); font-weight: 900; line-height: 1.2;
+    font-size: clamp(23px, 2.65vw, 34px); font-weight: 900; line-height: 1.24;
     letter-spacing: -0.02em; color: var(--ink);
   }
   .hero h1 span { color: var(--brand); }
   .hero-lead {
-    margin-top: 16px; font-size: 15.5px; color: var(--ink-2); line-height: 1.7;
+    margin-top: 12px; font-size: 15px; color: var(--ink-2); line-height: 1.65;
   }
-  .hero-points {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px;
-    margin-top: 20px; font-size: 13.5px; font-weight: 700; color: var(--ink);
+  .hero-pills {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px;
   }
-  @media (max-width: 520px) { .hero-points { grid-template-columns: 1fr; } }
-  .hero-points div { display: flex; align-items: center; gap: 8px; }
-  .check-circle {
-    width: 20px; height: 20px; border-radius: 50%; background: #dcfce7; color: var(--green);
-    display: inline-grid; place-items: center; font-size: 12px; font-weight: 900; flex-shrink: 0;
+  .hero-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 12.5px; font-weight: 700; color: var(--ink-2);
+    background: var(--bg); border: 1px solid var(--line);
+    padding: 5px 10px; border-radius: 999px;
   }
-  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
-  .hero-cta .btn { padding: 13px 22px; font-size: 15px; border-radius: 12px; }
+  .hero-pill i {
+    font-style: normal; color: var(--emerald); font-weight: 900;
+  }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .hero-cta .btn { padding: 12px 20px; font-size: 14.5px; border-radius: 12px; }
 
-  /* Right Showcase Card */
-  .hero-card {
-    background: var(--dark); border-radius: 22px; overflow: hidden;
-    box-shadow: var(--shadow-lg); border: 1px solid rgba(15, 23, 42, 0.14);
-    color: #fff;
+  /* Right 3-Game Flagship Showcase Panel */
+  .hero-showcase {
+    background: linear-gradient(160deg, #0f172a 0%, #131f3a 100%);
+    border-radius: 22px; padding: 14px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    color: #fff; max-width: 100%; overflow: hidden;
   }
-  .hero-card-top {
-    padding: 12px 16px; background: rgba(255,255,255,0.05);
-    border-bottom: 1px solid rgba(255,255,255,0.08);
-    display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: #94a3b8;
+  .showcase-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 2px 4px 12px; font-size: 12.5px; color: #cbd5e1; font-weight: 700;
   }
   .live-tag {
-    display: inline-flex; align-items: center; gap: 6px; color: #4ade80; font-weight: 800;
+    display: inline-flex; align-items: center; gap: 6px; color: #4ade80; font-weight: 800; font-size: 12px; flex-shrink: 0;
   }
   .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px #4ade80; }
-  .hero-card-media { position: relative; aspect-ratio: 16/9; overflow: hidden; }
-  .hero-card-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .hero-card-foot {
-    padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-  }
-  .hero-card-foot strong { font-size: 15px; display: block; color: #fff; }
-  .hero-card-foot span { font-size: 12.5px; color: #94a3b8; }
 
-  /* Trust KPI Bar */
-  .kpi-strip {
-    margin-top: 34px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+  .showcase-pair {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
   }
-  @media (max-width: 720px) { .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
-  .kpi-box {
-    background: var(--bg); border: 1px solid var(--line); border-radius: 14px;
-    padding: 14px 16px; text-align: center;
+  .mini-card {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-radius: 14px; overflow: hidden; min-width: 0;
+    display: flex; flex-direction: column;
+    transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
   }
-  .kpi-box strong { display: block; font-size: 24px; font-weight: 900; color: var(--brand-dark); }
-  .kpi-box span { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+  .mini-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(96, 165, 250, 0.55);
+    background: rgba(255, 255, 255, 0.09);
+  }
+  .mini-card.free-glow { border-color: rgba(52, 211, 153, 0.42); }
+  .mini-card.free-glow:hover { border-color: rgba(52, 211, 153, 0.8); }
+  .mini-thumb {
+    position: relative; aspect-ratio: 16/10; background: #020617; overflow: hidden;
+  }
+  .mini-thumb img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  .mini-thumb.top-crop img { object-position: center top; }
+  .mini-pill {
+    display: inline-flex; align-items: center; align-self: flex-start;
+    font-size: 10.5px; font-weight: 900; padding: 2px 7px; border-radius: 5px;
+  }
+  .mini-pill.free { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.38); }
+  .mini-pill.hot { background: rgba(245, 158, 11, 0.22); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.38); }
+  .mini-body {
+    padding: 9px 10px 10px; display: flex; flex-direction: column; flex: 1; gap: 5px; min-width: 0;
+  }
+  .mini-title { font-size: 14.5px; font-weight: 900; color: #fff; line-height: 1.25; }
+  .mini-sub { font-size: 11.5px; color: #94a3b8; line-height: 1.35; flex: 1; }
+  .mini-cta {
+    display: inline-flex; align-items: center; justify-content: center; width: 100%;
+    padding: 7px 10px; border-radius: 9px; font-size: 12.5px; font-weight: 800; color: #fff;
+    margin-top: 2px;
+  }
+  .mini-cta.emerald { background: linear-gradient(135deg, #10b981, #059669); }
+  .mini-cta.blue { background: linear-gradient(135deg, #3b82f6, #2563eb); }
 
-  /* Interactive Grade & Subject Selector Bar (Commercial Conversion Filter) */
+  /* 3rd Flagship Teaser Strip (Star Harbor) */
+  .teaser-strip {
+    margin-top: 10px;
+    background: linear-gradient(90deg, rgba(251, 191, 36, 0.14) 0%, rgba(255, 255, 255, 0.06) 65%);
+    border: 1px solid rgba(251, 191, 36, 0.34);
+    border-radius: 14px; padding: 9px 11px;
+    display: flex; align-items: center; gap: 11px;
+    transition: border-color 0.18s ease, background 0.18s ease;
+  }
+  .teaser-strip:hover {
+    border-color: rgba(251, 191, 36, 0.65);
+    background: linear-gradient(90deg, rgba(251, 191, 36, 0.2) 0%, rgba(255, 255, 255, 0.09) 65%);
+  }
+  .teaser-thumb {
+    width: 96px; height: 56px; border-radius: 9px; overflow: hidden; flex-shrink: 0;
+    position: relative; border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+  .teaser-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .teaser-info { flex: 1; min-width: 0; }
+  .teaser-tag {
+    display: inline-block; font-size: 10.5px; font-weight: 900;
+    background: #fde68a; color: #78350f; padding: 2px 7px; border-radius: 5px;
+    margin-bottom: 3px;
+  }
+  .teaser-title {
+    font-size: 14px; font-weight: 900; color: #fff;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .teaser-sub {
+    font-size: 11.5px; color: #cbd5e1;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .teaser-go {
+    flex-shrink: 0; font-size: 12px; font-weight: 800; color: #fde68a;
+    border: 1px solid rgba(253, 230, 138, 0.45); background: rgba(253, 230, 138, 0.1);
+    padding: 6px 10px; border-radius: 8px; white-space: nowrap;
+  }
+
+  /* Interactive Single-Row Filter Bar */
   .filter-bar {
-    margin-top: 36px; background: var(--white);
-    border: 1px solid var(--line); border-radius: 18px;
-    padding: 18px 20px; box-shadow: var(--shadow-sm);
-    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+    margin-top: 26px; background: var(--white);
+    border: 1px solid var(--line); border-radius: 16px;
+    padding: 14px 18px; box-shadow: var(--shadow-sm);
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    max-width: 100%; overflow: hidden;
   }
-  .filter-label { font-size: 14.5px; font-weight: 900; color: var(--ink); }
-  .filter-label span { font-size: 12.5px; color: var(--muted); font-weight: 500; display: block; }
-  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .filter-label { font-size: 14px; font-weight: 900; color: var(--ink); flex-shrink: 0; }
+  .filter-label span { font-size: 12px; color: var(--muted); font-weight: 500; display: block; }
+  .chip-row {
+    display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+  }
   .chip {
     background: var(--bg); border: 1.5px solid var(--line); color: var(--ink-2);
     padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 700;
-    transition: all 0.15s;
+    transition: all 0.15s; white-space: nowrap; flex-shrink: 0;
   }
+  .chip:hover { border-color: #93c5fd; color: var(--brand); }
   .chip.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .chip.chip-free { border-color: #a7f3d0; background: var(--emerald-soft); color: var(--emerald-dark); }
+  .chip.chip-free.active { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+  .chip.chip-jump { border-color: #fde68a; background: var(--accent-soft); color: #92400e; }
 
   /* Section Titles */
-  .sec { padding: 48px 0 10px; }
+  .sec { padding: 38px 0 10px; scroll-margin-top: 76px; }
+  #pricing, #faq { scroll-margin-top: 76px; }
   .sec-head {
     display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 10px;
-    margin-bottom: 22px;
+    margin-bottom: 20px;
   }
-  .sec-head h2 { font-size: clamp(22px, 3vw, 28px); font-weight: 900; color: var(--ink); letter-spacing: -0.02em; }
-  .sec-head p { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+  .sec-head h2 { font-size: clamp(21px, 2.8vw, 27px); font-weight: 900; color: var(--ink); letter-spacing: -0.02em; }
+  .sec-head p { font-size: 13.5px; color: var(--muted); margin-top: 3px; }
 
-  /* Product Catalog Grid */
+  /* Symmetric 3x2 Product Catalog Grid */
   .catalog {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 20px;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px;
   }
+  @media (max-width: 1020px) { .catalog { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .catalog { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+
   .p-card {
     background: var(--white); border: 1px solid var(--line); border-radius: 18px;
     overflow: hidden; box-shadow: var(--shadow-sm);
     display: flex; flex-direction: column;
     transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    scroll-margin-top: 84px;
   }
   .p-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: #cbd5e1; }
-  .p-img { position: relative; aspect-ratio: 16/9; background: #0f172a; overflow: hidden; }
+  .p-img { position: relative; aspect-ratio: 16/9; background: #0f172a; overflow: hidden; display: block; }
   .p-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .p-tag {
-    position: absolute; top: 12px; left: 12px;
-    background: rgba(15, 23, 42, 0.85); color: #fff;
+    position: absolute; top: 11px; left: 11px;
+    background: rgba(15, 23, 42, 0.86); color: #fff;
     font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 8px;
   }
   .p-tag.hot { background: linear-gradient(135deg, #ef4444, #f97316); }
+  .p-tag.new { background: linear-gradient(135deg, #10b981, #059669); }
+  .p-tag.soon { background: #fde68a; color: #78350f; }
   .p-price-badge {
-    position: absolute; bottom: 12px; right: 12px;
+    position: absolute; bottom: 11px; right: 11px;
     background: rgba(255, 255, 255, 0.96); color: var(--ink);
-    font-size: 12.5px; font-weight: 900; padding: 4px 10px; border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    font-size: 12px; font-weight: 900; padding: 4px 10px; border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
   }
-  .p-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
-  .p-meta { font-size: 12px; font-weight: 800; color: var(--brand); }
-  .p-title { font-size: 18px; font-weight: 900; color: var(--ink); margin-top: 3px; }
-  .p-desc { font-size: 13.5px; color: var(--ink-2); margin-top: 8px; flex: 1; }
-  .p-specs {
-    display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px;
+  .p-price-badge.free {
+    background: rgba(236, 253, 245, 0.96); color: #065f46;
+    border: 1px solid rgba(16, 185, 129, 0.35);
   }
+  .p-body { padding: 17px; display: flex; flex-direction: column; flex: 1; }
+  .p-meta { font-size: 12px; font-weight: 800; color: var(--brand); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .p-meta.free { color: var(--emerald-dark); }
+  .inline-new-badge {
+    display: inline-flex; align-items: center;
+    background: linear-gradient(135deg, #10b981, #059669); color: #fff;
+    font-size: 11px; font-weight: 900; padding: 2px 7px; border-radius: 6px;
+  }
+  .p-title { font-size: 17.5px; font-weight: 900; color: var(--ink); margin-top: 3px; }
+  .p-desc { font-size: 13.5px; color: var(--ink-2); margin-top: 7px; flex: 1; line-height: 1.6; }
+  .p-specs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
   .p-spec {
     font-size: 11.5px; font-weight: 700; color: var(--muted);
     background: var(--bg); border: 1px solid var(--line);
     padding: 3px 8px; border-radius: 6px;
   }
   .p-foot {
-    margin-top: 16px; padding-top: 14px; border-top: 1px solid #f1f5f9;
+    margin-top: 15px; padding-top: 13px; border-top: 1px solid #f1f5f9;
     display: flex; gap: 8px;
   }
-  .p-foot .btn { flex: 1; padding: 10px 12px; font-size: 13.5px; }
+  .p-foot .btn { flex: 1; padding: 10px 10px; font-size: 13.5px; }
+
+  /* Garden Legion crop */
+  #garden-legion .p-img img { object-position: center top; }
+  #garden-legion .p-img:focus-visible { outline: 4px solid #ffcf43; outline-offset: -4px; }
+
+  /* Star Harbor Teaser Styling */
+  #star-harbor .p-img { isolation: isolate; }
+  #star-harbor .p-img strong {
+    position: absolute; inset: 0; display: flex; align-items: flex-end;
+    padding: 12px 16px; color: #fff; font-size: clamp(24px, 2.4vw, 32px);
+    letter-spacing: 0.08em; text-shadow: 0 2px 8px rgba(5, 55, 79, 0.85);
+    background: linear-gradient(transparent 42%, rgba(0, 36, 65, 0.82));
+  }
+  .soon-bar {
+    flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px;
+    background: var(--accent-soft); border: 1px dashed #fbbf24; border-radius: 10px;
+    color: #92400e; font-size: 13.5px; font-weight: 800; padding: 9px 12px;
+  }
+
+  /* Dedicated Full-Width Horizontal Showcase Banner for #movies */
+  .movie-sec { padding: 36px 0 8px; scroll-margin-top: 76px; }
+  .movie-banner {
+    background: var(--white); border: 1px solid var(--line); border-radius: 22px;
+    overflow: hidden; box-shadow: var(--shadow-md);
+    display: grid; grid-template-columns: 1.02fr 1fr; align-items: stretch;
+  }
+  @media (max-width: 900px) { .movie-banner { grid-template-columns: 1fr; } }
+  .movie-media {
+    position: relative; background: #0f172a;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
+    min-height: 250px;
+  }
+  .movie-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .movie-preview-pill {
+    position: absolute; bottom: 12px; left: 12px;
+    background: rgba(15, 23, 42, 0.88); color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 800;
+    display: inline-flex; align-items: center; gap: 5px;
+    backdrop-filter: blur(8px);
+  }
+  .movie-preview-pill:hover { background: var(--brand); border-color: var(--brand); }
+  .movie-body {
+    padding: 26px 28px; display: flex; flex-direction: column; justify-content: center;
+  }
+  .movie-kicker {
+    display: inline-flex; align-items: center; gap: 6px; align-self: flex-start;
+    background: var(--accent-soft); color: #b45309; border: 1px solid #fde68a;
+    font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+  }
+  .movie-body h3 {
+    font-size: clamp(20px, 2.4vw, 25px); font-weight: 900; color: var(--ink); margin-top: 10px;
+  }
+  .movie-body p {
+    font-size: 14px; color: var(--ink-2); margin-top: 10px; line-height: 1.68;
+  }
+  .movie-actions {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px;
+  }
+  .movie-actions .btn { padding: 11px 18px; font-size: 14px; }
+
+  /* Trust KPI Strip (Placed below Catalog & Movies as social proof) */
+  .kpi-sec { padding: 28px 0 8px; }
+  .kpi-strip {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+  }
+  @media (max-width: 720px) { .kpi-strip { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
+  .kpi-box {
+    background: var(--white); border: 1px solid var(--line); border-radius: 16px;
+    padding: 16px 14px; text-align: center; box-shadow: var(--shadow-sm);
+  }
+  .kpi-box strong { display: block; font-size: 24px; font-weight: 900; color: var(--brand-dark); }
+  .kpi-box.green strong { color: var(--emerald-dark); }
+  .kpi-box span { font-size: 12.5px; color: var(--muted); font-weight: 600; }
 
   /* Commercial Dark Band: B2C Packs & B2B Institutional Solutions */
   .dark-band {
-    margin-top: 56px; background: var(--dark); color: #f8fafc;
-    padding: 58px 0;
+    margin-top: 44px; background: var(--dark); color: #f8fafc;
+    padding: 54px 0;
   }
   .dark-band .sec-head h2 { color: #fff; }
   .dark-band .sec-head p { color: #94a3b8; }
-  .sku-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
-  }
+  .sku-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
   @media (max-width: 860px) { .sku-grid { grid-template-columns: 1fr; } }
   .b2b-banner {
     margin-top: 20px;
@@ -264,9 +439,8 @@
   }
   .b2b-banner h3 { font-size: 18px; font-weight: 900; color: #fff; margin-top: 4px; }
   .b2b-banner p { font-size: 13.5px; color: #cbd5e1; margin-top: 6px; max-width: 720px; }
-  .modal video { width: 100%; border-radius: 12px; background: #000; margin: 10px 0 6px; border: 1px solid var(--line); }
   .sku {
-    background: var(--dark-card); border: 1px solid rgba(255,255,255,0.1);
+    background: var(--dark-card); border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 18px; padding: 22px 18px;
     display: flex; flex-direction: column;
   }
@@ -283,7 +457,7 @@
   .sku ul { list-style: none; display: grid; gap: 8px; font-size: 13px; color: #cbd5e1; flex: 1; margin-bottom: 18px; }
   .sku li::before { content: "✓ "; color: #4ade80; font-weight: 900; }
 
-  /* FAQ Accordion (Cuts 80% repetitive support!) */
+  /* FAQ Accordion */
   .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   @media (max-width: 780px) { .faq-grid { grid-template-columns: 1fr; } }
   details.faq {
@@ -292,29 +466,12 @@
   }
   details.faq summary {
     font-size: 14.5px; font-weight: 800; color: var(--ink); cursor: pointer;
-    list-style: none; display: flex; justify-content: space-between; align-items: center;
+    list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 8px;
   }
-  details.faq summary::after { content: "+"; font-size: 18px; color: var(--brand); font-weight: 700; }
+  details.faq summary::-webkit-details-marker { display: none; }
+  details.faq summary::after { content: "+"; font-size: 18px; color: var(--brand); font-weight: 700; flex-shrink: 0; }
   details.faq[open] summary::after { content: "−"; }
   details.faq p { margin-top: 10px; font-size: 13.5px; color: var(--ink-2); line-height: 1.65; }
-
-  /* Sticky Bottom Commercial Conversion Bar (Mobile + Desktop) */
-  .sticky-dock {
-    position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
-    background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(14px);
-    border-top: 1px solid var(--line);
-    box-shadow: 0 -8px 28px rgba(15, 23, 42, 0.08);
-    padding: 10px 16px;
-  }
-  .sticky-inner {
-    max-width: 1180px; margin: 0 auto;
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  }
-  .sticky-info { font-size: 13px; color: var(--ink-2); font-weight: 700; }
-  .sticky-info strong { color: var(--brand-dark); }
-  @media (max-width: 640px) { .sticky-info { display: none; } .sticky-btns { width: 100%; } }
-  .sticky-btns { display: flex; gap: 8px; }
-  .sticky-btns .btn { flex: 1; padding: 10px 16px; font-size: 13.5px; }
 
   /* Modal (Smart Order & Prompt Copy) */
   .modal-mask {
@@ -335,9 +492,8 @@
   }
   .modal h3 { font-size: 19px; font-weight: 900; color: var(--ink); padding-right: 36px; }
   .modal-body { margin-top: 12px; font-size: 14px; color: var(--ink-2); }
-  .grade-select {
-    display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px;
-  }
+  .modal video { width: 100%; border-radius: 12px; background: #000; margin: 10px 0 6px; border: 1px solid var(--line); }
+  .grade-select { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
   .g-btn {
     padding: 6px 12px; border-radius: 8px; border: 1.5px solid var(--line);
     background: var(--bg); font-size: 13px; font-weight: 700; color: var(--ink-2);
@@ -354,44 +510,82 @@
   .modal img { width: 100%; border-radius: 12px; border: 1px solid var(--line); margin-top: 10px; }
 
   .toast {
-    position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%) translateY(14px);
+    position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(14px);
     background: var(--dark); color: #fff; font-size: 13.5px; font-weight: 800;
     padding: 11px 22px; border-radius: 999px; opacity: 0; pointer-events: none;
-    transition: all 0.25s; z-index: 100; box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+    transition: all 0.25s; z-index: 100; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
   footer {
-    text-align: center; color: var(--muted); font-size: 12.5px; padding: 36px 16px 24px;
+    text-align: center; color: var(--muted); font-size: 12.5px; padding: 36px 16px 32px;
   }
-  .hero-cta .garden-play {background:linear-gradient(120deg,#087959,#056656);box-shadow:0 8px 20px #04785726}
-  #star-harbor {scroll-margin-top:84px}
-  #star-harbor .p-img {isolation:isolate}
-  #star-harbor .p-img strong {position:absolute;inset:0;display:flex;align-items:flex-end;padding:5% 6%;color:white;font-size:clamp(26px,3vw,40px);letter-spacing:.09em;text-shadow:0 2px 5px #05374f;background:linear-gradient(transparent 45%,rgba(0,36,65,.83))}
-  #star-harbor .p-img span {position:absolute;left:5%;top:8%;background:#ffe399;color:#573800;border-radius:6px;font-size:13px;font-weight:800;padding:4px 10px}
-  #star-harbor .p-foot {font-size:14px;font-weight:700;color:#874701;align-items:center;min-height:56px}
-  #garden-legion {scroll-margin-top:84px}
-  #garden-legion .p-img {display:block}
-  #garden-legion .p-img img {object-position:center top}
-  #garden-legion .p-img:focus-visible {outline:4px solid #ffcf43;outline-offset:-4px}
-  @media(max-width:560px){
-    .hero h1 {font-size:clamp(18px,5.75vw,26px)}
-    .nav-inner {gap:5px}
-    .nav-right {gap:5px}
-    .nav-right .btn {font-size:clamp(11px,3vw,13px);padding:9px 6px;white-space:nowrap}
-    .nav-bar .brand-sub {display:none}
-    .nav-bar .brand {gap:5px}
-    .nav-bar .brand-name {font-size:clamp(13px,3.85vw,16px)}
-    .hero-cta {gap:8px}
-    .hero-cta .btn {flex:1 1 auto; padding:12px 8px; font-size:clamp(12px,3.45vw,15px)}
-    #catalogGrid {grid-template-columns:minmax(0,1fr)}
+
+  /* Mobile Polish (360px - 640px): Screen 1 shows ALL 3 Flagship Games + Zero Nav Wrap */
+  @media (max-width: 640px) {
+    .top-banner { font-size: 11.5px; padding: 6px 10px; }
+    .top-banner .desk-only { display: none; }
+    .wrap { padding: 0 14px; }
+    .nav-inner { padding: 0 14px; height: 56px; gap: 8px; }
+    .brand { gap: 7px; }
+    .brand-logo { width: 32px; height: 32px; font-size: 13px; border-radius: 9px; }
+    .brand-name { font-size: 15px; }
+    .brand-sub { display: none; }
+    .nav-right { gap: 6px; }
+    .nav-right .btn { padding: 7px 11px; font-size: 12.5px; border-radius: 9px; }
+
+    .hero-bg { padding: 16px 0 18px; }
+    .hero-grid { gap: 14px; }
+    .hero-badge { font-size: 11.5px; padding: 4px 10px; margin-bottom: 8px; }
+    .hero h1 { font-size: 22px; line-height: 1.24; }
+    .hero-lead { display: none; }
+    .hero-pills { margin-top: 9px; gap: 6px; }
+    .hero-pill { font-size: 11.5px; padding: 3px 8px; }
+    .hero-cta { display: none; }
+
+    .hero-showcase { padding: 11px; border-radius: 18px; }
+    .showcase-head { padding: 0 2px 9px; font-size: 12px; }
+    .showcase-pair { gap: 8px; }
+    .mini-thumb { aspect-ratio: 16/10; }
+    .mini-pill { font-size: 10px; padding: 2px 6px; }
+    .mini-body { padding: 7px 8px 8px; gap: 4px; }
+    .mini-title { font-size: 13px; }
+    .mini-sub { font-size: 10.5px; }
+    .mini-cta { padding: 6px 8px; font-size: 11.5px; border-radius: 8px; }
+
+    .teaser-strip { margin-top: 8px; padding: 8px 9px; gap: 8px; }
+    .teaser-thumb { width: 68px; height: 46px; }
+    .teaser-title { font-size: 12.5px; }
+    .teaser-sub { font-size: 10.5px; }
+    .teaser-go { padding: 5px 7px; font-size: 11px; }
+
+    /* Single-row horizontally swipeable filter bar on mobile */
+    .filter-bar {
+      margin-top: 14px; padding: 12px 12px; border-radius: 14px;
+      gap: 8px; flex-direction: column; align-items: stretch;
+    }
+    .filter-label { font-size: 13px; }
+    .filter-label span { display: none; }
+    .chip-row {
+      flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+      scrollbar-width: none; padding-bottom: 2px; gap: 7px;
+    }
+    .chip-row::-webkit-scrollbar { display: none; }
+    .chip { padding: 6px 12px; font-size: 12.5px; }
+
+    .sec { padding: 26px 0 8px; }
+    .sec-head { margin-bottom: 14px; }
+    .movie-body { padding: 18px 16px; }
+    .movie-actions .btn { flex: 1 1 130px; padding: 10px 12px; font-size: 13px; }
+    .dark-band { margin-top: 32px; padding: 38px 0; }
+    .b2b-banner { padding: 18px 16px; }
   }
 </style>
 </head>
 <body>
 
 <div class="top-banner">
-  期末冲刺季 · <strong>《全学科期末 3D 大富翁》318 套名校真题正式上线</strong> · 手机平板电脑免下载直玩，支持 4 人跨网联机！
+  <span class="b-free">🆕 免费新游《花园军团》已上线</span> · <strong>《星风港》预告开启</strong> · 《3D 大富翁》318 套期末真题免下载直玩<span class="desk-only">，手机/iPad/电脑秒开！</span>
 </div>
 
 <header class="nav-bar">
@@ -404,94 +598,138 @@
       </div>
     </a>
     <nav class="nav-menu">
-      <a href="#catalog">全部产品</a>
+      <a href="#catalog">全部游戏</a>
       <a href="#movies">课本微电影</a>
       <a href="#pricing">价格与定制</a>
       <a href="#faq">常见问题</a>
     </nav>
     <div class="nav-right">
-      <button class="btn btn-outline" onclick="openOrderModal('解锁完整版 / 家长定制')">咨询与解锁</button>
-      <a class="btn btn-primary" href="https://qimo.niannianbot.cn" target="_blank" rel="noopener">立即免费试玩</a>
+      <button class="btn btn-outline" onclick="openOrderModal('解锁完整版 / 家长定制')">解锁完整版</button>
+      <a class="btn btn-primary" href="#catalog">选游戏</a>
     </div>
   </div>
 </header>
 
-<!-- Hero -->
+<!-- Hero: Mobile-First Multi-Game Hall -->
 <section class="hero-bg">
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero">
-        <div class="hero-badge">面向小学 1–6 年级家庭、一线老师与教培机构</div>
-        <h1>把语数英期末真题，<br/>做成孩子抢着刷的 <span>3D 互动产品</span></h1>
-        <p class="hero-lead">告别“写十道题哄半小时”。我们用 AI 将全国名校期末原卷与英语同步课本，重构为<strong>免下载浏览器直玩的 3D 联机游戏与双语微电影课件</strong>——先免费试玩，孩子真喜欢再解锁完整版。</p>
-        <div class="hero-points">
-          <div><span class="check-circle">✓</span>免下载安装，手机/iPad/电脑秒开</div>
-          <div><span class="check-circle">✓</span>1–6 年级语/数/英 318 套名校真题</div>
-          <div><span class="check-circle">✓</span>6 位房间码 4 人跨网同房开黑</div>
-          <div><span class="check-circle">✓</span>每局直出 A4 红笔批改模拟卷</div>
+        <div class="hero-badge">小学 1–6 年级 · 手机/iPad/电脑免下载秒开</div>
+        <h1>把语数英课本与真题，<br/>做成孩子抢着玩的 <span>互动游戏大厅</span></h1>
+        <p class="hero-lead">多款课本互动游戏<strong>免费直玩、免激活码</strong>；更有《全学科期末 3D 大富翁》318 套名校原卷与双语课本微电影——先试玩，孩子真喜欢再按需解锁全库。</p>
+        <div class="hero-pills">
+          <span class="hero-pill"><i>✓</i> 4 款免费直玩</span>
+          <span class="hero-pill"><i>✓</i> 跨网联机对战</span>
+          <span class="hero-pill"><i>✓</i> 自动生成错题/批改卷</span>
         </div>
         <div class="hero-cta">
+          <a class="btn btn-emerald" href="https://huayuan-legion.pages.dev/" target="_blank" rel="noopener">▶ 免费玩花园军团</a>
           <a class="btn btn-primary" href="https://qimo.niannianbot.cn" target="_blank" rel="noopener">▶ 免费试玩 3D 大富翁</a>
-          <a class="btn btn-primary garden-play" href="https://huayuan-legion.pages.dev/" target="_blank" rel="noopener">▶ 免费玩花园军团</a>
         </div>
       </div>
 
-      <div class="hero-card">
-        <div class="hero-card-top">
-          <span class="live-tag"><span class="live-dot"></span>全线服务运行中</span>
-          <span>https://qimo.niannianbot.cn</span>
+      <!-- 3-Game Flagship Showcase (All 3 Visible Above the Fold on Desktop & Mobile) -->
+      <div class="hero-showcase" aria-label="本期主打游戏直达">
+        <div class="showcase-head">
+          <span>🎮 本期主打 · 点开即玩</span>
+          <span class="live-tag"><span class="live-dot"></span>全线运行中</span>
         </div>
-        <div class="hero-card-media">
-          <img src="assets/cover_006_monopoly.jpg" alt="全学科期末3D大富翁" />
+
+        <div class="showcase-pair">
+          <a class="mini-card free-glow" href="https://huayuan-legion.pages.dev/" target="_blank" rel="noopener">
+            <div class="mini-thumb top-crop">
+              <img src="assets/cover_garden_legion.webp" alt="花园军团，玩一局游戏刷完30道应用题" />
+            </div>
+            <div class="mini-body">
+              <span class="mini-pill free">🆓 新游免费</span>
+              <div class="mini-title">《花园军团》</div>
+              <div class="mini-sub">1–6年级数学应用题 · 每局30题 · 跨年级对战</div>
+              <span class="mini-cta emerald">▶ 立即免费玩</span>
+            </div>
+          </a>
+
+          <a class="mini-card" href="https://qimo.niannianbot.cn" target="_blank" rel="noopener">
+            <div class="mini-thumb">
+              <img src="assets/cover_006_monopoly.jpg" alt="全学科期末3D大富翁" />
+            </div>
+            <div class="mini-body">
+              <span class="mini-pill hot">🔥 爆品主推</span>
+              <div class="mini-title">《3D 期末大富翁》</div>
+              <div class="mini-sub">语数英318套名校真题 · 4人联机 · 红笔批改卷</div>
+              <span class="mini-cta blue">▶ 免费试玩</span>
+            </div>
+          </a>
         </div>
-        <div class="hero-card-foot">
-          <div>
-            <strong>主推爆品｜全学科期末 3D 大富翁</strong>
-            <span>318 套真题 · 6,216 题 · 1 码支持 2 台设备</span>
+
+        <a class="teaser-strip" href="#star-harbor">
+          <div class="teaser-thumb">
+            <img src="assets/teaser_starharbor.webp" alt="星风港海滨广场与灯塔" />
           </div>
-          <a class="btn btn-amber" href="https://qimo.niannianbot.cn" target="_blank" rel="noopener">立即开局</a>
-        </div>
+          <div class="teaser-info">
+            <span class="teaser-tag">✨ 免费新游预告</span>
+            <div class="teaser-title">《星风港》小学英语海岛探险</div>
+            <div class="teaser-sub">听英语线索找小狗、送快递集坐骑 · 即将上线</div>
+          </div>
+          <span class="teaser-go">看介绍 ↓</span>
+        </a>
       </div>
-    </div>
-
-    <div class="kpi-strip">
-      <div class="kpi-box"><strong>53.8w+</strong><span>全网家长真实围观</span></div>
-      <div class="kpi-box"><strong>318 套</strong><span>全国名校历年期末原卷</span></div>
-      <div class="kpi-box"><strong>6,216 道</strong><span>1–6 年级语数英真题库</span></div>
-      <div class="kpi-box"><strong>12 集</strong><span>小学英语同步课本微电影</span></div>
     </div>
   </div>
 </section>
 
-<!-- Quick Filter Bar -->
+<!-- Quick Filter Bar + 3x2 Game Catalog + Dedicated Movies Banner -->
 <div class="wrap">
   <div class="filter-bar">
     <div class="filter-label">
-      按孩子学科快速筛选产品
-      <span>点击按钮即刻定位今晚就能用的学习工具</span>
+      按孩子学科或玩法筛选
+      <span>点击标签快速定位今晚就能玩的游戏</span>
     </div>
-    <div class="chip-row">
-      <button class="chip active" onclick="filterCatalog('all', this)">全部产品 (7)</button>
-      <button class="chip" onclick="filterCatalog('all-sub', this)">语数英全科</button>
+    <div class="chip-row" role="tablist" aria-label="游戏筛选">
+      <button class="chip active" onclick="filterCatalog('all', this)">全部游戏 (6)</button>
+      <button class="chip chip-free" onclick="filterCatalog('free', this)">🆓 免费直玩 (4)</button>
       <button class="chip" onclick="filterCatalog('math', this)">小学数学</button>
       <button class="chip" onclick="filterCatalog('english', this)">小学英语</button>
       <button class="chip" onclick="filterCatalog('chinese', this)">小学语文</button>
-      <button class="chip" onclick="filterCatalog('movie', this)">课本微电影</button>
+      <button class="chip" onclick="filterCatalog('all-sub', this)">语数英全科</button>
+      <a class="chip chip-jump" href="#movies">🎬 课本微电影 ↓</a>
     </div>
   </div>
 
-  <!-- Product Catalog -->
+  <!-- Symmetric 3x2 Interactive Game Catalog -->
   <section class="sec" id="catalog">
     <div class="sec-head">
       <div>
-        <h2>游戏大厅与新游预告</h2>
-        <p>已开放的游戏免下载，点击就能玩。《星风港》先带你看看海岛。</p>
+        <h2>互动游戏大厅（6 款）</h2>
+        <p>无需下载 App，手机、iPad、电脑浏览器点开即玩；4 款全功能免费直玩，新游持续上新</p>
       </div>
     </div>
 
     <div class="catalog" id="catalogGrid">
-      <!-- 006 -->
-      <article class="p-card" data-tags="all-sub english chinese math">
+      <!-- 1. Garden Legion (New Free Flagship) -->
+      <article class="p-card" data-tags="free math" id="garden-legion">
+        <a class="p-img" href="https://huayuan-legion.pages.dev/" target="_blank" rel="noopener" aria-label="免费玩花园军团">
+          <img src="assets/cover_garden_legion.webp" alt="花园军团，玩一局游戏刷完30道应用题" loading="lazy" />
+          <span class="p-price-badge free">免费直玩 · 免激活码</span>
+        </a>
+        <div class="p-body">
+          <div class="p-meta free"><span class="inline-new-badge">🆕 新游上线</span> 1–6 年级 · 小学数学应用题</div>
+          <div class="p-title">《花园军团》</div>
+          <p class="p-desc">种花攒阳光，答题放大招！可单人闯关，也能用 6 位房间号约同学或家长对战。两人各自选年级，每人刷完 30 道应用题，打完直出成绩与错题复盘。</p>
+          <div class="p-specs">
+            <span class="p-spec">每局 30 题</span>
+            <span class="p-spec">跨年级对战</span>
+            <span class="p-spec">错题解析</span>
+          </div>
+          <div class="p-foot">
+            <a class="btn btn-emerald" href="https://huayuan-legion.pages.dev/" target="_blank" rel="noopener">▶ 立即免费玩</a>
+            <a class="btn btn-outline" href="#monopoly-card">全科期末卷 →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. 3D Monopoly (Flagship Paid Engine) -->
+      <article class="p-card" data-tags="all-sub english chinese math" id="monopoly-card">
         <div class="p-img">
           <img src="assets/cover_006_monopoly.jpg" alt="全学科期末3D大富翁" />
           <span class="p-tag hot">🔥 17.1w+ 爆款主推</span>
@@ -500,66 +738,50 @@
         <div class="p-body">
           <div class="p-meta">1–6 年级 · 语文 / 数学 / 英语全三科</div>
           <div class="p-title">《全学科期末 3D 大富翁》</div>
-          <p class="p-desc">3 座 3D 浮空环岛内置 318 套名校期末原卷。答对爆金币养小奶龙，支持 6 位房间码 4 人跨网开黑，打完直出红笔批改模拟卷与进步曲线。</p>
+          <p class="p-desc">3 座 3D 浮空环岛内置 318 套名校期末原卷。答对爆金币养小奶龙，支持 6 位房间码 4 人跨网开黑，打完直出 A4 红笔批改模拟卷与进步曲线。</p>
           <div class="p-specs">
             <span class="p-spec">318 套真题</span>
             <span class="p-spec">4 人联机</span>
             <span class="p-spec">红笔批改卷</span>
           </div>
           <div class="p-foot">
-            <a class="btn btn-primary" href="https://qimo.niannianbot.cn" target="_blank" rel="noopener">立即免费玩</a>
-            <a class="btn btn-amber" href="https://mbd.pub/o/bread/YZaZmZhqaA==" target="_blank" rel="noopener">¥9.9 自助购买</a>
+            <a class="btn btn-primary" href="https://qimo.niannianbot.cn" target="_blank" rel="noopener">▶ 免费试玩</a>
+            <a class="btn btn-amber" href="https://mbd.pub/o/bread/YZaZmZhqaA==" target="_blank" rel="noopener">¥9.9 解锁全库</a>
           </div>
         </div>
       </article>
 
-      <article class="p-card" data-tags="math" id="garden-legion">
-        <a class="p-img" href="https://huayuan-legion.pages.dev/" target="_blank" rel="noopener" aria-label="免费玩花园军团">
-          <img src="assets/cover_garden_legion.webp" alt="花园军团，玩一局游戏刷完30道应用题" loading="lazy" />
-        </a>
-        <div class="p-body">
-          <div class="p-meta">1–6 年级 · 小学数学应用题</div>
-          <div class="p-title">《花园军团》</div>
-          <p class="p-desc">种花攒阳光，答题放大招！可以单人闯关，也能用 6 位房间号约同学对战。两人各选年级，每人 30 题，打完查看自己的成绩和错题。</p>
-          <div class="p-specs">
-            <span class="p-spec">每局 30 题</span>
-            <span class="p-spec">跨年级对战</span>
-            <span class="p-spec">错题复盘</span>
-          </div>
-          <div class="p-foot">
-            <a class="btn btn-primary" href="https://huayuan-legion.pages.dev/" target="_blank" rel="noopener">立即免费玩</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="p-card" id="star-harbor" data-tags="english">
+      <!-- 3. Star Harbor (Upcoming Free Teaser) -->
+      <article class="p-card" id="star-harbor" data-tags="english upcoming">
         <div class="p-img">
           <img src="assets/teaser_starharbor.webp" alt="星风港的海滨广场、沙滩与灯塔" loading="lazy" />
           <strong aria-hidden="true">星风港</strong>
-          <span>新游预告</span>
+          <span class="p-tag soon">✨ 免费新游预告</span>
         </div>
         <div class="p-body">
-          <div class="p-meta">1–6 年级 · 小学英语</div>
+          <div class="p-meta">1–6 年级 · 小学英语 · 即将免费开放</div>
           <div class="p-title">《星风港》</div>
-          <p class="p-desc">海岛上的小狗走丢了！选好年级和课本，听英语线索，去沙滩找回它。还可以在星盘广场送快递、去甜品店接单，用学会的单词解锁新坐骑。</p>
+          <p class="p-desc">海岛上的小狗走丢了！选好年级和课本，听英语线索去沙滩找回它。还可以在星盘广场送快递、去甜品店接单，用学会的单词解锁新坐骑。</p>
           <div class="p-specs">
             <span class="p-spec">课本词汇</span>
             <span class="p-spec">海岛探险</span>
             <span class="p-spec">收集坐骑</span>
           </div>
-          <div class="p-foot">即将上线 · 暂未开放试玩</div>
+          <div class="p-foot">
+            <div class="soon-bar">🚧 即将免费上线 · 暂未开放试玩</div>
+          </div>
         </div>
       </article>
 
-      <!-- 002 -->
-      <article class="p-card" data-tags="english">
+      <!-- 4. Anime English Werewolf -->
+      <article class="p-card" data-tags="free english">
         <div class="p-img">
-          <img src="assets/cover_002_werewolf.jpg" alt="二次元英语狼人杀" />
+          <img src="assets/cover_002_werewolf.jpg" alt="二次元英语狼人杀" loading="lazy" />
           <span class="p-tag">19.4w+ 爆款验证</span>
-          <span class="p-price-badge">免费直玩</span>
+          <span class="p-price-badge free">免费直玩</span>
         </div>
         <div class="p-body">
-          <div class="p-meta">3–6 年级英语 · 支持 3 秒导入自家单词表</div>
+          <div class="p-meta free">3–6 年级英语 · 支持 3 秒导入自家单词表</div>
           <div class="p-title">《二次元英语 · 狼人杀》</div>
           <p class="p-desc">将 162 个教材核心词塞进 8 大手绘二次元房间，10 人开会抓内鬼、断电拼词复电，内置家长乘法锁（16×7=112）现实奖品小卖部。</p>
           <div class="p-specs">
@@ -568,21 +790,21 @@
             <span class="p-spec">奖品小卖部</span>
           </div>
           <div class="p-foot">
-            <a class="btn btn-primary" href="https://niannianbot.cn/english-chase/" target="_blank" rel="noopener">立即免费玩</a>
+            <a class="btn btn-primary" href="https://niannianbot.cn/english-chase/" target="_blank" rel="noopener">▶ 立即免费玩</a>
             <button class="btn btn-outline" onclick="openPromptModal('p002')">换词提示词</button>
           </div>
         </div>
       </article>
 
-      <!-- 003 -->
-      <article class="p-card" data-tags="chinese">
+      <!-- 5. Chinese Writing RPG -->
+      <article class="p-card" data-tags="free chinese">
         <div class="p-img">
-          <img src="assets/cover_003_writing.jpg" alt="神笔奇侠传古风作文RPG" />
+          <img src="assets/cover_003_writing.jpg" alt="神笔奇侠传古风作文RPG" loading="lazy" />
           <span class="p-tag">16.9w+ 爆款验证</span>
-          <span class="p-price-badge">免费直玩</span>
+          <span class="p-price-badge free">免费直玩</span>
         </div>
         <div class="p-body">
-          <div class="p-meta">3–6 年级语文 · 12 篇期末常考作文</div>
+          <div class="p-meta free">3–6 年级语文 · 12 篇期末常考作文</div>
           <div class="p-title">《神笔奇侠传 · 古风作文 RPG》</div>
           <p class="p-desc">把写作文变成古风江湖闯关：打怪收集好词好句、开头结尾与细节描写锦囊，通关自动拼出一篇结构完整的高分作文提纲。</p>
           <div class="p-specs">
@@ -591,21 +813,21 @@
             <span class="p-spec">结构自动汇总</span>
           </div>
           <div class="p-foot">
-            <a class="btn btn-primary" href="https://niannianbot.cn/chinese-writing/" target="_blank" rel="noopener">立即免费玩</a>
+            <a class="btn btn-primary" href="https://niannianbot.cn/chinese-writing/" target="_blank" rel="noopener">▶ 立即免费玩</a>
             <button class="btn btn-outline" onclick="openOrderModal('语文作文专属定制')">定制作文题</button>
           </div>
         </div>
       </article>
 
-      <!-- 005 -->
-      <article class="p-card" data-tags="english movie">
+      <!-- 6. Magic Band Interactive Movie -->
+      <article class="p-card" data-tags="free english">
         <div class="p-img">
-          <img src="assets/cover_005_magicband.jpg" alt="魔法手环课本真人电影" />
+          <img src="assets/cover_005_magicband.jpg" alt="魔法手环课本真人电影" loading="lazy" />
           <span class="p-tag">真人互动电影</span>
-          <span class="p-price-badge">免费体验</span>
+          <span class="p-price-badge free">免费体验</span>
         </div>
         <div class="p-body">
-          <div class="p-meta">外研版四上 Unit 1 · 专属主演署名</div>
+          <div class="p-meta free">外研版四上 Unit 1 · 专属主演署名</div>
           <div class="p-title">《魔法手环》课本真人互动电影</div>
           <p class="p-desc">填上孩子名字就能当课本电影主角！6 大院线级实拍场景逐句对戏，演完自动输出红笔发音成绩单，一键复听纯正示范音。</p>
           <div class="p-specs">
@@ -614,35 +836,58 @@
             <span class="p-spec">错词复盘</span>
           </div>
           <div class="p-foot">
-            <a class="btn btn-primary" href="https://niannianbot.cn/magic-band/" target="_blank" rel="noopener">立即当主演</a>
+            <a class="btn btn-primary" href="https://niannianbot.cn/magic-band/" target="_blank" rel="noopener">▶ 立即当主演</a>
             <button class="btn btn-outline" onclick="openPromptModal('p005')">复刻提示词</button>
           </div>
         </div>
       </article>
+    </div>
+  </section>
 
-      <!-- G1-G6 Movies (Unified Library) -->
-      <article class="p-card" data-tags="english movie" id="movies">
-        <div class="p-img" style="display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#0f172a;">
-          <img src="assets/cover_g3b_movies.jpg" alt="小学1-6年级英语课本微电影" style="object-fit:cover;width:100%;height:100%;" />
-          <img src="assets/cover_g4a_movies.jpg" alt="小学1-6年级英语课本微电影" style="object-fit:cover;width:100%;height:100%;" />
-          <span class="p-tag hot">1–6 年级持续更新 · 已上 12 集</span>
-          <span class="p-price-badge">¥9.9 / 3+4年级全12集</span>
+  <!-- Dedicated Full-Width Movies Section (Eliminates Desktop Row-3 Orphan Gap!) -->
+  <section class="movie-sec" id="movies">
+    <div class="sec-head">
+      <div>
+        <h2>🎬 课本微电影专区</h2>
+        <p>把英语课本 Story Time 拍成双语原声微电影，配免录音互动闯关与 A4 印刷级单词卡</p>
+      </div>
+    </div>
+
+    <div class="movie-banner">
+      <div class="movie-media">
+        <img src="assets/cover_g3b_movies.jpg" alt="小学三年级下册英语课本微电影" loading="lazy" />
+        <img src="assets/cover_g4a_movies.jpg" alt="小学四年级上册英语课本微电影" loading="lazy" />
+        <span class="p-tag hot">1–6 年级持续更新 · 已上 12 集</span>
+        <span class="p-price-badge">¥9.9 / 3+4年级全12集</span>
+        <button class="movie-preview-pill" onclick="openMoviesModal('g3b')">▶ 8 秒原声片花 & 交付清单</button>
+      </div>
+
+      <div class="movie-body">
+        <span class="movie-kicker">现货：三年级下册（6 集）+ 四年级上册（6 集）</span>
+        <h3>《小学 1–6 年级 · 英语课本微电影库》</h3>
+        <p>把枯燥的英语课文拍成真人 + 影院级 3D 双语原声微电影！每册第 1 集直接免费试看，当前<strong>三下 + 四上共 12 集打包一口价 ¥9.9</strong>，含在线免录音点选闯关 + 12 套 A4 印刷单词卡，免下载点开即看。</p>
+        <div class="p-specs">
+          <span class="p-spec">3+4年级共12集</span>
+          <span class="p-spec">每册第1集免费试看</span>
+          <span class="p-spec">12套A4印刷单词卡</span>
+          <span class="p-spec">免下载网页直看</span>
         </div>
-        <div class="p-body">
-          <div class="p-meta">小学 1–6 年级同步英语 · 现货：三下 + 四上共 12 集（每册第 1 集免费看）</div>
-          <div class="p-title">《小学 1–6 年级 · 英语课本微电影库》</div>
-          <p class="p-desc">把英语课本 Story Time 全拍成真人+影院级 3D 双语原声微电影！当前<strong>三年级下册（6集）+ 四年级上册（6集）共 12 集打包一口价 ¥9.9</strong>，含在线免录音点选闯关 + 12 套 A4 印刷单词卡，免下载点开即看。</p>
-          <div class="p-specs">
-            <span class="p-spec">3+4年级共12集</span>
-            <span class="p-spec">第1集免费试看</span>
-            <span class="p-spec">12套打印单词卡</span>
-          </div>
-          <div class="p-foot">
-            <a class="btn btn-primary" href="https://niannian-movies.pages.dev/" target="_blank" rel="noopener">▶ 在线免费试看</a>
-            <button class="btn btn-amber" onclick="openOrderModal('3-4年级课本微电影全套12集+12张单词卡（¥9.9一口价）')">¥9.9 解锁12集</button>
-          </div>
+        <div class="movie-actions">
+          <a class="btn btn-primary" href="https://niannian-movies.pages.dev/" target="_blank" rel="noopener">▶ 在线免费试看</a>
+          <button class="btn btn-amber" onclick="openOrderModal('3-4年级课本微电影全套12集+12张单词卡（¥9.9一口价）')">¥9.9 解锁 12 集</button>
+          <button class="btn btn-outline" onclick="openMoviesModal('g3b')">看交付总览</button>
         </div>
-      </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust KPI Strip (Social Proof Right Above Pricing) -->
+  <section class="kpi-sec" aria-label="平台数据">
+    <div class="kpi-strip">
+      <div class="kpi-box"><strong>53.8w+</strong><span>全网家长真实围观</span></div>
+      <div class="kpi-box green"><strong>4 款+</strong><span>免激活码免费直玩游戏</span></div>
+      <div class="kpi-box"><strong>318 套</strong><span>全国名校历年期末原卷</span></div>
+      <div class="kpi-box"><strong>6,216 道</strong><span>1–6 年级语数英真题库</span></div>
     </div>
   </section>
 </div>
@@ -653,7 +898,7 @@
     <div class="sec-head">
       <div>
         <h2>清晰透明的商业方案（家庭自用 & 教培机构）</h2>
-        <p>所有产品均支持先免费试玩验证效果，按需选择对应方案，无隐形续费</p>
+        <p>站内多款游戏免费畅玩，付费产品均支持先免费试玩验证效果，无隐形续费</p>
       </div>
     </div>
     <div class="sku-grid">
@@ -722,28 +967,28 @@
     </div>
     <div class="faq-grid">
       <details class="faq" open>
+        <summary>哪些游戏完全免费？哪些需要 ¥9.9 解锁？</summary>
+        <p><strong>《花园军团》《二次元英语狼人杀》《神笔奇侠传》《魔法手环》</strong>以及即将上线的<strong>《星风港》</strong>均为免费直玩，无需激活码也不用加微信；<strong>《全学科期末 3D 大富翁》</strong>免费开放 18 套首卷试玩，¥9.9 可解锁 1–6 年级全部 318 套真题（6,216 题）；<strong>《英语课本微电影库》</strong>每册第 1 集免费看，¥9.9 解锁 3+4 年级全 12 集与 12 套打印单词卡。</p>
+      </details>
+      <details class="faq" open>
         <summary>需要下载 App 吗？苹果、安卓、iPad 都能玩吗？</summary>
         <p>完全不用下载！全部是纯网页版，手机、iPad、电脑浏览器打开链接直接玩。如果在微信里打开遇到声音偏小，点右上角「···」选「在默认浏览器 / Safari 中打开」即可完美播放。</p>
       </details>
-      <details class="faq" open>
-        <summary>怎么拉同桌或家长 2–4 人联机开黑？</summary>
-        <p>进入 3D 大富翁后点「好友/亲子联机对战」→「创建联机房」，屏幕会弹出一个 6 位数字房间码；同桌或家长在自己手机上点「加入房间」输入这 6 位码，就能跨网同盘互坑道具！</p>
+      <details class="faq">
+        <summary>怎么拉同桌或家长一起联机对战？</summary>
+        <p><strong>《花园军团》</strong>与<strong>《3D 大富翁》</strong>均支持 6 位房间码跨网联机！一方创建房间后把 6 位数字发给同桌或家长，对方输入房间码即可同局开打；《花园军团》还支持双方各自选不同年级同房刷题。</p>
       </details>
       <details class="faq">
-        <summary>免费试玩版和 ¥9.9 完整版有什么区别？</summary>
-        <p>免费版可直接体验完整 3D 环岛玩法、联机和 18 套首卷真题；解锁完整版后立刻开放 1–6 年级语文、数学、英语全部 318 套名校期末真题（6,216 题），一个激活码支持绑定 2 台设备（如孩子平板+家长手机）。</p>
-      </details>
-      <details class="faq">
-        <summary>我们家不是外研版教材，能用 3D 大富翁吗？</summary>
-        <p>完全可以！3D 大富翁收录的是全国名校（北京、武汉、深圳、广州、杭州等）通用期末核心考纲真题，覆盖统编语文、人教/苏教数学核心题型；英语狼人杀还支持 3 秒粘贴导入自家老师的单词表。</p>
+        <summary>我们家不是外研版教材，能用这些游戏吗？</summary>
+        <p>完全可以！《花园军团》与《3D 大富翁》覆盖全国小学 1–6 年级通用核心考纲真题与高频应用题型；《英语狼人杀》还支持 3 秒粘贴导入自家老师的单词表，不限教材版本。</p>
       </details>
       <details class="faq">
         <summary>¥9.9 的课本微电影资料包里具体有什么？</summary>
-        <p>包含整册 6 个单元的双语原声高清微电影 MP4、手机可点开的免录音互动闯关课件、6 张 9:16 竖版封面、以及 6 套白底 A4 印刷级高清单词句型卡（直接打印或投屏就能用）。</p>
+        <p>包含三年级下册（6 集）+ 四年级上册（6 集）共 12 集双语原声高清微电影、手机可点开的免录音互动闯关课件、以及 12 套白底 A4 印刷级高清单词句型卡（直接打印或投屏就能用）。</p>
       </details>
       <details class="faq">
         <summary>教培机构或家长想定制专属教材游戏怎么合作？</summary>
-        <p>点击下方「咨询与解锁」，选择「定制/机构合作」复制暗号添加微信 <strong>ww86890</strong>，发来你们的教材版本或词表，我们 24 小时内给到定制方案与交付排期。</p>
+        <p>点击顶部「解锁完整版」或价格区按钮，选择「定制/机构合作」复制暗号添加微信 <strong>ww86890</strong>，发来你们的教材版本或词表，我们 24 小时内给到定制方案与交付排期。</p>
       </details>
     </div>
   </div>
@@ -765,10 +1010,10 @@
 
 <script>
 function filterCatalog(tag, btn) {
-  document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+  document.querySelectorAll(".chip-row .chip").forEach(c => c.classList.remove("active"));
   btn.classList.add("active");
   document.querySelectorAll("#catalogGrid .p-card").forEach(card => {
-    const tags = card.dataset.tags || "";
+    const tags = (card.dataset.tags || "").split(/\s+/);
     card.style.display = (tag === "all" || tags.includes(tag)) ? "" : "none";
   });
 }
@@ -793,7 +1038,7 @@ function openOrderModal(productName) {
     </div>` : ''}
     <div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;padding:10px 12px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
       <span style="font-size:13px;color:#065f46;font-weight:700;">💡 还没玩过？全站游戏均可直接免费试玩，无需加微信！</span>
-      <a class="btn btn-primary" style="padding:6px 12px;font-size:12.5px;" href="https://qimo.niannianbot.cn" target="_blank" rel="noopener">▶ 先去免费玩</a>
+      <a class="btn btn-emerald" style="padding:6px 12px;font-size:12.5px;" href="https://huayuan-legion.pages.dev/" target="_blank" rel="noopener">▶ 免费玩花园军团</a>
     </div>
     <p><strong>1. 已试玩喜欢、准备解锁完整版/定制？请选择孩子年级：</strong></p>
     <div class="grade-select" id="gradeSelect">
@@ -907,7 +1152,7 @@ function showToast(msg) {
     if(!el)return;
     const txt=(el.textContent||'')+' '+(el.getAttribute('href')||'')+' '+(el.getAttribute('onclick')||'');
     if(/openOrderModal|购买|获取|年卡|9\.9|199|399|定制|mbd\.pub/i.test(txt))send('buy');
-    else if(/试玩|进入|在线试看|qimo\.niannianbot|huayuan-legion|niannian-movies|english-chase|chinese-writing|magic-band/i.test(txt))send('trial');
+    else if(/试玩|免费玩|进入|在线试看|qimo\.niannianbot|huayuan-legion|niannian-movies|english-chase|chinese-writing|magic-band/i.test(txt))send('trial');
   },true);
 })();
 </script>
