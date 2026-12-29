@@ -190,6 +190,8 @@
     border-color: rgba(96, 165, 250, 0.55);
     background: rgba(255, 255, 255, 0.09);
   }
+  .mini-card.hot-glow { border-color: rgba(251, 191, 36, 0.55); box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.16); }
+  .mini-card.hot-glow:hover { border-color: rgba(251, 191, 36, 0.9); }
   .mini-card.free-glow { border-color: rgba(52, 211, 153, 0.42); }
   .mini-card.free-glow:hover { border-color: rgba(52, 211, 153, 0.8); }
   .mini-thumb {
@@ -585,7 +587,7 @@
 <body>
 
 <div class="top-banner">
-  <span class="b-free">🆕 免费新游《花园军团》已上线</span> · <strong>《星风港》预告开启</strong> · 《3D 大富翁》318 套期末真题免下载直玩<span class="desk-only">，手机/iPad/电脑秒开！</span>
+  <strong>🔥 期末主推《全学科 3D 大富翁》318 套名校真题免下载直玩</strong> · <span class="b-free">🆕 免费新游《花园军团》已上线</span> · 《星风港》预告开启<span class="desk-only">！</span>
 </div>
 
 <header class="nav-bar">
@@ -617,19 +619,19 @@
       <div class="hero">
         <div class="hero-badge">小学 1–6 年级 · 手机/iPad/电脑免下载秒开</div>
         <h1>把语数英课本与真题，<br/>做成孩子抢着玩的 <span>互动游戏大厅</span></h1>
-        <p class="hero-lead">多款课本互动游戏<strong>免费直玩、免激活码</strong>；更有《全学科期末 3D 大富翁》318 套名校原卷与双语课本微电影——先试玩，孩子真喜欢再按需解锁全库。</p>
+        <p class="hero-lead">镇店爆品<strong>《全学科期末 3D 大富翁》</strong>内置 318 套名校期末原卷，先免费试玩、孩子真喜欢再按需解锁全库；同时提供多款<strong>免费直玩</strong>课本互动游戏。</p>
         <div class="hero-pills">
-          <span class="hero-pill"><i>✓</i> 4 款免费直玩</span>
+          <span class="hero-pill"><i>✓</i> 318 套名校真题</span>
           <span class="hero-pill"><i>✓</i> 跨网联机对战</span>
-          <span class="hero-pill"><i>✓</i> 自动生成错题/批改卷</span>
+          <span class="hero-pill"><i>✓</i> 4 款免费直玩</span>
         </div>
         <div class="hero-cta">
-          <a class="btn btn-emerald" href="https://huayuan-legion.pages.dev/" target="_blank" rel="noopener">▶ 免费玩花园军团</a>
           <a class="btn btn-primary" href="https://qimo.niannianbot.cn" target="_blank" rel="noopener">▶ 免费试玩 3D 大富翁</a>
+          <a class="btn btn-emerald" href="https://huayuan-legion.pages.dev/" target="_blank" rel="noopener">▶ 免费玩花园军团</a>
         </div>
       </div>
 
-      <!-- 3-Game Flagship Showcase (All 3 Visible Above the Fold on Desktop & Mobile) -->
+      <!-- 3-Game Flagship Showcase (Monopoly #1 Left, Garden Legion #2 Right, Star Harbor Bottom) -->
       <div class="hero-showcase" aria-label="本期主打游戏直达">
         <div class="showcase-head">
           <span>🎮 本期主打 · 点开即玩</span>
@@ -637,6 +639,18 @@
         </div>
 
         <div class="showcase-pair">
+          <a class="mini-card hot-glow" href="https://qimo.niannianbot.cn" target="_blank" rel="noopener">
+            <div class="mini-thumb">
+              <img src="assets/cover_006_monopoly.jpg" alt="全学科期末3D大富翁" />
+            </div>
+            <div class="mini-body">
+              <span class="mini-pill hot">🔥 爆品主推</span>
+              <div class="mini-title">《3D 期末大富翁》</div>
+              <div class="mini-sub">语数英318套名校真题 · 4人联机 · 红笔批改卷</div>
+              <span class="mini-cta blue">▶ 免费试玩</span>
+            </div>
+          </a>
+
           <a class="mini-card free-glow" href="https://huayuan-legion.pages.dev/" target="_blank" rel="noopener">
             <div class="mini-thumb top-crop">
               <img src="assets/cover_garden_legion.webp" alt="花园军团，玩一局游戏刷完30道应用题" />
@@ -646,18 +660,6 @@
               <div class="mini-title">《花园军团》</div>
               <div class="mini-sub">1–6年级数学应用题 · 每局30题 · 跨年级对战</div>
               <span class="mini-cta emerald">▶ 立即免费玩</span>
-            </div>
-          </a>
-
-          <a class="mini-card" href="https://qimo.niannianbot.cn" target="_blank" rel="noopener">
-            <div class="mini-thumb">
-              <img src="assets/cover_006_monopoly.jpg" alt="全学科期末3D大富翁" />
-            </div>
-            <div class="mini-body">
-              <span class="mini-pill hot">🔥 爆品主推</span>
-              <div class="mini-title">《3D 期末大富翁》</div>
-              <div class="mini-sub">语数英318套名校真题 · 4人联机 · 红笔批改卷</div>
-              <span class="mini-cta blue">▶ 免费试玩</span>
             </div>
           </a>
         </div>
@@ -706,29 +708,7 @@
     </div>
 
     <div class="catalog" id="catalogGrid">
-      <!-- 1. Garden Legion (New Free Flagship) -->
-      <article class="p-card" data-tags="free math" id="garden-legion">
-        <a class="p-img" href="https://huayuan-legion.pages.dev/" target="_blank" rel="noopener" aria-label="免费玩花园军团">
-          <img src="assets/cover_garden_legion.webp" alt="花园军团，玩一局游戏刷完30道应用题" loading="lazy" />
-          <span class="p-price-badge free">免费直玩 · 免激活码</span>
-        </a>
-        <div class="p-body">
-          <div class="p-meta free"><span class="inline-new-badge">🆕 新游上线</span> 1–6 年级 · 小学数学应用题</div>
-          <div class="p-title">《花园军团》</div>
-          <p class="p-desc">种花攒阳光，答题放大招！可单人闯关，也能用 6 位房间号约同学或家长对战。两人各自选年级，每人刷完 30 道应用题，打完直出成绩与错题复盘。</p>
-          <div class="p-specs">
-            <span class="p-spec">每局 30 题</span>
-            <span class="p-spec">跨年级对战</span>
-            <span class="p-spec">错题解析</span>
-          </div>
-          <div class="p-foot">
-            <a class="btn btn-emerald" href="https://huayuan-legion.pages.dev/" target="_blank" rel="noopener">▶ 立即免费玩</a>
-            <a class="btn btn-outline" href="#monopoly-card">全科期末卷 →</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- 2. 3D Monopoly (Flagship Paid Engine) -->
+      <!-- 1. 3D Monopoly (Flagship Paid Engine #1) -->
       <article class="p-card" data-tags="all-sub english chinese math" id="monopoly-card">
         <div class="p-img">
           <img src="assets/cover_006_monopoly.jpg" alt="全学科期末3D大富翁" />
@@ -747,6 +727,28 @@
           <div class="p-foot">
             <a class="btn btn-primary" href="https://qimo.niannianbot.cn" target="_blank" rel="noopener">▶ 免费试玩</a>
             <a class="btn btn-amber" href="https://mbd.pub/o/bread/YZaZmZhqaA==" target="_blank" rel="noopener">¥9.9 解锁全库</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. Garden Legion (New Free Flagship #2) -->
+      <article class="p-card" data-tags="free math" id="garden-legion">
+        <a class="p-img" href="https://huayuan-legion.pages.dev/" target="_blank" rel="noopener" aria-label="免费玩花园军团">
+          <img src="assets/cover_garden_legion.webp" alt="花园军团，玩一局游戏刷完30道应用题" loading="lazy" />
+          <span class="p-price-badge free">免费直玩 · 免激活码</span>
+        </a>
+        <div class="p-body">
+          <div class="p-meta free"><span class="inline-new-badge">🆕 新游上线</span> 1–6 年级 · 小学数学应用题</div>
+          <div class="p-title">《花园军团》</div>
+          <p class="p-desc">种花攒阳光，答题放大招！可单人闯关，也能用 6 位房间号约同学或家长对战。两人各自选年级，每人刷完 30 道应用题，打完直出成绩与错题复盘。</p>
+          <div class="p-specs">
+            <span class="p-spec">每局 30 题</span>
+            <span class="p-spec">跨年级对战</span>
+            <span class="p-spec">错题解析</span>
+          </div>
+          <div class="p-foot">
+            <a class="btn btn-emerald" href="https://huayuan-legion.pages.dev/" target="_blank" rel="noopener">▶ 立即免费玩</a>
+            <a class="btn btn-outline" href="#monopoly-card">全科期末卷 →</a>
           </div>
         </div>
       </article>
@@ -1038,7 +1040,7 @@ function openOrderModal(productName) {
     </div>` : ''}
     <div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;padding:10px 12px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
       <span style="font-size:13px;color:#065f46;font-weight:700;">💡 还没玩过？全站游戏均可直接免费试玩，无需加微信！</span>
-      <a class="btn btn-emerald" style="padding:6px 12px;font-size:12.5px;" href="https://huayuan-legion.pages.dev/" target="_blank" rel="noopener">▶ 免费玩花园军团</a>
+      <a class="btn btn-primary" style="padding:6px 12px;font-size:12.5px;" href="https://qimo.niannianbot.cn" target="_blank" rel="noopener">▶ 免费试玩 3D 大富翁</a>
     </div>
     <p><strong>1. 已试玩喜欢、准备解锁完整版/定制？请选择孩子年级：</strong></p>
     <div class="grade-select" id="gradeSelect">
