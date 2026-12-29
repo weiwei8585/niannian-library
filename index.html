@@ -365,6 +365,11 @@
     text-align: center; color: var(--muted); font-size: 12.5px; padding: 36px 16px 24px;
   }
   .hero-cta .garden-play {background:linear-gradient(120deg,#087959,#056656);box-shadow:0 8px 20px #04785726}
+  #star-harbor {scroll-margin-top:84px}
+  #star-harbor .p-img {isolation:isolate}
+  #star-harbor .p-img strong {position:absolute;inset:0;display:flex;align-items:flex-end;padding:5% 6%;color:white;font-size:clamp(26px,3vw,40px);letter-spacing:.09em;text-shadow:0 2px 5px #05374f;background:linear-gradient(transparent 45%,rgba(0,36,65,.83))}
+  #star-harbor .p-img span {position:absolute;left:5%;top:8%;background:#ffe399;color:#573800;border-radius:6px;font-size:13px;font-weight:800;padding:4px 10px}
+  #star-harbor .p-foot {font-size:14px;font-weight:700;color:#874701;align-items:center;min-height:56px}
   #garden-legion {scroll-margin-top:84px}
   #garden-legion .p-img {display:block}
   #garden-legion .p-img img {object-position:center top}
@@ -466,7 +471,7 @@
       <span>点击按钮即刻定位今晚就能用的学习工具</span>
     </div>
     <div class="chip-row">
-      <button class="chip active" onclick="filterCatalog('all', this)">全部产品 (6)</button>
+      <button class="chip active" onclick="filterCatalog('all', this)">全部产品 (7)</button>
       <button class="chip" onclick="filterCatalog('all-sub', this)">语数英全科</button>
       <button class="chip" onclick="filterCatalog('math', this)">小学数学</button>
       <button class="chip" onclick="filterCatalog('english', this)">小学英语</button>
@@ -479,8 +484,8 @@
   <section class="sec" id="catalog">
     <div class="sec-head">
       <div>
-        <h2>核心在线互动产品（免下载 · 点击即用）</h2>
-        <p>选好游戏，点击「立即免费玩」就能开始。手机、平板和电脑都能打开。</p>
+        <h2>游戏大厅与新游预告</h2>
+        <p>已开放的游戏免下载，点击就能玩。《星风港》先带你看看海岛。</p>
       </div>
     </div>
 
@@ -524,6 +529,25 @@
           <div class="p-foot">
             <a class="btn btn-primary" href="https://huayuan-legion.pages.dev/" target="_blank" rel="noopener">立即免费玩</a>
           </div>
+        </div>
+      </article>
+
+      <article class="p-card" id="star-harbor" data-tags="english">
+        <div class="p-img">
+          <img src="assets/teaser_starharbor.webp" alt="星风港的海滨广场、沙滩与灯塔" loading="lazy" />
+          <strong aria-hidden="true">星风港</strong>
+          <span>新游预告</span>
+        </div>
+        <div class="p-body">
+          <div class="p-meta">1–6 年级 · 小学英语</div>
+          <div class="p-title">《星风港》</div>
+          <p class="p-desc">海岛上的小狗走丢了！选好年级和课本，听英语线索，去沙滩找回它。还可以在星盘广场送快递、去甜品店接单，用学会的单词解锁新坐骑。</p>
+          <div class="p-specs">
+            <span class="p-spec">课本词汇</span>
+            <span class="p-spec">海岛探险</span>
+            <span class="p-spec">收集坐骑</span>
+          </div>
+          <div class="p-foot">即将上线 · 暂未开放试玩</div>
         </div>
       </article>
 
