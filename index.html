@@ -1140,16 +1140,37 @@ function showToast(msg) {
   const EP='https://qimo.niannianbot.cn/api/track',SITE='hall';
   let vid=localStorage.getItem('nn_vid');
   if(!vid){vid='v'+Math.random().toString(36).slice(2,10);try{localStorage.setItem('nn_vid',vid);}catch(e){}}
+  let ref='';
+  try{
+    const sp=new URLSearchParams(location.search);
+    const qref=(sp.get('ref')||'').trim().toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,24);
+    if(qref){localStorage.setItem('nn_ref',qref);localStorage.setItem('nn_ref_ts',String(Date.now()));ref=qref;}
+    else{
+      const sref=localStorage.getItem('nn_ref')||'',sts=Number(localStorage.getItem('nn_ref_ts')||0);
+      if(sref && (!sts || Date.now()-sts<30*86400*1000))ref=sref;
+    }
+  }catch(e){}
+  function attachRefToLinks(){
+    if(!ref)return;
+    document.querySelectorAll('a[href*="qimo.niannianbot.cn"]').forEach(a=>{
+      try{
+        const u=new URL(a.href);
+        if(!u.searchParams.has('ref')){u.searchParams.set('ref',ref);a.href=u.toString();}
+      }catch(e){}
+    });
+  }
+  attachRefToLinks();
   function send(ev){
     const k='nn_t_'+SITE+'_'+ev;
     if(sessionStorage.getItem(k))return;
     try{sessionStorage.setItem(k,'1');}catch(e){}
-    const p=JSON.stringify({site:SITE,event:ev,vid:vid});
+    const p=JSON.stringify({site:SITE,event:ev,vid:vid,ref:ref});
     if(navigator.sendBeacon){navigator.sendBeacon(EP,p);}
     else{fetch(EP,{method:'POST',body:p,keepalive:true}).catch(()=>{});}
   }
   send('pv');
   document.addEventListener('click',function(e){
+    attachRefToLinks();
     const el=e.target&&e.target.closest?e.target.closest('button,a'):null;
     if(!el)return;
     const txt=(el.textContent||'')+' '+(el.getAttribute('href')||'')+' '+(el.getAttribute('onclick')||'');
