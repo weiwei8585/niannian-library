@@ -408,6 +408,68 @@
     display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px;
   }
   .movie-actions .btn { padding: 11px 18px; font-size: 14px; }
+  .movie-notice {
+    margin-top: 16px;
+    background: linear-gradient(135deg, #fffbeb, #fef3c7);
+    border: 1.5px solid #fcd34d;
+    border-radius: 16px;
+    padding: 14px 18px;
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: #78350f;
+    display: grid;
+    gap: 4px;
+  }
+  .movie-notice strong { color: #92400e; }
+  .movie-ver-list {
+    margin-top: 14px;
+    display: grid;
+    gap: 12px;
+  }
+  .movie-ver-row {
+    background: var(--white);
+    border: 1.5px solid var(--line);
+    border-radius: 18px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    transition: border-color .18s ease, box-shadow .18s ease;
+  }
+  .movie-ver-row:hover {
+    border-color: #93c5fd;
+    box-shadow: var(--shadow-md);
+  }
+  .movie-ver-info { flex: 1; min-width: 0; }
+  .movie-ver-head {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .movie-ver-badge {
+    font-size: 11.5px; font-weight: 900; padding: 3px 9px; border-radius: 999px;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .movie-ver-badge.hot { background: linear-gradient(135deg, #ef4444, #f97316); color: #fff; }
+  .movie-ver-badge.free { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+  .movie-ver-badge.soon { background: #fef3c7; color: #92400e; border: 1px dashed #fbbf24; }
+  .movie-ver-title { font-size: 16.5px; font-weight: 900; color: var(--ink); }
+  .movie-ver-desc { font-size: 13px; color: var(--ink-2); margin-top: 5px; line-height: 1.55; }
+  .movie-ver-ops {
+    display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0;
+  }
+  .movie-ver-btns {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end;
+  }
+  .movie-ver-btns .btn { padding: 10px 14px; font-size: 13.5px; white-space: nowrap; }
+  .movie-ver-tip { font-size: 11.5px; color: var(--muted); }
+  @media (max-width: 780px) {
+    .movie-ver-row { flex-direction: column; align-items: stretch; padding: 15px 15px; }
+    .movie-ver-ops { align-items: stretch; }
+    .movie-ver-btns { justify-content: stretch; }
+    .movie-ver-btns .btn { flex: 1; text-align: center; justify-content: center; }
+    .movie-ver-tip { text-align: center; }
+  }
 
   /* Trust KPI Strip (Placed below Catalog & Movies as social proof) */
   .kpi-sec { padding: 28px 0 8px; }
@@ -859,28 +921,34 @@
       <div class="movie-media">
         <img src="assets/cover_g3b_movies.jpg" alt="小学三年级下册英语课本微电影" loading="lazy" />
         <img src="assets/cover_g4a_movies.jpg" alt="小学四年级上册英语课本微电影" loading="lazy" />
-        <span class="p-tag hot">人教版 70 集 + 外研版 12 集 · 共 82 集</span>
-        <span class="p-price-badge free">全部免费直看</span>
+        <span class="p-tag hot">人教版 70 集 + 外研版 12 集 · 多版本持续上新</span>
+        <span class="p-price-badge free">免费自用 · 严禁商用</span>
         <button class="movie-preview-pill" onclick="openMoviesModal('g3b')">▶ 8 秒原声片花 & 交付清单</button>
       </div>
 
       <div class="movie-body">
-        <span class="movie-kicker">现货：人教版 1–6 年级全 12 册（70 集）+ 外研版三下/四上（12 集）</span>
-        <h3>《小学 1–6 年级 · 英语课本微电影库》</h3>
-        <p>把枯燥的英语课文拍成真人 + 影院级 3D 双语原声微电影！当前<strong>人教版 1–6 年级全 12 册 70 集（含逐幕互动闯关 + 70 套 A4 单词卡）与外研版 3–4 年级 12 集全部免费开放</strong>，无需激活码、免下载点开即看。</p>
+        <span class="movie-kicker">多教材版本持续打包 · 1–6 年级双语原声微电影</span>
+        <h3>《小学 1–6 年级 · 多版本英语课本微电影库》</h3>
+        <p>把枯燥的英语课文拍成真人 + 影院级 3D 双语原声微电影！已上线<strong>人教版 1–6 年级全 12 册（70 集）</strong>与<strong>外研版（12 集）</strong>，更多教材版本持续打包上新，支持下方按版本一键复制网盘链接高清畅看。</p>
         <div class="p-specs">
-          <span class="p-spec">人教版1–6年级70集</span>
-          <span class="p-spec">外研版3+4年级12集</span>
-          <span class="p-spec">82套A4印刷单词卡</span>
-          <span class="p-spec">免下载网页直看</span>
+          <span class="p-spec">1–6年级全册打包</span>
+          <span class="p-spec">多教材版本专区</span>
+          <span class="p-spec">一键复制网盘原画</span>
+          <span class="p-spec">配A4印刷级单词卡</span>
         </div>
         <div class="movie-actions">
-          <a class="btn btn-primary" href="https://niannian-pep-movies.pages.dev/" target="_blank" rel="noopener">▶ 人教版 1–6 年级（70集免费）</a>
-          <a class="btn btn-emerald" href="https://niannian-movies.pages.dev/" target="_blank" rel="noopener">▶ 外研版 3–4 年级（12集免费）</a>
-          <button class="btn btn-outline" onclick="openMoviesModal('g3b')">看内容总览</button>
+          <a class="btn btn-amber" href="#movieVersions">📋 选教材版本 · 一键复制网盘</a>
+          <button class="btn btn-outline" onclick="openMoviesModal('g3b')">▶ 看 8 秒原声片花</button>
         </div>
       </div>
     </div>
+
+    <div class="movie-notice" role="note" aria-label="观影与版权提醒">
+      <div>💡 <strong>观影提醒：</strong>晚间高峰在线观看人数较多，网页播放偶有卡顿，<strong>强烈建议直接点下方对应版本的「📋 复制网盘链接」保存全套高清原画版</strong>，手机/平板/电视投屏离线看更流畅！</div>
+      <div>❤️ <strong>原创版权声明：</strong>本专区所有课本微电影、互动课件与单词卡均由「粘粘 AI 实作室」逐帧原创制作，<strong>免费分享给各位家长家庭自用，原创不易，严禁搬运、倒卖及任何商业用途</strong>。</div>
+    </div>
+
+    <div class="movie-ver-list" id="movieVersions" aria-label="多版本课本微电影列表"></div>
   </section>
 
   <!-- Trust KPI Strip (Social Proof Right Above Pricing) -->
@@ -1127,9 +1195,160 @@ function openG3BOverviewModal() { openMoviesModal('g3b'); }
 
 function copyPre(id) {
   const txt = document.getElementById(id)?.innerText || "";
-  navigator.clipboard?.writeText(txt).catch(()=>{});
+  safeCopyText(txt);
   showToast("✅ 提示词已复制！");
 }
+
+function safeCopyText(txt) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).catch(() => fallbackCopy(txt));
+  } else {
+    fallbackCopy(txt);
+  }
+}
+function fallbackCopy(txt) {
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = txt;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0;";
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, txt.length);
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+  } catch (e) {}
+}
+
+// 多教材版本微电影配置表：后续打包完网盘，只需把对应版本的 panUrl（和可选 panCode）填进来，或新增一条即可
+const MOVIE_VERSIONS = [
+  {
+    id: "pep",
+    badge: "🔥 1–6年级全套",
+    badgeCls: "hot",
+    title: "人教版 PEP（1–6 年级全 12 册 · 70 集）",
+    desc: "含 70 集双语原声微电影 + 逐幕互动闯关 + 70 套 A4 印刷级单词卡（全套打包高清原画）",
+    watchUrl: "https://niannian-pep-movies.pages.dev/",
+    panName: "网盘",
+    panUrl: "",
+    panCode: "",
+    status: "ready"
+  },
+  {
+    id: "fltrp",
+    badge: "🎬 现货免费",
+    badgeCls: "free",
+    title: "外研版（三年级下册 + 四年级上册 · 12 集）",
+    desc: "含 12 集双语原声微电影 + 免录音互动课件 + 12 套 A4 单词卡（其余年级持续打包补齐）",
+    watchUrl: "https://niannian-movies.pages.dev/",
+    panName: "网盘",
+    panUrl: "",
+    panCode: "",
+    status: "ready"
+  },
+  {
+    id: "more",
+    badge: "⏳ 持续上新中",
+    badgeCls: "soon",
+    title: "译林版 / 沪教版 / 北师大版 / 冀教版（1–6 年级）",
+    desc: "更多主流小学英语教材版本正在陆续制作打包，每完成一个版本即开放对应网盘高速链接",
+    watchUrl: "",
+    panName: "网盘",
+    panUrl: "",
+    panCode: "",
+    status: "soon"
+  }
+];
+
+function renderMovieVersions() {
+  const box = document.getElementById("movieVersions");
+  if (!box) return;
+  box.innerHTML = MOVIE_VERSIONS.map(v => {
+    const hasPan = Boolean(v.panUrl && v.panUrl.trim());
+    const copyBtn = v.status === "soon"
+      ? `<button class="btn btn-outline" onclick="copyMoviePan('${v.id}')">🔔 敬请期待（打包上新中）</button>`
+      : (hasPan
+        ? `<button class="btn btn-amber" onclick="copyMoviePan('${v.id}')">📋 复制全套网盘链接（不卡顿）</button>`
+        : `<button class="btn btn-amber" onclick="copyMoviePan('${v.id}')">📋 复制网盘链接（打包上传中）</button>`);
+    const watchBtn = v.watchUrl
+      ? `<a class="btn btn-outline" href="${v.watchUrl}" target="_blank" rel="noopener">▶ 网页在线试看</a>`
+      : "";
+    const tipText = v.status === "soon"
+      ? "新版本上线后将在此开放一键复制网盘链接"
+      : (hasPan
+        ? `点一下自动复制 → 打开${v.panName} App 自动识别转存，断网/投屏都能看`
+        : "高清全套打包上传网盘中，当前可先点右侧网页在线试看");
+    return `
+      <div class="movie-ver-row">
+        <div class="movie-ver-info">
+          <div class="movie-ver-head">
+            <span class="movie-ver-badge ${v.badgeCls}">${v.badge}</span>
+            <span class="movie-ver-title">${v.title}</span>
+          </div>
+          <div class="movie-ver-desc">${v.desc}</div>
+        </div>
+        <div class="movie-ver-ops">
+          <div class="movie-ver-btns">
+            ${copyBtn}
+            ${watchBtn}
+          </div>
+          <div class="movie-ver-tip">${tipText}</div>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function copyMoviePan(id) {
+  const v = MOVIE_VERSIONS.find(x => x.id === id);
+  if (!v) return;
+  const hasPan = Boolean(v.panUrl && v.panUrl.trim());
+  if (!hasPan) {
+    document.getElementById("modalTitle").textContent = v.status === "soon"
+      ? `⏳ ${v.title}`
+      : `📦 ${v.title} · 网盘打包上传中`;
+    document.getElementById("modalBody").innerHTML = `
+      <div style="background:#fffbeb;border:1.5px solid #fcd34d;border-radius:12px;padding:12px 14px;margin-bottom:14px;color:#78350f;line-height:1.65;">
+        ${v.status === "soon"
+          ? "该教材版本正在按年级陆续拍制打包，做好后就会直接在这里开放<strong>一键复制网盘链接</strong>，欢迎收藏本站 <strong>nn518.cn</strong> 随时查看！"
+          : "1–6 年级全套高清原画正在打包上传网盘，传完后点击此按钮即可一键复制网盘链接离线下载。<br/>现在您可以先点下方按钮<strong>网页免费在线试看</strong>（晚间高峰人数多偶有微卡，敬请谅解）。"}
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+        ${v.watchUrl ? `<a class="btn btn-primary" href="${v.watchUrl}" target="_blank" rel="noopener">▶ 先去网页免费在线试看</a>` : ""}
+        <button class="btn btn-outline" onclick="closeModal()">我知道了</button>
+      </div>
+      <p style="font-size:12px;color:#64748b;margin-top:12px;text-align:center;">❤️ 所有素材原创制作不易，免费供家庭自用，严禁搬运与商用</p>
+    `;
+    document.getElementById("modalMask").classList.add("open");
+    return;
+  }
+
+  const copyPayload = `【粘粘AI实作室 · ${v.title}】\n网盘链接：${v.panUrl.trim()}${v.panCode ? `\n提取码：${v.panCode.trim()}` : ""}\n（原创不易，免费供家长给孩子家庭自用，严禁搬运倒卖商用）`;
+  safeCopyText(copyPayload);
+  showToast(`✅ 已复制【${v.title}】网盘链接！`);
+  window._lastPanCopyText = copyPayload;
+
+  document.getElementById("modalTitle").textContent = `✅ 已复制网盘链接！`;
+  document.getElementById("modalBody").innerHTML = `
+    <div style="background:#ecfdf5;border:1.5px solid #6ee7b7;border-radius:12px;padding:12px 14px;margin-bottom:12px;color:#065f46;line-height:1.7;">
+      <strong>接下来怎么保存观看（2 步搞定）：</strong><br/>
+      1️⃣ 直接切去打开手机 <strong>${v.panName} App</strong>，一般会自动弹出分享框，点「立即查看」→「保存到网盘」；<br/>
+      2️⃣ 如未自动弹出，粘贴下方链接即可高清畅看（支持离线缓存与电视投屏，不卡顿）。
+    </div>
+    <div class="order-box" style="word-break:break-all;font-size:13px;line-height:1.6;">
+      <strong>${v.title}</strong><br/>
+      链接：${v.panUrl.trim()}${v.panCode ? `<br/>提取码：<strong>${v.panCode.trim()}</strong>` : ""}
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+      <button class="btn btn-amber" style="flex:1;" onclick="safeCopyText(window._lastPanCopyText||'');showToast('✅ 已重新复制网盘链接！')">📋 重新复制链接</button>
+      <button class="btn btn-outline" onclick="closeModal()">我知道了</button>
+    </div>
+    <p style="font-size:12px;color:#64748b;margin-top:12px;text-align:center;">❤️ 原创制作不易，仅限孩子家庭自用，严禁搬运倒卖及任何商业用途</p>
+  `;
+  document.getElementById("modalMask").classList.add("open");
+}
+
+renderMovieVersions();
 
 function closeModal() { document.getElementById("modalMask").classList.remove("open"); }
 function showToast(msg) {
