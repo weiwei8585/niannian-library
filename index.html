@@ -752,7 +752,7 @@
       <a href="#faq">常见问题</a>
     </nav>
     <div class="nav-right">
-      <button class="btn btn-outline" onclick="openOrderModal('解锁完整版 / 家长定制')">解锁完整版</button>
+      <button class="btn btn-outline" onclick="openContactModal()">💬 找到我</button>
       <a class="btn btn-primary" href="#catalog">选游戏</a>
     </div>
   </div>
@@ -1217,7 +1217,32 @@ function filterCatalog(tag, btn) {
 let selectedGrade = "四年级";
 let currentProduct = "";
 
+function openContactModal() {
+  const modalBox = document.querySelector("#modalMask .modal");
+  if (modalBox) modalBox.classList.remove("modal-wide");
+  document.getElementById("modalTitle").textContent = "👋 找到我 · 魏威（粘粘 AI 实作室）";
+  document.getElementById("modalBody").innerHTML = `
+    <p style="font-size:13.5px;color:#334155;line-height:1.68;margin-bottom:12px;">
+      站里已开放的游戏和课本微电影均可在页面直接使用或保存，无需加好友。如果您有以下明确需求，欢迎直接联系我：
+    </p>
+    <div style="background:linear-gradient(135deg,#eff6ff,#dbeafe);border:1.5px solid #93c5fd;border-radius:14px;padding:14px 16px;margin-bottom:14px;text-align:center;">
+      <div style="font-size:12px;font-weight:800;color:#1d4ed8;margin-bottom:4px;">微信直连 · 抖音同号「粘粘 BOT 军团」</div>
+      <div style="font-size:24px;font-weight:900;color:#0f172a;letter-spacing:0.5px;margin-bottom:10px;user-select:all;">ww86890</div>
+      <button class="btn btn-primary" style="width:100%;" onclick="safeCopyText('ww86890');showToast('✅ 已复制微信号 ww86890，打开微信搜索添加即可！')">📋 一键复制微信号 ww86890</button>
+    </div>
+    <div style="display:grid;gap:8px;font-size:13px;color:#334155;line-height:1.6;margin-bottom:12px;">
+      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:9px 12px;">🔧 <strong>已购售后 / 换机解绑：</strong>大富翁已购用户换设备解绑或核销问题，直接发激活码秒处理；</div>
+      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:9px 12px;">🎯 <strong>专属内容 / 机构定制：</strong>老师、教培机构或家长需要把指定教材、单词表做成专属游戏或微电影；</div>
+      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:9px 12px;">🤝 <strong>商务合作 / 达人推广：</strong>分销推广合作、渠道联动或网站问题反馈。</div>
+    </div>
+    <p style="font-size:12px;color:#64748b;text-align:center;">💡 添加微信时请直接备注具体来意（如「售后 / 定制 / 合作」），看到会第一时间回复。</p>
+  `;
+  document.getElementById("modalMask").classList.add("open");
+}
+
 function openOrderModal(productName) {
+  const modalBox = document.querySelector("#modalMask .modal");
+  if (modalBox) modalBox.classList.remove("modal-wide");
   currentProduct = productName;
   const grades = ["一年级","二年级","三年级","四年级","五年级","六年级","小学老师","教培机构"];
   const isMonopoly = /大富翁|单品解锁|解锁完整版/.test(productName);
